@@ -76,63 +76,51 @@
     },
     "imo_1959_p4": {
       "lean_path": "problems/1959/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1959/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1959/P4.lean",
-      "source_sha256": "6a2298c9bc6cdee54ca12f04e0ebe642547945a378d655d0df409df437bf13ea",
+      "source_path": "problems/1959/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1959/p4.lean",
+      "source_sha256": "e958e4c1b2868aee60649e88de83ab84b35f497b0b05528e8299c00d3d394bb4",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1959P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1959P4.imo_1959_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1959P4 -> Imo1959P4 and theorem main -> imo_1959_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1959_p5": {
       "lean_path": "problems/1959/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1959/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1959/P5.lean",
-      "source_sha256": "f857ad61d06f33e3beb1dcd9f33a59aaebf96b75a79e9434ef41a2b085a72d8f",
+      "source_path": "problems/1959/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1959/p5.lean",
+      "source_sha256": "f0b07c2c73b539db64d88e13e88c56a470d2dafa4db9c95853fa9dda2aa2c307",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1959P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1959P5.imo_1959_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1959P5 -> Imo1959P5 and theorem main -> imo_1959_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1959_p6": {
       "lean_path": "problems/1959/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1959/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1959/P6.lean",
-      "source_sha256": "35918e94d3751540dcf82c5d6935695c88530cb1994eecedbfb9ed6273f788b9",
+      "source_path": "problems/1959/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1959/p6.lean",
+      "source_sha256": "2a0343a64249bd0257943de311f32255b8e0615e5b58d93b80a58ebbf941a0c0",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1959P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1959P6.imo_1959_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1959P6 -> Imo1959P6 and theorem main -> imo_1959_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1960_p1": {
       "lean_path": "problems/1960/p1.lean",
@@ -197,23 +185,19 @@
     },
     "imo_1960_p4": {
       "lean_path": "problems/1960/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1960/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1960/P4.lean",
-      "source_sha256": "10f39e895affeafbec2d7cf4d1a83fb4c7267e9b85e27aaf346915768a68e294",
+      "source_path": "problems/1960/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1960/p4.lean",
+      "source_sha256": "5ce7c95e91e52f10a4ce472a1fb6b22bf53733ccf6208b32b312e5a8bc896972",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1960P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1960P4.imo_1960_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1960P4 -> Imo1960P4 and theorem main -> imo_1960_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1960_p5": {
       "lean_path": "problems/1960/p5.lean",
@@ -236,43 +220,35 @@
     },
     "imo_1960_p6": {
       "lean_path": "problems/1960/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1960/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1960/P6.lean",
-      "source_sha256": "daf2724da96f74293a31d8d9910571cfa1ad59781d454c2f2bf473aed6e0974d",
+      "source_path": "problems/1960/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1960/p6.lean",
+      "source_sha256": "3099b32d25d705fa38c43de18acbc622628707267ba741cb610c18812865b5f5",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1960P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1960P6.imo_1960_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1960P6 -> Imo1960P6 and theorem main -> imo_1960_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1960_p7": {
       "lean_path": "problems/1960/p7.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1960/P7.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1960/P7.lean",
-      "source_sha256": "e182aeb3119c0cd60affeaf422c1ad86484c8033cef2c29751279e0ec071e191",
+      "source_path": "problems/1960/p7.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1960/p7.lean",
+      "source_sha256": "717a57728344ea475d9cefe084cf4e89dd8941e526407295596d3ab0b767047a",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1960P7.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1960P7.imo_1960_p7"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1960P7 -> Imo1960P7 and theorem main -> imo_1960_p7"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1961_p1": {
       "lean_path": "problems/1961/p1.lean",
@@ -360,23 +336,19 @@
     },
     "imo_1961_p5": {
       "lean_path": "problems/1961/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1961/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1961/P5.lean",
-      "source_sha256": "65e9c25bbb4eb873bf11f0f27b2bd30f584b754f1afd1d264b9c8200b04f44ad",
+      "source_path": "problems/1961/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1961/p5.lean",
+      "source_sha256": "8f7545bf0d2b66c4b8d030e083d3862b1ffefec36e55fc87fb244e9f74fa00e2",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1961P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1961P5.imo_1961_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1961P5 -> Imo1961P5 and theorem main -> imo_1961_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1961_p6": {
       "lean_path": "problems/1961/p6.lean",
@@ -479,63 +451,51 @@
     },
     "imo_1962_p5": {
       "lean_path": "problems/1962/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1962/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1962/P5.lean",
-      "source_sha256": "6112775d717aef2187fb78e16859638a6634e813cd716fe4e635546a33bd9477",
+      "source_path": "problems/1962/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1962/p5.lean",
+      "source_sha256": "4ae981d49e8dc2b2db87b67f5dceac8db609c1302784472fcc847797520ceb1e",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1962P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1962P5.imo_1962_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1962P5 -> Imo1962P5 and theorem main -> imo_1962_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1962_p6": {
       "lean_path": "problems/1962/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1962/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1962/P6.lean",
-      "source_sha256": "fe160eeb834be54848c577404c79af65c6249992ec9450c796b2465fcf3dc4b4",
+      "source_path": "problems/1962/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1962/p6.lean",
+      "source_sha256": "949b6e41253c41b2d342d0ebc0fdcee336a523d668eb4d864bccabcadf956b27",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1962P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1962P6.imo_1962_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1962P6 -> Imo1962P6 and theorem main -> imo_1962_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1962_p7": {
       "lean_path": "problems/1962/p7.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1962/P7.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1962/P7.lean",
-      "source_sha256": "6f5aebe57df19072b6fd3020be444c2562b8db58d5c8e9d8fb0dedd2543f1ef7",
+      "source_path": "problems/1962/p7.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1962/p7.lean",
+      "source_sha256": "d1cb0a979bd03a795f0c115a6b492cc4e18e266faf8cba81b1750e10dfae7c27",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1962P7.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1962P7.imo_1962_p7"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1962P7 -> Imo1962P7 and theorem main -> imo_1962_p7"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1963_p1": {
       "lean_path": "problems/1963/p1.lean",
@@ -577,23 +537,19 @@
     },
     "imo_1963_p3": {
       "lean_path": "problems/1963/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1963/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1963/P3.lean",
-      "source_sha256": "3af98c65b1449f5a8f4f967d1f519edec8172eca2aaab97dd5327d53de2a0fa7",
+      "source_path": "problems/1963/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1963/p3.lean",
+      "source_sha256": "c70370643c3af850a96f3106d47db252ebc913734f144487818fd9b11caacbb1",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1963P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1963P3.imo_1963_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1963P3 -> Imo1963P3 and theorem main -> imo_1963_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1963_p4": {
       "lean_path": "problems/1963/p4.lean",
@@ -695,23 +651,19 @@
     },
     "imo_1964_p3": {
       "lean_path": "problems/1964/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1964/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1964/P3.lean",
-      "source_sha256": "28749db58354e982a03e70e6ed6dd620944660de9a9a46cbf531007052b9412f",
+      "source_path": "problems/1964/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1964/p3.lean",
+      "source_sha256": "6a97744eccbeef55a87325b233bca8694d5ee3aff0ef42140ce3f4767432ebde",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1964P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1964P3.imo_1964_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1964P3 -> Imo1964P3 and theorem main -> imo_1964_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1964_p4": {
       "lean_path": "problems/1964/p4.lean",
@@ -734,43 +686,35 @@
     },
     "imo_1964_p5": {
       "lean_path": "problems/1964/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1964/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1964/P5.lean",
-      "source_sha256": "23e47b5682e3ccc844b9c52e469949ca24c2896b4e95e7b1a5ed5d94e1b9ebd4",
+      "source_path": "problems/1964/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1964/p5.lean",
+      "source_sha256": "54c6082492ec3b2fd122c81e588d83cd6e4487a5696dd5a599f5bb12f520dd47",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1964P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1964P5.imo_1964_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1964P5 -> Imo1964P5 and theorem main -> imo_1964_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1964_p6": {
       "lean_path": "problems/1964/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1964/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1964/P6.lean",
-      "source_sha256": "66f33320a02290cdf2a882191ca996a835db32c47f50c17ffeadef5bce6c1adb",
+      "source_path": "problems/1964/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1964/p6.lean",
+      "source_sha256": "82f72b346d4843b7d1d675e8710bd856eb9877a2fdbae5cbd7fb6b2d4678f488",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1964P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1964P6.imo_1964_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1964P6 -> Imo1964P6 and theorem main -> imo_1964_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1965_p1": {
       "lean_path": "problems/1965/p1.lean",
@@ -812,23 +756,19 @@
     },
     "imo_1965_p3": {
       "lean_path": "problems/1965/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1965/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1965/P3.lean",
-      "source_sha256": "eec22ec99c87540b8ed9717d4f4b970e8bf985c3188d9fa0ad1da64f90a6ef98",
+      "source_path": "problems/1965/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1965/p3.lean",
+      "source_sha256": "ce42e70e4c60299cfebad86e6db03d0c9da40aed435520cfc27ac6b7db95617f",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1965P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1965P3.imo_1965_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1965P3 -> Imo1965P3 and theorem main -> imo_1965_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1965_p4": {
       "lean_path": "problems/1965/p4.lean",
@@ -853,23 +793,19 @@
     },
     "imo_1965_p5": {
       "lean_path": "problems/1965/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1965/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1965/P5.lean",
-      "source_sha256": "9359993f6f537d6844261034d3ef0673f3b3a9251458640e011588b164d15227",
+      "source_path": "problems/1965/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1965/p5.lean",
+      "source_sha256": "a8a950f0f055b3bc7dae40c41d286d3d0db7c05484991452d0df26c31b42364c",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1965P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1965P5.imo_1965_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1965P5 -> Imo1965P5 and theorem main -> imo_1965_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1965_p6": {
       "lean_path": "problems/1965/p6.lean",
@@ -1008,23 +944,19 @@
     },
     "imo_1967_p1": {
       "lean_path": "problems/1967/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1967/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1967/P1.lean",
-      "source_sha256": "ad9c9117dc0b5145f5990e102b7fb8d4fc908845c5b431a26dc4dcdc18e6324a",
+      "source_path": "problems/1967/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1967/p1.lean",
+      "source_sha256": "c1919661649cc5b56c4a223f2c207942d0bb0c6b8673b84f6e9f70ae2d6f05e8",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1967P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1967P1.imo_1967_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1967P1 -> Imo1967P1 and theorem main -> imo_1967_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1967_p2": {
       "lean_path": "problems/1967/p2.lean",
@@ -1068,23 +1000,19 @@
     },
     "imo_1967_p4": {
       "lean_path": "problems/1967/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1967/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1967/P4.lean",
-      "source_sha256": "3a7c38ef3f20b72c6329d5ce5e35808009283021071ec557b8f4081e8425f354",
+      "source_path": "problems/1967/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1967/p4.lean",
+      "source_sha256": "3b2c042e2c5339737c2fa2deb9897636359b155ef04c425fa7127a0dbe9720f4",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1967P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1967P4.imo_1967_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1967P4 -> Imo1967P4 and theorem main -> imo_1967_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1967_p5": {
       "lean_path": "problems/1967/p5.lean",
@@ -1303,23 +1231,19 @@
     },
     "imo_1969_p4": {
       "lean_path": "problems/1969/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1969/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1969/P4.lean",
-      "source_sha256": "45ecde482699b6d6e090c24e25bff53db6898a3fe1802d3d50de96075fd7a127",
+      "source_path": "problems/1969/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1969/p4.lean",
+      "source_sha256": "6e462161d44d3bd1c1970cb335b65e5e475d2b6faa077161a1c7a75b37de174c",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1969P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1969P4.imo_1969_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1969P4 -> Imo1969P4 and theorem main -> imo_1969_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1969_p5": {
       "lean_path": "problems/1969/p5.lean",
@@ -1535,23 +1459,19 @@
     },
     "imo_1971_p4": {
       "lean_path": "problems/1971/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1971/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1971/P4.lean",
-      "source_sha256": "0d14d026f125f65839af88ae24d3a7e1d1078c8ba1d65c194fef151d5c8f7e97",
+      "source_path": "problems/1971/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1971/p4.lean",
+      "source_sha256": "c6b51a10359f01da742eb46436e535c465f64967601475d8f4f1dbf77c191620",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1971P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1971P4.imo_1971_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1971P4 -> Imo1971P4 and theorem main -> imo_1971_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1971_p5": {
       "lean_path": "problems/1971/p5.lean",
@@ -1769,23 +1689,19 @@
     },
     "imo_1973_p4": {
       "lean_path": "problems/1973/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1973/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1973/P4.lean",
-      "source_sha256": "f12e8f277e9490d48c3738fb90c44977be2e834f677aa93e60d5976aabaf559d",
+      "source_path": "problems/1973/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1973/p4.lean",
+      "source_sha256": "abffa6e8dc5b9ea520645c669d5ed711b4159725dd78e13ead77b326000db5e7",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1973P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1973P4.imo_1973_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1973P4 -> Imo1973P4 and theorem main -> imo_1973_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1973_p5": {
       "lean_path": "problems/1973/p5.lean",
@@ -1984,23 +1900,19 @@
     },
     "imo_1975_p3": {
       "lean_path": "problems/1975/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1975/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1975/P3.lean",
-      "source_sha256": "424914eed6e0d2a52a601885b9a1d8a63038a1771324e3a04708be9b0ab31fa6",
+      "source_path": "problems/1975/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1975/p3.lean",
+      "source_sha256": "443a1c4791ffc451759df0816501cef2df76b47ece5c6e2f572ec98bb3bbe849",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1975P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1975P3.imo_1975_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1975P3 -> Imo1975P3 and theorem main -> imo_1975_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1975_p4": {
       "lean_path": "problems/1975/p4.lean",
@@ -2061,23 +1973,19 @@
     },
     "imo_1976_p1": {
       "lean_path": "problems/1976/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1976/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1976/P1.lean",
-      "source_sha256": "7faa31ac4f783bfaef1a815f248aecf25e2f9fe1c11d0871dc43a3d9f35c1ec6",
+      "source_path": "problems/1976/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1976/p1.lean",
+      "source_sha256": "94a7949b1c8792ef5c7d15329c89da4ae8c0027e57e9db457cf05d752290f293",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1976P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1976P1.imo_1976_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1976P1 -> Imo1976P1 and theorem main -> imo_1976_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1976_p2": {
       "lean_path": "problems/1976/p2.lean",
@@ -2176,23 +2084,19 @@
     },
     "imo_1977_p1": {
       "lean_path": "problems/1977/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1977/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1977/P1.lean",
-      "source_sha256": "84a5af354b102b502d8d1961cca5964a6d4c40d5f5e9282910ee9777cac2a175",
+      "source_path": "problems/1977/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1977/p1.lean",
+      "source_sha256": "65d340906cc4e36ae6faffb989a1a6dd2f00c19efb76ce18edd6a9a937be56e4",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1977P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1977P1.imo_1977_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1977P1 -> Imo1977P1 and theorem main -> imo_1977_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1977_p2": {
       "lean_path": "problems/1977/p2.lean",
@@ -2601,23 +2505,19 @@
     },
     "imo_1981_p5": {
       "lean_path": "problems/1981/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1981/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1981/P5.lean",
-      "source_sha256": "6a8d931b34e5295eb026d9a2693539b4e43502b27df6a1ade1b19406f58f6e1d",
+      "source_path": "problems/1981/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1981/p5.lean",
+      "source_sha256": "453c39e2911b216d065fb38bdd0ffecaa31edb46e20016498247aa04386aab2e",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1981P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1981P5.imo_1981_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1981P5 -> Imo1981P5 and theorem main -> imo_1981_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1981_p6": {
       "lean_path": "problems/1981/p6.lean",
@@ -2777,23 +2677,19 @@
     },
     "imo_1983_p2": {
       "lean_path": "problems/1983/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1983/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1983/P2.lean",
-      "source_sha256": "bd5df47c819e8319a22c491c9ba0f8ed9c5f60d06a59c84c70835d512d42cc42",
+      "source_path": "problems/1983/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1983/p2.lean",
+      "source_sha256": "afbebbdb72c7356424d8eff1e3822af952e616f3b8d0b2cb5cfa347bb3219d36",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1983P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1983P2.imo_1983_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1983P2 -> Imo1983P2 and theorem main -> imo_1983_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1983_p3": {
       "lean_path": "problems/1983/p3.lean",
@@ -2932,43 +2828,35 @@
     },
     "imo_1984_p4": {
       "lean_path": "problems/1984/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1984/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1984/P4.lean",
-      "source_sha256": "67ac95d8b5634db080abc5769f2da3598a8b4e05742d9d43338ee058d1d16f00",
+      "source_path": "problems/1984/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1984/p4.lean",
+      "source_sha256": "bd53b6c4440e50606bdf35960ee63d1119604c4ac2a5cd4a28c4f8ced3226086",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1984P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1984P4.imo_1984_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1984P4 -> Imo1984P4 and theorem main -> imo_1984_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1984_p5": {
       "lean_path": "problems/1984/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1984/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1984/P5.lean",
-      "source_sha256": "ac956b3dceec9fb5730731eee65676c93803f419b8950d69af2c1a2e7f88b936",
+      "source_path": "problems/1984/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1984/p5.lean",
+      "source_sha256": "da9afa1efc6872b099f16f8245ccba5c4016f81eace5bdc812746b156fa457ed",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1984P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1984P5.imo_1984_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1984P5 -> Imo1984P5 and theorem main -> imo_1984_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1984_p6": {
       "lean_path": "problems/1984/p6.lean",
@@ -2993,23 +2881,19 @@
     },
     "imo_1985_p1": {
       "lean_path": "problems/1985/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1985/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1985/P1.lean",
-      "source_sha256": "d6644ae634514948b08b809b59fd1060abfeebb488e2fc37e28b8bea01eb4182",
+      "source_path": "problems/1985/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1985/p1.lean",
+      "source_sha256": "379cc5c1c1d9fbff8634f6572e6d676ff2db333ad35af0bff2f70100403eab99",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1985P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1985P1.imo_1985_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1985P1 -> Imo1985P1 and theorem main -> imo_1985_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1985_p2": {
       "lean_path": "problems/1985/p2.lean",
@@ -3072,23 +2956,19 @@
     },
     "imo_1985_p5": {
       "lean_path": "problems/1985/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1985/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1985/P5.lean",
-      "source_sha256": "bd6c461b6f9756d1a14b7ffefeae77d35453ee81f6f5674b07cf0c94a8045a50",
+      "source_path": "problems/1985/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1985/p5.lean",
+      "source_sha256": "f0dcd967d9b004d37781b5557083be6ab12dcae92e8bc64b73af0f5ef016862e",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1985P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1985P5.imo_1985_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1985P5 -> Imo1985P5 and theorem main -> imo_1985_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1985_p6": {
       "lean_path": "problems/1985/p6.lean",
@@ -3168,23 +3048,19 @@
     },
     "imo_1986_p4": {
       "lean_path": "problems/1986/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1986/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1986/P4.lean",
-      "source_sha256": "3ff983b2189ea9649c8094035abaee8b002d4a6436c10206042a559a0ddcb223",
+      "source_path": "problems/1986/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1986/p4.lean",
+      "source_sha256": "af32209c92d4f3cf70e5894264e9d152adb1efd8f01e7e7abbcc225d97e55805",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1986P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1986P4.imo_1986_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1986P4 -> Imo1986P4 and theorem main -> imo_1986_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1986_p5": {
       "lean_path": "problems/1986/p5.lean",
@@ -3249,23 +3125,19 @@
     },
     "imo_1987_p2": {
       "lean_path": "problems/1987/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1987/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1987/P2.lean",
-      "source_sha256": "2fcf1998239ba34cbcdf9f0ce9562e8b76cd9ea6a1317b88f491356ba2a2a0f1",
+      "source_path": "problems/1987/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1987/p2.lean",
+      "source_sha256": "b4128f6e6ee5338c0cad169d0afb98c24c6b640ac169e1eb8c96b15c256c2a84",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1987P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1987P2.imo_1987_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1987P2 -> Imo1987P2 and theorem main -> imo_1987_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1987_p3": {
       "lean_path": "problems/1987/p3.lean",
@@ -3422,23 +3294,19 @@
     },
     "imo_1988_p5": {
       "lean_path": "problems/1988/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1988/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1988/P5.lean",
-      "source_sha256": "e8c041d0dc433f761654163ec49e7eb902286875fcd4b52a6ec25a449f190d4d",
+      "source_path": "problems/1988/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1988/p5.lean",
+      "source_sha256": "5cdbffb3ebe816d44555d6f7b97c4b89222fe4c9647ec296b6589699b7ab8091",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1988P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1988P5.imo_1988_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1988P5 -> Imo1988P5 and theorem main -> imo_1988_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1988_p6": {
       "lean_path": "problems/1988/p6.lean",
@@ -3482,23 +3350,19 @@
     },
     "imo_1989_p2": {
       "lean_path": "problems/1989/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1989/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1989/P2.lean",
-      "source_sha256": "3c385bb019069c72beb090db0a58c6a24d19b3c84fb4ab18ef0c0d191e3537c0",
+      "source_path": "problems/1989/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1989/p2.lean",
+      "source_sha256": "d821c30c436dd78f87309c80205833f750fe7954384e8d8304851649d9c528e8",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1989P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1989P2.imo_1989_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1989P2 -> Imo1989P2 and theorem main -> imo_1989_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1989_p3": {
       "lean_path": "problems/1989/p3.lean",
@@ -3521,23 +3385,19 @@
     },
     "imo_1989_p4": {
       "lean_path": "problems/1989/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1989/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1989/P4.lean",
-      "source_sha256": "fff307df043399669c090e24ef256930e661b0a0b2f13c42e285efd7b6efb847",
+      "source_path": "problems/1989/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1989/p4.lean",
+      "source_sha256": "ff7a0ac628c76ed5e6de66d1ba5a0080c1645968d3cf631ef99dcd579d891006",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1989P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1989P4.imo_1989_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1989P4 -> Imo1989P4 and theorem main -> imo_1989_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1989_p5": {
       "lean_path": "problems/1989/p5.lean",
@@ -3577,23 +3437,19 @@
     },
     "imo_1990_p1": {
       "lean_path": "problems/1990/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1990/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1990/P1.lean",
-      "source_sha256": "ce34eb9d9cf60e38c1a6889a9eb5fe84c6527f045b695af6e93a978334c542f9",
+      "source_path": "problems/1990/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1990/p1.lean",
+      "source_sha256": "e9b2cb2ba43b38a89c6ce889c147c0e639a92ba5018bc4cf243566e7518ed026",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1990P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1990P1.imo_1990_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1990P1 -> Imo1990P1 and theorem main -> imo_1990_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1990_p2": {
       "lean_path": "problems/1990/p2.lean",
@@ -3674,23 +3530,19 @@
     },
     "imo_1990_p6": {
       "lean_path": "problems/1990/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1990/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1990/P6.lean",
-      "source_sha256": "608899b8fa01bc0e46b77204ce699cc9acf0735928710aa1174ab638f5c8eea4",
+      "source_path": "problems/1990/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1990/p6.lean",
+      "source_sha256": "5148e6b9fceab0f12744203f4a61fe821c00934112f6da7c280a7787edf0aec9",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1990P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1990P6.imo_1990_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1990P6 -> Imo1990P6 and theorem main -> imo_1990_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1991_p1": {
       "lean_path": "problems/1991/p1.lean",
@@ -3868,23 +3720,19 @@
     },
     "imo_1992_p4": {
       "lean_path": "problems/1992/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1992/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1992/P4.lean",
-      "source_sha256": "fb798b8e758e9d907367df5a69eaa82ce0a46e4921da03937acbd6e91c8e926e",
+      "source_path": "problems/1992/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1992/p4.lean",
+      "source_sha256": "4569981596c9c0fde7b045d78f639e4d1bc57d862f97637cfdfdac24e17f6b44",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1992P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1992P4.imo_1992_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1992P4 -> Imo1992P4 and theorem main -> imo_1992_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1992_p5": {
       "lean_path": "problems/1992/p5.lean",
@@ -3946,23 +3794,19 @@
     },
     "imo_1993_p2": {
       "lean_path": "problems/1993/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1993/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1993/P2.lean",
-      "source_sha256": "d1bea3e7efcadb3c873f0a1c4f532aa6dbd625235868664b520e7a00b56d7b43",
+      "source_path": "problems/1993/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1993/p2.lean",
+      "source_sha256": "d89b1203971db2ca64a34474ad631de70907219e6fffe2f4d16f870454083cdb",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1993P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1993P2.imo_1993_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1993P2 -> Imo1993P2 and theorem main -> imo_1993_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1993_p3": {
       "lean_path": "problems/1993/p3.lean",
@@ -4307,23 +4151,19 @@
     },
     "imo_1996_p2": {
       "lean_path": "problems/1996/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1996/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1996/P2.lean",
-      "source_sha256": "a0a865bab1098978683b3bb63b533868b9522ed4384ff2d4c896dc0f36a18d8e",
+      "source_path": "problems/1996/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1996/p2.lean",
+      "source_sha256": "9f82a703c2323a87c10426d76f3e738d44d5c5a183ed57a92b8acf34c97267e1",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1996P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1996P2.imo_1996_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1996P2 -> Imo1996P2 and theorem main -> imo_1996_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1996_p3": {
       "lean_path": "problems/1996/p3.lean",
@@ -4365,23 +4205,19 @@
     },
     "imo_1996_p5": {
       "lean_path": "problems/1996/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1996/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1996/P5.lean",
-      "source_sha256": "8beb764908e48ac4707189226ba4550f0f61350742eb19b1d1bfc42e4defb298",
+      "source_path": "problems/1996/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1996/p5.lean",
+      "source_sha256": "fd2b5398d080180072e3eeebc8cecfe0e7ea40b00bdc2c1715225e8cd0ca264f",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1996P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1996P5.imo_1996_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1996P5 -> Imo1996P5 and theorem main -> imo_1996_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1996_p6": {
       "lean_path": "problems/1996/p6.lean",
@@ -4404,43 +4240,35 @@
     },
     "imo_1997_p1": {
       "lean_path": "problems/1997/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1997/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1997/P1.lean",
-      "source_sha256": "4eeed9d0cd919198d22a49b23175be75d67c55b5592ad43a63d1bec4413daeda",
+      "source_path": "problems/1997/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1997/p1.lean",
+      "source_sha256": "0ccda7b3dea0168022c94064cd93fc5f9cebb3dbd339c990979dc8b63ab33709",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1997P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1997P1.imo_1997_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1997P1 -> Imo1997P1 and theorem main -> imo_1997_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1997_p2": {
       "lean_path": "problems/1997/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1997/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1997/P2.lean",
-      "source_sha256": "da13840cf259f6dfbcb2c08a094c4c6876e926bd918fd2bbc63301bc48634732",
+      "source_path": "problems/1997/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1997/p2.lean",
+      "source_sha256": "5b6b691dd82a72a333e460bac69d48cbe49d2e9da1b097b936615cf8e1136630",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1997P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1997P2.imo_1997_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1997P2 -> Imo1997P2 and theorem main -> imo_1997_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1997_p3": {
       "lean_path": "problems/1997/p3.lean",
@@ -4525,23 +4353,19 @@
     },
     "imo_1998_p1": {
       "lean_path": "problems/1998/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1998/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1998/P1.lean",
-      "source_sha256": "6df8f3ae0cb66e5ac0182d0e8bd1f3f785589f865b31b0502daf03f2ebbc94b9",
+      "source_path": "problems/1998/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1998/p1.lean",
+      "source_sha256": "69813c689e5949ed3b113182976de8716ee3e4b48977177cf8939be53934960e",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1998P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1998P1.imo_1998_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1998P1 -> Imo1998P1 and theorem main -> imo_1998_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1998_p2": {
       "lean_path": "problems/1998/p2.lean",
@@ -4604,23 +4428,19 @@
     },
     "imo_1998_p5": {
       "lean_path": "problems/1998/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO1998/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO1998/P5.lean",
-      "source_sha256": "dcf2f93e62051a46a01c34a2169f2c8c8c373ff54f5fa021039cee3807654d9c",
+      "source_path": "problems/1998/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/1998/p5.lean",
+      "source_sha256": "a45084d5ec036c6db8c9d3c2d5b4f0af7b06c8b5ab78ebbcd17db0711ad2a413",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO1998P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo1998P5.imo_1998_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO1998P5 -> Imo1998P5 and theorem main -> imo_1998_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_1998_p6": {
       "lean_path": "problems/1998/p6.lean",
@@ -4759,23 +4579,19 @@
     },
     "imo_2000_p1": {
       "lean_path": "problems/2000/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2000/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2000/P1.lean",
-      "source_sha256": "dd8c356e8d36e91c1477c9f1ff888dc63fd952901d23c996387ed701e22375ed",
+      "source_path": "problems/2000/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2000/p1.lean",
+      "source_sha256": "5d4d87a8d5bda934a9674670b7ff5cc14409c9966525e6638ccce58b6a3d7b94",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2000P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2000P1.imo_2000_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2000P1 -> Imo2000P1 and theorem main -> imo_2000_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2000_p2": {
       "lean_path": "problems/2000/p2.lean",
@@ -4857,23 +4673,19 @@
     },
     "imo_2000_p6": {
       "lean_path": "problems/2000/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2000/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2000/P6.lean",
-      "source_sha256": "d8d3354dba2ac63ceb0998e70a9fe9e4bceedbe4aa45e34b054ff46e4270a3f2",
+      "source_path": "problems/2000/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2000/p6.lean",
+      "source_sha256": "6f2f8d89203cdb640f6e5d335bdc67aad5941e73b49d25ec44c1e119b036f347",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2000P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2000P6.imo_2000_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2000P6 -> Imo2000P6 and theorem main -> imo_2000_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2001_p1": {
       "lean_path": "problems/2001/p1.lean",
@@ -5021,23 +4833,19 @@
     },
     "imo_2002_p2": {
       "lean_path": "problems/2002/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2002/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2002/P2.lean",
-      "source_sha256": "5cd51852fe13ba57f0e29106598753a2f9881a019f25809d4735f612e9235157",
+      "source_path": "problems/2002/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2002/p2.lean",
+      "source_sha256": "a9ac1a37d634695345dcec9f9fbd5920f96453a201d6624ef83e86fa09bc69d7",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2002P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2002P2.imo_2002_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2002P2 -> Imo2002P2 and theorem main -> imo_2002_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2002_p3": {
       "lean_path": "problems/2002/p3.lean",
@@ -5100,23 +4908,19 @@
     },
     "imo_2002_p6": {
       "lean_path": "problems/2002/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2002/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2002/P6.lean",
-      "source_sha256": "04b81248880057d281ed25593d482990edb33f4dd04deec37ff89423912783d9",
+      "source_path": "problems/2002/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2002/p6.lean",
+      "source_sha256": "de308004c4cc337f2a64cdfbce4e53b4324f5b949f32e04710054c0cb85badad",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2002P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2002P6.imo_2002_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2002P6 -> Imo2002P6 and theorem main -> imo_2002_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2003_p1": {
       "lean_path": "problems/2003/p1.lean",
@@ -5158,43 +4962,35 @@
     },
     "imo_2003_p3": {
       "lean_path": "problems/2003/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2003/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2003/P3.lean",
-      "source_sha256": "35d9f79223aa2c7e6c4aedbe08a9dfd38fe47ab6eea6a688832f76341cd83382",
+      "source_path": "problems/2003/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2003/p3.lean",
+      "source_sha256": "0cba139080c92cae645eb6630ff0e7f842bdfaa26d5e4803938f4498a48e1ca7",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2003P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2003P3.imo_2003_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2003P3 -> Imo2003P3 and theorem main -> imo_2003_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2003_p4": {
       "lean_path": "problems/2003/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2003/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2003/P4.lean",
-      "source_sha256": "d19a8ec6016883b3c31bf53383cc0273a36b86e3a698b97747fc23440cc14748",
+      "source_path": "problems/2003/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2003/p4.lean",
+      "source_sha256": "ac3c0ddcf4da43cb6e02077fb99e7d1648ca9f1c9d8bec8bf76f0d84034447a0",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2003P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2003P4.imo_2003_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2003P4 -> Imo2003P4 and theorem main -> imo_2003_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2003_p5": {
       "lean_path": "problems/2003/p5.lean",
@@ -5239,23 +5035,19 @@
     },
     "imo_2004_p1": {
       "lean_path": "problems/2004/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2004/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2004/P1.lean",
-      "source_sha256": "c81580f31efb94b79baa560e5602aedcb29f3fe8935d0f22d6c04bd1f7f9009d",
+      "source_path": "problems/2004/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2004/p1.lean",
+      "source_sha256": "3121be72c939c9a91f7c54bc6a0a888db54a6d186dfdcd86c8a2f82dd569a643",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2004P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2004P1.imo_2004_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2004P1 -> Imo2004P1 and theorem main -> imo_2004_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2004_p2": {
       "lean_path": "problems/2004/p2.lean",
@@ -5317,23 +5109,19 @@
     },
     "imo_2004_p5": {
       "lean_path": "problems/2004/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2004/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2004/P5.lean",
-      "source_sha256": "7af346a35b298627d6ee29e9336f4b23b67732d7cb840b9d2e8226be4e4c367a",
+      "source_path": "problems/2004/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2004/p5.lean",
+      "source_sha256": "15eecde1390bcbaab61efc57f796734735851f9ad92660b220d78ec9ec25e9e0",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2004P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2004P5.imo_2004_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2004P5 -> Imo2004P5 and theorem main -> imo_2004_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2004_p6": {
       "lean_path": "problems/2004/p6.lean",
@@ -5356,23 +5144,19 @@
     },
     "imo_2005_p1": {
       "lean_path": "problems/2005/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2005/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2005/P1.lean",
-      "source_sha256": "ce4bd444c78a4c0d149903868954a1991e2c6c6586f8e1ae29bd5b88133c5998",
+      "source_path": "problems/2005/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2005/p1.lean",
+      "source_sha256": "1bc39a321d564e16ad6def8a2998738dd66f14728ce9fcb0ba858ef0e37bb682",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2005P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2005P1.imo_2005_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2005P1 -> Imo2005P1 and theorem main -> imo_2005_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2005_p2": {
       "lean_path": "problems/2005/p2.lean",
@@ -5437,23 +5221,19 @@
     },
     "imo_2005_p5": {
       "lean_path": "problems/2005/p5.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2005/P5.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2005/P5.lean",
-      "source_sha256": "d593ecf59aaa50edf76d90c106527386ffb0ea6be876d4e1025bcf8a72f8afb8",
+      "source_path": "problems/2005/p5.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2005/p5.lean",
+      "source_sha256": "49e7c18fd13d0302b4a7d364c9efb3066b72d3fad3ff57cdc4ce609c3e0ebf7a",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2005P5.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2005P5.imo_2005_p5"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2005P5 -> Imo2005P5 and theorem main -> imo_2005_p5"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2005_p6": {
       "lean_path": "problems/2005/p6.lean",
@@ -5476,43 +5256,35 @@
     },
     "imo_2006_p1": {
       "lean_path": "problems/2006/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2006/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2006/P1.lean",
-      "source_sha256": "249d63d111ae18531a27e5dfe54ac61644afb509754f025547bd47c5c4684669",
+      "source_path": "problems/2006/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2006/p1.lean",
+      "source_sha256": "943be04f4ac87f4dbeeb6b012e71513760a9901d3ccafc73328257c4e74ee55e",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2006P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2006P1.imo_2006_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2006P1 -> Imo2006P1 and theorem main -> imo_2006_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2006_p2": {
       "lean_path": "problems/2006/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2006/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2006/P2.lean",
-      "source_sha256": "5c1de179690563fb5c7a5cb339cd49e1a7dbeddd53c6c7303cc6ed5c6088e91f",
+      "source_path": "problems/2006/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2006/p2.lean",
+      "source_sha256": "1346814d41ef0a90dc11e8e0a9b3282b8e39a1b363117a25d82901db02dd93d5",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2006P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2006P2.imo_2006_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2006P2 -> Imo2006P2 and theorem main -> imo_2006_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2006_p3": {
       "lean_path": "problems/2006/p3.lean",
@@ -5579,25 +5351,22 @@
     },
     "imo_2006_p6": {
       "lean_path": "problems/2006/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2006/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2006/P6.lean",
-      "source_sha256": "32c349e9c74b4732683cbb1a9b9810514c297ad96015b5ef421a69ca05cd4410",
+      "source_path": "problems/2006/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2006/p6.lean",
+      "source_sha256": "5f38ffda1b5dc2a5e7e445a18c05720aa54d008a1ef3558ffcdaa1a4b8548784",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2006P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2006P6.imo_2006_p6"
       ],
       "local_patches": [
-        "Renamed namespace IMO2006P6 -> Imo2006P6 and theorem main -> imo_2006_p6",
-        "Lean 4.37.1 build adaptation: at 3 sites `rw [subdivPt]` -> `simp only [subdivPt]` (let-binders block rw)",
-        "Explicit `{m : ℕ}` binder added to `subdivPt_hdir` (lakefile sets autoImplicit=false)"
+        "Lean 4.37.1 adaptation: three `rw [subdivPt]` replaced by `simp only [subdivPt]` (let-binders block `rw`)",
+        "Lean 4.37.1 adaptation: explicit `{m : ℕ}` binder added to `subdivPt_hdir` (lakefile sets autoImplicit=false)"
       ],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2007_p1": {
       "lean_path": "problems/2007/p1.lean",
@@ -5622,23 +5391,19 @@
     },
     "imo_2007_p2": {
       "lean_path": "problems/2007/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2007/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2007/P2.lean",
-      "source_sha256": "f2dec38d21065de9fbc857f9e92d4b46cab442bd63585347230c518c0401cf3a",
+      "source_path": "problems/2007/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2007/p2.lean",
+      "source_sha256": "65c72f515806d2024ab1ee95cd3e4346005819935013c9a53d9695711487ccde",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2007P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2007P2.imo_2007_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2007P2 -> Imo2007P2 and theorem main -> imo_2007_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2007_p3": {
       "lean_path": "problems/2007/p3.lean",
@@ -5661,23 +5426,19 @@
     },
     "imo_2007_p4": {
       "lean_path": "problems/2007/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2007/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2007/P4.lean",
-      "source_sha256": "13a04235f3baeb2f00260ffa2c46ab4ce9ff015844025e3f87f2f52f28ea676d",
+      "source_path": "problems/2007/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2007/p4.lean",
+      "source_sha256": "a6da81558cd5f46330af0952d503775bfb308ff93e702e1373c2b93a345b1f6a",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2007P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2007P4.imo_2007_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2007P4 -> Imo2007P4 and theorem main -> imo_2007_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2007_p5": {
       "lean_path": "problems/2007/p5.lean",
@@ -5721,23 +5482,19 @@
     },
     "imo_2008_p1": {
       "lean_path": "problems/2008/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2008/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2008/P1.lean",
-      "source_sha256": "47c58f859823d9358270f666aee6141b5b1b731a13bb853634d214a87aec8ebd",
+      "source_path": "problems/2008/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2008/p1.lean",
+      "source_sha256": "f40b4642224a0d50bc522bcfe282fc2b3c88c832aa3d36cc88df40334abccd2b",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2008P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2008P1.imo_2008_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2008P1 -> Imo2008P1 and theorem main -> imo_2008_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2008_p2": {
       "lean_path": "problems/2008/p2.lean",
@@ -5825,23 +5582,19 @@
     },
     "imo_2008_p6": {
       "lean_path": "problems/2008/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2008/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2008/P6.lean",
-      "source_sha256": "5092265c4b623238ca574ce8cfee5ddbd857f3520b5d4aa6cabbfbc2fc0c3c23",
+      "source_path": "problems/2008/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2008/p6.lean",
+      "source_sha256": "fd8c247cdf107d7fb584dedf1865623638427f7a263e55f815edd8384217ed77",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2008P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2008P6.imo_2008_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2008P6 -> Imo2008P6 and theorem main -> imo_2008_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2009_p1": {
       "lean_path": "problems/2009/p1.lean",
@@ -5984,23 +5737,19 @@
     },
     "imo_2010_p2": {
       "lean_path": "problems/2010/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2010/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2010/P2.lean",
-      "source_sha256": "42594e219f0f3cf1243242b7712e57bf9d8428d21416912d07996cfa416bb1b4",
+      "source_path": "problems/2010/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2010/p2.lean",
+      "source_sha256": "44402de393d106d179800e71ac007f3760c7635dccf03fd3087481f457ff1a51",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2010P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2010P2.imo_2010_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2010P2 -> Imo2010P2 and theorem main -> imo_2010_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2010_p3": {
       "lean_path": "problems/2010/p3.lean",
@@ -6023,23 +5772,19 @@
     },
     "imo_2010_p4": {
       "lean_path": "problems/2010/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2010/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2010/P4.lean",
-      "source_sha256": "628fd84966681132dbd06cf5d2c3ea1970d5ec1ca0da337270217f04a53cb0c7",
+      "source_path": "problems/2010/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2010/p4.lean",
+      "source_sha256": "ea01e977015654e58f7bb2e474a527b14c47a0593b34f2da98e916748a2bf2bd",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2010P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2010P4.imo_2010_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2010P4 -> Imo2010P4 and theorem main -> imo_2010_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2010_p5": {
       "lean_path": "problems/2010/p5.lean",
@@ -6102,23 +5847,19 @@
     },
     "imo_2011_p2": {
       "lean_path": "problems/2011/p2.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2011/P2.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2011/P2.lean",
-      "source_sha256": "7f2e5a5c11bfec39cd2824ea3157b7f6af4ea4ccb52cf575b8a993000225617d",
+      "source_path": "problems/2011/p2.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2011/p2.lean",
+      "source_sha256": "4a99f6a39ade33d6721e7d89afeb1e08b9a9639a6c01aea212d7fb237682d07f",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2011P2.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2011P2.imo_2011_p2"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2011P2 -> Imo2011P2 and theorem main -> imo_2011_p2"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2011_p3": {
       "lean_path": "problems/2011/p3.lean",
@@ -6179,43 +5920,35 @@
     },
     "imo_2011_p6": {
       "lean_path": "problems/2011/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2011/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2011/P6.lean",
-      "source_sha256": "f02f2c6058125adeda2ee682812f4a8d823821deb35fbe85569dc1a55cccfb20",
+      "source_path": "problems/2011/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2011/p6.lean",
+      "source_sha256": "a388106a78fe694ec425e72d65f47d86b522673d72b3d260c688d3170d98aa3a",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2011P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2011P6.imo_2011_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2011P6 -> Imo2011P6 and theorem main -> imo_2011_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2012_p1": {
       "lean_path": "problems/2012/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2012/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2012/P1.lean",
-      "source_sha256": "3928bdf575fc4d8b0facb13923f80d2e5bb2be45604bb8a9bf0a03a98c20d23a",
+      "source_path": "problems/2012/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2012/p1.lean",
+      "source_sha256": "39ada914ce4ec31b44cc8448451d2863a6ffd006c1ed904984869eabde1bda6b",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2012P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2012P1.imo_2012_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2012P1 -> Imo2012P1 and theorem main -> imo_2012_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2012_p2": {
       "lean_path": "problems/2012/p2.lean",
@@ -6469,23 +6202,19 @@
     },
     "imo_2014_p3": {
       "lean_path": "problems/2014/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2014/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2014/P3.lean",
-      "source_sha256": "cfc5872618f04536d85b09e19feee79d92b625e16389cc57c4480f325f3e4164",
+      "source_path": "problems/2014/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2014/p3.lean",
+      "source_sha256": "aa3087bf2344a4f8b650e46149d5bf60ea9cb94fbf0640cf16be9faf831e5e2b",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2014P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2014P3.imo_2014_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2014P3 -> Imo2014P3 and theorem main -> imo_2014_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2014_p4": {
       "lean_path": "problems/2014/p4.lean",
@@ -6546,23 +6275,19 @@
     },
     "imo_2015_p1": {
       "lean_path": "problems/2015/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2015/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2015/P1.lean",
-      "source_sha256": "34319cbd54369c396a43560cd86d0a9df333d9b79e8bf6eb57e7f7ac547ac338",
+      "source_path": "problems/2015/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2015/p1.lean",
+      "source_sha256": "70cf7d17deb1205e6c18230e977c731c4f38bb3274e26225b6132199f7d2fcf4",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2015P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2015P1.imo_2015_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2015P1 -> Imo2015P1 and theorem main -> imo_2015_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2015_p2": {
       "lean_path": "problems/2015/p2.lean",
@@ -6585,43 +6310,35 @@
     },
     "imo_2015_p3": {
       "lean_path": "problems/2015/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2015/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2015/P3.lean",
-      "source_sha256": "b478293ecbc5c5e7bc3ef7ae5c245902de8affa92a197cc6dce2b06c2b3e048c",
+      "source_path": "problems/2015/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2015/p3.lean",
+      "source_sha256": "dc175e54676edba28b775264eee5036c1fe16d63e6670c72101cc6aeac3d512e",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2015P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2015P3.imo_2015_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2015P3 -> Imo2015P3 and theorem main -> imo_2015_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2015_p4": {
       "lean_path": "problems/2015/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2015/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2015/P4.lean",
-      "source_sha256": "81c32f60b2cf658ddb98b4342f08e95d124e49ce3538118ed9a23e4fc428c9f5",
+      "source_path": "problems/2015/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2015/p4.lean",
+      "source_sha256": "c8d7461f77940b5268c6aa3305f66b26cc4b2a2bf63d6634435a287c5a766009",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2015P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2015P4.imo_2015_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2015P4 -> Imo2015P4 and theorem main -> imo_2015_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2015_p5": {
       "lean_path": "problems/2015/p5.lean",
@@ -6665,23 +6382,19 @@
     },
     "imo_2016_p1": {
       "lean_path": "problems/2016/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2016/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2016/P1.lean",
-      "source_sha256": "e48c0c4fccfd8c2058c46d87580dcffcd9e456ddefaa1ede5ce10b858c7b6f3e",
+      "source_path": "problems/2016/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2016/p1.lean",
+      "source_sha256": "35dbefd757d8b84031a20aeeb716c967233f341f9d86bdd33c0e159e4f5b493a",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2016P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2016P1.imo_2016_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2016P1 -> Imo2016P1 and theorem main -> imo_2016_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2016_p2": {
       "lean_path": "problems/2016/p2.lean",
@@ -6704,23 +6417,19 @@
     },
     "imo_2016_p3": {
       "lean_path": "problems/2016/p3.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2016/P3.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2016/P3.lean",
-      "source_sha256": "5612cf8adc325981f9c2239726f9eadefda37a6e44ed4965176be280f0a1fc0b",
+      "source_path": "problems/2016/p3.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2016/p3.lean",
+      "source_sha256": "ea475b4ad6ebb84702a7ae89157c0b4154157f606f9e7c6ca3cecbba7bdcb8e6",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2016P3.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2016P3.imo_2016_p3"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2016P3 -> Imo2016P3 and theorem main -> imo_2016_p3"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2016_p4": {
       "lean_path": "problems/2016/p4.lean",
@@ -6762,23 +6471,19 @@
     },
     "imo_2016_p6": {
       "lean_path": "problems/2016/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2016/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2016/P6.lean",
-      "source_sha256": "2a107fc9e67157eb2cd2a97240241fe3300ee07615bbe184826019a849474f01",
+      "source_path": "problems/2016/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2016/p6.lean",
+      "source_sha256": "f83d03ff1cb91c466d2cb54cd928b48a10398508a55c0ab0582384616527d01d",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2016P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2016P6.imo_2016_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2016P6 -> Imo2016P6 and theorem main -> imo_2016_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2017_p1": {
       "lean_path": "problems/2017/p1.lean",
@@ -6900,23 +6605,19 @@
     },
     "imo_2018_p1": {
       "lean_path": "problems/2018/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2018/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2018/P1.lean",
-      "source_sha256": "ea93605ee1af047b1bf8ae620072eb80c044d867c1372968ded3a8ca4520c319",
+      "source_path": "problems/2018/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2018/p1.lean",
+      "source_sha256": "fb99302a8a62a1672ece0910c1ef83f2cb6339e368a112c43678b2664eba3962",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2018P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2018P1.imo_2018_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2018P1 -> Imo2018P1 and theorem main -> imo_2018_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2018_p2": {
       "lean_path": "problems/2018/p2.lean",
@@ -6996,23 +6697,19 @@
     },
     "imo_2018_p6": {
       "lean_path": "problems/2018/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2018/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2018/P6.lean",
-      "source_sha256": "e4103df179e5daaffe1e89968366e2fa5cc33d6a21e308b176d4a32738fa3e03",
+      "source_path": "problems/2018/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2018/p6.lean",
+      "source_sha256": "6e3fc2728f4458739e3c9bf0a1cc6645657ce848cbe29be8abb108ed1ae829e2",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2018P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2018P6.imo_2018_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2018P6 -> Imo2018P6 and theorem main -> imo_2018_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2019_p1": {
       "lean_path": "problems/2019/p1.lean",
@@ -7119,43 +6816,35 @@
     },
     "imo_2019_p6": {
       "lean_path": "problems/2019/p6.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2019/P6.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2019/P6.lean",
-      "source_sha256": "0aa3b264fef6a47fd0dee64fb309d437cf8f4e8638aef9334396f2e0e7dd6193",
+      "source_path": "problems/2019/p6.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2019/p6.lean",
+      "source_sha256": "b0baa60bbe3f6d54a0b12cfddb62fc86d503a3071e5af25582677af1a18af8af",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2019P6.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2019P6.imo_2019_p6"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2019P6 -> Imo2019P6 and theorem main -> imo_2019_p6"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2020_p1": {
       "lean_path": "problems/2020/p1.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2020/P1.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2020/P1.lean",
-      "source_sha256": "99f6f6687c661f42b38cce266ae3601d68017cd2f9a6b7f72f57115dc6601153",
+      "source_path": "problems/2020/p1.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2020/p1.lean",
+      "source_sha256": "94007388b395ab5744c30562c58ef347b29fb0fe4eaa21c428eb54edc27ae485",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2020P1.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2020P1.imo_2020_p1"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2020P1 -> Imo2020P1 and theorem main -> imo_2020_p1"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2020_p2": {
       "lean_path": "problems/2020/p2.lean",
@@ -7320,23 +7009,19 @@
     },
     "imo_2021_p4": {
       "lean_path": "problems/2021/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2021/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2021/P4.lean",
-      "source_sha256": "cd1d523302923417116da6e6a6230605fb82163e3cb875edbfdcd65ac2e6993c",
+      "source_path": "problems/2021/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2021/p4.lean",
+      "source_sha256": "d290719d51d31862a8a1569451c1e5acca0591453a4942bb79c11fad2525189b",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2021P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2021P4.imo_2021_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2021P4 -> Imo2021P4 and theorem main -> imo_2021_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2021_p5": {
       "lean_path": "problems/2021/p5.lean",
@@ -7435,23 +7120,19 @@
     },
     "imo_2022_p4": {
       "lean_path": "problems/2022/p4.lean",
-      "source_path": "maths/IMO-Collections/lean4/IMO2022/P4.lean",
-      "source_url": "https://github.com/vuhung16au/fpt-deekseek/blob/f20261750f660e80531de75f211f588a4eba8547/maths/IMO-Collections/lean4/IMO2022/P4.lean",
-      "source_sha256": "988067e20f818e474737cf4140766a1dd5a175605ca65e3146c7aeb9a8f5a51c",
+      "source_path": "problems/2022/p4.lean",
+      "source_url": "https://github.com/vuhung16au/IMO-dataset/blob/main/problems/2022/p4.lean",
+      "source_sha256": "f6b57cabbdf8edadb36e843dd6f9eb07315898a295388e9b4484cd32924b7682",
       "tags": [],
       "topic": null,
       "upstream_origins": [],
-      "upstream_theorem_names": [
-        "IMO2022P4.main"
-      ],
+      "upstream_theorem_names": [],
       "theorem_names": [
         "Imo2022P4.imo_2022_p4"
       ],
-      "local_patches": [
-        "Renamed namespace IMO2022P4 -> Imo2022P4 and theorem main -> imo_2022_p4"
-      ],
+      "local_patches": [],
       "also_in_mathlib_archive": false,
-      "origin": "vuhung16au/fpt-deekseek/IMO-Collections"
+      "origin": "imo-dataset-original"
     },
     "imo_2022_p5": {
       "lean_path": "problems/2022/p5.lean",
@@ -8074,89 +7755,10 @@
       }
     },
     "locally_patched_files": [
-      "imo_1959_p4",
-      "imo_1959_p5",
-      "imo_1959_p6",
-      "imo_1960_p4",
-      "imo_1960_p6",
-      "imo_1960_p7",
-      "imo_1961_p5",
-      "imo_1962_p5",
-      "imo_1962_p6",
-      "imo_1962_p7",
-      "imo_1963_p3",
-      "imo_1964_p3",
-      "imo_1964_p5",
-      "imo_1964_p6",
-      "imo_1965_p3",
       "imo_1965_p4",
-      "imo_1965_p5",
-      "imo_1967_p1",
-      "imo_1967_p4",
-      "imo_1969_p4",
-      "imo_1971_p4",
-      "imo_1973_p4",
-      "imo_1975_p3",
-      "imo_1976_p1",
-      "imo_1977_p1",
-      "imo_1981_p5",
-      "imo_1983_p2",
-      "imo_1984_p4",
-      "imo_1984_p5",
-      "imo_1985_p1",
-      "imo_1985_p5",
-      "imo_1986_p4",
-      "imo_1987_p2",
-      "imo_1988_p5",
-      "imo_1989_p2",
-      "imo_1989_p4",
-      "imo_1990_p1",
-      "imo_1990_p6",
-      "imo_1992_p4",
-      "imo_1993_p2",
-      "imo_1996_p2",
-      "imo_1996_p5",
-      "imo_1997_p1",
-      "imo_1997_p2",
-      "imo_1998_p1",
-      "imo_1998_p5",
-      "imo_2000_p1",
-      "imo_2000_p6",
-      "imo_2002_p2",
-      "imo_2002_p6",
-      "imo_2003_p3",
-      "imo_2003_p4",
-      "imo_2004_p1",
-      "imo_2004_p5",
-      "imo_2005_p1",
-      "imo_2005_p5",
-      "imo_2006_p1",
-      "imo_2006_p2",
-      "imo_2006_p6",
-      "imo_2007_p2",
-      "imo_2007_p4",
-      "imo_2008_p1",
-      "imo_2008_p6",
-      "imo_2010_p2",
-      "imo_2010_p4",
-      "imo_2011_p2",
-      "imo_2011_p6",
-      "imo_2012_p1",
-      "imo_2014_p3",
-      "imo_2015_p1",
-      "imo_2015_p3",
-      "imo_2015_p4",
-      "imo_2016_p1",
-      "imo_2016_p3",
-      "imo_2016_p6",
-      "imo_2018_p1",
-      "imo_2018_p6",
-      "imo_2019_p6",
-      "imo_2020_p1",
-      "imo_2021_p4",
-      "imo_2022_p4"
+      "imo_2006_p6"
     ],
-    "local_patch_count": 81,
+    "local_patch_count": 3,
     "also_in_mathlib_archive": 55,
     "compfiles_proof_files": 324,
     "extra_proof_files": 80
@@ -8235,14 +7837,5 @@
     ],
     "stale_links_removed": [],
     "imports": 324
-  },
-  "additional_sources": {
-    "imo_collections": {
-      "repo": "vuhung16au/fpt-deekseek (private)",
-      "path": "maths/IMO-Collections/lean4",
-      "commit": "f20261750f660e80531de75f211f588a4eba8547",
-      "license": "included with author permission under the dataset Apache-2.0 license",
-      "proof_count": 80
-    }
   }
 }

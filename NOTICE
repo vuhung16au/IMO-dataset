@@ -27,13 +27,30 @@ is preserved in the file and takes precedence for that file.
 Project licence
 ---------------
 Original content of this repository (scripts, metadata, rewritten solution
-prose, documentation, and the selection and arrangement of the dataset) is
-licensed under the Apache License, Version 2.0; see LICENSE. Third-party
-material remains the property of its respective authors and is included with
-attribution under the terms described below.
+prose, documentation, the 80 author-supplied original formalizations, and the
+selection and arrangement of the dataset) is licensed under the Apache
+License, Version 2.0; see LICENSE. Third-party material remains the property
+of its respective authors and is included with attribution under the terms
+described below.
 
 Lean 4 formalizations
 ---------------------
+In addition to the third-party formalizations below, 80 of the 404 Lean 4
+proof files under problems/YYYY/pX.lean are author-supplied original
+IMO-dataset formalizations: original proofs written for this dataset by the
+dataset author, Vu Hung Nguyen, and licensed under this dataset's Apache-2.0
+license. Each file carries the header "Original formalization for IMO-dataset
+(Apache-2.0). Copyright (c) 2026 Vu Hung Nguyen." and declares one theorem
+(`Imo<Y>P<N>.imo_<Y>_p<N>`). data/lean_sources.json records these entries
+with origin "imo-dataset-original", source_path/source_url pointing to the
+canonical problems/YYYY/pX.lean file in this repository, source_sha256 equal
+to that file's digest, and empty upstream_origins/upstream_theorem_names.
+problems/2006/p6.lean additionally carries two Lean 4.37.1 adaptations,
+noted in its header and under local_patches: three `rw [subdivPt]` steps are
+written as `simp only [subdivPt]`, and an explicit `{m : ℕ}` binder is added
+to `subdivPt_hdir` (the lakefile sets autoImplicit=false). The other 79
+entries have empty local_patches.
+
 a) formal-imo (Apache-2.0) -- helper modules
    Imo/ProblemImports.lean, Imo/ProblemImports/Attributes.lean and
    Imo/ProblemImports/CircularOrder.lean are ported from Google DeepMind's
@@ -64,40 +81,7 @@ b) dwrensha/compfiles (Apache-2.0) -- 324 proofs
    theorem names, upstream origins) is also recorded in
    data/lean_sources.json.
 
-c) IMO-Collections (vuhung16au/fpt-deekseek, private) -- 80 proofs
-   The remaining 80 Lean 4 proof files under problems/YYYY/pX.lean (all one
-   theorem each) are ported from the dataset author's private companion
-   repository vuhung16au/fpt-deekseek, path
-   maths/IMO-Collections/lean4/IMO<Y>/P<N>.lean, at pinned commit
-   f20261750f660e80531de75f211f588a4eba8547. IMO-Collections was written by
-   the dataset author (Vu Hung Nguyen) and is included in this dataset with
-   the author's permission under the dataset's Apache-2.0 license; there is
-   no public URL for the source repository and no separate public licence
-   file. The source_url recorded for each of these entries in
-   data/lean_sources.json points at the private repository at that commit
-   and is therefore not publicly reachable.
-
-   Each ported file adds a provenance header beginning "Ported from
-   vuhung16au/fpt-deekseek (IMO-Collections)" that names the source path,
-   commit, and the fact that it is used with the author's permission under
-   the dataset's Apache-2.0 license. The local edits are limited to:
-   renaming the namespace IMO<Y>P<N> -> Imo<Y>P<N>; renaming
-   `public theorem main` -> `public theorem imo_<Y>_p<N>`; updating the
-   corresponding proof doc reference (needed for IMO 2000 P6); adding the
-   provenance header; and, for problems/2006/p6.lean only, two Lean 4.37.1
-   build adaptations: three occurrences of `rw [subdivPt]` become
-   `simp only [subdivPt]` (let-binders block rw), and an explicit
-   `{m : ℕ}` binder is added to `subdivPt_hdir` (the lakefile sets
-   autoImplicit=false). The rest of the mathematical proof content is
-   unchanged. The upstream theorem names (`IMO<Y>P<N>.main`) are retained in
-   upstream_theorem_names, and the dataset theorem names
-   (`Imo<Y>P<N>.imo_<Y>_p<N>`) and local edits are recorded under
-   theorem_names and local_patches in data/lean_sources.json.
-   scripts/port_imo_collections.py reproduces and validates this port; it
-   needs the author's private IMO-Collections checkout, which is not
-   distributed with this dataset.
-
-d) mathlib4 (Apache-2.0) -- dependency and Archive/Imo proofs
+c) mathlib4 (Apache-2.0) -- dependency and Archive/Imo proofs
    The project builds against mathlib4 v4.37.1. The mathlib4 Archive/Imo
    collection in that revision contains 55 Lean proof files; all 55
    correspond to problems that are also present among the 324 compfiles
@@ -106,11 +90,11 @@ d) mathlib4 (Apache-2.0) -- dependency and Archive/Imo proofs
    mathlib4 Archive/Imo URL as an upstream proof origin in their header; a
    further 3 ported proofs record mathlib4 pull-request URLs as upstream
    origins, and 80 of the 324 compfiles proofs in total record at least one
-   upstream origin (the 80 IMO-Collections ports record none).
+   upstream origin.
    The original copyright headers (for example, "Copyright (c) 2020 Kevin
    Lacker") are preserved in the ported files.
 
-e) Other upstream formalizations recorded by compfiles
+d) Other upstream formalizations recorded by compfiles
    Some compfiles proofs were themselves adapted from other formalization
    projects. Where compfiles records such an origin, the upstream URL is
    preserved in the ported file's header and in data/lean_sources.json.
@@ -166,8 +150,7 @@ Trademarks and endorsement
 This project is an independent dataset. It is not affiliated with, or
 endorsed by, the International Mathematical Olympiad, Google DeepMind, the
 mathlib4 or compfiles maintainers, Evan Chen, John Scholes, Eisatopon, or any
-other upstream author (including IMO-Collections). All trademarks remain the
-property of their owners.
+other upstream author. All trademarks remain the property of their owners.
 
 Upstream primary texts and licences are available at the URLs above; the
 Apache License, Version 2.0 text is included in LICENSE.

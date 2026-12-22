@@ -398,7 +398,7 @@ def compute_proof_sources(
     mathlib_archive_proofs = 0
     proofs_with_upstream_origins = 0
     compfiles_proofs = 0
-    imo_collections_proofs = 0
+    author_original_proofs = 0
 
     for record in proof_records:
         entry = entries.get(record["id"])
@@ -420,8 +420,8 @@ def compute_proof_sources(
         if entry.get("also_in_mathlib_archive"):
             mathlib_archive_proofs += 1
 
-        if entry.get("origin") == "vuhung16au/fpt-deekseek/IMO-Collections":
-            imo_collections_proofs += 1
+        if entry.get("origin") == "imo-dataset-original":
+            author_original_proofs += 1
         elif str(entry.get("source_path", "")).startswith("Compfiles/"):
             compfiles_proofs += 1
 
@@ -438,7 +438,7 @@ def compute_proof_sources(
         "unique_theorem_names": len(unique_theorems),
         "mathlib_archive_proofs": mathlib_archive_proofs,
         "compfiles_proofs": compfiles_proofs,
-        "imo_collections_proofs": imo_collections_proofs,
+        "author_original_proofs": author_original_proofs,
         "proofs_with_upstream_origins": proofs_with_upstream_origins,
         "upstream_origin_counts": dict(sorted(origin_counts.items())),
         "source_url_hosts": dict(sorted(source_hosts.items())),
@@ -664,10 +664,8 @@ def render_coverage_md(
         f"{proof_sources['theorem_declarations']} theorem declarations): "
         f"{proof_sources['compfiles_proofs']} ported from "
         f"[{lean_src['name']}]({lean_src['url']}) at commit `{lean_src['commit']}`; "
-        f"{proof_sources['imo_collections_proofs']} ported from the author's private "
-        "IMO-Collections repository (`vuhung16au/fpt-deekseek`, commit "
-        "`f20261750f660e80531de75f211f588a4eba8547`, used with permission; "
-        "see `NOTICE`); "
+        f"{proof_sources['author_original_proofs']} author-supplied original "
+        "formalizations (Apache-2.0; provenance in `data/lean_sources.json`); "
         f"{proof_sources['mathlib_archive_proofs']} proofs are also in the mathlib4 "
         "`Archive/Imo` collection.",
         f"- **License**: {LICENSE}. See `NOTICE` for third-party attributions.",
