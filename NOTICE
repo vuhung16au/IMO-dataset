@@ -46,9 +46,11 @@ b) dwrensha/compfiles (Apache-2.0) -- 324 proofs
    dwrensha/compfiles at pinned commit
    9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0
    (https://github.com/dwrensha/compfiles/tree/9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0).
-   Each ported file preserves the upstream copyright header (copyright
-   holder(s), year, authors, and the Apache-2.0 reference) and adds a port
-   note naming the source path, pinned commit, and local edits. The local
+   Each ported file preserves the upstream copyright/licence header where one
+   is present (copyright holder(s) and year where stated, authors, and the
+   Apache-2.0 reference; 323 of 324 files carry a `Copyright` line, while
+   problems/2025/p3.lean has only the upstream Apache-2.0/authors block) and
+   adds a port note naming the source path, pinned commit, and local edits. The local
    edits are limited to replacing ProblemExtraction commands (problem_file,
    problem, determine, snip) with standard Lean (theorem, abbrev), normalizing
    two theorem identifiers that had upstream typos (imo_2022_p3 and

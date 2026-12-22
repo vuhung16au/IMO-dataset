@@ -84,9 +84,10 @@ benchmarks, and cross-edition study of IMO statements and solutions.
 - **Complete problem coverage** — 404/404 statements and 404/404 solutions.
 - **Dual representation** — original-looking LaTeX plus Lean 4 proofs where
   available, joined by a stable `id` (`imo_YYYY_pX`).
-- **Traceable provenance** — every statement, solution reference, proof, and
-  figure has a source URL; every ported Lean file preserves its upstream
-  copyright header.
+- **Traceable provenance** — every statement, solution reference and proof has
+  a source URL; figure provenance is attributed at collection level in
+  [`NOTICE`](NOTICE); every ported Lean file preserves its upstream
+  copyright/licence header where one is present.
 - **Coverage without fabrication** — problems lacking a formal proof are
   marked `partial` with `lean_code = null` and are listed in
   [`coverage.md`](coverage.md); no `sorry` or `admit` is accepted anywhere.
@@ -215,8 +216,10 @@ Notes:
 - **Schema contract:** `statement_path`, `statement_source`, `solution_path`,
   `solution_source`, `lean_toolchain`, `license`, and `status` are nullable in
   the Arrow schema as a safety margin but are populated for every row in v1.0.
-  `statement` and `solution` are non-null in v1.0 (404/404). Only `lean_code`,
-  `lean_path`, `lean_source` are `null`, and exactly for the 80 `partial` rows.
+  `statement` and `solution` are non-null in v1.0 (404/404). The only `null`
+  fields are `topic` (84 rows: the 80 `partial` rows plus 4 proved files with no
+  upstream tag) and `lean_code` / `lean_path` / `lean_source` (exactly the 80
+  `partial` rows).
 - `data/metadata.jsonl` records the same first 16 fields as one JSON object per
   line (404 lines); `statement`, `solution`, `lean_code` are added only at
   export time.
@@ -366,8 +369,10 @@ included with attribution; no AoPS Wiki text is included.
 
 **Lean 4 proofs** are ports of 324 sorry-free proofs from
 dwrensha/compfiles at the pinned commit. Each ported file preserves the
-upstream copyright header and adds a port note (upstream path, commit, local
-edits). Local edits are limited to converting ProblemExtraction commands to
+  upstream copyright/licence header where one is present (323 of 324 files
+  carry a `Copyright` line; `problems/2025/p3.lean` has only the upstream
+  Apache-2.0/authors block) and adds a port note (upstream path, commit, local
+  edits). Local edits are limited to converting ProblemExtraction commands to
 standard Lean, normalizing two theorem identifiers that had upstream typos
 (`imo_2022_p3`, `imo_2023_p2`), and **one documented portability patch** in
 `problems/1965/p4.lean`: the upstream `grind +suggestions` step is replaced by
@@ -427,10 +432,13 @@ listed there alongside this dataset.
 - **Topic labels are heuristic.** 84 problems are unlabelled; labels come from
   upstream compfiles tags.
 - **Figures are separate repository assets.** 108 asset files (106 Asymptote,
-  1 TikZ, 1 PNG) live under `problems/YYYY/assets/`. Solution figures are
-  referenced inside `sX.tex` as `% [figure: assets/sX_figN.asy]` comment
-  placeholders rather than inline `\includegraphics`; one PNG is embedded via
-  `\includegraphics`. Rendering figures may require Asymptote/TikZ.
+  1 TikZ, 1 PNG) live under `problems/YYYY/assets/` and are listed per record
+  in `assets`; attribution is given at collection level in [`NOTICE`](NOTICE)
+  rather than per file. Seven solution figures (in `2025/s6` ×3, `2026/s2` ×1,
+  `2026/s3` ×1, `2026/s4` ×2) are referenced inside `sX.tex` as
+  `% [figure: assets/sX_figN.asy]` comment placeholders; the remaining assets
+  are not inline-referenced. One PNG is embedded via `\includegraphics`.
+  Rendering figures may require Asymptote/TikZ.
 - **Pinned toolchain.** The proofs target `leanprover/lean4:v4.37.1` and
   mathlib4 `v4.37.1`; newer Lean/mathlib releases may require porting.
 - **One documented portability patch.** `problems/1965/p4.lean` replaces the
@@ -521,7 +529,9 @@ Details and options:
   proof codes, consistency with the source files, agreement with
   `data/index.json` counts, and — when present — that `data/lean_audit.json`
   reports a passing build and axiom audit for all 345 theorems. `--check`
-  refuses to pass a stale or unverified export.
+  refuses to pass a stale export; when `data/lean_audit.json` is present (as in
+  this repository) it also refuses an export that is not covered by a passing
+  audit.
 
 **Reference export artifact** (built here with pandas 3.1.2 + pyarrow 27.0.0 on
 CPython 3.14): `data/train.parquet` = **1,350,476 bytes** (1.29 MiB), SHA-256
