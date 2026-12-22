@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+For any triangle $ABC$ circumscribed about $\triangle A_0 B_0 C_0$ (with $A_0 \in BC$, $B_0 \in CA$, $C_0 \in AB$) and similar to $\triangle A_1 B_1 C_1$ with vertices $A, B, C$ corresponding to $A_1, B_1, C_1$, we have
+\begin{equation*}
+\angle B_0 A C_0 = \angle A_1, \qquad \angle C_0 B A_0 = \angle B_1, \qquad \angle A_0 C B_0 = \angle C_1.
+\end{equation*}
+Moreover, $A$ and $A_0$ lie on opposite sides of the line $B_0 C_0$, $B$ and $B_0$ lie on opposite sides of $C_0 A_0$, and $C$ and $C_0$ lie on opposite sides of $A_0 B_0$. Consequently:
+\begin{itemize}
+    \item $A$ lies on the fixed circular arc $\omega_A$ (part of a circle $\Gamma_A$ through $B_0$ and $C_0$, on the side of $B_0 C_0$ opposite $A_0$) subtending angle $\angle A_1$;
+    \item $B$ lies on the fixed circular arc $\omega_B$ (part of a circle $\Gamma_B$ through $C_0$ and $A_0$, on the side of $C_0 A_0$ opposite $B_0$) subtending angle $\angle B_1$;
+    \item $C$ lies on the fixed circular arc $\omega_C$ (part of a circle $\Gamma_C$ through $A_0$ and $B_0$, on the side of $A_0 B_0$ opposite $C_0$) subtending angle $\angle C_1$.
+\end{itemize}
+Let $O_A$, $O_B$, and $O_C$ be the centers of $\Gamma_A$, $\Gamma_B$, and $\Gamma_C$, respectively.
+
+Consider the side $AB$, which passes through $C_0$ and has endpoints $A \in \Gamma_A$ and $B \in \Gamma_B$. Let $M_A$ and $M_B$ be the midpoints of the chords $AC_0$ and $BC_0$ of $\Gamma_A$ and $\Gamma_B$, respectively. Since $O_A M_A \perp AB$ and $O_B M_B \perp AB$, the points $M_A$ and $M_B$ are the orthogonal projections of $O_A$ and $O_B$ onto the line $AB$. Because $C_0$ lies on the segment $AB$, we have
+\begin{equation*}
+AB = AC_0 + C_0 B = 2 M_A C_0 + 2 C_0 M_B = 2 M_A M_B.
+\end{equation*}
+Since $M_A M_B$ is the length of the orthogonal projection of the segment $O_A O_B$ onto the line $AB$, it follows that
+\begin{equation*}
+AB = 2 M_A M_B \le 2 O_A O_B,
+\end{equation*}
+with equality if and only if $AB$ is parallel to $O_A O_B$. By the exact same reasoning, $BC \le 2 O_B O_C$ with equality if and only if $BC \parallel O_B O_C$, and $CA \le 2 O_C O_A$ with equality if and only if $CA \parallel O_C O_A$.
+
+Since all triangles $ABC$ under consideration are similar to $\triangle A_1 B_1 C_1$, the area $[ABC]$ is proportional to $AB^2$ (as well as $BC^2$ and $CA^2$). Thus $[ABC]$ is maximized when equality holds in all three inequalities simultaneously, which occurs when the sides $AB, BC, CA$ are parallel to $O_A O_B, O_B O_C, O_C O_A$, respectively. (Note that $\Gamma_A, \Gamma_B, \Gamma_C$ concur at a common Miquel point $P$—the second intersection of $\Gamma_A$ and $\Gamma_B$—and the lines of centers $O_A O_B, O_B O_C, O_C O_A$ are perpendicular to the radical axes $PC_0, PA_0, PB_0$; hence $\triangle O_A O_B O_C$ is indeed similar to $\triangle A_1 B_1 C_1$, so these three parallel lines form a triangle similar to $\triangle A_1 B_1 C_1$.)
+
+\textbf{Construction:}
+\begin{enumerate}
+    \item Construct the circles $\Gamma_A$ through $B_0, C_0$ (with arc $\omega_A$ on the side opposite $A_0$ subtending $\angle A_1$), $\Gamma_B$ through $C_0, A_0$ (with arc $\omega_B$ on the side opposite $B_0$ subtending $\angle B_1$), and $\Gamma_C$ through $A_0, B_0$ (with arc $\omega_C$ on the side opposite $C_0$ subtending $\angle C_1$), and locate their centers $O_A, O_B, O_C$.
+    \item Draw the line through $C_0$ parallel to $O_A O_B$, the line through $A_0$ parallel to $O_B O_C$, and the line through $B_0$ parallel to $O_C O_A$.
+    \item The pairwise intersections of these three lines give the vertices $A, B, C$ of the unique circumscribed triangle of maximum area (with $AB = 2 O_A O_B$, $BC = 2 O_B O_C$, and $CA = 2 O_C O_A$).
+\end{enumerate}

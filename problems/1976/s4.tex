@@ -1,0 +1,12 @@
+\subsection*{Solution 1}
+Since there are only finitely many ways to write $1976$ as a sum of positive integers, a maximum product exists. Let $n_1, n_2, \dots, n_k$ be positive integers summing to $1976$ whose product $P = \prod_{i=1}^k n_i$ is as large as possible.
+
+\begin{itemize}
+    \item \emph{No $n_i$ equals $1$.} Since a single term $1976$ already gives product $1976 > 1$, not all $n_i$ can be $1$. If some $n_i = 1$ and some $n_j > 1$, replacing $n_i$ and $n_j$ by the single integer $n_j + 1$ preserves the sum and increases the product from $1 \cdot n_j$ to $n_j + 1$.
+    \item \emph{No $n_i$ is greater than $4$.} If some $n_i \ge 5$, replacing $n_i$ by the two integers $3$ and $n_i - 3$ preserves the sum and strictly increases the product, since $3(n_i - 3) - n_i = 2n_i - 9 > 0$.
+    \item \emph{We may assume no $n_i$ equals $4$.} If some $n_i = 4$, replacing it by $2$ and $2$ preserves both the sum ($2 + 2 = 4$) and the product ($2 \cdot 2 = 4$).
+\end{itemize}
+
+Thus, we may assume that every $n_i$ is either $2$ or $3$. Moreover, there are at most two $2$'s: if there were three or more $2$'s, replacing three $2$'s by two $3$'s would preserve the sum ($2 + 2 + 2 = 3 + 3$) and increase the product ($2^3 = 8 < 9 = 3^2$).
+
+Let $t \in \{0, 1, 2\}$ be the number of $2$'s in the sum. Since $1976 = 3 \cdot 658 + 2 \equiv 2 \pmod{3}$, taking the sum modulo $3$ gives $2t \equiv 2 \pmod{3}$, which forces $t = 1$. Hence the sum consists of one $2$ and $658$ threes, and the largest possible product is $2 \cdot 3^{658}$.

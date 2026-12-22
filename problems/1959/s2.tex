@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+For the inner square root $\sqrt{2x - 1}$ to be real, we must have $x \ge \frac{1}{2}$. Since $(x - 1)^2 \ge 0$, we have $x^2 \ge 2x - 1$, and because $x > 0$, it follows that $x \ge \sqrt{2x - 1}$. Thus both outer radicands $x + \sqrt{2x - 1}$ and $x - \sqrt{2x - 1}$ are nonnegative for all $x \ge \frac{1}{2}$.
+
+Let $L(x) = \sqrt{x + \sqrt{2x - 1}} + \sqrt{x - \sqrt{2x - 1}}$. Squaring $L(x)$ yields
+\[
+L(x)^2 = 2x + 2\sqrt{x^2 - (2x - 1)} = 2x + 2\sqrt{(x - 1)^2} = 2x + 2|x - 1|.
+\]
+Since $L(x) \ge 0$, the equation $L(x) = A$ is equivalent (for $A \ge 0$ and $x \ge \frac{1}{2}$) to
+\[
+2x + 2|x - 1| = A^2.
+\]
+We analyze the two ranges of $x$:
+\begin{itemize}
+  \item If $\frac{1}{2} \le x \le 1$, then $|x - 1| = 1 - x$, so $2x + 2(1 - x) = 2 = A^2$.
+  \item If $x > 1$, then $|x - 1| = x - 1$, so $2x + 2(x - 1) = 4x - 2 = A^2$, which gives $x = \frac{A^2 + 2}{4}$.
+\end{itemize}
+Applying this to each part:
+\begin{enumerate}
+  \item[(a)] For $A = \sqrt{2}$, we have $A^2 = 2$. Every $x \in \left[\frac{1}{2}, 1\right]$ satisfies $2 = A^2$, while $x > 1$ gives $4x - 2 > 2$. Hence the solutions are all $x \in \left[\frac{1}{2}, 1\right]$.
+  \item[(b)] For $A = 1$, we have $A^2 = 1 < 2$. Neither $\left[\frac{1}{2}, 1\right]$ nor $x > 1$ (where $4x - 2 > 2$) yields a solution. Hence there are no real solutions.
+  \item[(c)] For $A = 2$, we have $A^2 = 4$. The interval $\left[\frac{1}{2}, 1\right]$ gives $2 \neq 4$, whereas $x > 1$ yields $4x - 2 = 4$, i.e., $x = \frac{3}{2}$.
+\end{enumerate}

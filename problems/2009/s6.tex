@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+We proceed by strong induction on $n \ge 1$. Without loss of generality, assume $a_1 < a_2 < \dots < a_n$, and refer to the elements of $M$ as \emph{mines}.
+
+For the base case $n = 1$, $M$ is empty, so the single jump $a_1$ avoids $M$.
+
+Now let $n \ge 2$ and assume the statement holds for all smaller positive integers. Set $x = s - a_n$. We consider three cases.
+
+\medskip
+\noindent\textbf{Case 1:} $x \notin M$, and there is at least one mine strictly greater than $x$. \\
+Then $M \cap [1, x)$ contains at most $n - 2$ elements. Augment $M \cap [1, x)$ with arbitrary positive integers other than $x$ if necessary to obtain a set $M'$ of size $n - 2$ not containing $x$. By the induction hypothesis applied to $\{a_1, \dots, a_{n-1}\}$ and $M'$, there is an ordering of $\{a_1, \dots, a_{n-1}\}$ whose partial sums avoid $M'$ (and hence avoid $M$) and end at $x$. Appending the jump $a_n$ moves the grasshopper from $x$ to $s \notin M$, avoiding all mines.
+
+\medskip
+\noindent\textbf{Case 2:} There are no mines strictly greater than $x$. \\
+Let $m = \max M$, so $m \le x$. Then $M \setminus \{m\}$ has size $n - 2$ and does not contain $x$. By the induction hypothesis applied to $\{a_1, \dots, a_{n-1}\}$ and $M \setminus \{m\}$, there is a permutation $(b_1, \dots, b_{n-1})$ of $\{a_1, \dots, a_{n-1}\}$ whose partial sums $p_j = b_1 + \dots + b_j$ ($1 \le j \le n - 1$) avoid $M \setminus \{m\}$.
+\begin{itemize}
+  \item If $p_j \neq m$ for all $1 \le j \le n - 1$, then $(b_1, \dots, b_{n-1}, a_n)$ avoids $M$.
+  \item Otherwise, $p_k = m$ for some $1 \le k \le n - 1$. Consider the modified ordering
+  \[
+  (b_1, \dots, b_{k-1}, a_n, b_{k+1}, \dots, b_{n-1}, b_k).
+  \]
+  For $1 \le j < k$, the $j$-th partial sum is $p_j < p_k = m$, so $p_j \notin M$. For $k \le j \le n - 1$, the $j$-th partial sum is $p_j - b_k + a_n > p_j \ge m = \max M$, so it is strictly greater than every mine. Finally, the $n$-th partial sum is $s \notin M$. Thus this ordering avoids $M$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case 3:} $x \in M$, and there is at least one mine strictly greater than $x$. \\
+Note that this forces $|M| = n - 1 \ge 2$, so $n \ge 3$. Let $r \ge 1$ be the number of mines strictly greater than $x$; then there are $(n - 1) - 1 - r = n - 2 - r$ mines strictly less than $x$.
+
+For each $i \in \{1, \dots, n - 1\}$, we have $s - a_i > s - a_n = x$ and $y_i = x - a_i < x$. Since the values $s - a_i$ ($1 \le i \le n - 1$) are pairwise distinct, at most $r$ of them belong to $M$. Likewise, since the values $y_i$ ($1 \le i \le n - 1$) are pairwise distinct, at most $n - 2 - r$ of them belong to $M$. Therefore, the number of indices $i \in \{1, \dots, n - 1\}$ for which $s - a_i \in M$ or $y_i \in M$ is at most
+\[
+r + (n - 2 - r) = n - 2 < n - 1.
+\]
+Hence there exists an index $i \in \{1, \dots, n - 1\}$ such that $s - a_i \notin M$ and $y_i = s - a_i - a_n \notin M$.
+
+Since $n \ge 3$, $y_i = \sum_{j \notin \{i, n\}} a_j > 0$, and there are at least two mines strictly greater than $y_i$ (namely $x$ and a mine greater than $x$), so $M \cap [1, y_i)$ has at most $n - 3$ elements. Extending $M \cap [1, y_i)$ to a set $M''$ of size $n - 3$ not containing $y_i$ and applying the induction hypothesis to $\{a_1, \dots, a_{n-1}\} \setminus \{a_i\}$ and $M''$ yields an ordering of these $n - 2$ jumps reaching $y_i$ while avoiding $M$. Appending the jump $a_n$ lands on $y_i + a_n = s - a_i \notin M$, and appending $a_i$ lands on $s \notin M$.
+
+This completes the induction.

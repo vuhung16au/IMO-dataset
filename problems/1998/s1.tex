@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+Let $X$ be the intersection of the diagonals $AC$ and $BD$. Set up a Cartesian coordinate system with origin $X = (0,0)$, $AC$ along the $x$-axis, and $BD$ along the $y$-axis. Without loss of generality, we may write $A = (a, 0)$, $C = (c, 0)$, $B = (0, b)$, and $D = (0, d)$ with $a > 0 > c$ and $b > 0 > d$ (since $ABCD$ is convex, $X$ lies in the interior of both diagonals).
+
+Let $P = (x_P, y_P)$. Because $P$ lies inside $ABCD$, we have $c < x_P < a$ and $d < y_P < b$; moreover, $P$ lies on the same side of $AB$ as $X = (0,0)$, and on the same side of $CD$ as $X = (0,0)$. Since the line $AB$ has equation $\frac{x}{a} + \frac{y}{b} = 1$ and $X$ satisfies $\frac{0}{a} + \frac{0}{b} = 0 < 1$, we have $\frac{x_P}{a} + \frac{y_P}{b} < 1$, so the area of $\triangle ABP$ is
+\[
+  [\triangle ABP] = \frac{1}{2} ab \left(1 - \frac{x_P}{a} - \frac{y_P}{b}\right) = \frac{1}{2}(ab - b x_P - a y_P).
+\]
+Similarly, since $cd > 0$ and $\frac{x_P}{c} + \frac{y_P}{d} < 1$, the area of $\triangle CDP$ is
+\[
+  [\triangle CDP] = \frac{1}{2} cd \left(1 - \frac{x_P}{c} - \frac{y_P}{d}\right) = \frac{1}{2}(cd - d x_P - c y_P).
+\]
+Adding $\frac{1}{2} x_P y_P$ to both expressions, we see that $[\triangle ABP] = [\triangle CDP]$ if and only if
+\[
+  (a - x_P)(b - y_P) = (c - x_P)(d - y_P) = (x_P - c)(y_P - d).
+\]
+Note that all four factors $a - x_P$, $b - y_P$, $x_P - c$, and $y_P - d$ are positive.
+
+\begin{itemize}
+  \item Suppose $ABCD$ is cyclic. Since $AB$ and $CD$ are not parallel, their perpendicular bisectors meet uniquely at the circumcenter of $ABCD$, so $P$ is the circumcenter. Then $x_P = \frac{a+c}{2}$ and $y_P = \frac{b+d}{2}$, which gives $a - x_P = x_P - c$ and $b - y_P = y_P - d$. Hence $(a - x_P)(b - y_P) = (x_P - c)(y_P - d)$, so $[\triangle ABP] = [\triangle CDP]$.
+
+  \item Conversely, suppose $[\triangle ABP] = [\triangle CDP]$, so $(a - x_P)(b - y_P) = (x_P - c)(y_P - d)$. Since $P$ lies on the perpendicular bisectors of $AB$ and $CD$, we have $PA = PB$ and $PC = PD$. By the Pythagorean theorem,
+  \[
+    PA^2 = (a - x_P)^2 + y_P^2 \quad \text{and} \quad PC^2 = (x_P - c)^2 + y_P^2,
+  \]
+  so $PA > PC$ if and only if $a - x_P > x_P - c$. Likewise,
+  \[
+    PB^2 = x_P^2 + (b - y_P)^2 \quad \text{and} \quad PD^2 = x_P^2 + (y_P - d)^2,
+  \]
+  so $PB > PD$ if and only if $b - y_P > y_P - d$.
+  If $PA > PC$, then $PB > PD$, so $a - x_P > x_P - c > 0$ and $b - y_P > y_P - d > 0$, which implies $(a - x_P)(b - y_P) > (x_P - c)(y_P - d)$, a contradiction. Similarly, $PA < PC$ leads to $(a - x_P)(b - y_P) < (x_P - c)(y_P - d)$, a contradiction. Therefore $PA = PC$, and thus $PA = PB = PC = PD$, so $ABCD$ is cyclic.
+\end{itemize}

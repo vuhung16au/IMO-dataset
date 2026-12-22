@@ -1,0 +1,44 @@
+\subsection*{Solution 1}
+
+Observe first that $a_1 = \sqrt{x_1 \cdot \frac{1}{x_1}} = 1$. We show that $a_{n+2} \ge a_n + 3$ for every $n \ge 1$.
+
+Fix $n \ge 1$ and let $u = \sqrt{\frac{x_{n+1}}{x_{n+2}}}$. Since $x_{n+1}$ and $x_{n+2}$ are distinct positive real numbers, we have $u > 0$ and $u \neq 1$. Applying the Cauchy--Schwarz inequality with three terms gives
+\begin{align*}
+  a_{n+2}^2 &= \left(\sum_{i=1}^n x_i + x_{n+1} + x_{n+2}\right)\left(\sum_{i=1}^n \frac{1}{x_i} + \frac{1}{x_{n+2}} + \frac{1}{x_{n+1}}\right) \\
+  &\ge \left(\sqrt{\left(\sum_{i=1}^n x_i\right)\left(\sum_{i=1}^n \frac{1}{x_i}\right)} + \sqrt{\frac{x_{n+1}}{x_{n+2}}} + \sqrt{\frac{x_{n+2}}{x_{n+1}}}\right)^2 \\
+  &= \left(a_n + u + \frac{1}{u}\right)^2.
+\end{align*}
+Taking square roots and using the strict AM-GM inequality $u + \frac{1}{u} > 2$ (as $u \neq 1$), we obtain
+\[
+  a_{n+2} \ge a_n + u + \frac{1}{u} > a_n + 2.
+\]
+Since $a_n$ and $a_{n+2}$ are integers, it follows that $a_{n+2} \ge a_n + 3$.
+
+By induction on $m \ge 0$, we have $a_{2m+1} \ge 3m + 1$ for all $m \ge 0$. Setting $m = 1011$ yields $a_{2023} \ge 3(1011) + 1 = 3034$.
+
+\subsection*{Solution 2}
+
+For every $n \ge 1$, we have
+\[
+  a_{n+1}^2 > \left(\sum_{i=1}^n x_i\right)\left(\sum_{i=1}^n \frac{1}{x_i}\right) = a_n^2,
+\]
+so $a_{n+1} \ge a_n + 1$ since the $a_n$ are integers.
+
+\paragraph{Claim.}
+There is no $n \ge 1$ and integer $c$ such that $a_n = c$, $a_{n+1} = c + 1$, and $a_{n+2} = c + 2$.
+
+\begin{proof}
+Suppose for the sake of contradiction that such $n$ and $c$ exist. Let $p = x_{n+1}$, $q = x_{n+2}$, $s = \sum_{i=1}^n x_i$, and $t = \sum_{i=1}^n \frac{1}{x_i}$, so that $st = a_n^2 = c^2$. From $a_{n+1} = c + 1$, we have
+\[
+  (c + 1)^2 = (s + p)\left(t + \frac{1}{p}\right) = st + pt + \frac{s}{p} + 1 = c^2 + pt + \frac{s}{p} + 1 \ge c^2 + 2\sqrt{st} + 1 = (c + 1)^2,
+\]
+where the inequality is AM-GM. Equality must hold, so $pt = \frac{s}{p} = c$, i.e., $t = \frac{c}{p}$ and $s = cp$.
+
+Applying the same argument to $a_{n+1} = c + 1$ and $a_{n+2} = c + 2$ (with $s$ replaced by $s + p$, $t$ replaced by $t + \frac{1}{p}$, and $p$ replaced by $q$) gives
+\[
+  q\left(t + \frac{1}{p}\right) = \frac{s + p}{q} = c + 1.
+\]
+Substituting $t = \frac{c}{p}$ gives $q \cdot \frac{c + 1}{p} = c + 1$, whence $q = p$. This contradicts the assumption that $x_{n+1}$ and $x_{n+2}$ are distinct.
+\end{proof}
+
+From $a_{n+1} \ge a_n + 1$ and the claim, we must have $a_{n+2} \ge a_n + 3$ for every $n \ge 1$. Since $a_1 = 1$, induction gives $a_{2m+1} \ge 3m + 1$ for all $m \ge 0$, and setting $m = 1011$ yields $a_{2023} \ge 3034$.

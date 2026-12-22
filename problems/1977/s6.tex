@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+For each positive integer $n$, let $S_n$ be the statement that $f(n) < f(m)$ for all integers $m > n$ (that is, $f(n)$ is the unique minimum element of $\{f(n), f(n+1), f(n+2), \dots\}$). We prove $S_n$ for all $n \ge 1$ by induction on $n$.
+
+\begin{itemize}
+    \item \emph{Base case ($n = 1$).} Since $\{f(1), f(2), f(3), \dots\}$ is a non-empty set of positive integers, it has a minimum element, say $f(m_0)$. If $m_0 > 1$, then $f(m_0) > f(f(m_0 - 1))$, contradicting the minimality of $f(m_0)$. Thus $m_0 = 1$ and $f(1) < f(m)$ for all $m > 1$, so $S_1$ holds.
+    \item \emph{Inductive step.} Suppose $S_k$ holds for all $1 \le k \le n$. Then $1 \le f(1) < f(2) < \cdots < f(n)$, which implies $f(n) \ge n$. For any integer $m > n + 1$, we have $m - 1 > n$, so by $S_n$,
+    \[
+    f(m - 1) > f(n) \ge n, \qquad \text{hence} \qquad f(m - 1) \ge n + 1.
+    \]
+    Consequently, $f(f(m - 1)) \in \{f(n+1), f(n+2), \dots\}$. Since $f(m) > f(f(m - 1))$, $f(m)$ cannot be the minimum element of $\{f(n+1), f(n+2), \dots\}$. Because this set of positive integers must have a minimum element, that unique minimum must be $f(n+1)$, establishing $S_{n+1}$.
+\end{itemize}
+
+By induction, $S_n$ holds for all $n \ge 1$, so $f$ is strictly increasing:
+\[
+1 \le f(1) < f(2) < f(3) < \cdots.
+\]
+In particular, $f(n) \ge n$ for every $n \ge 1$. On the other hand, if $f(n) \ge n + 1$ for some $n \ge 1$, then because $f$ is strictly increasing we would have $f(f(n)) \ge f(n + 1)$, contradicting $f(n + 1) > f(f(n))$. Therefore $f(n) \le n$ for all $n \ge 1$, and hence $f(n) = n$ for all positive integers $n$.

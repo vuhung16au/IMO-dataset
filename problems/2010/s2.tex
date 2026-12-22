@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+Let line $EI$ meet $\Gamma$ again at $K$. To show that lines $DG$ and $EI$ intersect on $\Gamma$, it suffices to show that line $KD$ passes through $G$, the midpoint of $\overline{IF}$.
+
+Let line $AF$ meet $\Gamma$ again at $H$. Since $F$ lies on side $\overline{BC}$, $E$ lies on arc $BDC$, and $\angle BAF = \angle CAE < \frac{1}{2}\angle BAC = \angle BAD = \angle CAD$, the points $H$ and $E$ lie on the open arcs $BD$ and $DC$, respectively. In particular, $A, H, E, K, D$ are distinct points on $\Gamma$. Moreover, $\angle BAH = \angle CAE$ implies that arcs $BH$ and $EC$ are equal, so $\overline{HE} \parallel \overline{BC}$.
+
+Because $AD$ bisects $\angle BAC$, $D$ is the midpoint of arc $BC$ not containing $A$, so the tangent line to $\Gamma$ at $D$ is also parallel to $\overline{BC}$. Applying Pascal's theorem to the cyclic hexagon $AHEKDD$ (where $DD$ denotes the tangent to $\Gamma$ at $D$):
+\begin{itemize}
+  \item $\overline{HE}$ and $\overline{DD}$ are both parallel to $\overline{BC}$, so they intersect at the point at infinity $\infty_{BC}$ along $\overline{BC}$;
+  \item $\overline{EK}$ and $\overline{DA}$ intersect at $I$;
+  \item $\overline{AH}$ and $\overline{KD}$ intersect at a point $P$ (which is finite since $\overline{AH}$ meets $\overline{BC}$ at $F$, whereas if $\overline{AH} \parallel \overline{KD}$ then $\overline{AH}$ would be parallel to $\overline{BC}$).
+\end{itemize}
+By Pascal's theorem, $P$, $I$, and $\infty_{BC}$ are collinear, meaning that $P$ lies on the line through $I$ parallel to $\overline{BC}$.
+
+Let $I_A$ be the $A$-excenter of $\triangle ABC$, and let $T$ be the intersection of $\overline{AD}$ and $\overline{BC}$. Since $BI$ and $BI_A$ are the internal and external angle bisectors of $\angle ABT$, the four points $A, T, I, I_A$ form a harmonic bundle: $(A, T; I, I_A) = -1$. Projecting from $F$ onto the line through $I$ parallel to $\overline{BC}$:
+\begin{itemize}
+  \item $FA$ meets this line at $P$;
+  \item $FT = \overline{BC}$ meets this line at $\infty_{BC}$;
+  \item $FI$ meets this line at $I$;
+  \item $FI_A$ meets this line at a point $Q$.
+\end{itemize}
+Hence $(P, \infty_{BC}; I, Q) = -1$, which means $P$ is the midpoint of $\overline{IQ}$.
+
+By the Incenter--Excenter Lemma, $D$ is the midpoint of $\overline{II_A}$. In $\triangle I Q I_A$, the segment $\overline{DP}$ joins the midpoints of $\overline{II_A}$ and $\overline{IQ}$, so $\overline{DP} \parallel \overline{Q I_A} = \overline{F I_A}$. Consequently, in $\triangle I F I_A$, the line $\overline{DP}$ passes through the midpoint $D$ of $\overline{I I_A}$ and is parallel to $\overline{F I_A}$, so it must pass through the midpoint $G$ of $\overline{IF}$. Since $P$ lies on $\overline{KD}$, it follows that $K$, $D$, $P$, and $G$ are collinear. Therefore, lines $DG$ and $EI$ intersect at $K$ on $\Gamma$.

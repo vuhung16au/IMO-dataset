@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+Let $\triangle ABC$ be the equilateral triangle, with side length $s$, altitude $h = \frac{\sqrt{3}}{2}s$, and detector radius $r = \frac{h}{2} = \frac{\sqrt{3}}{4}s$. Suppose the soldier starts at vertex $A$.
+
+To check all points of $\triangle ABC$, the soldier must in particular sweep vertices $B$ and $C$, so his path $\Gamma$ must intersect the closed disks $D_B$ and $D_C$ of radius $r$ centered at $B$ and $C$, respectively. Since $BC = s = \frac{4}{\sqrt{3}}r > 2r$, the disks $D_B$ and $D_C$ are disjoint. By symmetry between $B$ and $C$, we may assume that $\Gamma$ visits $D_B$ before $D_C$. Let $X$ be a point in $\Gamma \cap D_B$ and $Y$ a subsequent point in $\Gamma \cap D_C$.
+
+By the triangle inequality, the length of $\Gamma$ is at least $AX + XY$. Moreover, since $Y \in D_C$, we have $YC \le r$, so $XY + r \ge XY + YC \ge XC$, which gives
+\[
+AX + XY \ge AX + XC - r.
+\]
+We now find the minimum possible value of $AX + XC$ for $X \in D_B$. Let $M$ be the midpoint of $AC$, so $BM$ is the altitude from $B$ to $AC$, and let $P$ be the midpoint of $BM$. Since $BP = \frac{h}{2} = r$, the point $P$ lies on the boundary circle of $D_B$, and the line $\ell$ through $P$ perpendicular to $BM$ is tangent to $D_B$ at $P$. Note that $\ell$ is parallel to $AC$ and separates $D_B$ from $A$ and $C$ (with $D_B$ lying on the $B$-side of $\ell$ and $A, C$ on the other side).
+
+For any $X \in D_B$, the segment $AX$ intersects $\ell$ at some point $P'$. By the triangle inequality,
+\[
+AX + XC = AP' + P'X + XC \ge AP' + P'C.
+\]
+Let $C'$ be the reflection of $C$ across $\ell$. Because $\ell \parallel AC$ and $P$ lies on the perpendicular bisector of $AC$, we have $P'C = P'C'$ for all $P' \in \ell$, and $A, P, C'$ are collinear. Thus
+\[
+AP' + P'C = AP' + P'C' \ge AC' = AP + PC' = AP + PC,
+\]
+with equality if and only if $P' = P$. Furthermore, $AX + XC = AP' + P'C$ requires $X$ to lie on segment $P'C$; combined with $P' = P$ and $X \in D_B$ (which meets segment $PC$ only at $P$), equality holds if and only if $X = P$.
+
+Consequently, any valid path has length at least $AP + PC - r$, and equality is attained only by the two-segment path $A \to P \to Y$, where $Y$ is the point on segment $PC$ at distance $r$ from $C$ (or the symmetric path obtained by swapping $B$ and $C$).
+
+It remains to verify that the path $AP \cup PY$ actually sweeps the entire triangle $\triangle ABC$. Observe that for any convex set $K$ in the plane, its $r$-neighborhood
+\[
+N_r(K) = \{Z \in \mathbb{R}^2 : \operatorname{dist}(Z, K) \le r\}
+\]
+is also convex. Since $AP$ is convex and $A \in N_r(AP)$, $BP = r$ (so $B \in N_r(AP)$), and $MP = r$ (so $M \in N_r(AP)$), the convex hull $\triangle ABM$ of $\{A, B, M\}$ is contained in $N_r(AP)$. Similarly, $PY$ is convex and $B, M \in D_P \subset N_r(PY)$ while $CY = r$ (so $C \in N_r(PY)$), so $\triangle CBM \subset N_r(PY)$. Since $\triangle ABC = \triangle ABM \cup \triangle CBM$, every point of $\triangle ABC$ is within distance $r$ of $AP \cup PY$.
+
+Therefore, the shortest path has length $AP + PC - r = 2AP - r = \left(\frac{\sqrt{7}}{2} - \frac{\sqrt{3}}{4}\right)s$ and consists of walking in a straight line from $A$ to the midpoint $P$ of the altitude from $B$ (or $C$), and then in a straight line toward $C$ (respectively $B$) until reaching distance $r$ from $C$ (respectively $B$).

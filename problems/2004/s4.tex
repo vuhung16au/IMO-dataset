@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+Since the hypothesis is symmetric in $t_1, t_2, \ldots, t_n$, it suffices to show that $t_1 + t_2 > t_3$; the same argument applied to every permutation of $(t_i, t_j, t_k)$ then shows that $t_i, t_j, t_k$ satisfy all three triangle inequalities.
+
+Let $a = t_1$, $b = t_2$, and $c = t_3$. Expanding the right-hand side of the given inequality and applying the AM--GM inequality $\frac{t_i}{t_j} + \frac{t_j}{t_i} \ge 2$ to all pairs $(i, j)$ with $1 \le i < j \le n$ and $j > 3$ (there are $\binom{n}{2} - 3$ such pairs), we obtain
+\begin{align*}
+n^2 + 1
+&> \left(t_1 + t_2 + \cdots + t_n\right)\left(\frac{1}{t_1} + \frac{1}{t_2} + \cdots + \frac{1}{t_n}\right) \\
+&= n + \sum_{1 \le i < j \le n} \left(\frac{t_i}{t_j} + \frac{t_j}{t_i}\right) \\
+&\ge n + 2\left(\binom{n}{2} - 3\right) + \left(\frac{a}{b} + \frac{b}{a}\right) + \frac{a + b}{c} + c\left(\frac{1}{a} + \frac{1}{b}\right).
+\end{align*}
+Note that $n + 2\binom{n}{2} = n + n(n - 1) = n^2$. Moreover, $\frac{a}{b} + \frac{b}{a} \ge 2$ and $\frac{1}{a} + \frac{1}{b} \ge \frac{4}{a + b}$ by AM--GM. Substituting these into the inequality gives
+\[
+n^2 + 1 > n^2 - 6 + 2 + \frac{a + b}{c} + \frac{4c}{a + b},
+\]
+and therefore
+\[
+\frac{a + b}{c} + \frac{4c}{a + b} < 5.
+\]
+Multiplying by $c(a + b) > 0$ and rearranging yields
+\[
+(a + b - 4c)(a + b - c) < 0.
+\]
+If $a + b \le c$, then $a + b - c \le 0$ and $a + b - 4c < 0$, so their product would be nonnegative. Hence $a + b > c$, as required.

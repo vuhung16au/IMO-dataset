@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+For $n > 2$, consider $a = n - 1$ and $c = 2n - 1$. Neither $a$ nor $c$ belongs to $V_n$, but
+\[
+a^2 = (n - 1)^2 = 1 + (n - 2)n, \qquad ac = (n - 1)(2n - 1) = 1 + (2n - 3)n, \qquad c^2 = (2n - 1)^2 = 1 + (4n - 4)n
+\]
+all belong to $V_n$ (since $n \ge 3$). Let us check when each of these three numbers is indecomposable in $V_n$:
+\begin{itemize}
+    \item \emph{$a^2$ is always indecomposable in $V_n$.} The smallest element of $V_n$ is $n + 1$, so any decomposable element of $V_n$ is at least $(n + 1)^2 > (n - 1)^2 = a^2$.
+    \item \emph{$ac$ is indecomposable in $V_n$ for all $n \neq 5$.} Suppose $ac = (1 + kn)(1 + k'n)$ with integers $k, k' \ge 1$. Then $kk'n + k + k' = 2n - 3$. If $k \ge 2$ and $k' \ge 2$, then $kk'n + k + k' \ge 4n + 4 > 2n - 3$. If one of $k, k'$ is $1$ and the other is at least $2$, then $kk'n + k + k' \ge 2n + 3 > 2n - 3$. Thus $k = k' = 1$, which gives $n + 2 = 2n - 3$, i.e., $n = 5$.
+    \item \emph{$c^2$ is indecomposable in $V_n$ for all $n \neq 8$.} Suppose $c^2 = (1 + kn)(1 + k'n)$ with $1 \le k \le k'$. Then $kk'n + k + k' = 4n - 4$. If $k \ge 2$, then $kk'n + k + k' \ge 4n + 4 > 4n - 4$. Thus $k = 1$, giving $k'n + 1 + k' = 4n - 4$, or $(4 - k')n = k' + 5$. Since $k', n \ge 1$, we must have $k' \in \{1, 2, 3\}$:
+    \begin{itemize}
+        \item $k' = 1$ gives $3n = 6$, so $n = 2$ (excluded since $n > 2$);
+        \item $k' = 2$ gives $2n = 7$, impossible;
+        \item $k' = 3$ gives $n = 8$.
+    \end{itemize}
+\end{itemize}
+
+Therefore, for every $n > 2$ with $n \notin \{5, 8\}$, the element
+\[
+r = a^2 c^2 = (n - 1)^2 (2n - 1)^2 \in V_n
+\]
+has two distinct factorizations into indecomposable elements of $V_n$:
+\[
+r = a^2 \cdot c^2 = (ac) \cdot (ac),
+\]
+which are distinct because $a^2 \neq ac$.
+
+It remains to handle $n = 5$ and $n = 8$:
+\begin{itemize}
+    \item For $n = 5$, take $r = 3136 = 16 \cdot 196 = 56 \cdot 56$, where $16, 56, 196 \in V_5$. Since $16 < 6^2$, $16$ is indecomposable in $V_5$. The proper divisors of $56 = 2^3 \cdot 7$ greater than $1$ are $2, 4, 7, 8, 14, 28$, none of which is $\equiv 1 \pmod 5$, so $56$ is indecomposable in $V_5$. Similarly, the proper divisors of $196 = 2^2 \cdot 7^2$ greater than $1$ are $2, 4, 7, 14, 28, 49, 98$, none of which is $\equiv 1 \pmod 5$, so $196$ is indecomposable in $V_5$.
+    \item For $n = 8$, take $r = 25921 = 49 \cdot 529 = 161 \cdot 161$, where $49, 161, 529 \in V_8$. Since $49 < 9^2$, $49$ is indecomposable in $V_8$. The only proper divisors of $161 = 7 \cdot 23$ greater than $1$ are $7$ and $23$, neither of which is $\equiv 1 \pmod 8$, so $161$ is indecomposable in $V_8$. The only proper divisor of $529 = 23^2$ greater than $1$ is $23 \not\equiv 1 \pmod 8$, so $529$ is indecomposable in $V_8$.
+\end{itemize}
+In all cases, there exists $r \in V_n$ with at least two distinct factorizations into indecomposable elements of $V_n$.

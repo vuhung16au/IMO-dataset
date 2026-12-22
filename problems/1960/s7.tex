@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+Let the isosceles trapezoid be $ABCD$ with bases $AB = a$ and $CD = c$, and altitude $h$. Let $L$ be the midpoint of $AB$ and $M$ be the midpoint of $CD$, so that $LM$ is the axis of symmetry of the trapezoid, $LM = h$, and $LM \perp AB$, $LM \perp CD$.
+
+Introduce a Cartesian coordinate system with $L = (0, 0)$, $M = (0, h)$, $A = (-\frac{a}{2}, 0)$, $B = (\frac{a}{2}, 0)$, $D = (-\frac{c}{2}, h)$, and $C = (\frac{c}{2}, h)$. Any point $P$ on the axis of symmetry has coordinates $(0, x)$ for some real number $x$.
+
+\textbf{(a)} The leg $BC$ subtends a right angle at $P$ ($\angle BPC = 90^\circ$) if and only if $P$ lies on the circle with diameter $BC$, or equivalently $\overrightarrow{PB} \cdot \overrightarrow{PC} = 0$. Since $\overrightarrow{PB} = (\frac{a}{2}, -x)$ and $\overrightarrow{PC} = (\frac{c}{2}, h - x)$, this condition is
+$$\frac{ac}{4} - x(h - x) = 0 \iff 4x^2 - 4hx + ac = 0.$$
+By symmetry across the line $LM$, $\angle APD = \angle BPC = 90^\circ$ holds for the same points $P$. Solving the quadratic gives
+$$x = \frac{h \pm \sqrt{h^2 - ac}}{2}.$$
+Note that since $a, c > 0$ and $h > 0$, any real root satisfies $x(h - x) = \frac{ac}{4} > 0$, so $0 < x < h$; thus every such point $P$ lies strictly on the segment $LM$ between the two bases. Geometrically, these points are the intersections of the circle with diameter $BC$ (or $AD$) with the axis of symmetry $LM$.
+
+\textbf{(b)} When $P$ exists, its distances from the bases $AB$ and $CD$ are $x$ and $h - x$, which are
+$$\frac{h \pm \sqrt{h^2 - ac}}{2} \qquad \text{and} \qquad \frac{h \mp \sqrt{h^2 - ac}}{2},$$
+respectively.
+
+\textbf{(c)} The existence of $P$ depends on the discriminant $\Delta = 16(h^2 - ac)$ of the quadratic equation:
+\begin{itemize}
+\item If $h^2 > ac$, there are two distinct points $P$ on the axis of symmetry (symmetric to each other with respect to the midpoint of $LM$), both lying strictly between the bases.
+\item If $h^2 = ac$, there is a unique point $P$, namely the midpoint of $LM$ at distance $\frac{h}{2}$ from both bases (the circle with diameter $BC$ is tangent to $LM$ at $P$).
+\item If $h^2 < ac$, there are no real solutions, so no such point $P$ exists.
+\end{itemize}

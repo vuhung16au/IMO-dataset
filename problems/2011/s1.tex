@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+
+The sets $A$ that achieve the maximum value of $n_A$ are precisely those of the form
+\[
+  \{x, 5x, 7x, 11x\} \quad \text{and} \quad \{x, 11x, 19x, 29x\}
+\]
+for any positive integer $x$, each of which achieves $n_A = 4$.
+
+First, we verify that both families give $n_A = 4$.
+For $A = \{x, 5x, 7x, 11x\}$, we have $s_A = 24x$, and the four pairs $\{x, 5x\}$, $\{x, 7x\}$, $\{x, 11x\}$, and $\{5x, 7x\}$ have sums $6x, 8x, 12x, 12x$, all of which divide $24x$.
+For $A = \{x, 11x, 19x, 29x\}$, we have $s_A = 60x$, and the four pairs $\{x, 11x\}$, $\{x, 19x\}$, $\{x, 29x\}$, and $\{11x, 19x\}$ have sums $12x, 20x, 30x, 30x$, all of which divide $60x$.
+
+Now write $A = \{a, b, c, d\}$ with $0 < a < b < c < d$. Notice that for any partition of $A$ into two pairs $\{u, v\}$ and $\{w, z\}$, we have
+\[
+  u + v \mid s_A \iff u + v \mid w + z.
+\]
+Since $0 < a + b < c + d$, we have $c + d < s_A < 2(c + d)$, so $c + d \nmid s_A$. Similarly, since $0 < a + c < b + d$, we have $b + d < s_A < 2(b + d)$, so $b + d \nmid s_A$. Thus at most $4$ of the $6$ pairs can have sums dividing $s_A$, which proves $n_A \le 4$.
+
+Suppose now that $n_A = 4$. Then the remaining four pairs must all have sums dividing $s_A$:
+\[
+  a + b \mid c + d, \qquad a + c \mid b + d, \qquad a + d \mid b + c, \qquad b + c \mid a + d.
+\]
+From the last two divisibilities, since $a + d$ and $b + c$ are positive integers dividing each other, we must have
+\[
+  a + d = b + c,
+\]
+so $d = b + c - a$. Substituting this into $a + c \mid b + d$ yields
+\[
+  a + c \mid 2b + c - a = (a + c) + 2(b - a),
+\]
+and hence $a + c \mid 2(b - a)$. Since $0 < a < b < c$, we have $0 < b - a < b < a + c$, so $0 < 2(b - a) < 2(a + c)$. Therefore, we must have
+\[
+  a + c = 2(b - a),
+\]
+which gives $c = 2b - 3a$ and $d = b + c - a = 3b - 4a$.
+
+Substituting $c$ and $d$ into $a + b \mid c + d$, we obtain
+\[
+  a + b \mid 5b - 7a = 5(a + b) - 12a,
+\]
+so $a + b \mid 12a$. Let $x = \gcd(a, b)$, and write $a = x a'$ and $b = x b'$ with $\gcd(a', b') = 1$. Then $c = x(2b' - 3a')$ and $d = x(3b' - 4a')$, and the condition $a + b \mid 12a$ becomes $a' + b' \mid 12a'$. Since $\gcd(a' + b', a') = \gcd(b', a') = 1$, it follows that
+\[
+  a' + b' \mid 12.
+\]
+Moreover, $c > b$ implies $2b' - 3a' > b'$, so $b' > 3a'$, and hence $a' + b' > 4a'$. Since $a' + b' \mid 12$ and $a' \ge 1$, we have $4a' < 12$, so $a' \in \{1, 2\}$.
+If $a' = 2$, then $a' + b' > 8$ and $a' + b' \mid 12$ force $a' + b' = 12$, so $b' = 10$, contradicting $\gcd(a', b') = 1$.
+Thus $a' = 1$, and $1 + b'$ is a divisor of $12$ greater than $4$, which gives $1 + b' \in \{6, 12\}$, i.e., $b' \in \{5, 11\}$.
+These correspond to $(a', b', c', d') = (1, 5, 7, 11)$ and $(1, 11, 19, 29)$, yielding the two families of solutions stated above.

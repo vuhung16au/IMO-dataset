@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+Let $O$ be the center of $\Gamma$, and let $N$ be the antipode of $M$ on $\Gamma$. Note that $CM$ cannot be a diameter of $\Gamma$: if it were, then $\overline{SC} \perp \overline{CM}$, so $\triangle SCP$ would be right-angled at $C$ (note $P \neq C$ as $P$ is inside $\triangle ABC$), contradicting $SC = SP$. Thus $N \neq C$.
+
+Let line $NP$ meet $\Gamma$ again at $D$ (so $D \neq C, M, N$). Since $\overline{MN}$ is a diameter of $\Gamma$, we have $\angle MCN = \angle MDN = 90^\circ$. Let $H' = \overline{MD} \cap \overline{NC}$; then in $\triangle MNH'$, the lines $MC$ and $ND$ are altitudes intersecting at $P$, so $P$ is the orthocenter of $\triangle MNH'$. In particular, $\overline{PH'} \perp \overline{MN}$.
+
+Moreover, $\angle H'CP = \angle H'DP = 90^\circ$, so $C$ and $D$ lie on the circle with diameter $\overline{PH'}$, whose center is the midpoint $S'$ of $\overline{PH'}$. Using directed angles modulo $180^\circ$:
+\begin{itemize}
+  \item Since $O$ is the midpoint of $\overline{MN}$ and $\angle MCN = 90^\circ$, we have $\measuredangle MCO = \measuredangle OMC = \measuredangle NMC$.
+  \item Since $S'$ is the midpoint of $\overline{PH'}$ and $\angle H'CP = 90^\circ$, we have $\measuredangle S'CP = \measuredangle CPS' = \measuredangle CPH'$.
+\end{itemize}
+Because $\overline{PH'} \perp \overline{MN}$, we obtain
+\[
+\measuredangle S'CP = \measuredangle(CP, PH') = \measuredangle(CM, MN) + 90^\circ = \measuredangle CMN + 90^\circ = -\measuredangle NMC + 90^\circ = -\measuredangle MCO + 90^\circ,
+\]
+so $\measuredangle S'CO = \measuredangle S'CP + \measuredangle MCO = 90^\circ$. Hence $\overline{S'C}$ is tangent to $\Gamma$ at $C$, meaning $S'$ lies on line $SC$. Furthermore, $S'C = S'P$ because $S'$ is the circumcenter of $\triangle CDP$. Since line $SC$ is not parallel to the perpendicular bisector of $\overline{CP}$ (as $CM$ is not a diameter), $S$ is the unique point on line $SC$ equidistant from $C$ and $P$, so $S = S'$. By symmetry between $C$ and $D$, $\overline{SD}$ is also tangent to $\Gamma$ at $D$.
+
+Since $S$ lies on $\overline{AB}$ and $\overline{SC}, \overline{SD}$ are tangents to $\Gamma$, the four points $A, B, C, D$ form a harmonic bundle on $\Gamma$: $(A, B; C, D) = -1$. Projecting from $P$ onto $\Gamma$ gives
+\[
+(K, L; M, N) = -1.
+\]
+Thus $\frac{MK}{NK} = \frac{ML}{NL}$, and since $K, L$ lie on opposite sides of diameter $\overline{MN}$ with $\angle MKN = \angle MLN = 90^\circ$, the right triangles $\triangle MKN$ and $\triangle MLN$ are congruent. Therefore, $MK = ML$.
+
+\subsection*{Solution 2}
+By power of a point from $S$ to $\Gamma$, we have $SP^2 = SC^2 = SA \cdot SB$, so $\triangle SAP \sim \triangle SPB$. Using directed angles modulo $180^\circ$, this gives
+\[
+\measuredangle SPA = \measuredangle SBP = \measuredangle PBA = \measuredangle LBA = \measuredangle LKA = \measuredangle LKP,
+\]
+where $\measuredangle LBA = \measuredangle LKA$ follows from $A, B, L, K \in \Gamma$. Since $P$ lies on $\overline{AK}$, it follows that $\overline{SP} \parallel \overline{KL}$.
+
+Let line $SP$ intersect $\Gamma$ at $X$ and $Y$ (which are distinct since $P$ lies strictly inside $\Gamma$), and let $Q$ be the antipode of $P$ on the circle centered at $S$ with radius $SC = SP$. Since $S$ is the midpoint of $\overline{PQ}$ and $SP^2 = SQ^2 = SC^2 = SX \cdot SY$, Newton's relation gives $(P, Q; X, Y) = -1$.
+
+Because $\overline{PQ}$ is a diameter of the circle centered at $S$ passing through $C$, we have $\angle PCQ = 90^\circ$. Combined with $C(P, Q; X, Y) = -1$, this implies that $\overline{CP}$ bisects $\angle XCY$. Since $\overline{CP}$ meets $\Gamma$ again at $M$, $M$ is the midpoint of the arc $XY$ not containing $C$. Finally, because $\overline{XY} \parallel \overline{KL}$, $M$ is also the midpoint of the arc $KL$ not containing $C$, which yields $MK = ML$.

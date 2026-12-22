@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+Let $T$ be the reflection of $A$ across the incenter $I$.
+
+\paragraph{Step 1: Relate $\angle KIL$ to $\angle BTC$ and establish tangency.}
+Because $K$ and $L$ are the midpoints of $AC$ and $AB$, while $I$ is the midpoint of $AT$, the triangles $\triangle KIL$ and $\triangle CTB$ are homothetic with center $A$ and ratio $\frac{1}{2}$ (specifically, $\overrightarrow{IK} = \frac{1}{2}\overrightarrow{TC}$ and $\overrightarrow{IL} = \frac{1}{2}\overrightarrow{TB}$). Therefore,
+\[
+\angle KIL = \angle BTC.
+\]
+Moreover, the tangents to the incircle from $A$ are $AB$ and $AC$; reflecting $AB$ and $AC$ across $I$ gives the two tangents to the incircle passing through $T$, which are parallel to $AB$ and $AC$ respectively. Because the tangent to the incircle through $X$ parallel to $AC$ is unique (other than $AC$ itself), it must coincide with the line through $T$ parallel to $AC$, so $TX$ is tangent to the incircle. Similarly, $TY$ is tangent to the incircle (and $AB, AC, TX, TY$ form a rhombus centered at $I$).
+
+\paragraph{Step 2: Cyclic quadrilaterals $BXPT$ and $CYPT$.}
+Notice that $A, I, P$ are collinear, and $T$ lies on line $AI$. Using directed angles modulo $180^\circ$:
+Since $TY \parallel AB$ and $A, P, C, B$ lie on the circumcircle of $\triangle ABC$ with $AP$ bisecting $\angle BAC$, we have
+\[
+\measuredangle TYC = \measuredangle TYB = \measuredangle ABC = \measuredangle APC = \measuredangle TPC,
+\]
+which implies that $C, Y, P, T$ are concyclic. By the symmetric argument with $TX \parallel AC$,
+\[
+\measuredangle TXB = \measuredangle TXC = \measuredangle ACB = \measuredangle APB = \measuredangle TPB,
+\]
+so $B, X, P, T$ are also concyclic.
+
+\paragraph{Step 3: Angle chase.}
+Using the two cyclic quadrilaterals $CYPT$ and $BXPT$, we compute in directed angles modulo $180^\circ$:
+\[
+\measuredangle CTB = \measuredangle CTP + \measuredangle PTB = \measuredangle CYP + \measuredangle PXB = \measuredangle XYP + \measuredangle PXY = -\measuredangle YPX = \measuredangle XPY.
+\]
+Finally, we check orientation. The hypothesis $AB < AC < BC$ ensures that $B, X, Y, C$ lie on line $BC$ in that order and that $T$ lies on the opposite side of $BC$ from $A$. Thus $T$ and $P$ lie on the same side of $BC$ (opposite $A$), while $B, C$ lie outside segment $XY$ on opposite sides. Consequently, the directed angle equality $\measuredangle CTB = \measuredangle XPY$ translates to the undirected angle relation
+\[
+\angle BTC + \angle YPX = 180^\circ.
+\]
+Combining this with $\angle KIL = \angle BTC$ yields $\angle KIL + \angle YPX = 180^\circ$.

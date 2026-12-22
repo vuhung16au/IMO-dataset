@@ -1,0 +1,42 @@
+\subsection*{Solution 1}
+
+For any positive integer $x$, let $b(x)$ denote the number of $1$'s in the base $2$ representation of $x$. Let $S(k) = \{k + 1, k + 2, \dots, 2k\}$, so that $f(k)$ is the number of elements $x \in S(k)$ with $b(x) = 3$.
+
+\medskip
+(a) Observe that for every positive integer $k$,
+\[
+S(k + 1) = \bigl(S(k) \setminus \{k + 1\}\bigr) \cup \{2k + 1, 2k + 2\}.
+\]
+Since the base $2$ representation of $2k + 2 = 2(k + 1)$ is obtained from that of $k + 1$ by appending a $0$, we have $b(2k + 2) = b(k + 1)$. Hence
+\[
+f(k + 1) - f(k) = \begin{cases} 1 & \text{if } b(2k + 1) = 3, \\ 0 & \text{otherwise.} \end{cases}
+\]
+We have $f(1) = 0$ (since $S(1) = \{2\}$ and $b(2) = 1$). Moreover, $b(2k + 1) = 3$ for infinitely many $k$, for instance whenever $2k + 1 = 2^r + 2^s + 1$ with $r > s \ge 1$. Thus $f(k)$ starts at $0$, is unbounded above, and increases by at most $1$ at each step. Consequently, for every positive integer $m$, there exists at least one positive integer $k$ such that $f(k) = m$.
+
+\medskip
+(b) Since $f(1) = 0$, $f$ is non-decreasing, $f(k+1) - f(k) \in \{0, 1\}$ for all $k \ge 1$, and $f(k) \to \infty$ as $k \to \infty$, for any positive integer $m$ the set $\{k \ge 1 : f(k) = m\}$ is a finite block of consecutive integers. This block has size $1$—that is, $k$ is the unique positive integer with $f(k) = m$—if and only if $k \ge 2$ and
+\[
+f(k - 1) < f(k) < f(k + 1).
+\]
+By the difference formula from part (a), this is equivalent to $b(2k - 1) = 3$ and $b(2k + 1) = 3$. Since $2k - 1 = 2(k - 1) + 1$ and $2k + 1 = 2k + 1$, we have $b(2k - 1) = b(k - 1) + 1$ and $b(2k + 1) = b(k) + 1$, so the condition becomes
+\[
+b(k - 1) = 2 \qquad \text{and} \qquad b(k) = 2.
+\]
+
+If $k - 1$ were even, then adding $1$ would simply change its last binary digit from $0$ to $1$, giving $b(k) = b(k - 1) + 1 = 3$, which is impossible. Thus $k - 1$ is odd. Since $b(k - 1) = 2$, we must have $k - 1 = 2^n + 1$ for some integer $n \ge 1$, and hence $k = 2^n + 2$.
+\begin{itemize}
+    \item If $n = 1$, then $k = 4$, which has $b(4) = 1 \neq 2$.
+    \item If $n \ge 2$, then $k = 2^n + 2$ indeed satisfies $b(k) = 2$ (and $b(k - 1) = b(2^n + 1) = 2$).
+\end{itemize}
+Therefore, the values of $k$ that are the unique solution to $f(k) = m$ for some $m$ are precisely $k = 2^n + 2$ with $n \ge 2$.
+
+It remains to compute $m = f(2^n + 2)$ for each integer $n \ge 2$, i.e., the number of integers $x \in \{2^n + 3, 2^n + 4, \dots, 2^{n+1} + 4\}$ with $b(x) = 3$:
+\begin{itemize}
+    \item For $2^n + 3 \le x < 2^{n+1}$, the base $2$ representation of $x$ has leading term $2^n$, so $b(x) = 3$ if and only if $x = 2^n + 2^s + 2^r$ with $0 \le r < s < n$. Every such number is at least $2^n + 2^1 + 2^0 = 2^n + 3$, so all $\binom{n}{2} = \frac{n(n-1)}{2}$ of them lie in the range.
+    \item Among the remaining five integers $2^{n+1}, 2^{n+1} + 1, 2^{n+1} + 2, 2^{n+1} + 3, 2^{n+1} + 4$, only $2^{n+1} + 3 = 2^{n+1} + 2^1 + 2^0$ has three $1$'s in base $2$.
+\end{itemize}
+Hence, the positive integers $m$ for which there exists a unique $k$ with $f(k) = m$ are precisely those of the form
+\[
+m = \frac{n(n - 1)}{2} + 1 \qquad \text{for integers } n \ge 2
+\]
+(i.e., $m \in \{2, 4, 7, 11, 16, \dots\}$).

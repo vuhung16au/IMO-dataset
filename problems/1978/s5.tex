@@ -1,0 +1,13 @@
+\subsection*{Solution 1}
+Fix a natural number $n$, and let $c_1 < c_2 < \cdots < c_n$ be the values $a_1, a_2, \dots, a_n$ arranged in strictly increasing order. Since $a_1, \dots, a_n$ are distinct positive integers, we have $c_k \ge k$ for every $k = 1, 2, \dots, n$.
+
+Set $b_k = \frac{1}{k^2}$ for $k = 1, 2, \dots, n$, so $b_1 > b_2 > \cdots > b_n > 0$. By the Rearrangement Inequality, among all permutations $(x_1, x_2, \dots, x_n)$ of $(c_1, c_2, \dots, c_n)$, the sum $\sum_{k=1}^n x_k b_k$ is minimized when $x_k = c_k$ for all $k$. Indeed, if $(x_1, \dots, x_n) \neq (c_1, \dots, c_n)$, there exist indices $i < j$ with $x_i > x_j$. Since $b_i > b_j$, we have $(x_i - x_j)(b_i - b_j) > 0$, or equivalently
+\[
+x_i b_i + x_j b_j > x_j b_i + x_i b_j,
+\]
+so swapping $x_i$ and $x_j$ strictly decreases the sum. Because there are only finitely many permutations, the minimum is achieved only when $x_1 < x_2 < \cdots < x_n$, i.e., $x_k = c_k$.
+
+Applying this to $(a_1, \dots, a_n)$ and using $c_k \ge k$ gives
+\[
+\sum_{k=1}^n \frac{a_k}{k^2} \ge \sum_{k=1}^n \frac{c_k}{k^2} \ge \sum_{k=1}^n \frac{k}{k^2} = \sum_{k=1}^n \frac{1}{k}.
+\]

@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+
+Consider all integers $X$ of the form
+\[
+  X = \sum_{k=1}^m c_k m^k, \qquad \text{where } c_1, c_2, \dots, c_m \in \{0, 1, \dots, m-1\}.
+\]
+By uniqueness of base-$m$ representation, the $m^m$ distinct tuples $(c_1, \dots, c_m) \in \{0, 1, \dots, m-1\}^m$ produce $m^m$ distinct integers $X$.
+
+For each such $X$, substituting $m^k = \sum_{a \in B_k} a$ and interchanging the order of summation gives
+\[
+  X = \sum_{k=1}^m c_k \sum_{a \in B_k} a = \sum_{a \in A} f_a(X) a,
+\]
+where
+\[
+  f_a(X) = \sum_{\substack{1 \le k \le m \\ a \in B_k}} c_k.
+\]
+For every $a \in A$, since $0 \le c_k \le m-1$ and $a$ belongs to at most $m$ of the sets $B_k$, the integer $f_a(X)$ satisfies
+\[
+  0 \le f_a(X) \le m(m-1).
+\]
+Thus $f_a(X)$ can take at most $m(m-1) + 1$ distinct values. Consequently, as $(c_1, \dots, c_m)$ varies over $\{0, 1, \dots, m-1\}^m$, the tuple $\bigl(f_a(X)\bigr)_{a \in A}$—and therefore the sum $\sum_{a \in A} f_a(X) a$—can take at most $\bigl(m(m-1) + 1\bigr)^{|A|}$ distinct values.
+
+Since $X$ takes $m^m$ distinct values, we must have
+\[
+  m^m \le \bigl(m(m-1) + 1\bigr)^{|A|}.
+\]
+Because $m \ge 2$, we have $m(m-1) + 1 = m^2 - m + 1 < m^2$, and hence
+\[
+  m^m < (m^2)^{|A|} = m^{2|A|}.
+\]
+Since $m \ge 2$, it follows that $m < 2|A|$, so $|A| \ge \frac{m}{2}$.

@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+We first show that $\angle ADB = \angle ADC = 90^\circ$. Place the origin at $D$ and let $\vec{a} = \overrightarrow{DA}$, $\vec{b} = \overrightarrow{DB}$, $\vec{c} = \overrightarrow{DC}$, and $\vec{h} = \overrightarrow{DH}$. Since $DH$ is perpendicular to the plane $ABC$, we have $\vec{h} \cdot (\vec{a} - \vec{b}) = 0$ and $\vec{h} \cdot (\vec{c} - \vec{a}) = 0$. Moreover, because $H$ is the orthocenter of $\triangle ABC$, we have $CH \perp AB$ and $BH \perp CA$, which means $(\vec{c} - \vec{h}) \cdot (\vec{a} - \vec{b}) = 0$ and $(\vec{b} - \vec{h}) \cdot (\vec{c} - \vec{a}) = 0$. Adding these relations gives
+\[
+\vec{c} \cdot (\vec{a} - \vec{b}) = (\vec{c} - \vec{h}) \cdot (\vec{a} - \vec{b}) + \vec{h} \cdot (\vec{a} - \vec{b}) = 0,
+\]
+and similarly $\vec{b} \cdot (\vec{c} - \vec{a}) = 0$.
+
+We are given $\angle BDC = 90^\circ$, so $\vec{b} \cdot \vec{c} = 0$. From $\vec{c} \cdot (\vec{a} - \vec{b}) = 0$, we obtain $\vec{c} \cdot \vec{a} = \vec{c} \cdot \vec{b} = 0$, so $\angle ADC = 90^\circ$. From $\vec{b} \cdot (\vec{c} - \vec{a}) = 0$, we obtain $\vec{b} \cdot \vec{a} = \vec{b} \cdot \vec{c} = 0$, so $\angle ADB = 90^\circ$.
+
+Applying the Pythagorean theorem to the three right triangles $ADB$, $BDC$, and $CDA$ gives
+\[
+AB^2 = AD^2 + BD^2, \qquad BC^2 = BD^2 + CD^2, \qquad CA^2 = CD^2 + AD^2.
+\]
+Summing these three equations yields
+\[
+AB^2 + BC^2 + CA^2 = 2(AD^2 + BD^2 + CD^2).
+\]
+By the Cauchy--Schwarz inequality,
+\[
+(AB + BC + CA)^2 \le 3(AB^2 + BC^2 + CA^2) = 6(AD^2 + BD^2 + CD^2),
+\]
+proving the desired inequality.
+
+Equality holds if and only if equality holds in the Cauchy--Schwarz inequality, which occurs if and only if $AB = BC = CA$ (equivalently, $AD = BD = CD$, so $ABCD$ is a regular triangular pyramid with mutually perpendicular lateral edges at $D$).

@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+
+Since $TB = TD$, $TC = TE$, and $BC = DE$, we have $\triangle BTC \cong \triangle DTE$ by SSS. Because $T$ lies in the interior of the convex pentagon $ABCDE$, the triangles $\triangle BTC$ and $\triangle DTE$ have the same orientation.
+
+Let $K = CT \cap AE$ and $L = DT \cap AB$. Using directed angles modulo $180^\circ$, we compare $\triangle BTQ$ and $\triangle ETS$:
+\begin{itemize}
+  \item Since $P, B, A, Q$ lie on line $AB$ in that order and $R, E, A, S$ lie on line $AE$ in that order, the hypothesis $\angle ABT = \angle TEA$ gives
+  \[
+    \measuredangle(BT, BQ) = -\measuredangle(BT, BA) = \measuredangle(EA, ET) = -\measuredangle(ET, ES).
+  \]
+  \item Since $Q$ lies on $CT$ and $S$ lies on $DT$, the direct congruence $\triangle BTC \cong \triangle DTE$ gives
+  \[
+    \measuredangle(TB, TQ) = \measuredangle(TB, TC) = \measuredangle(TD, TE) = -\measuredangle(TE, TD) = -\measuredangle(TE, TS).
+  \]
+\end{itemize}
+Therefore, $\triangle BTQ$ and $\triangle ETS$ are oppositely similar ($\triangle BTQ \overset{-}{\sim} \triangle ETS$).
+
+Furthermore, since $L$ lies on $DT$ and $K$ lies on $CT$, we have
+\[
+  \measuredangle(TB, TL) + \measuredangle(TE, TK) = \measuredangle(TB, TD) + \measuredangle(TE, TC) = \bigl(\measuredangle(TB, TC) + \measuredangle(TC, TD)\bigr) + \bigl(\measuredangle(TE, TD) + \measuredangle(TD, TC)\bigr) = \measuredangle(TB, TC) + \measuredangle(TE, TD) = 0,
+\]
+so $\measuredangle(TB, TL) = -\measuredangle(TE, TK)$. Hence the opposite similarity mapping $\triangle BTQ$ to $\triangle ETS$ maps line $TL$ to line $TK$, and line $BQ$ to line $ES$, so it maps their intersection $L = TL \cap BQ$ to $K = TK \cap ES$.
+
+From the similarity of $(T, B, L, Q)$ and $(T, E, K, S)$, we deduce two facts:
+\begin{enumerate}
+  \item $\frac{TL}{TQ} = \frac{TK}{TS}$, so $TL \cdot TS = TK \cdot TQ$. Since $T$ lies in the interior of $ABCDE$, the points $K$ and $Q$ lie on the ray $CT$ beyond $T$, and the points $L$ and $S$ lie on the ray $DT$ beyond $T$. By the converse of power of a point, $K, L, S, Q$ are concyclic.
+  \item $\frac{TB}{TL} = \frac{TE}{TK}$. Since $TB = TD$ and $TE = TC$, this gives $\frac{TD}{TL} = \frac{TC}{TK}$. Because $T$ lies between $D$ and $L$ as well as between $C$ and $K$, we have $\triangle TCD \sim \triangle TKL$, and hence $KL \parallel CD$.
+\end{enumerate}
+
+Finally, using $KL \parallel CD$ (which is line $PR$), the concyclicity of $K, L, S, Q$, and the collinearities $P, L, Q$ on $AB$ and $R, K, S$ on $AE$, we obtain
+\[
+  \measuredangle(PR, PQ) = \measuredangle(KL, LQ) = \measuredangle(KS, SQ) = \measuredangle(RS, SQ) = \measuredangle(SR, SQ).
+\]
+Thus the points $P, S, Q, R$ lie on a circle.

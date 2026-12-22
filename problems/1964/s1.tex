@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+
+Observe that $2^3 = 8 \equiv 1 \pmod 7$. Writing any positive integer $n$ in the form $n = 3q + r$ with $q \in \mathbb{Z}_{\ge 0}$ and $r \in \{0, 1, 2\}$, we have
+\[
+2^n = (2^3)^q \cdot 2^r \equiv 1^q \cdot 2^r = 2^r \pmod 7.
+\]
+Thus:
+\begin{itemize}
+\item If $r = 0$ (i.e., $3 \mid n$), then $2^n \equiv 1 \pmod 7$.
+\item If $r = 1$, then $2^n \equiv 2 \pmod 7$.
+\item If $r = 2$, then $2^n \equiv 4 \pmod 7$.
+\end{itemize}
+
+\begin{enumerate}
+\item[(a)] The number $2^n - 1$ is divisible by $7$ if and only if $2^n \equiv 1 \pmod 7$, which holds if and only if $n$ is a positive multiple of $3$ (i.e., $n = 3k$ for some positive integer $k$).
+\item[(b)] The number $2^n + 1$ is divisible by $7$ if and only if $2^n \equiv 6 \pmod 7$. Since $2^n \pmod 7$ can only take the values $1$, $2$, or $4$, there is no positive integer $n$ for which $2^n + 1$ is divisible by $7$.
+\end{enumerate}

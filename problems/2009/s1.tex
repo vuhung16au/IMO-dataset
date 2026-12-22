@@ -1,0 +1,15 @@
+\subsection*{Solution 1}
+Suppose for the sake of contradiction that $n$ divides $a_k(a_1 - 1)$. Extending the indices cyclically modulo $k$ (so that $a_{k+1} = a_1$), we then have
+\[
+a_i(a_{i+1} - 1) \equiv 0 \pmod{n}
+\]
+for all $i = 1, 2, \dots, k$.
+
+Let $q = p^e$ be any prime power dividing $n$. Then $a_i(a_{i+1} - 1) \equiv 0 \pmod{q}$ for every $i$. In particular, $p \mid a_1(a_2 - 1)$, so either $p \mid a_1$ or $p \mid a_2 - 1$.
+\begin{itemize}
+  \item If $p \mid a_1$, then $\gcd(a_1 - 1, q) = 1$. From $a_k(a_1 - 1) \equiv 0 \pmod{q}$, it follows that $a_k \equiv 0 \pmod{q}$, and hence $p \mid a_k$. Repeating this step inductively backward ($a_{k-1}(a_k - 1) \equiv 0 \pmod{q}$ with $\gcd(a_k - 1, q) = 1$, and so on), we obtain $a_i \equiv 0 \pmod{q}$ for all $i = 1, 2, \dots, k$.
+  \item If $p \mid a_2 - 1$, then $\gcd(a_2, q) = 1$. From $a_2(a_3 - 1) \equiv 0 \pmod{q}$, it follows that $a_3 \equiv 1 \pmod{q}$, and hence $p \mid a_3 - 1$. Repeating this step inductively forward, we obtain $a_i \equiv 1 \pmod{q}$ for all $i = 1, 2, \dots, k$.
+\end{itemize}
+In either case, $a_1 \equiv a_2 \equiv \dots \equiv a_k \pmod{q}$.
+
+Since this holds for every prime power $q$ dividing $n$, the Chinese Remainder Theorem implies that $a_1 \equiv a_2 \equiv \dots \equiv a_k \pmod{n}$. Because $a_1, a_2, \dots, a_k \in \{1, 2, \dots, n\}$, we must have $a_1 = a_2 = \dots = a_k$, contradicting the hypothesis that $a_1, \dots, a_k$ are distinct (with $k \ge 2$). Therefore, $n$ does not divide $a_k(a_1 - 1)$.

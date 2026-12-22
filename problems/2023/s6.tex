@@ -1,0 +1,83 @@
+\subsection*{Solution 1}
+
+Let $O$ be the center of the equilateral triangle $ABC$, and set
+\[
+  \alpha = \angle A_1CB = \angle CBA_1, \quad \beta = \angle ACB_1 = \angle B_1AC, \quad \gamma = \angle C_1AB = \angle C_1BA.
+\]
+Since $\angle BA_1C = 180^\circ - 2\alpha$, $\angle CB_1A = 180^\circ - 2\beta$, and $\angle AC_1B = 180^\circ - 2\gamma$, the given angle sum $480^\circ$ yields
+\[
+  \alpha + \beta + \gamma = 30^\circ.
+\]
+Because $A_1, B_1, C_1$ are interior to $\triangle ABC$, we have $\alpha, \beta, \gamma > 0^\circ$ and hence $\max(\alpha, \beta, \gamma) < 30^\circ$. In particular, $A_1$ lies inside $\triangle OBC$, $B_1$ lies inside $\triangle OCA$, and $C_1$ lies inside $\triangle OAB$. Because $C_1$ lies on $OC$ and $B_1$ lies on the $A$-side of $OC$, the ray $BC_1$ crosses $OC$ at $C_1$ before meeting $CB_1$ at $A_2$, so $C_1$ lies strictly between $B$ and $A_2$. Similarly, $B_1$ lies strictly between $C$ and $A_2$, $A_1$ lies strictly between $C$ and $B_2$, $C_1$ lies strictly between $A$ and $B_2$, $B_1$ lies strictly between $A$ and $C_2$, and $A_1$ lies strictly between $B$ and $C_2$. Consequently, the hexagon $A_2 C_1 B_2 A_1 C_2 B_1$ is convex.
+
+\paragraph{Claim 1.}
+$A_1$ is the circumcenter of $\triangle A_2BC$, $B_1$ is the circumcenter of $\triangle B_2CA$, and $C_1$ is the circumcenter of $\triangle C_2AB$.
+
+\begin{proof}
+We have $A_1B = A_1C$ and
+\[
+  \angle BA_2C = 180^\circ - (60^\circ - \gamma) - (60^\circ - \beta) = 60^\circ + \beta + \gamma = 90^\circ - \alpha = \frac{1}{2}\angle BA_1C.
+\]
+Since $\alpha < 30^\circ < 60^\circ - \gamma = \angle A_2BC$ and $\alpha < 60^\circ - \beta = \angle A_2CB$, $A_1$ lies inside $\triangle A_2BC$. Thus $A_1$ is the circumcenter of $\triangle A_2BC$. The other two statements follow symmetrically.
+\end{proof}
+
+\paragraph{Claim 2.}
+Quadrilateral $B_2 C_1 B_1 C_2$ is cyclic on a circle $\gamma_a$; similarly $C_2 A_1 C_1 A_2$ lies on a circle $\gamma_b$, and $A_2 B_1 A_1 B_2$ lies on a circle $\gamma_c$. Moreover, $\gamma_a, \gamma_b, \gamma_c$ are pairwise distinct.
+
+\begin{proof}
+Since $A, B_1, C_2$ are collinear in that order and $B_1$ is the circumcenter of $\triangle B_2CA$, we have
+\[
+  \angle B_2 B_1 C_2 = 180^\circ - \angle A B_1 B_2 = 180^\circ - 2\angle ACB_2 = 180^\circ - 2(60^\circ - \alpha) = 60^\circ + 2\alpha.
+\]
+Similarly, since $A, C_1, B_2$ are collinear in that order and $C_1$ is the circumcenter of $\triangle C_2AB$,
+\[
+  \angle B_2 C_1 C_2 = 180^\circ - \angle A C_1 C_2 = 180^\circ - 2\angle ABC_2 = 180^\circ - 2(60^\circ - \alpha) = 60^\circ + 2\alpha.
+\]
+Because $B_1$ and $C_1$ lie on the same side of $B_2 C_2$ in the convex hexagon $A_2 C_1 B_2 A_1 C_2 B_1$, it follows that $B_2, C_1, B_1, C_2$ lie on a circle $\gamma_a$. The existence of $\gamma_b$ and $\gamma_c$ follows identically.
+
+If two of these circles coincided, then the convex hexagon $A_2 C_1 B_2 A_1 C_2 B_1$ would be cyclic, which would force
+\[
+  360^\circ = \angle C_2 A_1 B_2 + \angle B_2 C_1 A_2 + \angle A_2 B_1 C_2 = \angle BA_1C + \angle AC_1B + \angle CB_1A = 480^\circ,
+\]
+a contradiction. Thus $\gamma_a, \gamma_b, \gamma_c$ are pairwise distinct.
+\end{proof}
+
+Note that $\gamma_b$ and $\gamma_c$ intersect at the two distinct points $A_1$ and $A_2$, so they are not concentric. Let line $AA_1$ (which is line $AO$, the perpendicular bisector of $BC$) meet $\gamma_c$ again at $X$ and $\gamma_b$ again at $Y$. Since $B_1$ is the circumcenter of $\triangle B_2CA$ and $C, A_1, B_2$ are collinear, we have
+\[
+  \angle A_1 B_2 B_1 = \angle C B_2 B_1 = 90^\circ - \angle B_2 A C = 90^\circ - (60^\circ - \gamma) = 30^\circ + \gamma.
+\]
+Also, $\angle A_1 A B_1 = 30^\circ - \beta$. If $A$ lay inside $\gamma_c$, then $A$ would lie between $A_1$ and $X$, giving $\angle XAB_1 = 150^\circ + \beta$ and $\angle AXB_1 \in \{30^\circ + \gamma, 150^\circ - \gamma\}$, so $\angle XAB_1 + \angle AXB_1 > 180^\circ$, impossible; and if $A \in \gamma_c$, then $A$ and $B_2$ would lie on opposite sides of $A_1 B_1$, giving $(30^\circ - \beta) + (30^\circ + \gamma) = 180^\circ$, also impossible. Hence $A$ lies strictly outside $\gamma_c$. Since segment $B_1 B_2$ crosses $AA_1$ at an interior point $Z$ of segment $AA_1$ (lying strictly inside $\gamma_c$), the point $X$ must lie strictly between $A$ and $A_1$.
+
+Thus, in $\triangle AXB_1$, we have $\angle XAB_1 = 30^\circ - \beta$ and $\angle A_1XB_1 = \angle A_1B_2B_1 = 30^\circ + \gamma$, so $\angle AB_1X = (30^\circ + \gamma) - (30^\circ - \beta) = \beta + \gamma$. By the Law of Sines in $\triangle AXB_1$,
+\[
+  AX = AB_1 \cdot \frac{\sin(\beta + \gamma)}{\sin(30^\circ + \gamma)}.
+\]
+Symmetrically, $A$ lies strictly outside $\gamma_b$, $Y$ lies strictly between $A$ and $A_1$, and
+\[
+  AY = AC_1 \cdot \frac{\sin(\beta + \gamma)}{\sin(30^\circ + \beta)}.
+\]
+Setting
+\[
+  k_a = \frac{\operatorname{Pow}(A, \gamma_b)}{\operatorname{Pow}(A, \gamma_c)} = \frac{AY \cdot AA_1}{AX \cdot AA_1} = \frac{AY}{AX} = \frac{AC_1}{AB_1} \cdot \frac{\sin(30^\circ + \gamma)}{\sin(30^\circ + \beta)} > 0,
+\]
+consider the locus
+\[
+  \mathcal{C}_a = \bigl\{ P : \operatorname{Pow}(P, \gamma_b) = k_a \operatorname{Pow}(P, \gamma_c) \bigr\}.
+\]
+Since $\triangle A_1B_1C_1$ is scalene, $\beta \neq \gamma$ (otherwise $A_1B_1 = A_1C_1$ by symmetry), so $A, A_1, A_2$ are not collinear. In Cartesian coordinates, $\operatorname{Pow}(P, \gamma_b) - k_a \operatorname{Pow}(P, \gamma_c) = 0$ is the equation of a circle (if $k_a \neq 1$) or a line (if $k_a = 1$). Because $A, A_1, A_2$ all satisfy this equation and are not collinear, we must have $k_a \neq 1$ and $\mathcal{C}_a = (AA_1A_2)$.
+
+Defining $k_b$ and $k_c$ analogously, we have $\mathcal{C}_b = (BB_1B_2) = \{P : \operatorname{Pow}(P, \gamma_c) = k_b \operatorname{Pow}(P, \gamma_a)\}$ and $\mathcal{C}_c = (CC_1C_2) = \{P : \operatorname{Pow}(P, \gamma_a) = k_c \operatorname{Pow}(P, \gamma_b)\}$. Moreover, by the cyclic symmetry of the expressions,
+\[
+  k_a k_b k_c = \left(\frac{AC_1}{AB_1} \cdot \frac{BA_1}{BC_1} \cdot \frac{CB_1}{CA_1}\right) \cdot \frac{\sin(30^\circ + \gamma)}{\sin(30^\circ + \beta)} \cdot \frac{\sin(30^\circ + \alpha)}{\sin(30^\circ + \gamma)} \cdot \frac{\sin(30^\circ + \beta)}{\sin(30^\circ + \alpha)} = 1,
+\]
+since $AB_1 = CB_1$, $BC_1 = AC_1$, and $CA_1 = BA_1$. It follows immediately that any point lying on two of $\mathcal{C}_a, \mathcal{C}_b, \mathcal{C}_c$ also lies on the third.
+
+Finally, we show that $\mathcal{C}_a$ and $\mathcal{C}_b$ intersect at two distinct points. Consider $g(P) = \operatorname{Pow}(P, \gamma_b) - k_a \operatorname{Pow}(P, \gamma_c)$, which vanishes on $\mathcal{C}_a$. Since $B_1, B_2 \in \gamma_c$, we have $g(B_1) = \operatorname{Pow}(B_1, \gamma_b)$ and $g(B_2) = \operatorname{Pow}(B_2, \gamma_b)$. In $\gamma_b = (C_2 A_1 C_1 A_2)$, $B_1$ and $C_1$ lie on opposite sides of $C_2 A_2$, with
+\[
+  \angle C_2 B_1 A_2 + \angle C_2 C_1 A_2 = (180^\circ - 2\beta) + (180^\circ - \angle B_2 C_1 C_2) = (180^\circ - 2\beta) + (120^\circ - 2\alpha) = 300^\circ - 2(\alpha + \beta) > 180^\circ,
+\]
+so $B_1$ lies strictly inside $\gamma_b$, i.e., $g(B_1) < 0$. On the other hand, $B_2$ and $C_2$ lie on opposite sides of $C_1 A_1$, with $\angle C_1 B_2 A_1 = \angle C B_2 A = 90^\circ - \beta$ and $\angle C_1 C_2 A_1 = \angle C_1 C_2 B = 90^\circ - (60^\circ - \beta) = 30^\circ + \beta$, so
+\[
+  \angle C_1 B_2 A_1 + \angle C_1 C_2 A_1 = (90^\circ - \beta) + (30^\circ + \beta) = 120^\circ < 180^\circ,
+\]
+which means $B_2$ lies strictly outside $\gamma_b$, i.e., $g(B_2) > 0$. Because $g(B_1)$ and $g(B_2)$ have opposite signs, one of $B_1, B_2$ lies strictly inside $\mathcal{C}_a$ and the other lies strictly outside $\mathcal{C}_a$. Since $\mathcal{C}_b$ passes through both $B_1$ and $B_2$, $\mathcal{C}_a$ and $\mathcal{C}_b$ intersect at two distinct points, and both of these points also lie on $\mathcal{C}_c$.

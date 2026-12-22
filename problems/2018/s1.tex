@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Since $D$ and $E$ lie on segments $AB$ and $AC$, respectively, and the perpendicular bisectors of $BD$ and $CE$ intersect $\Gamma$ at $F$ and $G$, we have $D \neq B$ and $E \neq C$. If $D = A$, then $E = A$ and $DE$ is not a line (or the problem degenerates); thus we may assume $D \neq A$ and $E \neq A$.
+
+Let $M$ and $N$ be the midpoints of the minor arcs $AB$ and $AC$ of $\Gamma$, respectively. Let $X$ be the reflection of $F$ across the perpendicular bisector of $AB$, and let $Y$ be the reflection of $G$ across the perpendicular bisector of $AC$. Since the perpendicular bisectors of $AB$ and $AC$ pass through the center of $\Gamma$, both $X$ and $Y$ lie on $\Gamma$, and $M$ is the midpoint of minor arc $XF$ while $N$ is the midpoint of minor arc $YG$.
+
+Furthermore, since $F$ lies on the perpendicular bisector of $BD$, the midpoint of $BD$ is the foot of the perpendicular from $F$ to $AB$. Because $D$ lies on segment $AB$, the reflection $X$ of $F$ across the perpendicular bisector of $AB$ satisfies $XF \parallel AB$ and $XF = AD$. More precisely, if we orient line $AB$ from $A$ to $B$, the projection of $F$ has coordinate $\frac{B + D}{2}$, so the projection of $X$ has coordinate $(A + B) - \frac{B + D}{2} = A + \frac{B - D}{2}$, and hence $XF = \frac{B + D}{2} - \left(A + \frac{B - D}{2}\right) = D - A = AD$. Thus $AXFD$ is a parallelogram (with $A, X, M, F, B$ appearing in this order along minor arc $AB$). Similarly, $AEGY$ is a parallelogram with $YG = AE$, and $A, Y, N, G, C$ appear in this order along minor arc $AC$.
+
+Since $AD = AE$, we have $XF = YG$. Equal chords on $\Gamma$ subtend equal minor arcs, so minor arcs $\widehat{XF}$ and $\widehat{YG}$ have equal measure. Since $M$ and $N$ are their respective midpoints, the arcs $\widehat{MF}$ and $\widehat{GN}$ have equal measure and lie in opposite directions from $M$ and $N$ along $\Gamma$ (as $M, F, G, N$ lie in cyclic order around $\Gamma$ when $D \neq A$). Consequently, $MFGN$ is an isosceles trapezoid (or a rectangle), so $MN \parallel FG$.
+
+Finally, let $L$ be the midpoint of the minor arc $BC$ of $\Gamma$, so that $AL$ is the internal angle bisector of $\angle BAC$. Measuring arcs along $\Gamma$, we have
+\[
+\widehat{LM} + \widehat{AN} = \left(\frac{1}{2}\widehat{BC} + \frac{1}{2}\widehat{AB}\right) + \frac{1}{2}\widehat{AC} = 180^\circ,
+\]
+which implies that $AL \perp MN$. On the other hand, $\triangle ADE$ is isosceles with $AD = AE$, so $AL \perp DE$ as well. Since both $FG$ and $DE$ are perpendicular to $AL$, we conclude that $DE \parallel FG$ (or they coincide).
+
+\subsection*{Solution 2}
+
+As in Solution 1, we may assume $D \neq A$ and $E \neq A$. Since $D$ lies strictly between $A$ and $B$, it lies in the interior of $\Gamma$, so line $FD$ intersects $\Gamma$ at a second point $J \neq F$. Similarly, line $GE$ intersects $\Gamma$ at a second point $K \neq G$.
+
+Because $F, B, A, J$ lie on $\Gamma$ in that cyclic order (as $F$ is on minor arc $AB$ and $D$ is on segment $AB$), we have $\angle FBD = \angle FBA = \angle FJA = \angle DJA$, and $\angle BDF = \angle ADJ$ (vertical angles). Therefore, $\triangle BFD \sim \triangle JAD$. Since $F$ lies on the perpendicular bisector of $BD$, we have $FB = FD$, and hence $AJ = AD$.
+
+By the same reasoning, $\triangle CGE \sim \triangle KAE$ and $GC = GE$, which gives $AK = AE$. Thus
+\[
+AK = AE = AD = AJ,
+\]
+meaning that $D, E, J, K$ all lie on the circle centered at $A$ with radius $AD$.
+
+Using directed angles modulo $180^\circ$, we obtain
+\[
+\measuredangle KED = \measuredangle KJD = \measuredangle KJF = \measuredangle KGF.
+\]
+Since $K, E, G$ are collinear, the lines $ED$ and $GF$ make the same directed angle with line $KG$. Therefore, $DE \parallel FG$ (or they coincide).

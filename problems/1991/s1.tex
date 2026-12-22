@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+
+Let $a = BC$, $b = CA$, $c = AB$, and $p = a + b + c$ be the perimeter of $\triangle ABC$, and let $r$ be its inradius. Since $\triangle IBC$ and $\triangle ABC$ share the base $BC$, the ratio of their areas equals the ratio of their altitudes to $BC$, which by similar triangles is $\frac{IA'}{AA'}$. Therefore,
+$$\frac{AI}{AA'} = 1 - \frac{IA'}{AA'} = 1 - \frac{[IBC]}{[ABC]} = \frac{[IAB] + [ICA]}{[ABC]}.$$
+Using $[IAB] = \frac{1}{2}cr$, $[ICA] = \frac{1}{2}br$, and $[ABC] = \frac{1}{2}pr$, we obtain
+$$\frac{AI}{AA'} = \frac{b + c}{p}.$$
+Similarly,
+$$\frac{BI}{BB'} = \frac{c + a}{p} \qquad \text{and} \qquad \frac{CI}{CC'} = \frac{a + b}{p}.$$
+
+For the upper bound, the AM-GM inequality yields
+$$\frac{AI \cdot BI \cdot CI}{AA' \cdot BB' \cdot CC'} = \frac{(b+c)(c+a)(a+b)}{p^3} \leq \left(\frac{(b+c) + (c+a) + (a+b)}{3p}\right)^3 = \left(\frac{2p}{3p}\right)^3 = \frac{8}{27}.$$
+
+For the lower bound, set $x = \frac{b+c-a}{2}$, $y = \frac{c+a-b}{2}$, and $z = \frac{a+b-c}{2}$. By the triangle inequality, $x, y, z > 0$. Moreover, $a = y + z$, $b = z + x$, $c = x + y$, and $p = 2(x + y + z)$. Hence
+$$\frac{b+c}{p} = \frac{2x + y + z}{2(x + y + z)} = \frac{1}{2} + \frac{x}{p},$$
+and similarly $\frac{c+a}{p} = \frac{1}{2} + \frac{y}{p}$ and $\frac{a+b}{p} = \frac{1}{2} + \frac{z}{p}$. Expanding the product gives
+$$\frac{AI \cdot BI \cdot CI}{AA' \cdot BB' \cdot CC'} = \left(\frac{1}{2} + \frac{x}{p}\right)\left(\frac{1}{2} + \frac{y}{p}\right)\left(\frac{1}{2} + \frac{z}{p}\right) > \frac{1}{8} + \frac{x + y + z}{4p} = \frac{1}{8} + \frac{1}{8} = \frac{1}{4},$$
+where the strict inequality holds because $x, y, z > 0$.

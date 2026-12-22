@@ -1,0 +1,63 @@
+\subsection*{Solution 1}
+The solutions are $(2,2,2)$, $(2,2,3)$, $(2,6,11)$, $(3,5,7)$, and all of their permutations. It is straightforward to verify that each of these triples satisfies the problem conditions:
+\begin{itemize}
+  \item $(2,2,2)$ yields $2 \cdot 2 - 2 = 2 = 2^1$.
+  \item $(2,2,3)$ yields $2 \cdot 2 - 3 = 1 = 2^0$ and $2 \cdot 3 - 2 = 4 = 2^2$.
+  \item $(2,6,11)$ yields $2 \cdot 6 - 11 = 1 = 2^0$, $2 \cdot 11 - 6 = 16 = 2^4$, and $6 \cdot 11 - 2 = 64 = 2^6$.
+  \item $(3,5,7)$ yields $3 \cdot 5 - 7 = 8 = 2^3$, $3 \cdot 7 - 5 = 16 = 2^4$, and $5 \cdot 7 - 3 = 32 = 2^5$.
+\end{itemize}
+
+Without loss of generality, assume $a \ge b \ge c \ge 1$. If $c = 1$, then $bc - a = b - a \le 0$, which cannot be a power of $2$. Hence $c \ge 2$. Moreover,
+\begin{align*}
+  (ab - c) - (ca - b) &= (a + 1)(b - c) \ge 0, \\
+  (ca - b) - (bc - a) &= (c + 1)(a - b) \ge 0,
+\end{align*}
+so $ab - c \ge ca - b \ge bc - a \ge 1$. Because all three numbers are powers of $2$, each divides the next; in particular, $(ca - b) \mid (ab - c)$. We consider cases based on the parities of $a, b, c$.
+
+\textbf{Case 1:} $a$ is even.
+Since $(ca - b) \mid (ab - c)$, we have
+\[
+ca - b = \gcd(ab - c, ca - b) = \gcd(ab - c, a(ca - b) + (ab - c)) = \gcd(ab - c, c(a^2 - 1)).
+\]
+Because $a$ is even, $a^2 - 1$ is odd. As $ca - b$ is a power of $2$, it must divide $c$, so $ca - b \le c$. Rearranging gives $c(a - 1) \le b \le a$. Since $c \ge 2$, we obtain $2(a - 1) \le a$, which forces $a \le 2$. Thus $a = b = c = 2$, giving $(2,2,2)$.
+
+\textbf{Case 2:} $a$ is odd.
+Notice that $b$ and $c$ must have the same parity:
+\begin{itemize}
+  \item If $b$ is odd and $c$ is even, then $ab - c$ is odd, so $ab - c = 1$. However, $ab - c \ge 2a - a = a \ge 3$, a contradiction.
+  \item If $b$ is even and $c$ is odd, then $c \ge 3$ and $ca - b$ is odd, so $ca - b = 1$. However, $ca - b \ge 3a - b \ge 2a \ge 6$, a contradiction.
+\end{itemize}
+Thus either $a, b, c$ are all odd, or $a$ is odd while $b, c$ are both even.
+
+\textbf{Subcase 2a:} $a, b, c$ are all odd.
+If $a = b$, then $bc - a = a(c - 1)$ is a power of $2$; since $a$ is odd, $a = 1$, contradicting $a \ge 2$. Similarly, if $b = c$, then $ab - c = b(a - 1)$ is a power of $2$, forcing $b = 1$, a contradiction. Hence $a > b > c \ge 3$, so in particular $b \le a - 2$ and $a \ge 7$.
+
+As in Case 1, $ca - b$ is a power of $2$ dividing $c(a^2 - 1)$. Since $c$ is odd, $ca - b$ divides $a^2 - 1 = (a - 1)(a + 1)$. Because $\gcd(a - 1, a + 1) = 2$, one of $a - 1$ and $a + 1$ is congruent to $2 \pmod{4}$, so the largest power of $2$ dividing $a^2 - 1$ is at most $2(a + 1) = 2a + 2$. Since $a \ge 7$ and $b \le a - 2$, we have $2a + 2 \le 3a - b$, and thus
+\[
+ca - b \le 2a + 2 \le 3a - b.
+\]
+This forces $c \le 3$, so $c = 3$. Then $3a - b \le 2a + 2$, which implies $a - b \le 2$. Since $a > b$ are both odd, we must have $a = b + 2$. Now $ca - b = 2a + 2$ and $bc - a = 3b - (b + 2) = 2a - 6$. Because $bc - a < ca - b$ are both powers of $2$, we have $2(bc - a) \le ca - b$, or
+\[
+2(2a - 6) \le 2a + 2 \implies 2a \le 14 \implies a \le 7.
+\]
+Combined with $a \ge 7$, this yields $a = 7$, $b = 5$, and $c = 3$, giving $(3,5,7)$.
+
+\textbf{Subcase 2b:} $a$ is odd, and $b, c$ are both even.
+Then $bc - a$ is odd, so $bc - a = 1$, meaning $a = bc - 1$. Consequently, $ca - b = c(bc - 1) - b = bc^2 - b - c$. Using the algebraic identity
+\[
+c^3 - b - c = (1 - c^2)(ab - c) + a(bc^2 - b - c) + (ca - b),
+\]
+we see that
+\[
+bc^2 - b - c = ca - b = \gcd(ab - c, ca - b) = \gcd(ab - c, c^3 - b - c).
+\]
+We consider two further possibilities:
+\begin{itemize}
+  \item If $c^3 - b - c \neq 0$, then $|c^3 - b - c| \ge bc^2 - b - c$. If $c^3 - b - c < 0$, then $b + c - c^3 \ge bc^2 - b - c$, so $2b + 2c \ge c^3 + bc^2$; however, since $b \ge c \ge 2$, we have $bc^2 \ge 4b \ge 2b + 2c$ and $c^3 \ge 8 > 0$, a contradiction. Thus $c^3 - b - c > 0$, which gives $c^3 - b - c \ge bc^2 - b - c$, so $c \ge b$, and hence $b = c$. Then $a = c^2 - 1$, and $ab - c = c(c^2 - 2)$ is a power of $2$. Since $c$ is even, $c^2 - 2 \equiv 2 \pmod{4}$; for $c^2 - 2$ to be a power of $2$, we must have $c^2 - 2 = 2$, so $c = 2$. This gives $b = 2$ and $a = 3$, yielding $(2,2,3)$.
+  \item If $c^3 - b - c = 0$, then $b = c^3 - c$. From $a = bc - 1$, we obtain $a = c^4 - c^2 - 1$, and therefore
+  \[
+  ca - b = c^5 - 2c^3 = c^3(c^2 - 2)
+  \]
+  is a power of $2$. As before, $c^2 - 2 \equiv 2 \pmod{4}$ forces $c^2 - 2 = 2$, so $c = 2$. This gives $b = 6$ and $a = 11$, yielding $(2,6,11)$.
+\end{itemize}
+This exhausts all cases and completes the proof.

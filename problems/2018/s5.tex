@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+For each $n \geq N$, let
+\[
+S_n = \frac{a_1}{a_2} + \frac{a_2}{a_3} + \dots + \frac{a_{n-1}}{a_n} + \frac{a_n}{a_1}.
+\]
+Since $S_n$ and $S_{n+1}$ are both integers for all $n \geq N$, their difference
+\[
+S_{n+1} - S_n = \frac{a_n}{a_{n+1}} + \frac{a_{n+1} - a_n}{a_1}
+\]
+is also an integer for all $n \geq N$.
+
+Fix a prime $p$, and let $\nu_p(x)$ denote the $p$-adic valuation of a nonzero integer $x$. For any $n \geq N$, let $c = \nu_p(a_1)$. Since $S_{n+1} - S_n \in \mathbb{Z}$, we have $\nu_p(S_{n+1} - S_n) \geq 0$. Consider the three possible comparisons between $\nu_p(a_n)$ and $\nu_p(a_{n+1})$:
+\begin{itemize}
+  \item If $\nu_p(a_n) < \nu_p(a_{n+1})$, then $\nu_p(a_n / a_{n+1}) = \nu_p(a_n) - \nu_p(a_{n+1}) < 0$ and $\nu_p((a_{n+1} - a_n)/a_1) = \nu_p(a_n) - c$. For their sum to have non-negative $p$-adic valuation, the two terms must have equal $p$-adic valuation, so $\nu_p(a_n) - \nu_p(a_{n+1}) = \nu_p(a_n) - c$, which gives $\nu_p(a_{n+1}) = c$.
+  \item If $\nu_p(a_n) > \nu_p(a_{n+1})$, then $\nu_p(a_n / a_{n+1}) = \nu_p(a_n) - \nu_p(a_{n+1}) > 0$, so we must have $\nu_p((a_{n+1} - a_n)/a_1) = \nu_p(a_{n+1}) - c \geq 0$, which gives $\nu_p(a_{n+1}) \geq c$.
+\end{itemize}
+
+From these two observations, we deduce that if $\nu_p(a_k) = c$ for some $k \geq N$, then $\nu_p(a_{k+1}) = c$ as well: indeed, $\nu_p(a_{k+1}) < c = \nu_p(a_k)$ would force $\nu_p(a_{k+1}) \geq c$ (contradiction), and $\nu_p(a_{k+1}) > c = \nu_p(a_k)$ would force $\nu_p(a_{k+1}) = c$ (contradiction).
+
+Consequently, for any prime $p$, either:
+\begin{enumerate}
+  \item $\nu_p(a_N) \geq \nu_p(a_{N+1}) \geq \nu_p(a_{N+2}) \geq \dots$, or
+  \item there exists $K \geq N$ such that $\nu_p(a_K) < \nu_p(a_{K+1}) = \nu_p(a_{K+2}) = \dots = c$.
+\end{enumerate}
+
+In particular, if $p \nmid a_1$, then $c = 0$, so case (2) cannot occur (as $\nu_p(a_K) \geq 0$), and hence $(\nu_p(a_n))_{n \geq N}$ is weakly decreasing. For each of the finitely many primes $p \mid a_1$, the sequence $(\nu_p(a_n))_{n \geq N}$ is either weakly decreasing (and hence eventually constant, as it consists of non-negative integers) or eventually constant at $c$. Thus there exists an integer $M_0 \geq N$ such that for all $n \geq M_0$ and all primes $p \mid a_1$, we have $\nu_p(a_n) = \nu_p(a_{n+1})$.
+
+It follows that for all $n \geq M_0$ and all primes $p$, $\nu_p(a_n) \geq \nu_p(a_{n+1})$, so $a_{n+1} \mid a_n$ and hence $a_n \geq a_{n+1} \geq 1$. Since $(a_n)_{n \geq M_0}$ is a weakly decreasing sequence of positive integers, there exists $M \geq M_0$ such that $a_m = a_{m+1}$ for all $m \geq M$.

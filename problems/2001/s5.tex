@@ -1,0 +1,72 @@
+\subsection*{Solution 1}
+The only possible angles are $\angle A = 60^\circ$, $\angle B = 80^\circ$, and $\angle C = 40^\circ$.
+
+Set $x = \angle ABQ = \angle QBC = \frac{1}{2}\angle B$. Since $\angle A = 60^\circ$, we have $0^\circ < x < 60^\circ$ and $\angle C = 120^\circ - 2x$. Angle chasing gives
+\[
+  \angle AQB = 180^\circ - 60^\circ - x = 120^\circ - x, \qquad
+  \angle APB = 180^\circ - 30^\circ - 2x = 150^\circ - 2x.
+\]
+By the law of sines in $\triangle ABP$ and $\triangle ABQ$, we have
+\[
+  BP = AB \cdot \frac{\sin 30^\circ}{\sin(150^\circ - 2x)}, \qquad
+  AQ = AB \cdot \frac{\sin x}{\sin(120^\circ - x)}, \qquad
+  QB = AB \cdot \frac{\sin 60^\circ}{\sin(120^\circ - x)}.
+\]
+Thus, the given condition $AB + BP = AQ + QB$ becomes
+\[
+  1 + \frac{\sin 30^\circ}{\sin(150^\circ - 2x)} = \frac{\sin x + \sin 60^\circ}{\sin(120^\circ - x)}.
+\]
+
+Using the sum-to-product and double-angle identities along with $\sin(120^\circ - x) = \sin(x + 60^\circ)$, we simplify the right-hand side:
+\[
+  \frac{\sin x + \sin 60^\circ}{\sin(x + 60^\circ)}
+  = \frac{2\sin\left(\frac{x + 60^\circ}{2}\right)\cos\left(\frac{x - 60^\circ}{2}\right)}{2\sin\left(\frac{x + 60^\circ}{2}\right)\cos\left(\frac{x + 60^\circ}{2}\right)}
+  = \frac{\cos\left(\frac{x}{2} - 30^\circ\right)}{\cos\left(\frac{x}{2} + 30^\circ\right)}.
+\]
+Let $y = \frac{x}{2}$, so $0^\circ < y < 30^\circ$. Subtracting $1$ from both sides gives
+\[
+  \frac{\sin 30^\circ}{\sin(150^\circ - 4y)}
+  = \frac{\cos(y - 30^\circ) - \cos(y + 30^\circ)}{\cos(y + 30^\circ)}
+  = \frac{2\sin 30^\circ \sin y}{\cos(y + 30^\circ)}
+  = \frac{\sin y}{\cos(y + 30^\circ)}.
+\]
+Since $\sin 30^\circ = \frac{1}{2}$, this rearranges to
+\begin{align*}
+  \cos(y + 30^\circ)
+  &= 2\sin y \sin(150^\circ - 4y) \\
+  &= \cos(5y - 150^\circ) - \cos(150^\circ - 3y) \\
+  &= -\cos(5y + 30^\circ) + \cos(3y + 30^\circ).
+\end{align*}
+Rearranging and applying the sum-to-product identity to $\cos(y + 30^\circ) + \cos(5y + 30^\circ)$ yields
+\[
+  2\cos(3y + 30^\circ)\cos(2y) = \cos(3y + 30^\circ),
+\]
+or
+\[
+  \cos(3y + 30^\circ)\big(2\cos(2y) - 1\big) = 0.
+\]
+Since $0^\circ < y < 30^\circ$, we have $0^\circ < 2y < 60^\circ$, so $2\cos(2y) - 1 > 0$. Thus $\cos(3y + 30^\circ) = 0$. Since $30^\circ < 3y + 30^\circ < 120^\circ$, the unique solution is $3y + 30^\circ = 90^\circ$, i.e., $y = 20^\circ$. This gives $x = 40^\circ$, $\angle B = 80^\circ$, and $\angle C = 40^\circ$.
+
+\subsection*{Solution 2}
+Extend $AB$ past $B$ to $P'$ so that $BP' = BP$, and extend $AQ$ past $Q$ to $C'$ so that $QC' = QB$. Then
+\[
+  AC' = AQ + QC' = AQ + QB = AB + BP = AB + BP' = AP'.
+\]
+Since $\angle A = 60^\circ$, $\triangle AC'P'$ is equilateral.
+
+Because $AP$ bisects $\angle A$ and $AC' = AP'$, $AP$ is the perpendicular bisector of $C'P'$, so $PC' = PP'$. Moreover, since $P'$ lies on ray $AB$ beyond $B$ and $P$ lies on segment $BC$, we have $\angle P'BP = 180^\circ - \angle B$. As $BP = BP'$, it follows that $\angle BP'P = \angle BPP' = \frac{1}{2}\angle B$. Since $\angle A = 60^\circ$, we have $\frac{1}{2}\angle B < 60^\circ$, and from $\angle AP'C' = 60^\circ$ we obtain
+\[
+  \angle PP'C' = 60^\circ - \frac{1}{2}\angle B,
+\]
+and by symmetry $\angle PC'P' = 60^\circ - \frac{1}{2}\angle B$. Subtracting from $\angle AC'P' = 60^\circ$ gives
+\[
+  \angle QC'P = \frac{1}{2}\angle B = \angle QBP.
+\]
+
+Now $\triangle BQC'$ is isosceles with $QB = QC'$, so $\angle QBC' = \angle QC'B$. If $P$ does not lie on line $BC'$, then $P$ and $Q$ lie on the same side of $BC'$ or on opposite sides of $BC'$, and in either case
+\[
+  \angle PBC' = |\angle QBC' - \angle QBP| = |\angle QC'B - \angle QC'P| = \angle PC'B,
+\]
+so $\triangle PBC'$ is isosceles with $PB = PC'$. Together with $PC' = PP'$ and $PB = BP'$, this implies that $\triangle PBP'$ is equilateral, so $\frac{1}{2}\angle B = \angle BP'P = 60^\circ$ and $\angle B = 120^\circ$, which is impossible since $\angle A + \angle B < 180^\circ$.
+
+Therefore, $P$ must lie on line $BC'$. Since $P$ also lies on $BC$, lines $BC$ and $BC'$ coincide, so $C'$ lies on $BC$. Because $C'$ also lies on $AC$, we must have $C' = C$. Then $\triangle BQC$ is isosceles with $QB = QC$, so $\angle C = \angle QBC = \frac{1}{2}\angle B$. Together with $\angle A = 60^\circ$, this gives $\angle B = 80^\circ$ and $\angle C = 40^\circ$.

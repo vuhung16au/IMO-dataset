@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+
+If $k = 0$ or $k = 1$, there are no vertices incident to two or more edges, so any labeling (or the empty labeling) satisfies the condition vacuously. Assume $k \geq 1$.
+
+We construct the desired labeling iteratively by building trails (walks with no repeated edges) and assigning consecutive integers $1, 2, \ldots, k$ to their edges. Since $\gcd(m, m + 1) = 1$ for every integer $m$, any vertex that is incident to two consecutively labeled edges automatically has greatest common divisor $1$ among its incident edge labels.
+
+Start at an arbitrary vertex $A$ of degree at least $1$, and construct a maximal trail of unlabeled edges from $A$, labeling the edges consecutively $1, 2, \ldots, m_1$ as we traverse them, until we reach a vertex $B_1$ that has no remaining unlabeled incident edges. Observe that:
+\begin{itemize}
+\item Vertex $A$ is incident to the edge labeled $1$, so the greatest common divisor of the labels at $A$ is $1$.
+\item Every intermediate vertex on the trail is entered and exited along two consecutively labeled edges, so the greatest common divisor of its incident edge labels is $1$.
+\item Vertex $B_1$ has no remaining unlabeled incident edges. Either $B_1$ has degree $1$ in $G$ (in which case no condition is required at $B_1$), or $B_1$ has degree at least $2$ in $G$. In the latter case, $B_1$ must have been visited earlier in the trail (either $B_1 = A$ or $B_1$ was an intermediate vertex), so the greatest common divisor of its incident edge labels is already $1$.
+\end{itemize}
+
+Now suppose some edges are still unlabeled, and $r$ edges have been labeled with $1, 2, \ldots, r$. Because $G$ is connected, there exists a vertex $C$ that is incident to at least one labeled edge and at least one unlabeled edge (otherwise, the vertices incident to labeled edges would form a proper nonempty union of connected components). Since $C$ still has an unlabeled incident edge, $C$ could not have been the terminal vertex of any previous trail; hence $C$ was either $A$ or an intermediate vertex of some previous trail, meaning the greatest common divisor of the already-labeled edges at $C$ is $1$.
+
+Starting from $C$, construct a maximal trail of unlabeled edges, labeling them consecutively $r + 1, r + 2, \ldots, s$, until reaching a vertex $B$ with no remaining unlabeled incident edges. As before, every intermediate vertex on this new trail receives two consecutively labeled edges and thus has greatest common divisor $1$, while $B$ either has degree $1$ or was already visited earlier (either as $C$, as an intermediate vertex of this trail, or on a previous trail) and therefore also has greatest common divisor $1$.
+
+Repeating this process until all $k$ edges are labeled yields a valid labeling of $G$.

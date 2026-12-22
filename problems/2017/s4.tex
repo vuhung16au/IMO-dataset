@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+We use directed angles modulo $180^\circ$. Since $\ell$ is tangent to $\Omega$ at $R$ and $J$ lies on the minor arc $RS$ of $\Omega$, the points $R, S, J, K$ are distinct (with $K = J$ in the limiting case where $AJ$ is tangent to $\Omega$ at $J$, in which case line $KJ$ denotes the tangent at $J$). Moreover, $R, S, T$ are collinear and $A, J, S, T$ lie on $\Gamma$. Chasing directed angles gives
+\[
+\measuredangle RKA = \measuredangle RKJ = \measuredangle RSJ = \measuredangle TSJ = \measuredangle TAJ = \measuredangle TAK,
+\]
+so $RK \parallel AT$.
+
+Since $\ell = RA$ is tangent to $\Omega$ at $R$, we have $\measuredangle SKR = \measuredangle SRA = \measuredangle TRA$. In $\triangle KRS$ and $\triangle RTA$, we therefore have
+\[
+\measuredangle RKS = -\measuredangle SKR = -\measuredangle TRA,
+\]
+and since $RK \parallel AT$, we also have $\measuredangle KRS = \measuredangle(KR, RS) = \measuredangle(AT, TR) = -\measuredangle RTA$. Thus $\triangle KRS$ and $\triangle RTA$ are oppositely similar, which yields
+\[
+\frac{KR}{RT} = \frac{RS}{TA} \implies KR \cdot TA = RS \cdot RT.
+\]
+Because $S$ is the midpoint of $RT$, we have $RS = ST$, so $KR \cdot TA = ST \cdot RT$, or
+\[
+\frac{AT}{TS} = \frac{TR}{RK}.
+\]
+
+Next, we compare the orientation of $A$ and $K$ relative to line $RT$. Because $S$ lies between $R$ and $T$ on $\Gamma$, $R$ lies outside $\Gamma$, so $A$ and the second intersection of $\ell$ with $\Gamma$ lie on the same ray of $\ell$ from $R$ (specifically, the ray into the half-plane of $RT$ containing the minor arc $RS$, where $J$ lies). Since $A$ is closer to $R$ than the other intersection, segment $AJ$ passes from $A$ (outside $\Omega$, on the minor-arc-$RS$ side) through $J$ (on minor arc $RS$) to $K$ on the major arc $RS$ (on the opposite side of $RT$). Thus $A$ and $K$ lie on opposite sides of line $RT$.
+
+Since $AT \parallel RK$ and $A, K$ lie on opposite sides of transversal $RT$, the alternate interior angles $\angle ATS$ and $\angle TRK$ are equal. Combined with $\frac{AT}{TS} = \frac{TR}{RK}$, SAS similarity gives $\triangle ATS \sim \triangle TRK$ (with opposite orientation). Consequently,
+\[
+\measuredangle(KT, TS) = \measuredangle(KT, TR) = -\measuredangle(SA, AT) = \measuredangle(AT, AS).
+\]
+By the converse of the tangent-chord theorem on $\Gamma = (ATS)$, line $KT$ is tangent to $\Gamma$ at $T$.
+
+\subsection*{Solution 2}
+Let $B$ be the second intersection of $\ell$ with $\Gamma$. Since $R, S, T$ are collinear with $S$ between $R$ and $T$, $R$ lies outside $\Gamma$ with power $RS \cdot RT > 0$. Consider the inversion centered at $R$ with radius $\sqrt{RS \cdot RT}$, denoting the image of any point $P$ by $P^*$. Because the power of inversion equals the power of $R$ with respect to $\Gamma$, this inversion fixes $\Gamma$ as a set and swaps $S \leftrightarrow T$ and $A \leftrightarrow B$.
+
+Since $\Omega$ passes through $R$ and $S$ and is tangent to $\ell$ at $R$, its image $\Omega^*$ is the line $\ell'$ passing through $S^* = T$ and parallel to $\ell$. Since $J \in \Omega \cap \Gamma$, its image $J^*$ is the second intersection of $\ell'$ with $\Gamma$ (after $T$). Moreover, line $AJ$ (which does not pass through $R$) inverts to the circle $(RA^*J^*) = (RBJ^*)$. Thus $K^*$, the image of $K \in \Omega \cap AJ$, is the second intersection of $\ell'$ with $(RBJ^*)$.
+
+Because $K^*J^* = \ell' \parallel \ell = RB$, the cyclic quadrilateral $RK^*J^*B$ is an isosceles trapezoid with bases $K^*J^*$ and $RB$, so $\measuredangle(RK^*, RB) = -\measuredangle(BJ^*, RB)$. Similarly, in $\Gamma$, $TJ^* = \ell' \parallel \ell = AB$, so $TJ^*BA$ is an isosceles trapezoid with bases $TJ^*$ and $AB$, giving $\measuredangle(AT, AB) = -\measuredangle(BJ^*, AB)$. Since $R, A, B$ are collinear, it follows that
+\[
+\measuredangle(RK^*, AB) = \measuredangle(AT, AB),
+\]
+so $RK^* \parallel AT$. In addition, $K^*T = \ell' \parallel \ell = RA$, so $RK^*TA$ is a parallelogram.
+
+Because $S$ is the midpoint of the diagonal $RT$ of parallelogram $RK^*TA$, $S$ is also the midpoint of the other diagonal $AK^*$. Hence the half-turn (point reflection) centered at $S$ maps $T \mapsto R$ and $A \mapsto K^*$, and therefore maps $\Gamma = (AST)$ to $(RSK^*)$. Since $\Gamma$ and $(RSK^*)$ are symmetric about their common point $S$, they are tangent to each other at $S$. Inverting back, the line $KT$ (the inverse of $(RSK^*)$) is tangent to $\Gamma$ at $T$.

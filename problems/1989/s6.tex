@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+
+For each $k \in \{1, 2, \ldots, n\}$, let $A_k$ denote the set of permutations $(x_1, x_2, \ldots, x_{2n})$ of $\{1, 2, \ldots, 2n\}$ in which $k$ and $k + n$ appear in adjacent positions. The set of permutations with property $P$ is $A = \bigcup_{k=1}^{n} A_k$.
+
+By the Bonferroni inequality,
+\[
+|A| \geq \sum_{k=1}^{n} |A_k| - \sum_{1 \leq k < \ell \leq n} |A_k \cap A_\ell|.
+\]
+(Indeed, any permutation belonging to $r \geq 1$ of the sets $A_1, \ldots, A_n$ contributes $1$ to $|A|$ and $r - \binom{r}{2} = 1 - \frac{(r - 1)(r - 2)}{2} \leq 1$ to the right-hand side, while any permutation not in $A$ contributes $0$ to both sides.)
+
+To compute $|A_k|$, treat the adjacent pair $\{k, k + n\}$ as a single block. There are $(2n - 1)!$ ways to arrange this block together with the remaining $2n - 2$ elements, and $2$ ways to order $k$ and $k + n$ within the block, so
+\[
+|A_k| = 2(2n - 1)!.
+\]
+Similarly, for $1 \leq k < \ell \leq n$, the pairs $\{k, k + n\}$ and $\{\ell, \ell + n\}$ are disjoint. Treating each pair as a single block gives $(2n - 2)!$ ways to arrange the two blocks and the remaining $2n - 4$ elements, and $2 \cdot 2 = 4$ ways to order the elements within the two blocks, so
+\[
+|A_k \cap A_\ell| = 4(2n - 2)!.
+\]
+
+Substituting these counts into the inequality yields
+\[
+|A| \geq n \cdot 2(2n - 1)! - \binom{n}{2} \cdot 4(2n - 2)! = (2n - 2)! \bigl(2n(2n - 1) - 2n(n - 1)\bigr) = 2n^2 (2n - 2)!.
+\]
+Since $2n^2 > n(2n - 1)$ for every positive integer $n$, we obtain
+\[
+|A| \geq 2n^2 (2n - 2)! > n(2n - 1)(2n - 2)! = \frac{(2n)!}{2}.
+\]
+Thus, more than half of all $(2n)!$ permutations have property $P$, so there are strictly more permutations with property $P$ than without.

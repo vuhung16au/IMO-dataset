@@ -1,0 +1,69 @@
+\subsection*{Solution 1}
+
+Let $\alpha = \angle PAB$, $\beta = \angle PBC$, and $\gamma = \angle PCA$, and let $A, B, C$ denote the interior angles of $\triangle ABC$. Since $P$ lies in the interior of $\triangle ABC$, we have $0^\circ < \alpha < A$, $0^\circ < \beta < B$, and $0^\circ < \gamma < C$.
+
+Let $D, E, F$ be the feet of the perpendiculars from $P$ to the lines $BC, CA, AB$, respectively. Computing the distances $PD, PE, PF$ in two ways gives
+$$PD = PB \sin \beta = PC \sin(C - \gamma),$$
+$$PE = PC \sin \gamma = PA \sin(A - \alpha),$$
+$$PF = PA \sin \alpha = PB \sin(B - \beta).$$
+Multiplying these three equalities and dividing by $PA \cdot PB \cdot PC > 0$ yields
+$$\sin \alpha \sin \beta \sin \gamma = \sin(A - \alpha) \sin(B - \beta) \sin(C - \gamma),$$
+or equivalently,
+$$\frac{\sin(A - \alpha)}{\sin \alpha} \cdot \frac{\sin(B - \beta)}{\sin \beta} \cdot \frac{\sin(C - \gamma)}{\sin \gamma} = 1.$$
+
+Suppose for the sake of contradiction that $\alpha > 30^\circ$, $\beta > 30^\circ$, and $\gamma > 30^\circ$. Note that the function
+$$g_\theta(x) = \frac{\sin(\theta - x)}{\sin x} = \sin \theta \cot x - \cos \theta$$
+is strictly decreasing on $(0^\circ, 180^\circ)$ for any fixed $\theta \in (0^\circ, 180^\circ)$. Since $30^\circ < \alpha < A < 180^\circ$, we have
+$$\frac{\sin(A - \alpha)}{\sin \alpha} < \frac{\sin(A - 30^\circ)}{\sin 30^\circ} = 2 \sin(A - 30^\circ),$$
+and similarly for $\beta$ and $\gamma$. Multiplying these three positive inequalities gives
+$$1 < 8 \sin(A - 30^\circ) \sin(B - 30^\circ) \sin(C - 30^\circ).$$
+
+On the other hand, let $u = A - 30^\circ$, $v = B - 30^\circ$, and $w = C - 30^\circ$. Then $u, v, w > 0$ and $u + v + w = 90^\circ$. Using the product-to-sum identity,
+$$\sin u \sin v = \frac{\cos(u - v) - \cos(u + v)}{2} \leq \frac{1 - \cos(90^\circ - w)}{2} = \frac{1 - \sin w}{2}.$$
+Therefore,
+$$\sin u \sin v \sin w \leq \frac{(1 - \sin w) \sin w}{2} = \frac{1}{2}\left(\frac{1}{4} - \left(\sin w - \frac{1}{2}\right)^2\right) \leq \frac{1}{8},$$
+which gives $8 \sin(A - 30^\circ) \sin(B - 30^\circ) \sin(C - 30^\circ) \leq 1$, a contradiction. Thus at least one of $\angle PAB, \angle PBC, \angle PCA$ is at most $30^\circ$.
+
+\subsection*{Solution 2}
+
+Let $a = BC$, $b = CA$, $c = AB$, and let $D, E, F$ be the feet of the perpendiculars from $P$ to the lines $BC, CA, AB$, respectively. Suppose for the sake of contradiction that $\angle PAB > 30^\circ$, $\angle PBC > 30^\circ$, and $\angle PCA > 30^\circ$. Note that if any of these three angles were at least $150^\circ$, say $\angle PAB \geq 150^\circ$, then $A > \angle PAB \geq 150^\circ$, which would force $B + C < 30^\circ$ and hence $\angle PBC < B < 30^\circ$, a contradiction. Thus all three angles lie in $(30^\circ, 150^\circ)$, so
+$$\sin \angle PAB = \frac{PF}{PA} > \frac{1}{2}, \qquad \sin \angle PBC = \frac{PD}{PB} > \frac{1}{2}, \qquad \sin \angle PCA = \frac{PE}{PC} > \frac{1}{2}.$$
+
+On the other hand, comparing areas gives
+$$c \cdot PF + a \cdot PD + b \cdot PE = 2([PAB] + [PBC] + [PCA]) = 2[ABC].$$
+The altitude from $A$ to $BC$ has length at most $PA + PD$ by the triangle inequality, so $2[ABC] \leq a(PA + PD)$. Combining these gives
+$$c \cdot PF + a \cdot PD + b \cdot PE \leq a \cdot PA + a \cdot PD,$$
+and cancelling $a \cdot PD$ and dividing by $PA$ yields
+$$c \cdot \frac{PF}{PA} + b \cdot \frac{PE}{PA} \leq a.$$
+Squaring both sides and applying $(\lambda + \mu)^2 \geq 4\lambda\mu$, we obtain
+$$a^2 \geq 4bc \cdot \frac{PF \cdot PE}{PA^2}.$$
+Cyclically, we also have
+$$b^2 \geq 4ca \cdot \frac{PD \cdot PF}{PB^2} \qquad \text{and} \qquad c^2 \geq 4ab \cdot \frac{PE \cdot PD}{PC^2}.$$
+Multiplying these three inequalities and dividing by $a^2 b^2 c^2$ gives
+$$1 \geq 64 \left(\frac{PF}{PA}\right)^2 \left(\frac{PD}{PB}\right)^2 \left(\frac{PE}{PC}\right)^2,$$
+whence
+$$\frac{PF}{PA} \cdot \frac{PD}{PB} \cdot \frac{PE}{PC} \leq \frac{1}{8}.$$
+This contradicts $\frac{PF}{PA} \cdot \frac{PD}{PB} \cdot \frac{PE}{PC} > \frac{1}{8}$. Hence at least one of the three angles is at most $30^\circ$.
+
+\subsection*{Solution 3}
+
+As in Solution 2, let $D, E, F$ be the feet of the perpendiculars from $P$ to $BC, CA, AB$, respectively. If $\angle PAB, \angle PBC, \angle PCA$ are all greater than $30^\circ$, then each lies in $(30^\circ, 150^\circ)$, so $PF > \frac{1}{2}PA$, $PD > \frac{1}{2}PB$, and $PE > \frac{1}{2}PC$. Summing these three inequalities yields
+$$PA + PB + PC < 2(PD + PE + PF),$$
+which contradicts the Erd\H{o}s--Mordell inequality:
+$$PA + PB + PC \geq 2(PD + PE + PF).$$
+
+To prove the Erd\H{o}s--Mordell inequality, observe that since $\angle AEP = \angle AFP = 90^\circ$, the quadrilateral $AFPE$ is cyclic with diameter $PA$. By the Law of Sines in $\triangle AEF$, we have $EF = PA \sin A$. Moreover, since $P$ lies in the interior of $\angle BAC$, the rays $PE$ and $PF$ are perpendicular to $AC$ and $AB$ respectively, so $\angle EPF = 180^\circ - A$. By the Law of Cosines in $\triangle PEF$,
+$$EF^2 = PE^2 + PF^2 + 2 PE \cdot PF \cos A.$$
+Using $\cos A = -\cos(B + C) = \sin B \sin C - \cos B \cos C$, we obtain
+\begin{align*}
+EF^2 - (PE \sin B + PF \sin C)^2 &= PE^2(1 - \sin^2 B) + PF^2(1 - \sin^2 C) + 2 PE \cdot PF(\cos A - \sin B \sin C) \\
+&= PE^2 \cos^2 B + PF^2 \cos^2 C - 2 PE \cdot PF \cos B \cos C \\
+&= (PE \cos B - PF \cos C)^2 \geq 0.
+\end{align*}
+Since $PE, PF, \sin B, \sin C > 0$, taking square roots gives $PA \sin A = EF \geq PE \sin B + PF \sin C$, and hence
+$$PA \geq PE \frac{\sin B}{\sin A} + PF \frac{\sin C}{\sin A} = PE \frac{b}{a} + PF \frac{c}{a},$$
+where $a = BC$, $b = CA$, $c = AB$. Cyclically,
+$$PB \geq PF \frac{c}{b} + PD \frac{a}{b} \qquad \text{and} \qquad PC \geq PD \frac{a}{c} + PE \frac{b}{c}.$$
+Summing these three inequalities and applying $x + \frac{1}{x} \geq 2$ for $x > 0$ yields
+$$PA + PB + PC \geq PD\left(\frac{a}{b} + \frac{b}{a}\right) + PE\left(\frac{b}{c} + \frac{c}{b}\right) + PF\left(\frac{c}{a} + \frac{a}{c}\right) \geq 2(PD + PE + PF),$$
+completing the proof.

@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+
+We prove that for every $n \ge 1$, it is possible to color at least $\sqrt{n}$ of the lines blue so that no finite region has a completely blue boundary.
+
+Start with all $n$ lines uncolored, and greedily color lines blue one by one as long as doing so does not create a finite region (of the arrangement of all $n$ lines) whose boundary is completely blue. When this process terminates, suppose $k$ lines are blue, and let $n - k$ be the number of remaining non-blue lines. (Note that if $n = 1$, we have $k = 1 \ge \sqrt{1}$; if $n \ge 2$, then $k \ge 2$ since any two lines form no finite regions.)
+
+Consider any non-blue line $\ell$. Because $\ell$ could not be colored blue, there exists at least one finite region $R_\ell$ of the $n$-line arrangement whose boundary consists entirely of blue segments except for a single side along $\ell$. Choose one such region $R_\ell$. Walking around the boundary of $R_\ell$ in the counterclockwise direction, let $b_1$ be the blue line containing the side immediately following the side along $\ell$, and let $b_2$ be the blue line containing the side immediately following the side along $b_1$. (Since $R_\ell$ is a polygon with at least three sides and $\ell$ is its only non-blue side, $b_1$ and $b_2$ are distinct blue lines.) Let $v = b_1 \cap b_2$ be their intersection, which is a vertex of $R_\ell$. We say that $\ell$ is an \emph{eyelid} of $v$.
+
+We claim that every intersection $v = b_1 \cap b_2$ of two blue lines has at most two eyelids. Around $v$, the lines $b_1$ and $b_2$ divide the plane into four open wedges $W_1, W_2, W_3, W_4$ in counterclockwise order, bounded by the four rays $r_1, r_2, -r_1, -r_2$ emanating from $v$:
+\begin{itemize}
+  \item $W_1$ is bounded by $r_1$ and $r_2$ (with $r_1$ preceding $r_2$ counterclockwise around $v$, so going counterclockwise around a region in $W_1$ enters $v$ along $r_1$ and leaves along $r_2$);
+  \item $W_2$ is bounded by $r_2$ and $-r_1$;
+  \item $W_3$ is bounded by $-r_1$ and $-r_2$;
+  \item $W_4$ is bounded by $-r_2$ and $r_1$.
+\end{itemize}
+By general position, no other line of the arrangement passes through $v$, so each wedge $W_i$ contains a unique region $R_i$ of the $n$-line arrangement having $v$ as a vertex. If a non-blue line $\ell$ is an eyelid of $v$ via $R_i$, then $\ell$ must be the unique non-blue side of $R_i$.
+
+Now consider the pair of adjacent wedges $W_1$ and $W_4$, which share the ray $r_1$. Suppose $W_1$ contributes an eyelid $\ell_1$ of $v$ via $R_1$, and $W_4$ contributes an eyelid $\ell_4$ of $v$ via $R_4$. Going counterclockwise around $R_1$, the side along $\ell_1$ immediately precedes the side along $r_1$, so $\ell_1$ meets $r_1$ at a vertex $P_1$ of $R_1$. Because $v P_1$ is a side of $R_1$, no line of the arrangement crosses the open segment $v P_1$. Consequently, $v P_1$ is also a side of $R_4$ (on the other side of $r_1$), and since no three lines are concurrent at $P_1$, the boundary of $R_4$ must turn along $\ell_1$ at $P_1$. Thus $\ell_1$ is a non-blue side of $R_4$. Since $\ell_4$ is the unique non-blue side of $R_4$, we must have $\ell_1 = \ell_4$.
+
+Hence $W_1$ and $W_4$ together contribute at most one eyelid to $v$. By the same argument applied to $-r_1$, $W_2$ and $W_3$ together contribute at most one eyelid to $v$. Therefore, $v$ has at most two eyelids in total.
+
+Since each of the $n - k$ non-blue lines is an eyelid of at least one of the $\binom{k}{2}$ intersections of two blue lines, we obtain
+\[
+n - k \le 2\binom{k}{2} = k^2 - k,
+\]
+which simplifies to $n \le k^2$, i.e., $k \ge \sqrt{n}$.

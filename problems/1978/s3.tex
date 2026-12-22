@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+Let $F = \{f(1), f(2), \dots\}$ and $G = \{g(1), g(2), \dots\}$. Since $f(1) \ge 1$ and $f$ is strictly increasing, $f(f(1)) \ge 1$, so $g(1) = f(f(1)) + 1 \ge 2$. Because $F$ and $G$ partition the positive integers, $1 \notin G$ implies $1 \in F$, so $f(1) = 1$ and $g(1) = f(1) + 1 = 2$.
+
+Moreover, for every $n \ge 1$, we have $g(n) - 1 = f(f(n)) \in F$, so $g(n) - 1 \notin G$. In particular, $G$ cannot contain two consecutive integers. Since $2 = g(1) \in G$, it follows that $3 \in F$, and hence $f(2) = 3$.
+
+Now let $n \ge 1$ be arbitrary and set $k = f(n)$. Then $g(n) = f(k) + 1$. Among the positive integers $\{1, 2, \dots, f(k) + 1\}$, the elements belonging to $F$ are precisely $f(1), f(2), \dots, f(k)$ ($k$ elements), and the elements belonging to $G$ are precisely $g(1), g(2), \dots, g(n)$ ($n$ elements). Since $F$ and $G$ are disjoint and cover $\{1, 2, \dots, f(k) + 1\}$, we obtain
+\[
+k + n = f(k) + 1,
+\]
+that is,
+\[
+f(f(n)) = n + f(n) - 1 \qquad \text{and} \qquad g(n) = n + f(n).
+\]
+Furthermore, since $g(n) = n + f(n) \in G$ and $G$ contains no two consecutive integers, $n + f(n) + 1$ must belong to $F$. Among $\{1, 2, \dots, n + f(n) + 1\}$, there are $n$ elements of $G$, so there are $(n + f(n) + 1) - n = f(n) + 1$ elements of $F$. Hence
+\[
+f(f(n) + 1) = n + f(n) + 1.
+\]
+
+Using the two recurrences $f(f(n)) = n + f(n) - 1$ and $f(f(n) + 1) = n + f(n) + 1$, we compute:
+\begin{align*}
+f(2) &= 3 \implies f(4) = 2 + 3 + 1 = 6, \\
+f(4) &= 6 \implies f(6) = 4 + 6 - 1 = 9, \\
+f(6) &= 9 \implies f(9) = 6 + 9 - 1 = 14, \\
+f(9) &= 14 \implies f(14) = 9 + 14 - 1 = 22, \\
+f(14) &= 22 \implies f(22) = 14 + 22 - 1 = 35, \\
+f(22) &= 35 \implies f(35) = 22 + 35 - 1 = 56, \\
+f(35) &= 56 \implies f(56) = 35 + 56 - 1 = 90, \\
+f(56) &= 90 \implies f(91) = 56 + 90 + 1 = 147, \\
+f(91) &= 147 \implies f(148) = 91 + 147 + 1 = 239, \\
+f(148) &= 239 \implies f(240) = 148 + 239 + 1 = 388.
+\end{align*}
+Thus, $f(240) = 388$.

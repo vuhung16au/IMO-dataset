@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+Without loss of generality, assume that $a_1 < a_2 < \cdots < a_m$. We claim that for every $k \in \{1, 2, \dots, m\}$,
+\[
+a_k + a_{m + 1 - k} \ge n + 1.
+\]
+Suppose for the sake of contradiction that $a_k + a_{m + 1 - k} \le n$ for some $k \in \{1, 2, \dots, m\}$. Consider the $k$ integers
+\[
+s_i = a_i + a_{m + 1 - k} \qquad \text{for } i = 1, 2, \dots, k.
+\]
+Since $0 < a_1 < a_2 < \cdots < a_k$, these sums satisfy
+\[
+a_{m + 1 - k} < s_1 < s_2 < \cdots < s_k = a_k + a_{m + 1 - k} \le n.
+\]
+By the given condition (applied to the unordered pair $\{i, m + 1 - k\}$ for each $1 \le i \le k$), each $s_i$ must equal $a_r$ for some $1 \le r \le m$. Since $s_i > a_{m + 1 - k}$ and $a_1 < a_2 < \cdots < a_m$, each $s_i$ must belong to the set $\{a_{m + 2 - k}, a_{m + 3 - k}, \dots, a_m\}$. However, this set contains only $k - 1$ elements, whereas $s_1, \dots, s_k$ are $k$ distinct integers, a contradiction.
+
+Thus $a_k + a_{m + 1 - k} \ge n + 1$ for all $k = 1, 2, \dots, m$. Summing over $k = 1, 2, \dots, m$ gives
+\[
+2(a_1 + a_2 + \cdots + a_m) = \sum_{k=1}^{m} (a_k + a_{m + 1 - k}) \ge m(n + 1).
+\]
+Dividing both sides by $2m$ yields
+\[
+\frac{a_1 + a_2 + \cdots + a_m}{m} \ge \frac{n + 1}{2}.
+\]

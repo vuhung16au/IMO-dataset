@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+Let $\omega$ be the circle with diameter $BC$ and center $O$. Since $\triangle ABC$ is acute, the intersections $M$ and $N$ of $\omega$ with $AB$ and $AC$ lie in the interiors of segments $AB$ and $AC$, respectively, and $BN \perp AC$, $CM \perp AB$. Thus $AM = AC \cos \angle BAC$ and $AN = AB \cos \angle BAC$; since $AB \neq AC$ and $\cos \angle BAC > 0$, we have $AM \neq AN$.
+
+Because $OM = ON$, the angle bisector of $\angle MON$ is the perpendicular bisector of $MN$. Since $AM \neq AN$, the internal angle bisector of $\angle BAC$ and the perpendicular bisector of $MN$ are distinct lines, and their intersection $R$ is the midpoint of the arc $MN$ of the circumcircle of $\triangle AMN$ not containing $A$. In particular, $A, M, R, N$ are concyclic.
+
+Notice that in cyclic quadrilateral $BCMN$, $\angle MBN = \angle ABN = 90^\circ - A$, so $\angle MON = 2(90^\circ - A) = 180^\circ - 2A$ (where $A = \angle BAC$, $B = \angle ABC$, $C = \angle ACB$). Hence $\angle OMN = A$, whereas in isosceles $\triangle RMN$ we have $\angle RMN = \angle RNM = A/2$. Since $O$ lies on the opposite side of $MN$ from $A$, $R$ lies on the segment joining $O$ to the midpoint of $MN$, and therefore $R$ lies strictly inside $\triangle ABC$.
+
+Let $K$ be the second intersection of the circumcircle of $\triangle BMR$ with the line $BC$ (taking $K = B$ if this circle is tangent to $BC$ at $B$). Using directed angles modulo $180^\circ$, we have
+\[
+\measuredangle RKC = \measuredangle RKB = \measuredangle RMB = \measuredangle RMA = \measuredangle RNA = \measuredangle RNC,
+\]
+so $C, N, R, K$ are concyclic. Thus $K$ is a common point of the circumcircles of $\triangle BMR$ and $\triangle CNR$ lying on the line $BC$.
+
+It remains to verify that $K$ lies on the side (segment) $BC$. Since $A, M, R, N$ are concyclic and $\angle AMN = C$, we have
+\[
+\angle BMR = 180^\circ - \angle AMR = 180^\circ - (\angle AMN + \angle RMN) = 180^\circ - C - \frac{A}{2} = B + \frac{A}{2}.
+\]
+Similarly, $\angle CNR = C + \frac{A}{2}$. Because $R$ lies strictly inside $\triangle ABC$, ray $BR$ lies strictly inside $\angle ABC$, so $\angle CBR < B$. If $K$ lay on the ray opposite to $BC$ (with $B$ between $K$ and $C$), then $M$ and $K$ would lie on the same side of line $BR$, so in the cyclic quadrilateral $KBMR$ we would have $\angle BKR = \angle BMR = B + \frac{A}{2}$. However, $\angle KBR = 180^\circ - \angle CBR > 180^\circ - B$, giving
+\[
+\angle KBR + \angle BKR > (180^\circ - B) + \left(B + \frac{A}{2}\right) = 180^\circ + \frac{A}{2} > 180^\circ,
+\]
+a contradiction. By the same argument, $K$ cannot lie on the ray opposite to $CB$. Therefore $K$ lies on the segment $BC$.

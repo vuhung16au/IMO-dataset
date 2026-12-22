@@ -1,0 +1,12 @@
+\subsection*{Solution 1}
+Let the given triangle be $ABC$, and let $r$ be the common radius of the three circles. Let $D$, $E$, and $F$ be the centers of the circles touching $(AB, AC)$, $(BC, BA)$, and $(CA, CB)$, respectively.
+
+Since each circle lies inside $\triangle ABC$ and is tangent to a pair of sides, $D$, $E$, and $F$ lie on the internal angle bisectors of $\angle A$, $\angle B$, and $\angle C$, respectively. Moreover, both $D$ and $E$ lie inside $\triangle ABC$ at distance $r$ from the line $AB$, so $DE \parallel AB$. Similarly, $EF \parallel BC$ and $FD \parallel CA$.
+
+Because the three circles are distinct and lie inside $\triangle ABC$, $r$ is strictly less than the inradius of $\triangle ABC$, so $D$, $E$, and $F$ are distinct and form a non-degenerate triangle $\triangle DEF$ with sides parallel to those of $\triangle ABC$ and similarly oriented. The lines $AD$, $BE$, and $CF$ are the internal angle bisectors of $\triangle ABC$, which concur at the incenter $I$ of $\triangle ABC$. Therefore, there is a homothety centered at $I$ with positive scale factor that maps $\triangle ABC$ onto $\triangle DEF$.
+
+In particular, this homothety maps the circumcenter $O'$ of $\triangle ABC$ to the circumcenter of $\triangle DEF$. Since the point $O$ lies on all three circles of radius $r$ centered at $D$, $E$, and $F$, we have
+\[
+OD = OE = OF = r,
+\]
+so $O$ is the circumcenter of $\triangle DEF$. Consequently, $I$, $O$, and $O'$ are collinear.

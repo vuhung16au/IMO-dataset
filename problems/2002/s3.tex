@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+The only such pair is $(m, n) = (5, 3)$.
+
+First, by polynomial division with remainder in $\mathbb{Q}[x]$ (or $\mathbb{Z}[x]$, since $x^n + x^2 - 1$ is monic), write
+\[
+  x^m + x - 1 = q(x)(x^n + x^2 - 1) + r(x),
+\]
+where $q, r \in \mathbb{Z}[x]$ and $\deg r < n$. By hypothesis, $(k^n + k^2 - 1) \mid r(k)$ for infinitely many positive integers $k$. However, since $\deg r < n$, we have $|r(k)| < k^n + k^2 - 1$ for all sufficiently large $k$, which forces $r(k) = 0$ for infinitely many $k$. Hence $r(x) \equiv 0$, so $x^n + x^2 - 1$ divides $x^m + x - 1$ in $\mathbb{Z}[x]$. In particular, $m \ge n$; in fact $m > n$ since $x^m + x - 1 \neq x^n + x^2 - 1$.
+
+Next, we claim that $m \le 2n$. Suppose for the sake of contradiction that $m \ge 2n + 1$. Let $f(x) = x^n + x^2 - 1$. Since $f(0) = -1 < 0$ and $f(1) = 1 > 0$, $f$ has a root $r \in (0, 1)$. Because $f(x) \mid (x^m + x - 1)$, $r$ is also a root of $x^m + x - 1$, so $r^n = 1 - r^2$ and $r^m + r - 1 = 0$. Since $0 < r < 1$ and $m \ge 2n + 1$, we have $r^m \le r^{2n+1} = r(1 - r^2)^2$, and thus
+\begin{align*}
+  0 = r^m + r - 1
+  &\le r(1 - r^2)^2 + r - 1 \\
+  &= -(1 - r)(r^4 + r^3 - r^2 - r + 1) \\
+  &= -(1 - r)\big(r^4 + (1 - r)(1 - r^2)\big).
+\end{align*}
+Since $0 < r < 1$, both $1 - r > 0$ and $r^4 + (1 - r)(1 - r^2) > 0$, giving $0 < 0$, a contradiction. Thus $n < m \le 2n$.
+
+Now, since $x^n + x^2 - 1$ divides $x^m + x - 1$, it also divides
+\[
+  (x^m + x - 1)(x + 1) = x^m(x + 1) + (x^2 - 1).
+\]
+Subtracting $x^n + x^2 - 1$ shows that $x^n + x^2 - 1$ divides
+\[
+  x^m(x + 1) - x^n = x^n\big(x^{m-n}(x + 1) - 1\big).
+\]
+Because $\gcd(x^n, x^n + x^2 - 1) = 1$, it follows that $x^n + x^2 - 1$ divides $x^{m-n}(x + 1) - 1$.
+
+Note that $\deg\big(x^{m-n}(x + 1) - 1\big) = m - n + 1 \le n + 1$, and both $x^n + x^2 - 1$ and $x^{m-n}(x + 1) - 1$ are monic. Therefore, the quotient $Q(x)$ must be monic of degree $m - 2n + 1 \in \{0, 1\}$:
+\begin{itemize}
+  \item If $m = 2n$, then $x^n(x + 1) - 1 = (x + c)(x^n + x^2 - 1)$ for some $c \in \mathbb{Z}$. Comparing constant terms gives $-1 = -c$, so $c = 1$. However, substituting $x = -1$ into $x^n(x + 1) - 1 = (x + 1)(x^n + x^2 - 1)$ yields $-1 = 0$, a contradiction.
+  \item If $m = 2n - 1$, then $Q(x) = 1$, so $x^{n-1}(x + 1) - 1 = x^n + x^2 - 1$. This simplifies to $x^{n-1} = x^2$, which forces $n = 3$ and hence $m = 5$.
+\end{itemize}
+
+Conversely, for $(m, n) = (5, 3)$, we have the polynomial identity
+\[
+  k^5 + k - 1 = (k^3 + k^2 - 1)(k^2 - k + 1),
+\]
+so $k^3 + k^2 - 1 \mid k^5 + k - 1$ for all positive integers $k$. Thus $(m, n) = (5, 3)$ is the unique solution.

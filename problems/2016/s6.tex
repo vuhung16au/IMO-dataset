@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+Choose a circle $\omega$ large enough to contain all $2n$ endpoints of the $n$ segments in its interior, and extend each segment in both directions to a chord of $\omega$. Since every two segments intersect inside $\omega$ and no three are concurrent, no new intersections are created inside $\omega$, and the $2n$ endpoints of the chords on $\omega$ are distinct. Label these $2n$ points on $\omega$ in clockwise order as $P_1, P_2, \dots, P_{2n}$ (with indices taken modulo $2n$).
+
+Because every two chords intersect inside $\omega$, each chord $P_i P_j$ must divide the remaining $2n - 2$ points on $\omega$ into two arcs of equal size $n - 1$; hence $j \equiv i + n \pmod{2n}$, so the $n$ chords are $P_i P_{i+n}$ for $1 \le i \le n$. Placing a frog on an endpoint of a segment corresponds to choosing one of $P_i$ or $P_{i+n}$ for each $i \in \{1, \dots, n\}$.
+
+Consider any two distinct chords $P_a P_{a+n}$ and $P_b P_{b+n}$ with frogs starting at $P_a$ and $P_b$, where $P_a, P_b, P_{a+n}, P_{b+n}$ lie in clockwise order on $\omega$. Let $X$ be their intersection point, and let $t_a$ and $t_b$ be the number of claps after which the frogs from $P_a$ and $P_b$ reach $X$, respectively. Then $t_a - 1$ is the number of other chords crossing segment $X P_a$, and $t_b - 1$ is the number of other chords crossing segment $X P_b$.
+
+The lines $P_a P_{a+n}$ and $P_b P_{b+n}$ divide the interior of $\omega$ into four wedges bounded by the clockwise arcs $(P_a, P_b)$, $(P_b, P_{a+n})$, $(P_{a+n}, P_{b+n})$, and $(P_{b+n}, P_a)$. Any other chord $P_c P_{c+n}$ must fall into one of two types:
+\begin{itemize}
+  \item If one endpoint lies on $(P_a, P_b)$, then the other lies on $(P_{a+n}, P_{b+n})$, so the chord crosses exactly one of the segments $X P_a$ and $X P_b$.
+  \item Otherwise, one endpoint lies on $(P_b, P_{a+n})$ and the other lies on $(P_{b+n}, P_a)$, so the chord passes either through the $(P_a, P_b)$ wedge (crossing both $X P_a$ and $X P_b$) or through the $(P_{a+n}, P_{b+n})$ wedge (crossing neither).
+\end{itemize}
+Consequently, $(t_a - 1) + (t_b - 1)$ has the same parity as the number of endpoints strictly between $P_a$ and $P_b$ on the clockwise arc $(P_a, P_b)$. Moreover, if $P_a$ and $P_b$ are adjacent on $\omega$ (so $(P_a, P_b)$ contains no endpoints), then no chord of the first type exists, and every chord of the second type crosses either both $X P_a$ and $X P_b$ or neither; thus $t_a - 1 = t_b - 1$, meaning the two frogs collide at $X$ on clap $t_a = t_b$.
+
+\begin{enumerate}
+\item[(a)] Suppose $n$ is odd. Place the $n$ frogs at $P_1, P_3, \dots, P_{2n-1}$. Since $n$ is odd, $i$ and $i + n$ have opposite parities for every $i$, so each chord $P_i P_{i+n}$ receives exactly one frog. For any two frogs at $P_a$ and $P_b$ ($a, b$ both odd, $b \not\equiv a, a + n \pmod{2n}$), the number of points strictly between $P_a$ and $P_b$ on the clockwise arc $(P_a, P_b)$ is odd. Hence $(t_a - 1) + (t_b - 1)$ is odd, so $t_a \not\equiv t_b \pmod{2}$, and in particular $t_a \neq t_b$. Thus no two frogs ever occupy the same intersection point at the same time.
+
+\item[(b)] Suppose $n$ is even. As shown above, no two frogs may be placed on consecutive points $P_i$ and $P_{i+1}$. Since $n$ frogs are placed on the $2n$ points $P_1, \dots, P_{2n}$ around $\omega$, they must occupy alternating points: either $\{P_1, P_3, \dots, P_{2n-1}\}$ or $\{P_2, P_4, \dots, P_{2n}\}$. However, because $n$ is even, $i$ and $i + n$ have the same parity, so some chord $P_i P_{i+n}$ would receive two frogs (and another would receive none), which is impossible. Thus Geoff can never fulfill his wish when $n$ is even.
+\end{enumerate}

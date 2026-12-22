@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+Place the origin $O$ at the vertex $A_1$, and identify each point with its position vector. Let $D$ be the image of $P_1$ under the homothety centered at $A_1 = O$ with scale factor $2$; that is,
+\[
+D = \{2x : x \in P_1\}.
+\]
+For each $i \in \{1, 2, \ldots, 9\}$, the polyhedron $P_i$ is obtained by translating $P_1$ by the vector $A_i$, so
+\[
+P_i = \{x + A_i : x \in P_1\}.
+\]
+For any point $x \in P_1$, since $A_i \in P_1$ and $P_1$ is convex, the midpoint $\frac{x + A_i}{2}$ belongs to $P_1$. Consequently,
+\[
+x + A_i = 2\left(\frac{x + A_i}{2}\right) \in D.
+\]
+Hence $P_i \subseteq D$ for every $i = 1, 2, \ldots, 9$, and in particular the interior $\operatorname{int}(P_i)$ of each $P_i$ is contained in $D$.
+
+Let $V > 0$ be the volume of $P_1$. Since each $P_i$ is a translate of $P_1$, we have $\operatorname{vol}(\operatorname{int}(P_i)) = V$ for all $i$. On the other hand, because $D$ is obtained by scaling $P_1$ by a factor of $2$ in three dimensions,
+\[
+\operatorname{vol}(D) = 2^3 V = 8V.
+\]
+If the interiors $\operatorname{int}(P_1), \operatorname{int}(P_2), \ldots, \operatorname{int}(P_9)$ were pairwise disjoint, then since all nine of them are subsets of $D$, we would have
+\[
+9V = \sum_{i=1}^{9} \operatorname{vol}(\operatorname{int}(P_i)) \le \operatorname{vol}(D) = 8V,
+\]
+a contradiction since $V > 0$. Therefore, at least two of the polyhedra $P_1, P_2, \ldots, P_9$ have an interior point in common.

@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+The assignment is possible if and only if $n$ is even.
+
+First, we determine the exact structure of the sets $A_1, A_2, \ldots, A_{2n+1}$ and $B$. Fix an index $i \in \{1, 2, \ldots, 2n + 1\}$. By condition (c), every element of $A_i$ belongs to at least one other set $A_j$ ($j \neq i$), so
+\[
+A_i = \bigcup_{j \neq i} (A_i \cap A_j).
+\]
+By condition (b), each of the $2n$ intersections $A_i \cap A_j$ ($j \neq i$) has size $1$. Since $|A_i| = 2n$ by condition (a), these $2n$ singletons must be pairwise disjoint. Consequently, no element of $B$ belongs to three or more of the sets $A_i$. Combined with condition (c), this means that every element of $B$ belongs to \emph{exactly two} of the sets $A_1, A_2, \ldots, A_{2n+1}$.
+
+Thus, $B$ is in bijection with the $\binom{2n+1}{2} = n(2n+1)$ unordered pairs $\{i, j\}$ with $1 \leq i < j \leq 2n + 1$, where the element $x_{\{i,j\}}$ is the unique element of $A_i \cap A_j$.
+
+Suppose a valid assignment of $0$ and $1$ exists, and let $Z$ be the number of elements of $B$ assigned $0$. Summing the number of elements assigned $0$ in $A_i$ over all $i = 1, 2, \ldots, 2n + 1$ gives $n(2n + 1)$. On the other hand, since every element of $B$ belongs to exactly two of the sets $A_i$, each element assigned $0$ is counted exactly twice in this sum. Hence
+\[
+2Z = n(2n + 1).
+\]
+Since $2n + 1$ is odd, $n$ must be even.
+
+Conversely, suppose $n = 2m$ is even, where $m \geq 1$ is an integer. Identify the indices $1, 2, \ldots, 2n + 1$ with the residue classes $\mathbb{Z}/(2n + 1)\mathbb{Z}$. For each unordered pair $\{i, j\}$ with $i \neq j$, assign $0$ to $x_{\{i,j\}}$ if
+\[
+j - i \equiv \pm 1, \pm 2, \ldots, \pm m \pmod{2n + 1},
+\]
+and assign $1$ otherwise. Since $m = n/2 < (2n + 1)/2$, the $2m = n$ nonzero residues $\pm 1, \pm 2, \ldots, \pm m \pmod{2n + 1}$ are all distinct, and the condition is symmetric in $i$ and $j$. For each $i \in \mathbb{Z}/(2n + 1)\mathbb{Z}$, the elements of $A_i$ correspond to $j \not\equiv i \pmod{2n + 1}$, and the ones assigned $0$ are precisely those with $j \equiv i \pm 1, \ldots, i \pm m \pmod{2n + 1}$, of which there are $2m = n$. Thus, a valid assignment exists for every even positive integer $n$.

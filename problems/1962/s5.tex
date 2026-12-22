@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+We construct $D$ on the arc $AC$ of $K$ not containing $B$ so that $ABCD$ is a convex cyclic quadrilateral admitting an inscribed circle. (By permuting the roles of $A, B, C$, one similarly obtains a point $D$ on each of the other two open arcs $AB$ and $BC$.)
+
+\textbf{Analysis.} Suppose $D$ is such a point and $I$ is the incenter of $ABCD$. Then $AI$, $BI$, $CI$ bisect $\angle BAD$, $\angle ABC$, $\angle BCD$, respectively. Since $ABCD$ is cyclic, $\angle BAD + \angle BCD = 180^\circ$, so
+$$\angle IAB + \angle ICB = \frac{1}{2}(\angle BAD + \angle BCD) = 90^\circ.$$
+Let $E$ be the point on $K$ diametrically opposite to $A$.
+\begin{itemize}
+\item If $\angle ABC < 90^\circ$, then $I$ lies on the $B$-side of $AC$ (inside $\triangle ABC$), and in quadrilateral $ABCI$ the interior angle at $I$ is $360^\circ - \angle ABC - 90^\circ = 270^\circ - \angle ABC$, so $\angle AIC = 90^\circ + \angle ABC$. Meanwhile, $E$ lies on the $B$-side of $AC$, so $\angle AEC = \angle ABC$ and $\angle EAC = 90^\circ - \angle ABC$.
+\item If $\angle ABC > 90^\circ$, then $I$ lies on the $D$-side of $AC$, and in $\triangle AIC$ we have $\angle IAC + \angle ICA = (\angle IAB - \angle CAB) + (\angle ICB - \angle ACB) = 90^\circ - (180^\circ - \angle ABC) = \angle ABC - 90^\circ$, so $\angle AIC = 270^\circ - \angle ABC$. Meanwhile, $E$ lies on the $D$-side of $AC$, so $\angle AEC = 180^\circ - \angle ABC$ and $\angle EAC = \angle ABC - 90^\circ$.
+\item If $\angle ABC = 90^\circ$, then $E = C$, $\angle CAB + \angle ACB = 90^\circ = \angle IAB + \angle ICB$, and $I$ lies on $AC$.
+\end{itemize}
+In the first two cases, $I$ lies on the circle $\omega$ passing through $A$ and $C$ and tangent to $AE$ at $A$; in the third case, $I$ lies on line $AC$.
+
+\textbf{Construction.}
+\begin{enumerate}
+\item Construct the angle bisector $\ell$ of $\angle ABC$.
+\item Construct the point $E$ on $K$ diametrically opposite to $A$.
+\item If $\angle ABC = 90^\circ$ (i.e., $E = C$), let $I$ be the intersection of $\ell$ with $AC$. Otherwise, construct the circle $\omega$ through $A$ and $C$ tangent to $AE$ at $A$ (its center is the intersection of the perpendicular to $AE$ at $A$ with the perpendicular bisector of $AC$), and let $I$ be the intersection of the ray of $\ell$ inside $\angle ABC$ with $\omega$ inside $K$.
+\item Reflect line $AB$ across line $AI$, and let $D$ be the second intersection of this reflected line with $K$ (other than $A$).
+\end{enumerate}
+
+\textbf{Proof.} By step 4, $AI$ bisects $\angle BAD$, so $\angle IAB = \frac{1}{2}\angle BAD$, and $D$ lies on the arc $AC$ not containing $B$ (since $I$ lies inside $\angle ABC$ and inside $K$). Reversing the angle calculation from the analysis shows that $\angle IAB + \angle ICB = 90^\circ$ in all three cases. Because $ABCD$ is cyclic, $\frac{1}{2}\angle BAD + \frac{1}{2}\angle BCD = 90^\circ$, which implies $\angle ICB = \frac{1}{2}\angle BCD$; hence $CI$ bisects $\angle BCD$.
+
+Since $I$ lies on the angle bisectors of $\angle BAD$, $\angle ABC$, and $\angle BCD$, it is equidistant from all four lines $AB$, $BC$, $CD$, and $DA$. Therefore, the circle centered at $I$ tangent to $AB$ is tangent to all four sides of $ABCD$.

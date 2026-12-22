@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Since $AB = AC$ and $M$ is the midpoint of $BC$, the line $AM$ is the perpendicular bisector of $BC$. Because $O$ lies on $AM$, we have $OB = OC$ and $O \notin BC$ (if $O = M$, then $\angle ABM = 90^\circ$, which is impossible). By symmetry across $AM$, $OB \perp AB$ implies $OC \perp AC$. Moreover, $O, B, A, C$ all lie on the circle with diameter $OA$.
+
+First consider the special case where $EF$ is the line $BC$ (so $E = B$ and $F = C$). Since $O$ lies on the perpendicular bisector of $BC$, $OQ \perp BC$ holds if and only if $Q = M$, which holds if and only if $QB = QC$, i.e., $QE = QF$.
+
+Assume henceforth that $EF$ is not the line $BC$. Since $Q$ lies on $BC$ strictly between $B$ and $C$, we have $E \neq B$, $F \neq C$, and $Q \notin AB \cup AC$.
+
+\medskip
+\noindent\textbf{($\Rightarrow$) Suppose $OQ \perp EF$.}
+
+We use directed angles modulo $180^\circ$. Since $OB \perp AB$ and $OQ \perp EF$, we have
+\[
+\measuredangle EBO = 90^\circ = \measuredangle EQO,
+\]
+so $E, B, O, Q$ are concyclic (on the circle with diameter $EO$). Similarly, $\measuredangle FCO = 90^\circ = \measuredangle FQO$, so $F, C, O, Q$ are concyclic. Therefore,
+\[
+\measuredangle OEQ = \measuredangle OBQ = \measuredangle OBC \qquad \text{and} \qquad \measuredangle OFQ = \measuredangle OCQ = \measuredangle OCB.
+\]
+Since $OB = OC$, we have $\measuredangle OBC = -\measuredangle OCB$. As $E, Q, F$ are collinear, it follows that
+\[
+\measuredangle OEF = \measuredangle OEQ = -\measuredangle OFQ = \measuredangle QFO = \measuredangle EFO.
+\]
+Note that $O, E, F$ cannot be collinear (otherwise $OQ \perp EF$ would force $O = Q$, contradicting $O \notin BC$). Thus $\triangle OEF$ is isosceles with $OE = OF$. Since $OQ \perp EF$, the point $Q$ is the midpoint of $EF$, so $QE = QF$.
+
+\medskip
+\noindent\textbf{($\Leftarrow$) Suppose $QE = QF$.}
+
+Assume for the sake of contradiction that $OQ$ is not perpendicular to $EF$. Let $\ell$ be the line through $Q$ perpendicular to $OQ$. Since $Q$ lies strictly between $B$ and $C$, $OQ$ is neither perpendicular to $AB$ (which would mean $OQ \parallel OB$, forcing $Q = B$) nor perpendicular to $AC$ (which would force $Q = C$). Hence $\ell$ is not parallel to $AB$ or $AC$, so it intersects $AB$ at some point $E'$ and $AC$ at some point $F'$.
+
+Because $Q$ lies strictly inside the circle with diameter $OA$, $\angle OQA$ is obtuse; in particular, $\ell$ does not pass through $A$, so $E' \neq F'$. Since $Q \notin AB \cup AC$, we also have $E' \neq Q$ and $F' \neq Q$. Thus $E', Q, F'$ are distinct and collinear with $OQ \perp E'F'$. By the forward direction proved above, $QE' = QF'$.
+
+Now $Q$ is the midpoint of both $EF$ and $E'F'$ (since $E \neq F$ and $E' \neq F'$), and the lines $EF$ and $E'F'$ are distinct (as $OQ \perp E'F'$ while $OQ \not\perp EF$). Hence $EE'FF'$ is a non-degenerate parallelogram whose diagonals $EF$ and $E'F'$ bisect each other at $Q$. Consequently, its opposite sides $EE'$ and $FF'$ are parallel, meaning $AB \parallel AC$, a contradiction. Therefore, $OQ \perp EF$.

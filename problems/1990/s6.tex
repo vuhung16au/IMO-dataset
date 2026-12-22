@@ -1,0 +1,20 @@
+\subsection*{Solution 1}
+
+In the complex plane, a convex $1990$-gon with all interior angles equal to $180^\circ - \frac{360^\circ}{1990}$ and side lengths $1^2, 2^2, \ldots, 1990^2$ exists if and only if there is a bijection $(r_0, r_1, \ldots, r_{1989})$ from $\{0, 1, \ldots, 1989\}$ to $\{1, 2, \ldots, 1990\}$ such that
+$$\sum_{n=0}^{1989} r_n^2 \zeta^n = 0,$$
+where $\zeta = e^{2\pi i / 1990}$ is a primitive $1990$-th root of unity. Indeed, placing the vectors $v_n = r_n^2 \zeta^n$ head-to-tail in order $n = 0, 1, \ldots, 1989$ produces a closed polygon (since $\sum v_n = 0$) whose consecutive sides have strictly positive lengths $r_n^2$ and turn counterclockwise by the constant exterior angle $\frac{2\pi}{1990}$ at each vertex, ensuring convexity and equal interior angles.
+
+Factor $1990 = 2 \cdot 5 \cdot 199$. Because $2, 5, 199$ are pairwise coprime, let $\alpha = e^{2\pi i / 5}$ be a primitive $5$-th root of unity and $\beta = e^{2\pi i / 199}$ be a primitive $199$-th root of unity. As $(i, j, k)$ ranges over $\{0, 1\} \times \{0, 1, 2, 3, 4\} \times \{0, 1, \ldots, 198\}$, the products $(-1)^i \alpha^j \beta^k$ run through all $1990$ distinct $1990$-th roots of unity (if $(-1)^i \alpha^j \beta^k = (-1)^{i'} \alpha^{j'} \beta^{k'}$, raising to the $995$-th, $398$-th, and $10$-th powers shows $i = i'$, $j = j'$, and $k = k'$).
+
+For each such triple $(i, j, k)$, assign to the root $(-1)^i \alpha^j \beta^k$ the integer
+$$r(i, j, k) = 1 + 995i + 199j + k.$$
+This gives a bijection from $\{0, 1\} \times \{0, 1, 2, 3, 4\} \times \{0, 1, \ldots, 198\}$ onto $\{1, 2, \ldots, 1990\}$. It remains to verify that
+$$S = \sum_{i=0}^{1} \sum_{j=0}^{4} \sum_{k=0}^{198} r(i, j, k)^2 (-1)^i \alpha^j \beta^k = 0.$$
+
+Let $s(j, k) = 1 + 199j + k$, so $r(i, j, k) = 995i + s(j, k)$. Summing over $i \in \{0, 1\}$ first, we have
+$$s(j, k)^2 (-1)^0 + (995 + s(j, k))^2 (-1)^1 = -995^2 - 1990 \, s(j, k).$$
+Hence
+$$S = -995^2 \left(\sum_{j=0}^{4} \alpha^j\right) \left(\sum_{k=0}^{198} \beta^k\right) - 1990 \sum_{j=0}^{4} \sum_{k=0}^{198} (1 + 199j + k) \alpha^j \beta^k.$$
+Since $\alpha \neq 1$ and $\beta \neq 1$ are $5$-th and $199$-th roots of unity, respectively, we have $\sum_{j=0}^{4} \alpha^j = 0$ and $\sum_{k=0}^{198} \beta^k = 0$. Therefore, the first term vanishes, and the second term factors as
+$$-1990 \left[ \left(\sum_{j=0}^{4} \alpha^j\right) \left(\sum_{k=0}^{198} (1 + k) \beta^k\right) + 199 \left(\sum_{j=0}^{4} j \alpha^j\right) \left(\sum_{k=0}^{198} \beta^k\right) \right] = 0.$$
+Thus $S = 0$, completing the proof.

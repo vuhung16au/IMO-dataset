@@ -1,0 +1,68 @@
+\subsection*{Solution 1}
+Let $R$ be the circumradius of $\triangle ABC$. Since $\triangle ABC$ is acute, the circumcenter $O$ lies strictly inside $\triangle ABC$, and the foot $P$ of the altitude from $A$ lies strictly between $B$ and $C$. Moreover, $\angle BOC = 2\angle CAB$, so from the isosceles triangle $OBC$ ($OB = OC = R$) we have
+\[
+  \angle OCP = \angle OCB = 90^\circ - \angle CAB.
+\]
+Thus, the desired inequality $\angle CAB + \angle COP < 90^\circ$ is equivalent to $\angle COP < \angle OCP$. In $\triangle OCP$, this is equivalent to $PC < PO$, or $PC^2 < PO^2$.
+
+By the power of point $P$ with respect to the circumcircle of $\triangle ABC$, we have
+\[
+  R^2 - PO^2 = PB \cdot PC,
+\]
+so $PO^2 = R^2 - PB \cdot PC$. Hence
+\begin{align*}
+  PC^2 < PO^2
+  &\iff PC^2 < R^2 - PB \cdot PC \\
+  &\iff PC(PB + PC) < R^2 \\
+  &\iff PC \cdot BC < R^2.
+\end{align*}
+Using $PC = AC \cos C = 2R \sin B \cos C$ and $BC = 2R \sin A$, we obtain
+\[
+  PC \cdot BC = 4R^2 \sin A \sin B \cos C.
+\]
+Therefore, it suffices to prove that
+\[
+  \sin A \sin B \cos C < \frac{1}{4}.
+\]
+By the product-to-sum identity,
+\[
+  \sin B \cos C = \frac{1}{2}\big(\sin(B+C) - \sin(C-B)\big).
+\]
+Since $\triangle ABC$ is acute, $0^\circ < B, C < 90^\circ$, and by hypothesis $C - B \ge 30^\circ$. Hence $30^\circ \le C - B < 90^\circ$, which implies $\sin(C-B) \ge \frac{1}{2}$. Combined with $\sin(B+C) \le 1$, we get
+\[
+  \sin B \cos C \le \frac{1}{2}\left(1 - \frac{1}{2}\right) = \frac{1}{4}.
+\]
+Finally, since $0^\circ < \angle A < 90^\circ$, we have $0 < \sin A < 1$, and therefore
+\[
+  \sin A \sin B \cos C < \frac{1}{4},
+\]
+completing the proof.
+
+\subsection*{Solution 2}
+Let $R$ be the circumradius of $\triangle ABC$. Since $\angle BCA \ge \angle ABC + 30^\circ > \angle ABC$, we have $AB > AC$ and thus $BP > PC$. In particular, $P$ lies strictly between the midpoint $Y$ of $BC$ and $C$.
+
+Let $D$ be the point on the circumcircle of $\triangle ABC$ such that $AD \parallel BC$ (with $D \neq A$, as $AB \neq AC$). Then $A$ and $D$ lie on the same side of $BC$, and since $AD \parallel BC$ and $ACBD$ is cyclic,
+\[
+  \angle DBC = \angle DAC = \angle BCA \ge \angle ABC + 30^\circ.
+\]
+Because $A$ and $D$ are on the same side of $BC$ and $\angle DBC > \angle ABC$, ray $BA$ lies between $BC$ and $BD$, so
+\[
+  \angle ABD = \angle DBC - \angle ABC \ge 30^\circ.
+\]
+Consequently, the central angle satisfies $\angle AOD = 2\angle ABD \ge 60^\circ$. (Note that $\angle ABD < 90^\circ$ because $D$ lies on the arc $AC$ not containing $B$ and $\triangle ABC$ is acute.)
+
+Let $Z$ be the midpoint of $AD$. From the right triangle $OZA$ (with $\angle AOZ = \frac{1}{2}\angle AOD \in [30^\circ, 90^\circ)$), we have
+\[
+  AZ = R \sin(\angle AOZ) \ge R \sin 30^\circ = \frac{R}{2}.
+\]
+Since $AD \parallel BC$, $OZ \perp AD$, $OY \perp BC$, and $AP \perp BC$, the quadrilateral $AZYP$ is a rectangle, so $PY = AZ \ge \frac{R}{2}$.
+
+Because $\triangle ABC$ is acute, $O$ lies strictly on the same side of $BC$ as $A$, so $O \neq Y$ and hence $OY > 0$. By the triangle inequality (or the Pythagorean theorem in $\triangle OYP$),
+\[
+  OP > PY \ge \frac{R}{2}.
+\]
+On the other hand, in right triangle $OYC$ we have $YC < OC = R$, so
+\[
+  PC = YC - PY < R - \frac{R}{2} = \frac{R}{2}.
+\]
+Thus $OP > PC$, which in $\triangle OCP$ gives $\angle COP < \angle OCP$. Since $\triangle ABC$ is acute and $OB = OC$, $\angle OCP = \angle OCB = 90^\circ - \angle CAB$. Therefore $\angle CAB + \angle COP < 90^\circ$.

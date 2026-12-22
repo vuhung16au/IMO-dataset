@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+We proceed by induction on odd $n \ge 1$. For $n = 1$, we have $|\overrightarrow{OP_1}| = 1 \ge 1$.
+
+Suppose the statement holds for $n = 2m - 1$ (where $m \ge 1$), and consider $2m + 1$ unit vectors $\overrightarrow{OP_1}, \overrightarrow{OP_2}, \ldots, \overrightarrow{OP_{2m+1}}$ lying in a half-plane bounded by $g$ (including $g$ itself). Fix a ray of $g$ starting at $O$, and let $\theta_i \in [0, \pi]$ be the angle that $\overrightarrow{OP_i}$ makes with this ray. Relabeling the vectors if necessary, we may assume that
+\[
+0 \le \theta_1 \le \theta_2 \le \dots \le \theta_{2m+1} \le \pi.
+\]
+Set
+\[
+\mathbf{u} = \overrightarrow{OP_1} + \overrightarrow{OP_{2m+1}} \qquad \text{and} \qquad \mathbf{v} = \sum_{i=2}^{2m} \overrightarrow{OP_i}.
+\]
+By the induction hypothesis applied to the $2m - 1$ vectors $\overrightarrow{OP_2}, \dots, \overrightarrow{OP_{2m}}$, we have $|\mathbf{v}| \ge 1$.
+
+If $\mathbf{u} = \mathbf{0}$, then $|\mathbf{u} + \mathbf{v}| = |\mathbf{v}| \ge 1$ immediately. Otherwise, $\theta_{2m+1} - \theta_1 < \pi$, and since $\overrightarrow{OP_1}$ and $\overrightarrow{OP_{2m+1}}$ are unit vectors, $\mathbf{u}$ bisects the angle between them, so $\mathbf{u}$ makes angle $\alpha = \frac{\theta_1 + \theta_{2m+1}}{2}$ with the fixed ray of $g$. For each $i \in \{2, \dots, 2m\}$, since $\theta_1 \le \theta_i \le \theta_{2m+1}$, we have
+\[
+|\theta_i - \alpha| \le \frac{\theta_{2m+1} - \theta_1}{2} < \frac{\pi}{2},
+\]
+so $\overrightarrow{OP_i} \cdot \mathbf{u} = |\mathbf{u}| \cos(\theta_i - \alpha) > 0$. Summing over $i = 2, \dots, 2m$ gives $\mathbf{v} \cdot \mathbf{u} > 0$. Therefore,
+\[
+|\mathbf{u} + \mathbf{v}|^2 = |\mathbf{u}|^2 + 2\mathbf{u} \cdot \mathbf{v} + |\mathbf{v}|^2 \ge |\mathbf{v}|^2 \ge 1,
+\]
+whence $|\mathbf{u} + \mathbf{v}| \ge 1$. This completes the induction.

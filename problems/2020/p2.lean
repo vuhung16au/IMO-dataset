@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2020 Joseph Myers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Myers, Yury Kudryashov
+-/
+
+/-
+Ported to the IMO-dataset from dwrensha/compfiles `Compfiles/Imo2020P2.lean`
+at commit 9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0 (Apache-2.0).
+Local edits: ProblemExtraction commands (`problem_file`, `problem`, `determine`, `snip`)
+were converted to standard Lean (`theorem`, `abbrev`); theorem identifiers were normalized
+where upstream had typos.  The mathematical content is otherwise unchanged.
+Upstream proof source: https://github.com/leanprover-community/mathlib4/blob/master/Archive/Imo/Imo2020Q2.lean
+-/
+module
+
+public import Mathlib.Analysis.MeanInequalities
+
+
+@[expose] public section
+
+
+/-!
+# International Mathematical Olympiad 2020, Problem 2
+
+The real numbers `a`, `b`, `c`, `d` are such that `a ≥ b ≥ c ≥ d > 0` and `a + b + c + d = 1`.
+Prove that `(a + 2b + 3c + 4d) a^a b^b c^c d^d < 1`.
+-/
+
+open Real
+
+theorem imo2020_p2 (a b c d : ℝ) (hd0 : 0 < d) (hdc : d ≤ c) (hcb : c ≤ b) (hba : b ≤ a)
+    (h1 : a + b + c + d = 1) : (a + 2 * b + 3 * c + 4 * d) * a ^ a * b ^ b * c ^ c * d ^ d < 1 := by
+  /-
+  A solution is to eliminate the powers using weighted AM-GM and replace
+  `1` by `(a+b+c+d)^3`, leaving a homogeneous inequality that can be
+  proved in many ways by expanding, rearranging and comparing individual
+  terms.  The version here using factors such as `a+3b+3c+3d` is from
+  the official solutions.
+  -/
+
+  have hp : a ^ a * b ^ b * c ^ c * d ^ d ≤ a * a + b * b + c * c + d * d := by
+    refine geom_mean_le_arith_mean4_weighted ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ h1 <;> linarith
+  calc
+    (a + 2 * b + 3 * c + 4 * d) * a ^ a * b ^ b * c ^ c * d ^ d =
+        (a + 2 * b + 3 * c + 4 * d) * (a ^ a * b ^ b * c ^ c * d ^ d) := by ac_rfl
+    _ ≤ (a + 2 * b + 3 * c + 4 * d) * (a * a + b * b + c * c + d * d) := by gcongr; linarith
+    _ = (a + 2 * b + 3 * c + 4 * d) * a ^ 2 + (a + 2 * b + 3 * c + 4 * d) * b ^ 2
+        + (a + 2 * b + 3 * c + 4 * d) * c ^ 2 + (a + 2 * b + 3 * c + 4 * d) * d ^ 2 := by ring
+    _ ≤ (a + 3 * b + 3 * c + 3 * d) * a ^ 2 + (3 * a + b + 3 * c + 3 * d) * b ^ 2
+        + (3 * a + 3 * b + c + 3 * d) * c ^ 2 + (3 * a + 3 * b + 3 * c + d) * d ^ 2 := by
+        gcongr ?_ * _ + ?_ * _ + ?_ * _ + ?_ * _ <;> linarith
+    _ < (a + 3 * b + 3 * c + 3 * d) * a ^ 2 + (3 * a + b + 3 * c + 3 * d) * b ^ 2
+        + (3 * a + 3 * b + c + 3 * d) * c ^ 2 + (3 * a + 3 * b + 3 * c + d) * d ^ 2
+        + (6 * a * b * c + 6 * a * b * d + 6 * a * c * d + 6 * b * c * d) :=
+        (lt_add_of_pos_right _ (by apply_rules [add_pos, mul_pos, zero_lt_one] <;> linarith))
+    _ = (a + b + c + d) ^ 3 := by ring
+    _ = 1 := by simp [h1]

@@ -1,0 +1,11 @@
+\subsection*{Solution 1}
+
+Pick any person $A$ among the $17$ correspondents. Since $A$ writes to $16$ other people and there are $3$ possible topics, by the pigeonhole principle ($16 = 3 \cdot 5 + 1$) there is at least one topic, say Topic~1, on which $A$ corresponds with at least $6$ people.
+
+If any two of these $6$ people correspond with each other on Topic~1, then those two together with $A$ form a group of three people who all write to each other about Topic~1.
+
+Otherwise, no two of these $6$ people correspond on Topic~1, so every pair among them corresponds on either Topic~2 or Topic~3. Choose one of these $6$ people, say $B$. Since $B$ corresponds with the remaining $5$ people on at most $2$ topics, by the pigeonhole principle ($5 = 2 \cdot 2 + 1$) there is a topic, say Topic~2, on which $B$ corresponds with at least $3$ of them.
+
+If any two of these $3$ people correspond with each other on Topic~2, then those two together with $B$ form a group of three people writing to each other about Topic~2. Otherwise, all pairs among these $3$ people must correspond on Topic~3, so those $3$ people form a group writing to each other about Topic~3.
+
+In every case, there are at least three people who write to each other about the same topic.

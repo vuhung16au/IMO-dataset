@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+By definition of the base-$a$ and base-$b$ representations, each digit $x_k$ ($0 \le k \le n$) satisfies $0 \le x_k < \min(a, b)$, with $x_n \ge 1$ and $x_{n-1} \ge 1$. Expanding the numbers gives
+\[
+A_{n-1} = \sum_{k=0}^{n-1} x_k a^k, \qquad A_n = x_n a^n + A_{n-1},
+\]
+\[
+B_{n-1} = \sum_{k=0}^{n-1} x_k b^k, \qquad B_n = x_n b^n + B_{n-1}.
+\]
+Since $x_{n-1} \ge 1$ and $x_n \ge 1$, all four numbers $A_{n-1}, A_n, B_{n-1}, B_n$ are positive. Thus,
+\begin{align*}
+\frac{A_{n-1}}{A_n} < \frac{B_{n-1}}{B_n}
+&\iff A_{n-1}(x_n b^n + B_{n-1}) < B_{n-1}(x_n a^n + A_{n-1}) \\
+&\iff x_n b^n A_{n-1} < x_n a^n B_{n-1} \\
+&\iff a^n B_{n-1} - b^n A_{n-1} > 0.
+\end{align*}
+
+We compute the difference $a^n B_{n-1} - b^n A_{n-1}$ directly:
+\[
+a^n B_{n-1} - b^n A_{n-1} = a^n \sum_{k=0}^{n-1} x_k b^k - b^n \sum_{k=0}^{n-1} x_k a^k = \sum_{k=0}^{n-1} x_k (ab)^k (a^{n-k} - b^{n-k}).
+\]
+For every $k \in \{0, 1, \dots, n-1\}$, we have $n - k \ge 1$, $x_k \ge 0$, and $(ab)^k > 0$, while for $k = n - 1$ we have $x_{n-1} > 0$.
+\begin{itemize}
+\item If $a > b$, then $a^{n-k} - b^{n-k} > 0$ for all $k \in \{0, \dots, n-1\}$. Every term in the sum is non-negative and the $k = n - 1$ term is strictly positive, so $a^n B_{n-1} - b^n A_{n-1} > 0$, and hence $\frac{A_{n-1}}{A_n} < \frac{B_{n-1}}{B_n}$.
+\item If $a \le b$, then $a^{n-k} - b^{n-k} \le 0$ for all $k \in \{0, \dots, n-1\}$, so every term in the sum is non-positive, giving $a^n B_{n-1} - b^n A_{n-1} \le 0$, and hence $\frac{A_{n-1}}{A_n} \ge \frac{B_{n-1}}{B_n}$.
+\end{itemize}
+Therefore, $\frac{A_{n-1}}{A_n} < \frac{B_{n-1}}{B_n}$ holds if and only if $a > b$.

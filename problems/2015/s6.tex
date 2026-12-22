@@ -1,0 +1,56 @@
+\subsection*{Solution 1}
+Consider the map $f \colon \mathbb{Z}_{\ge 1} \to \mathbb{Z}_{\ge 1}$ defined by $f(k) = k + a_k$. By condition (ii), $f$ is injective, and by condition (i), $1 \le f(k) - k \le 2015$ for all $k \ge 1$.
+
+Partition $\mathbb{Z}_{\ge 1}$ into directed chains (orbits under $f$), where two positive integers belong to the same chain if one is obtained from the other by repeated application of $f$. Since $f$ is strictly increasing and injective, each chain is an infinite strictly increasing sequence $c_1 < c_2 < c_3 < \dots$ with $c_{i+1} = f(c_i) = c_i + a_{c_i}$ and $1 \le c_{i+1} - c_i \le 2015$.
+
+Every chain whose smallest element is at most $k$ must contain at least one element in $\{k, k+1, \dots, k+2014\}$ (if $c_i < k \le c_{i+1}$, then $c_{i+1} \le c_i + 2015 \le k + 2014$). Since the chains are pairwise disjoint, there are at most $2015$ chains in total. Let $b$ be the total number of chains ($1 \le b \le 2015$), and let $N$ be the largest starting element $c_1$ among all $b$ chains.
+
+For any integer $t \ge N$ and any chain $c$, let $s_c(t) = \min \{x \in c : x > t\}$. Since $c$ has its starting element at most $N \le t$, $c$ contains an element $\le t$, so $s_c(t) \in \{t+1, t+2, \dots, t+2015\}$. Furthermore, because the chains partition $\mathbb{Z}_{\ge 1}$, the $b$ numbers $s_c(t) - t$ (as $c$ ranges over all chains) are pairwise distinct integers in $\{1, 2, \dots, 2015\}$, and one of them must equal $1$ (corresponding to the chain containing $t + 1$).
+
+Now let $n > m \ge N$. For each chain $c$, summing $a_j = f(j) - j$ over all $j \in c \cap \{m+1, \dots, n\}$ telescopes to $s_c(n) - s_c(m)$ (if $c \cap \{m+1, \dots, n\}$ is empty, then $s_c(n) = s_c(m)$ and both sides are $0$). Summing over all $b$ chains gives
+\[
+\sum_{j=m+1}^n a_j = \sum_{c} \bigl(s_c(n) - s_c(m)\bigr),
+\]
+and subtracting $b(n - m)$ yields
+\[
+\sum_{j=m+1}^n (a_j - b) = \sum_{c} \bigl(s_c(n) - n\bigr) - \sum_{c} \bigl(s_c(m) - m\bigr).
+\]
+For any $t \ge N$, the sum $\sum_c (s_c(t) - t)$ is the sum of $b$ distinct integers from $\{1, 2, \dots, 2015\}$ that include $1$, so
+\[
+1 + 2 + \dots + b \le \sum_{c} \bigl(s_c(t) - t\bigr) \le 1 + 2015 + 2014 + \dots + (2017 - b).
+\]
+Applying this bound at $t = n$ and $t = m$, we obtain
+\begin{align*}
+  \left\lvert \sum_{j=m+1}^n (a_j - b) \right\rvert
+  &\le \bigl(1 + 2015 + 2014 + \dots + (2017 - b)\bigr) - (1 + 2 + \dots + b) \\
+  &= (b - 1)(2015 - b) \le \left(\frac{(b - 1) + (2015 - b)}{2}\right)^2 = 1007^2,
+\end{align*}
+as desired.
+
+\subsection*{Solution 2}
+We model the sequence as a juggling process with balls at integer heights in $\{0, 1, \dots, 2014\}$:
+\begin{itemize}
+  \item Initially, at time $t = 0$, there are no balls in the air.
+  \item At each integer time $t = 1, 2, \dots$, if there is a ball at height $0$, it is caught; otherwise, a new ball is introduced. This ball is thrown to height $a_t$, and immediately afterwards the heights of all balls in the air are decreased by $1$.
+\end{itemize}
+A ball thrown at time $k$ to height $a_k$ is at height $a_k - 1$ at time $k + \frac{1}{2}$, and reaches height $0$ right before time $k + a_k$. By condition (ii), $k + a_k \neq \ell + a_\ell$ for $k < \ell$, so no two balls ever reach height $0$ at the same time; consequently, no two balls are ever at the same height. Since at any half-integer time $t + \frac{1}{2}$ all balls lie at heights in $\{0, 1, \dots, 2014\}$, there are never more than $2015$ balls in total.
+
+Let $b$ be the total number of balls ever introduced ($1 \le b \le 2015$), and let $N$ be the last time at which a new ball is introduced. For every $t \ge N$, all $b$ balls are in the air at time $t + \frac{1}{2}$ at $b$ distinct heights in $\{0, 1, \dots, 2014\}$; moreover, since no new ball is introduced at time $t + 1$, one of these $b$ balls must be at height $0$ at time $t + \frac{1}{2}$.
+
+For $t \ge N$, let $S_t$ denote the sum of the heights of all $b$ balls at time $t + \frac{1}{2}$. Between time $t + \frac{1}{2}$ and time $(t + 1) + \frac{1}{2}$, the ball at height $0$ is thrown to height $a_{t+1}$, and then all $b$ balls decrease in height by $1$, so
+\[
+S_{t+1} - S_t = a_{t+1} - b.
+\]
+Summing this relation from $t = m$ to $t = n - 1$ for any $n > m \ge N$ gives
+\[
+\left\lvert \sum_{j=m+1}^n (a_j - b) \right\rvert = \lvert S_n - S_m \rvert.
+\]
+For every $t \ge N$, the heights of the $b$ balls at time $t + \frac{1}{2}$ are $b$ distinct elements of $\{0, 1, \dots, 2014\}$ including $0$, so
+\[
+0 + 1 + \dots + (b - 1) \le S_t \le 0 + 2014 + 2013 + \dots + (2016 - b).
+\]
+Therefore,
+\[
+\lvert S_n - S_m \rvert \le \bigl(0 + 2014 + \dots + (2016 - b)\bigr) - \bigl(0 + 1 + \dots + (b - 1)\bigr) = (b - 1)(2015 - b) \le 1007^2,
+\]
+completing the proof.

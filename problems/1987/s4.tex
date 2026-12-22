@@ -1,0 +1,53 @@
+\subsection*{Solution 1}
+
+Let $\mathbb{N}_0 = \{0, 1, 2, \ldots\}$ denote the set of non-negative integers, and suppose for contradiction that such a function $f \colon \mathbb{N}_0 \to \mathbb{N}_0$ exists.
+
+First, observe that $f$ is injective: if $f(m) = f(n)$, then
+\[
+m + 1987 = f(f(m)) = f(f(n)) = n + 1987,
+\]
+so $m = n$.
+
+Define the sets $A = \mathbb{N}_0 \setminus f(\mathbb{N}_0)$ and $B = f(A)$. Clearly $B \subseteq f(\mathbb{N}_0)$ and $A = \mathbb{N}_0 \setminus f(\mathbb{N}_0)$ are disjoint. We claim that $B = f(\mathbb{N}_0) \setminus f(f(\mathbb{N}_0))$:
+\begin{itemize}
+\item If $y \in B$, then $y = f(a)$ for some $a \in A$. If $y$ were in $f(f(\mathbb{N}_0))$, then $f(a) = f(f(x))$ for some $x \in \mathbb{N}_0$, and injectivity of $f$ would give $a = f(x) \in f(\mathbb{N}_0)$, contradicting $a \in A$. Thus $B \subseteq f(\mathbb{N}_0) \setminus f(f(\mathbb{N}_0))$.
+\item Conversely, if $y \in f(\mathbb{N}_0) \setminus f(f(\mathbb{N}_0))$, then $y = f(x)$ for some $x \in \mathbb{N}_0$. We cannot have $x \in f(\mathbb{N}_0)$, as otherwise $y = f(x) \in f(f(\mathbb{N}_0))$. Hence $x \in A$, so $y = f(x) \in B$.
+\end{itemize}
+
+Since $f(f(\mathbb{N}_0)) = \{n + 1987 : n \in \mathbb{N}_0\} = \{1987, 1988, \ldots\}$ and $f(f(\mathbb{N}_0)) \subseteq f(\mathbb{N}_0) \subseteq \mathbb{N}_0$, taking the union of $A$ and $B$ gives
+\[
+A \cup B = (\mathbb{N}_0 \setminus f(\mathbb{N}_0)) \cup (f(\mathbb{N}_0) \setminus f(f(\mathbb{N}_0))) = \mathbb{N}_0 \setminus f(f(\mathbb{N}_0)) = \{0, 1, \ldots, 1986\}.
+\]
+In particular, $A$ and $B$ are finite sets. Because $f$ is injective, it restricts to a bijection between $A$ and $B = f(A)$, so $|A| = |B|$. Since $A$ and $B$ are disjoint,
+\[
+1987 = |A \cup B| = |A| + |B| = 2|A|,
+\]
+which is impossible because $1987$ is odd. Therefore, no such function $f$ exists.
+
+\subsection*{Solution 2}
+
+We prove more generally that if $k$ is a positive integer and $f \colon \mathbb{N}_0 \to \mathbb{N}_0$ satisfies $f(f(n)) = n + k$ for all $n \in \mathbb{N}_0$, then $k$ must be even.
+
+Suppose $f(m) = n$. Then $f(n) = f(f(m)) = m + k$. By a straightforward induction on $r \geq 0$, we obtain
+\[
+f(m + kr) = n + kr \quad \text{and} \quad f(n + kr) = m + k(r + 1)
+\]
+for all integers $r \geq 0$: indeed, the base case $r = 0$ holds, and if both equalities hold for $r$, then
+\[
+f(m + k(r+1)) = f(f(n + kr)) = n + k(r+1)
+\]
+and
+\[
+f(n + k(r+1)) = f(f(m + k(r+1))) = m + k(r+2).
+\]
+
+We claim that $m \not\equiv n \pmod{k}$. Suppose for contradiction that $m \equiv n \pmod{k}$.
+\begin{itemize}
+\item If $m < n$, write $n = m + ks$ for some integer $s \geq 1$. Then $f(n) = f(m + ks) = n + ks$. On the other hand, $f(n) = m + k$. Thus $n + ks = m + k$, which gives $2ks = k$, impossible since $k > 0$ and $s \geq 1$.
+\item If $m \geq n$, write $m = n + ks$ for some integer $s \geq 0$. Then $f(m + k) = f(n + k(s+1)) = m + k(s+2)$. On the other hand, since $f(n) = m + k$, we have $f(m + k) = f(f(n)) = n + k$. Thus $m + k(s + 2) = n + k$, so $n + ks + k(s+2) = n + k$, which gives $k(2s + 1) = 0$, impossible since $k > 0$ and $s \geq 0$.
+\end{itemize}
+Hence $m \not\equiv f(m) \pmod{k}$ for every $m \in \mathbb{N}_0$.
+
+Now let $m \in \mathbb{N}_0$ and $n = f(m)$, and let $r_1, r_2 \in \{0, 1, \ldots, k - 1\}$ be the residues of $m$ and $n$ modulo $k$, respectively, so $r_1 \neq r_2$. By the formulas above, $f(x) \equiv r_2 \pmod{k}$ for all sufficiently large $x \equiv r_1 \pmod{k}$, and $f(y) \equiv r_1 \pmod{k}$ for all sufficiently large $y \equiv r_2 \pmod{k}$. Consequently, for any $m' \in \mathbb{N}_0$ with $m' \equiv r_1 \pmod{k}$, we must also have $f(m') \equiv r_2 \pmod{k}$ (otherwise, if $f(m') \equiv r_3 \not\equiv r_2 \pmod{k}$, then $f(x) \equiv r_3 \pmod{k}$ for all sufficiently large $x \equiv r_1 \pmod{k}$, a contradiction).
+
+Thus $f$ induces a map $\phi$ on the set of residue classes modulo $k$ satisfying $\phi(\phi(r)) = r$ and $\phi(r) \neq r$ for every residue class $r$. This partitions the $k$ residue classes into disjoint pairs $\{r, \phi(r)\}$, which implies that $k$ is even. Since $k = 1987$ is odd, no such function $f$ exists.

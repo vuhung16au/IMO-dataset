@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+By H\"older's inequality applied to the triples $\left(\frac{a}{\sqrt{a^2+8bc}}, \frac{b}{\sqrt{b^2+8ca}}, \frac{c}{\sqrt{c^2+8ab}}\right)$ and $\big(a(a^2+8bc), b(b^2+8ca), c(c^2+8ab)\big)$ with exponents $\frac{2}{3}$ and $\frac{1}{3}$ (or equivalently, applying Cauchy--Schwarz twice), we have
+\[
+  \left(\sum_{\mathrm{cyc}} \frac{a}{\sqrt{a^2+8bc}}\right)^2
+  \left(\sum_{\mathrm{cyc}} a(a^2+8bc)\right)
+  \ge (a+b+c)^3.
+\]
+It therefore suffices to prove that
+\[
+  (a+b+c)^3 \ge a^3 + b^3 + c^3 + 24abc.
+\]
+Expanding $(a+b+c)^3$ yields
+\[
+  (a+b+c)^3 - (a^3 + b^3 + c^3 + 24abc) = 3(a+b)(b+c)(c+a) - 24abc.
+\]
+By the AM--GM inequality, $a+b \ge 2\sqrt{ab}$, $b+c \ge 2\sqrt{bc}$, and $c+a \ge 2\sqrt{ca}$, so multiplying these three inequalities gives $(a+b)(b+c)(c+a) \ge 8abc$. Thus $(a+b+c)^3 \ge a^3+b^3+c^3+24abc$, and dividing by $a^3+b^3+c^3+24abc > 0$ completes the proof.

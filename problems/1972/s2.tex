@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+First, suppose the cyclic quadrilateral $ABCD$ has a pair of parallel sides, say $AB \parallel CD$. Then $ABCD$ is an isosceles trapezoid (or a rectangle), so $\angle A + \angle D = 180^\circ$ and $\angle A = \angle B$. Drawing $n-1$ distinct lines parallel to $AB$ that intersect segments $AD$ and $BC$ divides $ABCD$ into $n$ smaller trapezoids (or rectangles), each having the same base angles as $ABCD$ and hence opposite angles summing to $180^\circ$. Thus every piece is cyclic.
+
+Now suppose $ABCD$ has no pair of parallel sides. In particular, $ABCD$ is not a rectangle, so its angles are not all $90^\circ$. Since $\angle A + \angle C = 180^\circ$ and $\angle B + \angle D = 180^\circ$, by relabeling the vertices cyclically if necessary, we may assume that $\angle A > 90^\circ$, so $\angle C = 180^\circ - \angle A < 90^\circ$.
+
+We first dissect $ABCD$ into $4$ cyclic quadrilaterals such that at least one of them has a pair of parallel sides. Choose a point $P$ in the interior of $ABCD$ near $D$, specifically lying on a ray from $D$ into the interior of $ABCD$ that makes a sufficiently small angle $\theta$ with $DC$ (in particular, $\tan\theta < \tan C$), and with $DP$ sufficiently small. Draw:
+\begin{itemize}
+    \item $PK \parallel AD$ with $K$ on line $AB$,
+    \item $PL \parallel CD$ with $L$ on line $BC$.
+\end{itemize}
+Because $P$ is inside $ABCD$ and sufficiently close to $D$, $K$ lies in the interior of segment $AB$ (near $A$) and $L$ lies in the interior of segment $BC$ (near $C$).
+
+Next, let $N$ be the point on line $AD$ such that $\angle KPN = 180^\circ - \angle A$ (with $N$ on the side of line $PK$ containing $D$), and let $M$ be the point on line $CD$ such that $\angle LPM = 180^\circ - \angle C$ (with $M$ on the side of line $PL$ containing $D$).
+\begin{itemize}
+    \item Since $\overrightarrow{PK}$ has the same direction as $\overrightarrow{DA}$ and $180^\circ - \angle A < 90^\circ$, the ray $PN$ points toward $AD$ and strictly toward $A$ relative to the perpendicular from $P$ to $AD$. Since $P$ is sufficiently close to $D$, $N$ lies in the interior of segment $AD$.
+    \item Since $\overrightarrow{PL}$ has the same direction as $\overrightarrow{DC}$ and $180^\circ - \angle C = \angle A > 90^\circ$, the perpendicular projection $P_2$ of $P$ onto $CD$ satisfies $P_2 M = d(P, CD) \cot C = DP \sin\theta \cot C$, while $DP_2 = DP \cos\theta$. Because $\tan\theta < \tan C$, we have $P_2 M < DP_2$, so $M$ lies strictly between $D$ and $P_2$, and hence in the interior of segment $CD$.
+\end{itemize}
+
+Thus the segments $PK$, $PL$, $PM$, and $PN$ dissect $ABCD$ into four quadrilaterals $AKPN$, $BKPL$, $CLPM$, and $DMPN$. We verify that each is cyclic:
+\begin{enumerate}
+    \item In $AKPN$, $\angle A + \angle KPN = \angle A + (180^\circ - \angle A) = 180^\circ$, so $AKPN$ is cyclic. Moreover, $PK \parallel AN$.
+    \item In $BKPL$, since $PK \parallel AD$ and $PL \parallel CD$, we have $\angle KPL = \angle ADC = \angle D = 180^\circ - \angle B$, so $\angle B + \angle KPL = 180^\circ$ and $BKPL$ is cyclic.
+    \item In $CLPM$, $\angle C + \angle LPM = \angle C + (180^\circ - \angle C) = 180^\circ$, so $CLPM$ is cyclic.
+    \item In $DMPN$, the angles around $P$ sum to $360^\circ$, so
+    \[
+    \angle MPN = 360^\circ - (180^\circ - \angle A) - (180^\circ - \angle B) - (180^\circ - \angle C) = \angle A + \angle B + \angle C - 180^\circ = 180^\circ - \angle D.
+    \]
+    Hence $\angle D + \angle MPN = 180^\circ$, and $DMPN$ is cyclic.
+\end{enumerate}
+
+For $n = 4$, this gives the desired dissection. For $n > 4$, since $AKPN$ is a cyclic quadrilateral with parallel sides $PK \parallel AN$, we can dissect $AKPN$ into $n - 3$ cyclic quadrilaterals by drawing $n - 4$ lines parallel to $AN$ intersecting $AK$ and $PN$. Together with $BKPL$, $CLPM$, and $DMPN$, this yields a dissection of $ABCD$ into $n$ cyclic quadrilaterals.

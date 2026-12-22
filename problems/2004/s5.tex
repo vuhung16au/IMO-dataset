@@ -1,0 +1,111 @@
+\subsection*{Solution 1}
+
+Since $BD$ bisects neither $\angle ABC$ nor $\angle CDA$ and $P$ lies inside convex quadrilateral $ABCD$, the point $P$ cannot lie on line $BD$. Thus $\triangle PBD$ is nondegenerate. Set up barycentric coordinates with respect to $\triangle PBD$ by letting $P = (1, 0, 0)$, $B = (0, 1, 0)$, and $D = (0, 0, 1)$, and denote $a = BD$, $b = DP$, and $c = PB$.
+
+Because $A$ and $C$ lie on opposite sides of $BD$ while $P$ lies inside $ABCD$, the given equalities $\angle PBC = \angle DBA$ and $\angle PDC = \angle BDA$ mean that $A$ and $C$ are isogonal conjugates with respect to $\triangle PBD$. Since $P$ lies strictly inside $ABCD$, neither $A$ nor $C$ lies on any sideline of $\triangle PBD$, so we may write
+\[
+A = (au, bv, cw) \qquad \text{and} \qquad C = \left(\frac{a}{u}, \frac{b}{v}, \frac{c}{w}\right)
+\]
+for some nonzero real numbers $u, v, w$. Define
+\[
+M = au + bv + cw \qquad \text{and} \qquad N = avw + bwu + cuv,
+\]
+both of which are nonzero because $A$ and $C$ are finite points.
+
+Any circle passing through $B = (0, 1, 0)$ and $D = (0, 0, 1)$ has an equation of the form
+\[
+a^2 yz + b^2 zx + c^2 xy + \lambda x(x + y + z) = 0
+\]
+for some constant $\lambda$. Hence $A, B, C, D$ are concyclic if and only if the ratio
+\[
+\frac{a^2 yz + b^2 zx + c^2 xy}{x(x + y + z)}
+\]
+takes the same value at $A$ and $C$. At $A = (au, bv, cw)$, this ratio equals $\frac{abc N}{au M} = \frac{bc N}{u M}$. At $C = (a/u, b/v, c/w)$, we have $x + y + z = \frac{N}{uvw}$ and $a^2 yz + b^2 zx + c^2 xy = \frac{abc M}{uvw}$, so the ratio equals $\frac{ubc M}{N}$. Equating the two gives
+\[
+\frac{bc N}{u M} = \frac{ubc M}{N} \iff N^2 = u^2 M^2.
+\]
+
+Next, we compute $PA^2$ and $PC^2$. The displacement vector from $P = (1, 0, 0)$ to $A$ is
+\[
+\overrightarrow{PA} = \frac{1}{M}(au - M, bv, cw) = \frac{1}{M}(-bv - cw, bv, cw).
+\]
+Using the barycentric distance formula $|\vec{v}|^2 = -a^2 yz - b^2 zx - c^2 xy$ for $\vec{v} = (x, y, z)$ with $x + y + z = 0$, we find
+\begin{align*}
+M^2 \cdot PA^2
+&= -a^2(bv)(cw) + b^2(cw)(bv + cw) + c^2(bv)(bv + cw) \\
+&= bc\bigl(-a^2 vw + (bw + cv)(bv + cw)\bigr).
+\end{align*}
+Replacing $(u, v, w)$ with $(1/u, 1/v, 1/w)$ (which replaces $M$ with $N / (uvw)$) gives
+\[
+\left(\frac{N}{uvw}\right)^2 PC^2 = \frac{bc}{v^2 w^2}\bigl(-a^2 vw + (bv + cw)(bw + cv)\bigr),
+\]
+or equivalently,
+\[
+N^2 \cdot PC^2 = u^2 bc\bigl(-a^2 vw + (bw + cv)(bv + cw)\bigr).
+\]
+Since $P \neq A$, we have $PA^2 > 0$, so $bc(-a^2 vw + (bw + cv)(bv + cw)) \neq 0$. Thus $PA = PC$ if and only if $N^2 = u^2 M^2$.
+
+Combining both equivalences, $ABCD$ is cyclic if and only if $PA = PC$.
+
+\subsection*{Solution 2}
+
+We use directed angles modulo $180^\circ$. As in Solution 1, $P$ does not lie on $BD$, and $A$ and $C$ are isogonal conjugates with respect to $\triangle PBD$. In particular, lines $PA$ and $PC$ are isogonal with respect to $\angle BPD$, so $\measuredangle BPA = \measuredangle CPD$, i.e.,
+\[
+\measuredangle APB + \measuredangle CPD = 0^\circ.
+\]
+From the given angle conditions, $\measuredangle PBA = \measuredangle CBD$ and $\measuredangle PDC = \measuredangle ADB$. Rewriting $\measuredangle APB$ and $\measuredangle CPD$ gives
+\begin{align*}
+-\measuredangle APB &= \measuredangle PBA + \measuredangle BAP = \measuredangle CBD + \measuredangle BAC - \measuredangle PAC, \\
+-\measuredangle CPD &= \measuredangle PDC + \measuredangle DCP = \measuredangle ADB + \measuredangle DCA + \measuredangle ACP.
+\end{align*}
+Summing these two equations and using $\measuredangle APB + \measuredangle CPD = 0^\circ$ yields
+\[
+\measuredangle PAC - \measuredangle ACP = \measuredangle BAC + \measuredangle CBD + \measuredangle DCA + \measuredangle ADB.
+\]
+In particular,
+\[
+\measuredangle PAC = \measuredangle ACP \iff \measuredangle BAC + \measuredangle CBD + \measuredangle DCA + \measuredangle ADB = 0^\circ.
+\]
+
+Call a quadrilateral $ABCD$ \emph{quasi-harmonic} if $AB \cdot CD = BC \cdot DA$. We establish two lemmas.
+
+\medskip
+\noindent\textbf{Lemma 1.}
+\emph{We have $\measuredangle BAC + \measuredangle CBD + \measuredangle DCA + \measuredangle ADB = 0^\circ$ if and only if $ABCD$ is cyclic or quasi-harmonic (or both).}
+
+\begin{proof}
+Identify $A, B, C, D$ with distinct complex numbers $a, b, c, d$, and set $\mu = (a - b)(c - d) \neq 0$ and $\nu = (b - c)(d - a) \neq 0$, so that $\mu - \nu = (a - c)(b - d) \neq 0$. The directed-angle sum vanishes if and only if
+\[
+\frac{a - b}{d - b} \cdot \frac{b - c}{a - c} \cdot \frac{c - d}{b - d} \cdot \frac{d - a}{c - a} \in \mathbb{R}.
+\]
+The left-hand side simplifies to
+\[
+\frac{\mu \nu}{(\mu - \nu)^2} = \frac{1}{\frac{\mu}{\nu} + \frac{\nu}{\mu} - 2},
+\]
+which is real if and only if $\frac{\mu}{\nu} + \frac{\nu}{\mu} \in \mathbb{R}$. For a nonzero complex number $z = \mu / \nu$, $z + z^{-1}$ is real if and only if either $z \in \mathbb{R}$ (meaning $ABCD$ is cyclic) or $|z| = 1$ (meaning $|\mu| = |\nu|$, i.e., $ABCD$ is quasi-harmonic).
+\end{proof}
+
+\medskip
+\noindent\textbf{Lemma 2.}
+\emph{Quadrilateral $ABCD$ is quasi-harmonic if and only if $P$ lies on line $AC$.}
+
+\begin{proof}
+Let $X = BD \cap AC$. If the isogonal of $BD$ with respect to $\angle ABC$ meets $AC$ at $Y$, then by Steiner's ratio theorem for isogonal lines,
+\[
+\frac{AX}{CX} \cdot \frac{AY}{CY} = \left(\frac{BA}{BC}\right)^2.
+\]
+Similarly, if the isogonal of $BD$ with respect to $\angle CDA$ meets $AC$ at $Y'$, then
+\[
+\frac{AX}{CX} \cdot \frac{AY'}{CY'} = \left(\frac{DA}{DC}\right)^2.
+\]
+Since $P$ is the intersection of these two isogonal lines, $P$ lies on $AC$ if and only if $Y = Y'$ (with $P = Y = Y'$), which holds if and only if $\frac{BA}{BC} = \frac{DA}{DC}$, i.e., $ABCD$ is quasi-harmonic.
+\end{proof}
+
+We now complete the proof by considering two cases:
+\begin{itemize}
+  \item \emph{Case 1: $ABCD$ is not quasi-harmonic.} By Lemma 2, $P$ does not lie on $AC$, so $\triangle PAC$ is nondegenerate. Thus $PA = PC$ if and only if $\measuredangle PAC = \measuredangle ACP$, which by the angle-chasing identity and Lemma 1 holds if and only if $ABCD$ is cyclic.
+
+  \item \emph{Case 2: $ABCD$ is quasi-harmonic.} By Lemma 2, $P$ lies on $AC$. If $ABCD$ is also cyclic, then it is harmonic, so $BD$ is the $B$-symmedian of $\triangle ABC$; its isogonal $BP$ is therefore the $B$-median of $\triangle ABC$, meaning $P$ is the midpoint of $AC$ and $AP = CP$.
+
+  Conversely, suppose $AP = CP$. Since $P$ lies on segment $AC$, $P$ is the midpoint of $AC$, so $BP$ is the $B$-median of $\triangle ABC$ and $BD$ is the $B$-symmedian of $\triangle ABC$. Let $D' \neq B$ be the second intersection of line $BD$ with the circumcircle of $\triangle ABC$. Then $ABCD'$ is cyclic and harmonic, so $\frac{AD'}{CD'} = \frac{AB}{BC} = \frac{AD}{CD}$ (since $ABCD$ is quasi-harmonic). Thus $B$, $D$, and $D'$ all lie on the line $BD$ and on the Apollonian circle $\left\{X \mid \frac{XA}{XC} = \frac{AB}{BC}\right\}$. Because a line and a circle intersect in at most two points and $D, D' \neq B$, we must have $D = D'$, so $ABCD$ is cyclic.
+\end{itemize}

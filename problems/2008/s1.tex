@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+Let $D$, $E$, and $F$ be the midpoints of $\overline{BC}$, $\overline{CA}$, and $\overline{AB}$, respectively, and let $\Gamma_A$, $\Gamma_B$, and $\Gamma_C$ be the circles centered at $D$, $E$, and $F$ passing through $H$.
+
+We first show that $B_1, B_2, C_1, C_2$ are concyclic. Since $\triangle ABC$ is acute-angled, $H$ lies strictly inside $\triangle ABC$. Moreover, $H$ cannot lie on the midline $\overline{EF}$: if it did, then $AH = \frac{1}{2} h_a$, whereas $AH = 2R\cos A$ and $h_a = 2R\sin B\sin C$, which would give $\cos A = \sin B\sin C$, or $\cos B\cos C = 0$, contradicting the acuteness of $\triangle ABC$. Thus $\Gamma_B$ and $\Gamma_C$ intersect at two distinct points $H$ and $X$ (the reflection of $H$ across $\overline{EF}$).
+
+The radical axis $\overline{XH}$ of $\Gamma_B$ and $\Gamma_C$ is perpendicular to the line $\overline{EF}$ joining their centers. Since $\overline{EF} \parallel \overline{BC}$ and $\overline{AH} \perp \overline{BC}$, it follows that $\overline{XH} \perp \overline{BC}$, so $A$, $X$, and $H$ are collinear. Furthermore, since $\angle AHC = 180^\circ - B > 90^\circ$, we have $EH < EA = EC$, so $A$ does not coincide with $B_1$ or $B_2$; similarly, $A$ does not coincide with $C_1$ or $C_2$. By power of a point from $A$ to $\Gamma_B$ and $\Gamma_C$,
+\[
+AB_1 \cdot AB_2 = AX \cdot AH = AC_1 \cdot AC_2.
+\]
+Since $B_1, B_2 \in AC$ and $C_1, C_2 \in AB$ are distinct points not lying on a single line, the four points $B_1, B_2, C_1, C_2$ are concyclic.
+
+By the same argument, $C_1, C_2, A_1, A_2$ are concyclic, and $A_1, A_2, B_1, B_2$ are concyclic. If any two of the three circles $(B_1B_2C_1C_2)$, $(C_1C_2A_1A_2)$, and $(A_1A_2B_1B_2)$ coincide, then all six points lie on that circle. Otherwise, their pairwise radical axes are the three lines $BC$, $CA$, and $AB$. However, the pairwise radical axes of three distinct circles must be either concurrent or parallel, whereas $BC$, $CA$, and $AB$ form a non-degenerate triangle. This contradiction shows that all six points $A_1, A_2, B_1, B_2, C_1, C_2$ lie on a single circle.
+
+\subsection*{Solution 2}
+Let $O$ be the circumcenter of $\triangle ABC$, and let $D$, $E$, and $F$ be the midpoints of $\overline{BC}$, $\overline{CA}$, and $\overline{AB}$, respectively. Since $\overline{OD} \perp \overline{BC}$ and $DA_1 = DA_2 = DH$, the Pythagorean theorem gives
+\[
+OA_1^2 = OA_2^2 = OD^2 + DH^2.
+\]
+Similarly, $OB_1^2 = OB_2^2 = OE^2 + EH^2$ and $OC_1^2 = OC_2^2 = OF^2 + FH^2$.
+
+Let $N$ be the midpoint of $\overline{OH}$, which is the center of the nine-point circle of $\triangle ABC$. Because $D$, $E$, and $F$ all lie on the nine-point circle, we have $ND = NE = NF = R_9$, where $R_9$ is the nine-point radius. Applying Apollonius's theorem to $\triangle ODH$ with median $\overline{DN}$ yields
+\[
+OD^2 + DH^2 = 2\left(ND^2 + ON^2\right) = 2\left(R_9^2 + \frac{OH^2}{4}\right).
+\]
+The right-hand side is symmetric in $D$, $E$, and $F$, so
+\[
+OD^2 + DH^2 = OE^2 + EH^2 = OF^2 + FH^2.
+\]
+Consequently, $OA_1 = OA_2 = OB_1 = OB_2 = OC_1 = OC_2$, which proves that $A_1, A_2, B_1, B_2, C_1, C_2$ lie on a circle centered at $O$.

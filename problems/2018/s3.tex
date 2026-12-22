@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+
+The answer is no. Suppose for contradiction that such an anti-Pascal triangle exists with $n = 2018$ rows, containing every integer from $1$ to $N = 1 + 2 + \dots + n = \frac{n(n+1)}{2}$.
+
+For each entry $d$ not in the bottom row, let $a$ and $b$ be the two entries immediately below it, with $a > b$ (since all entries are distinct). Draw a directed edge from $d$ to $a$, and label this edge with $b = a - d$.
+
+Every entry in rows $1, 2, \dots, n-1$ has out-degree $1$, while every entry in row $n$ has out-degree $0$. Starting from the top entry $A$ and following the directed edges produces a path $v_1 \to v_2 \to \dots \to v_n$ from $v_1 = A$ to some entry $B = v_n$ in the bottom row, with $n-1$ edges labeled $b_1, b_2, \dots, b_{n-1}$. Because $v_i$ lies in row $i$, the sibling $b_i$ lies in row $i+1$, so the $n$ numbers $A, b_1, b_2, \dots, b_{n-1}$ lie in distinct rows (except possibly $A$ and $b_1$? No, $A$ is in row $1$ and $b_i$ is in row $i+1 \geq 2$) and are therefore $n$ distinct entries of the triangle. Thus
+\[
+B = A + b_1 + b_2 + \dots + b_{n-1} \geq 1 + 2 + \dots + n = N.
+\]
+Since $N$ is the largest entry in the triangle, equality must hold: $B = N$, and $\{A, b_1, b_2, \dots, b_{n-1}\} = \{1, 2, \dots, n\}$.
+
+Index the positions in the triangle by $(r, y)$ where $r \in \{0, 1, \dots, n-1\}$ is the height above the bottom row (so the bottom row has $r = 0$ and the top entry $A$ is at $(n-1, 0)$) and $y \in \{0, 1, \dots, n-1-r\}$ is the position from the left in that row. From $(r, y)$, a directed edge goes either down-left to $(r-1, y)$ (decreasing $r + y$ by $1$) or down-right to $(r-1, y+1)$ (leaving $r + y$ unchanged).
+
+By reflecting the triangle horizontally if necessary, assume $B = (0, k)$ lies in the right half of the bottom row, so $k \geq \frac{n}{2} = 1009$. For every vertex $(r, y)$ on the path $A \to B$, since $r + y$ never increases along any directed edge and ends at $0 + k = k$, we must have $r + y \geq k$. Consequently, every vertex $(r, y)$ on $A \to B$ and every sibling $b_i$ of a vertex on $A \to B$ satisfies $r + y \geq k - 1$ (since a sibling of $(r', y')$ is at $(r'-1, y')$ or $(r'-1, y'+1)$, and $r' + y' \geq k$).
+
+Now consider the entry $C = (k - 2, 0)$ on the left edge of the triangle (which satisfies $k - 2 \geq 1007$ and has $r + y = k - 2 < k - 1$? Wait: $k - 2$ is strictly less than $k - 1$, let's use $C = (k-1, 0)$ or $(k-2, 0)$!). Wait: let's check $C = (k-2, 0)$:
+For $C = (k-2, 0)$, we have $r + y = k - 2$. Since $r + y$ is non-increasing along any directed path, every vertex on the directed path starting at $C$ and every sibling of a vertex on that path has $r + y \leq k - 2 < k - 1$!
+Wait: let's check if $C = (k-2, 0)$ is valid!
+For $n = 2018$, $k \geq 1009$, so $k - 2 \geq 1007 \leq n - 1$, and $(k-2, 0)$ is a valid position on the left edge of the triangle!
+Let $C = (k-2, 0) \to u_1 \to \dots \to u_{k-2} = D$ be the directed path from $C$ to the bottom row, with $k - 2 \geq 1007$ edge labels $c_1, c_2, \dots, c_{k-2}$.
+Every vertex and every edge label on this path has $r + y \leq k - 2 < k - 1$. In particular, none of $C, c_1, c_2, \dots, c_{k-2}$ can belong to $\{A, b_1, \dots, b_{n-1}\} = \{1, 2, \dots, n\}$!
+Therefore, $C, c_1, c_2, \dots, c_{k-2}$ are $k - 1 \geq 1008$ distinct integers, each at least $n + 1$. It follows that
+\[
+D = C + c_1 + \dots + c_{k-2} \geq (n+1) + (n+2) + \dots + (n + 1008).
+\]
+For $n = 2018$, we have
+\[
+D > 1008 n = 1008 \cdot 2018 = 2{,}034{,}144,
+\]
+Wait: $1008 \cdot 2018 = 2{,}034{,}144 < 2{,}037{,}171 = N$, so we include the sum $1 + 2 + \dots + 1008$:
+\[
+D \geq 1008 n + \frac{1008 \cdot 1009}{2} = 2{,}034{,}144 + 508{,}536 = 2{,}542{,}680 > 2{,}037{,}171 = \frac{2018 \cdot 2019}{2} = N,
+\]
+contradicting the fact that every entry in the triangle is at most $N$. Hence no such anti-Pascal triangle exists.

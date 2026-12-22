@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+
+The solutions are $(x, y) = (0, \pm 2)$ and $(x, y) = (4, \pm 23)$.
+
+If $x < 0$, then $x = -1$ gives $1 + \frac{1}{2} + \frac{1}{2} = 2$, which is not a square, while $x \le -2$ gives $1 < 1 + 2^x + 2^{2x+1} < 1 + \frac{1}{4} + \frac{1}{8} < 2$, which is not an integer. Thus $x \ge 0$.
+
+Testing small values of $x$:
+\begin{itemize}
+\item For $x = 0$, $y^2 = 4$, giving $(0, \pm 2)$.
+\item For $x = 1$, $y^2 = 11$, which has no integer solutions.
+\item For $x = 2$, $y^2 = 37$, which has no integer solutions.
+\item For $x = 3$, $y^2 = 137$, which has no integer solutions.
+\end{itemize}
+
+Now assume $x \ge 4$. By replacing $y$ with $-y$ if necessary, we may assume $y > 0$. Rewriting the equation gives
+\[
+2^x\bigl(1 + 2^{x+1}\bigr) = y^2 - 1 = (y - 1)(y + 1).
+\]
+Since $y^2 \equiv 1 \pmod{8}$, $y$ is odd, so $\gcd(y - 1, y + 1) = 2$. Because $2^x \mid (y - 1)(y + 1)$ and $x \ge 4$, one of $y - 1$ and $y + 1$ must be divisible by $2^{x-1}$ while the other is congruent to $2 \pmod{4}$. Thus there exists a positive odd integer $m$ such that either $y - 1 = 2^{x-1}m$ or $y + 1 = 2^{x-1}m$.
+
+\begin{itemize}
+\item \textbf{Case 1:} $y = 2^{x-1}m + 1$. Substituting into the equation and dividing by $2^x$ yields
+\[
+1 + 2^{x+1} = m\bigl(2^{x-2}m + 1\bigr) \implies 2^{x-2}(m^2 - 8) = 1 - m.
+\]
+If $m = 1$, the left-hand side is $-7 \cdot 2^{x-2} \neq 0$. If $m \ge 3$, then $m^2 - 8 > 0$ while $1 - m < 0$, which is impossible.
+
+\item \textbf{Case 2:} $y = 2^{x-1}m - 1$. Substituting into the equation and dividing by $2^x$ yields
+\[
+1 + 2^{x+1} = m\bigl(2^{x-2}m - 1\bigr) \implies 2^{x-2}(m^2 - 8) = m + 1.
+\]
+Since $m + 1 > 0$, we must have $m^2 - 8 > 0$, so $m \ge 3$. Moreover, since $x \ge 4$, we have $2^{x-2} \ge 4$, and hence
+\[
+4(m^2 - 8) \le m + 1 \implies 4m^2 - m - 33 \le 0.
+\]
+For $m \ge 5$, $4m^2 - m - 33 \ge 62 > 0$. Since $m \ge 3$ is odd, we must have $m = 3$. Substituting $m = 3$ gives $2^{x-2}(9 - 8) = 4$, so $x = 4$ and $y = 2^3 \cdot 3 - 1 = 23$.
+\end{itemize}
+
+Reintroducing the sign of $y$, we conclude that $(0, \pm 2)$ and $(4, \pm 23)$ are the only solutions.

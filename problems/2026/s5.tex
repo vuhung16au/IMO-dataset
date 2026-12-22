@@ -1,0 +1,95 @@
+\subsection*{Solution 1}
+The solutions are $f(x) = x + c$ for any real constant $c \ge 0$.
+
+For any $c \ge 0$ and any $x, y > 0$, the QM--AM--GM inequality applied to $x$ and $y + c$ gives
+\[
+  \sqrt{\frac{x^2 + (y+c)^2}{2}} \ge \frac{x + y + c}{2} = \frac{(x+c) + y}{2} \ge \sqrt{x(y+c)},
+\]
+so every such function satisfies the given inequalities.
+
+Conversely, suppose $f \colon \mathbb{R}_{>0} \to \mathbb{R}_{>0}$ satisfies both inequalities. Let $P(x, y)$ denote the left inequality $\sqrt{(x^2 + f(y)^2)/2} \ge (f(x) + y)/2$, and let $Q(x, y)$ denote the right inequality $(f(x) + y)/2 \ge \sqrt{x f(y)}$.
+
+Let $f^n$ denote the $n$-fold composition of $f$ with itself (with $f^0(t) = t$).
+
+\medskip
+\noindent\textbf{Claim 1.} For every $t > 0$, the sequence $\mathbf{S}(t) = \bigl(t, f(t), f^2(t), f^3(t), \dots\bigr)$ is an arithmetic progression with a nonnegative common difference.
+
+\begin{proof}
+For any $n \ge 1$, applying $P(f^n(t), f^{n-1}(t))$ and $Q(f^n(t), f^{n-1}(t))$ yields
+\[
+  \sqrt{\frac{f^n(t)^2 + f^n(t)^2}{2}} \ge \frac{f^{n+1}(t) + f^{n-1}(t)}{2} \ge \sqrt{f^n(t) f^n(t)}.
+\]
+Both outer expressions equal $f^n(t)$, forcing
+\[
+  \frac{f^{n+1}(t) + f^{n-1}(t)}{2} = f^n(t)
+\]
+for all $n \ge 1$. Hence $\mathbf{S}(t)$ is an arithmetic progression. Since all terms $f^n(t)$ are positive, its common difference $f(t) - t$ must be nonnegative.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 2.} For any $x, y > 0$, if the common differences $A = f(x) - x$ and $B = f(y) - y$ of $\mathbf{S}(x)$ and $\mathbf{S}(y)$ are both positive, then $A = B$.
+
+\begin{proof}
+Suppose for contradiction that $A \neq B$; by symmetry, assume $0 < A < B$. For any positive integers $m$ and $n$, applying $Q(f^m(x), f^n(y))$ gives
+\[
+  \frac{(x + (m+1)A) + (y + nB)}{2} \ge \sqrt{(x + mA)(y + (n+1)B)}.
+\]
+Rewriting the left-hand side as $\frac{(x + mA) + (y + (n+1)B)}{2} + \frac{A - B}{2}$ and rearranging, we obtain
+\[
+  (x + mA) + (y + (n+1)B) - 2\sqrt{(x + mA)(y + (n+1)B)} \ge B - A,
+\]
+which is equivalent to
+\[
+  \left(\sqrt{x + mA} - \sqrt{y + (n+1)B}\right)^2 \ge B - A.
+\]
+Let $\varepsilon = \sqrt{B - A} > 0$. Then for all integers $m \ge 1$ and $n \ge 1$, the numbers $\sqrt{x + mA}$ and $\sqrt{y + (n+1)B}$ must differ by at least $\varepsilon$. However, as $k \to \infty$, we have $\sqrt{y + (k+1)B} - \sqrt{y + kB} \to 0$, so for sufficiently large $k$ consecutive terms of $(\sqrt{y + kB})$ are within $\varepsilon$ of each other, while $\sqrt{x + mA} \to \infty$ as $m \to \infty$. Thus we can choose $m, k$ large enough that $\sqrt{x + mA}$ lies between two consecutive terms of $(\sqrt{y + kB})$ that are less than $\varepsilon$ apart, a contradiction.
+\end{proof}
+
+If $f(x) = x$ for all $x > 0$, we have the solution $c = 0$. Otherwise, there exists $x_0 > 0$ with $D = f(x_0) - x_0 > 0$. By Claim 1 and Claim 2, for every $x > 0$ we have $f(x) \in \{x, x + D\}$.
+
+Suppose now that $f(x) = x + D$ and $f(y) = y$ for some $x, y > 0$.
+\begin{itemize}
+  \item If $x > y$, then $P(x, y)$ gives
+  \[
+    \frac{x + D + y}{2} \le \sqrt{\frac{x^2 + y^2}{2}} < x,
+  \]
+  which implies $x > y + D$.
+  \item If $x < y$, then $Q(y, x)$ gives
+  \[
+    \sqrt{y(x + D)} \le \frac{y + x}{2} < y,
+  \]
+  which implies $x < y - D$.
+\end{itemize}
+In either case, $|x - y| > D$. Consequently, whenever $f(x) = x + D$, we must have $f(t) = t + D$ for every $t \in [x - D, x + D] \cap \mathbb{R}_{>0}$. Starting from $x_0$ and repeatedly extending this interval by $D$ in both directions, we conclude that $f(x) = x + D$ for all $x > 0$.
+
+\subsection*{Solution 2}
+As in Solution 1, $f(x) = x + c$ ($c \ge 0$) satisfies the inequalities, and for any solution $f$, applying $P(f(x), x)$ and $Q(f(x), x)$ gives $f(f(x)) = 2f(x) - x$ for all $x > 0$.
+
+Now fix $x > 0$. For any $y > 0$, applying $P(f(x), y)$ and $Q(f(x), y)$ yields
+\[
+  \sqrt{\frac{f(x)^2 + f(y)^2}{2}} \ge \frac{f(f(x)) + y}{2} = f(x) + \frac{y - x}{2} \ge \sqrt{f(x) f(y)}.
+\]
+Whenever $|y - x| < f(x)$, the middle expression $f(x) + \frac{y - x}{2}$ is positive, so we may square both inequalities:
+\begin{itemize}
+  \item Squaring the right inequality gives
+  \[
+    f(y) \le f(x) + (y - x) + \frac{(y - x)^2}{4f(x)}.
+  \]
+  \item Squaring the left inequality gives
+  \[
+    f(y)^2 \ge f(x)^2 + 2(y - x)f(x) + \frac{(y - x)^2}{2}.
+  \]
+  Let $t = \frac{y - x}{f(x)}$. For $|t| \le \frac{1}{2}$, we have $1 + t > 0$ and $\frac{t^2}{2(1+t)^2} \le \frac{1}{2} \le 1$. Using $\sqrt{1 - u} \ge 1 - u$ for $u \in [0, 1]$, we obtain
+  \[
+    f(y) \ge f(x)\sqrt{(1+t)^2 - \frac{t^2}{2}} = f(x)(1+t)\sqrt{1 - \frac{t^2}{2(1+t)^2}} \ge f(x)(1+t)\left(1 - \frac{t^2}{2(1+t)^2}\right) \ge f(x)(1 + t - t^2).
+  \]
+  Thus
+  \[
+    f(y) \ge f(x) + (y - x) - \frac{(y - x)^2}{f(x)}.
+  \]
+\end{itemize}
+Combining both bounds, for all $y$ sufficiently close to $x$ with $y \neq x$,
+\[
+  1 - \frac{|y - x|}{f(x)} \le \frac{f(y) - f(x)}{y - x} \le 1 + \frac{|y - x|}{4f(x)}.
+\]
+Letting $y \to x$, we find that $f$ is differentiable everywhere on $\mathbb{R}_{>0}$ with $f'(x) = 1$ for all $x > 0$. Hence $f(x) = x + c$ for some constant $c$. Finally, $Q(x, x)$ gives $(2x + c)/2 \ge \sqrt{x(x+c)}$, which requires $c \ge 0$.

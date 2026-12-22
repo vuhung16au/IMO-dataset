@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+Let $d = \deg(P) \ge 1$. If $n(P) \le 2$, then $n(P) - d \le 2 - 1 = 1 < 2$, and the inequality holds immediately.
+
+Assume now that $n(P) \ge 3$, and let $k_1 < k_2 < \dots < k_m$ (where $m = n(P)$) be all the distinct integers such that $(P(k_i))^2 = 1$, i.e., $P(k_i) \in \{1, -1\}$. By replacing $P(x)$ with $-P(x)$ if necessary (which changes neither $\deg(P)$ nor $n(P)$), we may assume that $P(k_1) = 1$.
+
+Recall that for any polynomial $P$ with integer coefficients and any distinct integers $r, s$, the difference $r - s$ divides $P(r) - P(s)$. Suppose $s \in \{k_1, \dots, k_m\}$ satisfies $P(s) = -1$. Then $s > k_1$, and
+\[
+s - k_1 \mid P(s) - P(k_1) = -1 - 1 = -2.
+\]
+Since $s - k_1$ is a positive divisor of $2$, we must have $s - k_1 \in \{1, 2\}$, so $s \in \{k_1 + 1, k_1 + 2\}$. Thus there are at most $2$ integers $s$ in $\{k_1, \dots, k_m\}$ for which $P(s) = -1$.
+
+On the other hand, $P(x) - 1$ is a non-constant polynomial of degree $d$, so it has at most $d$ distinct roots, and in particular at most $d$ distinct integer roots. Consequently,
+\[
+n(P) \le d + 2,
+\]
+which gives $n(P) - \deg(P) \le 2$.

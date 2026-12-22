@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+The only solutions are $x_1 = x_2 = x_3 = x_4 = x_5 = c$ for any positive real number $c$. Clearly, any such tuple satisfies all five inequalities with equality.
+
+Conversely, suppose $(x_1, x_2, x_3, x_4, x_5)$ is a solution in positive real numbers. Summing the five inequalities gives
+\[
+S = \sum_{\mathrm{cyc}} (x_1^2 - x_3 x_5)(x_2^2 - x_3 x_5) \le 0,
+\]
+where the cyclic sum runs over the five cyclic shifts of $(1,2,3,4,5)$. Expanding each summand yields
+\[
+S = \sum_{\mathrm{cyc}} \left( x_1^2 x_2^2 - x_1^2 x_3 x_5 - x_2^2 x_3 x_5 + x_3^2 x_5^2 \right).
+\]
+On the other hand, we have
+\begin{align*}
+\sum_{\mathrm{cyc}} \left( (x_1 x_2 - x_1 x_4)^2 + (x_1 x_3 - x_1 x_5)^2 \right)
+&= \sum_{\mathrm{cyc}} \left( x_1^2 x_2^2 - 2x_1^2 x_2 x_4 + x_1^2 x_4^2 + x_1^2 x_3^2 - 2x_1^2 x_3 x_5 + x_1^2 x_5^2 \right) \\
+&= 2 \sum_{\mathrm{cyc}} x_1^2 x_2^2 + 2 \sum_{\mathrm{cyc}} x_3^2 x_5^2 - 2 \sum_{\mathrm{cyc}} x_2^2 x_3 x_5 - 2 \sum_{\mathrm{cyc}} x_1^2 x_3 x_5 \\
+&= 2S.
+\end{align*}
+Since $S \le 0$, it follows that
+\[
+\sum_{\mathrm{cyc}} \left( (x_1 x_2 - x_1 x_4)^2 + (x_1 x_3 - x_1 x_5)^2 \right) \le 0.
+\]
+Every term in this sum is a square of a real number and hence non-negative, so each term must be zero. In particular, $x_1 x_2 - x_1 x_4 = 0$ and its cyclic shifts hold. Since $x_i > 0$ for all $i$, we obtain $x_2 = x_4$, $x_3 = x_5$, $x_4 = x_1$, $x_5 = x_2$, and $x_1 = x_3$, whence $x_1 = x_2 = x_3 = x_4 = x_5$.
+
+\subsection*{Solution 2}
+As in Solution 1, any tuple with $x_1 = x_2 = x_3 = x_4 = x_5 > 0$ is a solution. For the converse, suppose $(x_1, x_2, x_3, x_4, x_5)$ satisfies the system. By cyclic symmetry, we may assume that $x_1$ is the largest of the five numbers. Note that if a product $(a^2 - bc)(d^2 - bc) \le 0$ and $a \ge b, c$, then $a^2 \ge bc$, so either $a^2 = bc$ (which forces $a = b = c$ when $a$ is largest) or $d^2 \le bc$.
+
+We consider which of the remaining variables is the second largest (i.e., largest among $x_2, x_3, x_4, x_5$):
+\begin{itemize}
+    \item \textbf{Case 1: $x_2$ is second largest.} From $(x_1^2 - x_3 x_5)(x_2^2 - x_3 x_5) \le 0$ and $x_1 \ge x_2 \ge x_3, x_5$, we have $x_1^2 \ge x_2^2 \ge x_3 x_5$, so $x_2^2 = x_3 x_5$. Since $x_2 \ge x_3, x_5$, this forces $x_2 = x_3 = x_5$. Then the second inequality $(x_2^2 - x_4 x_1)(x_3^2 - x_4 x_1) \le 0$ becomes $(x_2^2 - x_1 x_4)^2 \le 0$, so $x_2^2 = x_1 x_4$. Since $x_1 \ge x_2$, we have $x_4 \le x_2$. If $x_1 = x_2$, then $x_4 = x_2$ and all five numbers are equal. If $x_1 > x_2$, then $x_1 > x_2 = x_3 = x_5 > x_4$; however, the fifth inequality $(x_5^2 - x_2 x_4)(x_1^2 - x_2 x_4) \le 0$ then has $x_5^2 = x_2^2 > x_2 x_4$ and $x_1^2 > x_2 x_4$, a contradiction.
+
+    \item \textbf{Case 2: $x_5$ is second largest.} By reversing the cyclic order $(x_1, x_5, x_4, x_3, x_2)$, this reduces immediately to Case 1.
+
+    \item \textbf{Case 3: $x_3$ is second largest.} From the fourth inequality $(x_4^2 - x_1 x_3)(x_5^2 - x_1 x_3) \le 0$ and $x_1 \ge x_3 \ge x_4, x_5$, we have $x_1 x_3 \ge x_4^2, x_5^2$, so either $x_1 x_3 = x_4^2$ or $x_1 x_3 = x_5^2$. If $x_1 x_3 = x_5^2$, then $x_1 = x_3 = x_5$, so $x_5$ is also second largest, reducing to Case 2. Otherwise $x_1 x_3 = x_4^2$, which forces $x_1 = x_3 = x_4$. Then the third inequality $(x_3^2 - x_5 x_2)(x_4^2 - x_5 x_2) \le 0$ becomes $(x_3^2 - x_2 x_5)^2 \le 0$, so $x_3^2 = x_2 x_5$. Since $x_3 \ge x_2, x_5$, this forces $x_3 = x_2 = x_5$, so $x_2$ is also second largest, reducing to Case 1.
+
+    \item \textbf{Case 4: $x_4$ is second largest.} By reversing the cyclic order, this reduces immediately to Case 3.
+\end{itemize}
+In all cases, we conclude that $x_1 = x_2 = x_3 = x_4 = x_5$.

@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+Let $a = BC$, $b = CA$, $c = AB$, and let $K$ denote the area of $\triangle ABC$. Since $P$ lies strictly inside $\triangle ABC$, the perpendicular distances $PD$, $PE$, and $PF$ are all positive. Partitioning $\triangle ABC$ into $\triangle PBC$, $\triangle PCA$, and $\triangle PAB$ gives
+\[
+a \cdot PD + b \cdot PE + c \cdot PF = 2K.
+\]
+By the Cauchy--Schwarz inequality,
+\[
+(a \cdot PD + b \cdot PE + c \cdot PF)\left(\frac{a}{PD} + \frac{b}{PE} + \frac{c}{PF}\right) \ge (a + b + c)^2,
+\]
+so
+\[
+\frac{BC}{PD} + \frac{CA}{PE} + \frac{AB}{PF} \ge \frac{(BC + CA + AB)^2}{2K}.
+\]
+The right-hand side is a constant depending only on $\triangle ABC$. Equality holds if and only if the triples $\bigl(\sqrt{a \cdot PD}, \sqrt{b \cdot PE}, \sqrt{c \cdot PF}\bigr)$ and $\bigl(\sqrt{a / PD}, \sqrt{b / PE}, \sqrt{c / PF}\bigr)$ are proportional, which simplifies to
+\[
+PD = PE = PF.
+\]
+Since $P$ is inside $\triangle ABC$, it is equidistant from all three sides if and only if $P$ is the incenter of $\triangle ABC$. Therefore, the unique point $P$ minimizing the expression is the incenter of $\triangle ABC$.

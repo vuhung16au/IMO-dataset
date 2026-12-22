@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+
+There are no such positive integers $n$; the set of solutions is empty.
+
+Suppose for the sake of contradiction that for some positive integer $n$, the set $S = \{n, n+1, n+2, n+3, n+4, n+5\}$ can be partitioned into two subsets $A$ and $B$ with equal products:
+\[
+\prod_{x \in A} x = \prod_{y \in B} y.
+\]
+First, observe that no prime $p \ge 7$ can divide any element of $S$. Indeed, if $p \ge 7$ divided two distinct elements of $S$, their difference would be a multiple of $p$, which is impossible because any two elements of $S$ differ by at most $5$. Hence $p$ would divide exactly one element of $S$, so $p$ would divide the product of one subset and not the other, a contradiction.
+
+Thus, every element of $S$ has only prime factors from $\{2, 3, 5\}$. Now consider the three odd integers in $S$, which are of the form $m, m+2, m+4$. None of them is divisible by $2$. Moreover:
+\begin{itemize}
+\item At most one of $m, m+2, m+4$ is divisible by $3$, since the difference between any two of them is $2$ or $4$, neither of which is a multiple of $3$.
+\item At most one of $m, m+2, m+4$ is divisible by $5$, since neither $2$ nor $4$ is a multiple of $5$.
+\end{itemize}
+Therefore, at least one of the three odd integers in $S$ is divisible by neither $3$ nor $5$. Since it is also odd and has no prime factors greater than $5$, it has no prime factors at all, so it must be equal to $1$.
+
+Because $n \ge 1$, the only way $1$ can belong to $S$ is if $n = 1$, giving $S = \{1, 2, 3, 4, 5, 6\}$. However, in this set, $5$ is the only multiple of $5$, so $5$ divides the product of whichever subset contains $5$ and does not divide the product of the other subset, a contradiction.

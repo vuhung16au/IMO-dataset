@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+Let $\omega$ be the circle with center $O$ passing through $A, C, K, N$, let $\Gamma_1$ be the circumcircle of $\triangle ABC$, and let $\Gamma_2$ be the circumcircle of $\triangle KBN$. The radical axes of the three circles $\omega, \Gamma_1, \Gamma_2$ taken in pairs are the lines $AC$, $KN$, and $BM$. Note that $AC$ and $KN$ cannot be parallel: if $AC \parallel KN$, then the homothety centered at $B$ mapping $K$ to $A$ and $N$ to $C$ would map $\Gamma_2$ to $\Gamma_1$, making $\Gamma_1$ and $\Gamma_2$ tangent at $B$, contradicting that they intersect at two distinct points $B$ and $M$. Thus $AC$, $KN$, and $BM$ concur at the radical center $X$ of the three circles.
+
+We use directed angles modulo $180^\circ$. Since $X, M, B$ are collinear, $B, M, N, K$ lie on $\Gamma_2$, $B, K, A$ are collinear, $A, K, N, C$ lie on $\omega$, and $A, C, X$ are collinear, we have
+\[
+\measuredangle XMN = \measuredangle BMN = \measuredangle BKN = \measuredangle AKN = \measuredangle ACN = \measuredangle XCN.
+\]
+Hence the points $X, M, N, C$ are concyclic.
+
+Let $R$ be the radius of $\omega$, so $R = ON = OC$. Using directed lengths along the lines $XMB$ and $BNC$:
+\begin{itemize}
+\item Because $X$ lies on the radical axis of $\omega$ and $\Gamma_1$, its power with respect to $\Gamma_1$ equals its power with respect to $\omega$:
+\[
+\overrightarrow{XM} \cdot \overrightarrow{XB} = XO^2 - R^2.
+\]
+\item By the power of $B$ with respect to the circle $(XMNC)$ and with respect to $\omega$, we have
+\[
+\overrightarrow{BM} \cdot \overrightarrow{BX} = \overrightarrow{BN} \cdot \overrightarrow{BC} = BO^2 - R^2.
+\]
+\end{itemize}
+Subtracting the second equation from the first gives
+\[
+XO^2 - BO^2 = \overrightarrow{XM} \cdot \overrightarrow{XB} - \overrightarrow{BM} \cdot \overrightarrow{BX} = \bigl(\overrightarrow{XM} + \overrightarrow{BM}\bigr)\overrightarrow{XB}.
+\]
+Since $\overrightarrow{XB} = \overrightarrow{XM} + \overrightarrow{MB} = \overrightarrow{XM} - \overrightarrow{BM}$, this simplifies to
+\[
+XO^2 - BO^2 = \bigl(\overrightarrow{XM} + \overrightarrow{BM}\bigr)\bigl(\overrightarrow{XM} - \overrightarrow{BM}\bigr) = XM^2 - BM^2.
+\]
+Therefore $OM \perp XB$, and since $X, M, B$ are collinear, $\angle OMB = 90^\circ$.

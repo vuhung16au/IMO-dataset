@@ -1,0 +1,51 @@
+\subsection*{Solution 1}
+
+The result is indeed true not only for the centroid, but for any point $D_0$ selected inside triangle $ABC$ (in fact, for any point $D_0$ in the plane $ABC$ not lying on any of the lines $AB$, $BC$, or $CA$).
+
+Take $D$ as the origin $\mathbf{0}$, and let $\mathbf{a}, \mathbf{b}, \mathbf{c}$ be the position vectors of $A, B, C$, respectively. Since $D_0$ lies inside $\triangle ABC$, its position vector $\mathbf{d}_0$ can be written in barycentric coordinates as
+\[
+\mathbf{d}_0 = p\mathbf{a} + q\mathbf{b} + r\mathbf{c},
+\]
+where $p, q, r > 0$ and $p + q + r = 1$. (When $D_0$ is the centroid, $p = q = r = \frac{1}{3}$.)
+
+A point on the line through $A$ parallel to $DD_0$ has position vector $\mathbf{a} + s\mathbf{d}_0 = (1 + sp)\mathbf{a} + sq\mathbf{b} + sr\mathbf{c}$ for some scalar $s$. This point lies in the plane $BCD$ (the span of $\mathbf{b}$ and $\mathbf{c}$) if and only if the coefficient of $\mathbf{a}$ is $0$, which gives $s = -\frac{1}{p}$. Hence the position vector of $A_1$ is
+\[
+\mathbf{a}_1 = -\frac{q}{p}\mathbf{b} - \frac{r}{p}\mathbf{c}.
+\]
+Analogously, the position vectors of $B_1$ and $C_1$ are
+\[
+\mathbf{b}_1 = -\frac{p}{q}\mathbf{a} - \frac{r}{q}\mathbf{c} \qquad \text{and} \qquad \mathbf{c}_1 = -\frac{p}{r}\mathbf{a} - \frac{q}{r}\mathbf{b}.
+\]
+
+Therefore,
+\begin{align*}
+\mathbf{a}_1 - \mathbf{d}_0 &= -p\mathbf{a} - q\left(1 + \frac{1}{p}\right)\mathbf{b} - r\left(1 + \frac{1}{p}\right)\mathbf{c}, \\
+\mathbf{b}_1 - \mathbf{d}_0 &= -p\left(1 + \frac{1}{q}\right)\mathbf{a} - q\mathbf{b} - r\left(1 + \frac{1}{q}\right)\mathbf{c}, \\
+\mathbf{c}_1 - \mathbf{d}_0 &= -p\left(1 + \frac{1}{r}\right)\mathbf{a} - q\left(1 + \frac{1}{r}\right)\mathbf{b} - r\mathbf{c}.
+\end{align*}
+Recall that $\operatorname{vol}(ABCD) = \frac{1}{6}|\det(\mathbf{a}, \mathbf{b}, \mathbf{c})|$ and $\operatorname{vol}(A_1 B_1 C_1 D_0) = \frac{1}{6}|\det(\mathbf{a}_1 - \mathbf{d}_0,\, \mathbf{b}_1 - \mathbf{d}_0,\, \mathbf{c}_1 - \mathbf{d}_0)|$. By the multiplicativity of the determinant, the ratio of the volumes is $|\det M|$, where
+\[
+M = \begin{pmatrix}
+-p & -q\left(1+\frac{1}{p}\right) & -r\left(1+\frac{1}{p}\right) \\
+-p\left(1+\frac{1}{q}\right) & -q & -r\left(1+\frac{1}{q}\right) \\
+-p\left(1+\frac{1}{r}\right) & -q\left(1+\frac{1}{r}\right) & -r
+\end{pmatrix}.
+\]
+Factoring $-p, -q, -r$ from the three columns and then subtracting the first column from the second and third columns gives
+\[
+\det M = -pqr \det \begin{pmatrix}
+1 & 1+\frac{1}{p} & 1+\frac{1}{p} \\
+1+\frac{1}{q} & 1 & 1+\frac{1}{q} \\
+1+\frac{1}{r} & 1+\frac{1}{r} & 1
+\end{pmatrix}
+= -pqr \det \begin{pmatrix}
+1 & \frac{1}{p} & \frac{1}{p} \\
+1+\frac{1}{q} & -\frac{1}{q} & 0 \\
+1+\frac{1}{r} & 0 & -\frac{1}{r}
+\end{pmatrix}.
+\]
+Expanding along the first row yields
+\[
+\det M = -pqr\left(\frac{1}{qr} + \frac{1}{pr}\left(1 + \frac{1}{q}\right) + \frac{1}{pq}\left(1 + \frac{1}{r}\right)\right) = -(p + q + r + 2) = -(1 + 2) = -3.
+\]
+Hence $|\det M| = 3$, which proves that $\operatorname{vol}(ABCD) = \frac{1}{3}\operatorname{vol}(A_1 B_1 C_1 D_0)$ for every point $D_0$ inside $\triangle ABC$.

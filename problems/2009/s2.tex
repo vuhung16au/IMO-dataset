@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+Let $R$ be the circumradius of $\triangle ABC$. Since $P$ and $Q$ are interior points of sides $\overline{CA}$ and $\overline{AB}$, respectively, both $P$ and $Q$ lie strictly inside the circumcircle of $\triangle ABC$. By power of a point with respect to this circumcircle,
+\[
+R^2 - OP^2 = AP \cdot PC \qquad \text{and} \qquad R^2 - OQ^2 = AQ \cdot QB.
+\]
+Hence, to prove $OP = OQ$, it suffices to show that $AP \cdot PC = AQ \cdot QB$.
+
+Since $M$, $K$, and $L$ are the midpoints of $\overline{PQ}$, $\overline{BP}$, and $\overline{CQ}$, respectively, the midline theorem in $\triangle PQC$ and $\triangle PQB$ gives
+\[
+\overline{ML} \parallel \overline{AC}, \quad ML = \frac{1}{2} PC, \qquad \text{and} \qquad \overline{MK} \parallel \overline{AB}, \quad MK = \frac{1}{2} QB.
+\]
+Using directed angles modulo $180^\circ$ and the tangency of line $PQ$ to $\Gamma$ at $M$, we have
+\begin{align*}
+\measuredangle APQ &= \measuredangle LMP = \measuredangle LKM, \\
+\measuredangle PQA &= \measuredangle KMQ = \measuredangle MLK.
+\end{align*}
+Thus $\triangle APQ$ and $\triangle MKL$ are (oppositely) similar, with $A \leftrightarrow M$, $P \leftrightarrow K$, and $Q \leftrightarrow L$. Comparing side ratios yields
+\[
+\frac{AQ}{AP} = \frac{ML}{MK} = \frac{\frac{1}{2} PC}{\frac{1}{2} QB} = \frac{PC}{QB},
+\]
+so $AQ \cdot QB = AP \cdot PC$, which implies $OP = OQ$.

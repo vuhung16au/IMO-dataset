@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+
+Let the side lengths of the triangle be $a$, $a+1$, and $a+2$ for some positive integer $a$, and let the opposite angles be $A$, $B$, and $C$, respectively. Since $a < a + 1 < a + 2$, we have $A < B < C$. Moreover, by the triangle inequality, $a + (a + 1) > a + 2$, which implies $a \ge 2$.
+
+By the Law of Cosines,
+\begin{align*}
+\cos A &= \frac{(a+1)^2 + (a+2)^2 - a^2}{2(a+1)(a+2)} = \frac{a^2 + 6a + 5}{2(a+1)(a+2)} = \frac{a + 5}{2(a + 2)}, \\
+\cos B &= \frac{a^2 + (a+2)^2 - (a+1)^2}{2a(a+2)} = \frac{a^2 + 2a + 3}{2a(a+2)}.
+\end{align*}
+Because $A < B < C$, the only ways one angle can be twice another are $B = 2A$, $C = 2A$, or $C = 2B$. We examine each case using the Law of Sines:
+
+\begin{enumerate}
+    \item \textbf{Case 1: $B = 2A$.} By the Law of Sines,
+    \begin{equation*}
+    \frac{a + 1}{a} = \frac{\sin B}{\sin A} = \frac{\sin 2A}{\sin A} = 2\cos A = \frac{a + 5}{a + 2}.
+    \end{equation*}
+    Cross-multiplying gives $(a + 1)(a + 2) = a(a + 5)$, so $a^2 + 3a + 2 = a^2 + 5a$, which yields $a = 1$. This violates $a \ge 2$ (the side lengths $1, 2, 3$ form a degenerate triangle), so there are no solutions in this case.
+
+    \item \textbf{Case 2: $C = 2A$.} By the Law of Sines,
+    \begin{equation*}
+    \frac{a + 2}{a} = \frac{\sin C}{\sin A} = \frac{\sin 2A}{\sin A} = 2\cos A = \frac{a + 5}{a + 2}.
+    \end{equation*}
+    Cross-multiplying gives $(a + 2)^2 = a(a + 5)$, so $a^2 + 4a + 4 = a^2 + 5a$, which yields $a = 4$. This gives a valid triangle with sides $4, 5, 6$. Checking that $C = 2A$ holds (rather than $C = 180^\circ - 2A$): for $a = 4$, we have $\cos A = \frac{9}{12} = \frac{3}{4}$ and $\cos C = \frac{4^2 + 5^2 - 6^2}{2 \cdot 4 \cdot 5} = \frac{5}{40} = \frac{1}{8} = 2\cos^2 A - 1 = \cos 2A$, so indeed $C = 2A$.
+
+    \item \textbf{Case 3: $C = 2B$.} By the Law of Sines,
+    \begin{equation*}
+    \frac{a + 2}{a + 1} = \frac{\sin C}{\sin B} = \frac{\sin 2B}{\sin B} = 2\cos B = \frac{a^2 + 2a + 3}{a(a + 2)}.
+    \end{equation*}
+    Cross-multiplying gives $a(a + 2)^2 = (a + 1)(a^2 + 2a + 3)$, so
+    \begin{equation*}
+    a^3 + 4a^2 + 4a = a^3 + 3a^2 + 5a + 3 \implies a^2 - a - 3 = 0.
+    \end{equation*}
+    The discriminant of this quadratic is $1 + 12 = 13$, which is not a perfect square, so there are no integer solutions.
+\end{enumerate}
+
+Therefore, the triangle with side lengths $4, 5, 6$ is the unique triangle satisfying the given conditions.

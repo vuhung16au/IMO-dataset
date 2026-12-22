@@ -1,0 +1,43 @@
+\subsection*{Solution 1}
+The only solutions are $f(x) = x$ and $f(x) = \frac{1}{x}$.
+
+First, we verify that both functions satisfy the given condition for all positive real numbers $w, x, y, z$ with $wx = yz$.
+\begin{itemize}
+  \item If $f(t) = t$, then $\frac{f(w)^2 + f(x)^2}{f(y^2) + f(z^2)} = \frac{w^2 + x^2}{y^2 + z^2}$.
+  \item If $f(t) = \frac{1}{t}$, then
+  \[
+  \frac{f(w)^2 + f(x)^2}{f(y^2) + f(z^2)} = \frac{w^{-2} + x^{-2}}{y^{-2} + z^{-2}} = \frac{(w^2 + x^2)(wx)^{-2}}{(y^2 + z^2)(yz)^{-2}} = \frac{w^2 + x^2}{y^2 + z^2},
+  \]
+  since $wx = yz$.
+\end{itemize}
+
+Conversely, suppose $f : (0, \infty) \to (0, \infty)$ satisfies the functional equation. Setting $w = x = y = z = t$ gives
+\[
+\frac{2f(t)^2}{2f(t^2)} = \frac{2t^2}{2t^2} = 1,
+\]
+so $f(t^2) = f(t)^2$ for all $t > 0$. In particular, $f(1) = f(1)^2$, and since $f(1) > 0$, we have $f(1) = 1$.
+
+Next, setting $w = t$, $x = 1$, $y = z = \sqrt{t}$ (which satisfies $wx = t = yz$) yields
+\[
+\frac{f(t)^2 + 1}{2f(t)} = \frac{t^2 + 1}{2t}.
+\]
+Clearing denominators gives $t f(t)^2 - (t^2 + 1) f(t) + t = 0$, which factors as
+\[
+(f(t) - t)(t f(t) - 1) = 0.
+\]
+Hence $f(t) \in \{t, 1/t\}$ for every $t > 0$.
+
+Now suppose for contradiction that there exist $a, b > 0$ such that $f(a) = a \neq \frac{1}{a}$ and $f(b) = \frac{1}{b} \neq b$ (so in particular $a \neq 1$ and $b \neq 1$). Setting $w = \sqrt{a}$, $x = \sqrt{b}$, $y = 1$, $z = \sqrt{ab}$ (which satisfies $wx = yz = \sqrt{ab}$) and using $f(t)^2 = f(t^2)$, we obtain
+\[
+\frac{a + 1/b}{1 + f(ab)} = \frac{a + b}{1 + ab}.
+\]
+Since $f(ab) \in \{ab, \frac{1}{ab}\}$, we consider two cases:
+\begin{itemize}
+  \item If $f(ab) = ab$, the equation becomes $a + \frac{1}{b} = a + b$, which forces $b = 1$, a contradiction.
+  \item If $f(ab) = \frac{1}{ab}$, the left-hand side simplifies to
+  \[
+  \frac{a + 1/b}{1 + 1/(ab)} = \frac{(ab + 1)/b}{(ab + 1)/(ab)} = a,
+  \]
+  so $a = \frac{a + b}{1 + ab}$, which gives $a^2 b = b$ and hence $a = 1$, again a contradiction.
+\end{itemize}
+Therefore, either $f(t) = t$ for all $t > 0$, or $f(t) = \frac{1}{t}$ for all $t > 0$.

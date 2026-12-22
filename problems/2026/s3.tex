@@ -1,0 +1,66 @@
+\subsection*{Solution 1}
+The largest such value is
+\[
+  c_n = \frac{2^n}{2^{n+1} - 1}.
+\]
+
+First, note that we may assume both players mark exactly $n$ points, provided we allow marked points to coincide (producing pieces of length $0$): if a player marks fewer than $n$ points, we can pad their set of marks with duplicate points without affecting the actual pieces. Ordering the resulting $2n+1$ pieces by length as $x_1 \ge x_2 \ge \dots \ge x_{2n+1} \ge 0$, under optimal play both players always claim the largest remaining piece, so Liu's total length is
+\[
+  L = x_1 + x_3 + \dots + x_{2n+1}
+\]
+and Xiang's total length is
+\[
+  X = x_2 + x_4 + \dots + x_{2n}.
+\]
+Let $G = L - X = x_1 - x_2 + x_3 - x_4 + \dots + x_{2n+1}$ denote the difference between Liu's and Xiang's total lengths. Since $L + X = 1$, we have $L = \frac{1 + G}{2}$, so guaranteeing $L \ge \frac{2^n}{2^{n+1}-1}$ is equivalent to guaranteeing $G \ge \frac{1}{2^{n+1}-1}$.
+
+\medskip
+\noindent\textbf{Upper bound (Xiang's strategy).}
+Suppose Liu marks $n$ points, dividing the stick into $n+1$ segments (possibly of length $0$). For any subset $S$ of these $n+1$ segments, let $\Sigma(S)$ denote the sum of the lengths of the segments in $S$.
+
+\medskip
+\noindent\textbf{Claim 1.} For any two disjoint, distinct subsets $S$ and $T$ of Liu's $n+1$ segments, Xiang can guarantee $G \le |\Sigma(S) - \Sigma(T)|$.
+
+\begin{proof}
+Assume without loss of generality that $\Sigma(S) \ge \Sigma(T)$. Consider the segments in $S$ placed end to end to form an interval of length $\Sigma(S)$, and the segments in $T$ placed end to end to form an interval of length $\Sigma(T)$ aligned at the left endpoint, as shown below.
+\begin{center}
+% [figure: assets/s3_fig1.asy]
+\end{center}
+Projecting the internal endpoints of $S$ onto $T$ and the internal endpoints of $T$ onto $S$ (within the shared prefix of length $\Sigma(T)$) requires at most $|S| - 1 + |T| - 1$ cuts, and cutting $S$ at distance $\Sigma(T)$ from the left requires at most $1$ more cut (if $\Sigma(T) > 0$). For each remaining segment not in $S \cup T$, Xiang cuts it at its midpoint ($1$ cut per segment), and for each full segment in $S$ lying entirely in the overhang of length $\Sigma(S) - \Sigma(T)$, Xiang also cuts it at its midpoint ($1$ cut per segment). Note that if $k$ segments of $S$ lie entirely in the overhang, then at most $|S| - k - 1$ internal endpoints of $S$ lie in the shared prefix, so the total number of cuts made by Xiang is at most $(|S| - k - 1) + (|T| - 1) + 1 + (n + 1 - |S| - |T|) + k = n$.
+
+In the resulting multiset of piece lengths, every piece in the shared prefix of length $\Sigma(T)$ appears in two identical copies (one from $S$ and one from $T$), every piece from a segment outside $S \cup T$ appears in two identical copies, and every piece in the overhang except possibly the single piece $r$ from the split segment appears in two identical copies. When sorted in nonincreasing order, all paired equal pieces cancel in $G = x_1 - x_2 + \dots + x_{2n+1}$, leaving $G = r \le \Sigma(S) - \Sigma(T)$.
+\end{proof}
+
+Now consider the $2^{n+1}$ values $\Sigma(S)$ as $S$ ranges over all subsets of Liu's $n+1$ segments. Since all $2^{n+1}$ values lie in $[0, 1]$, by the pigeonhole principle there exist two distinct subsets $S', T'$ such that
+\[
+  |\Sigma(S') - \Sigma(T')| \le \frac{1}{2^{n+1} - 1}.
+\]
+Setting $S = S' \setminus T'$ and $T = T' \setminus S'$, the sets $S$ and $T$ are disjoint and distinct, and $|\Sigma(S) - \Sigma(T)| = |\Sigma(S') - \Sigma(T')| \le \frac{1}{2^{n+1}-1}$. By Claim 1, Xiang can guarantee $G \le \frac{1}{2^{n+1}-1}$, so $L \le \frac{2^n}{2^{n+1}-1}$.
+
+\medskip
+\noindent\textbf{Lower bound (Liu's strategy).}
+Scale the stick so that its total length is $2^{n+1} - 1 = 1 + 2 + 4 + \dots + 2^n$. Liu marks $n$ points to divide the stick into $n+1$ segments of lengths $1, 2, 4, \dots, 2^n$. We show that regardless of Xiang's cuts, $L \ge 2^n$.
+
+\medskip
+\noindent\textbf{Claim 2.} For every $k = 1, 2, \dots, n$, we have
+\[
+  x_2 + x_4 + \dots + x_{2k} \le 2^{n-1} + 2^{n-2} + \dots + 2^{n-k}.
+\]
+
+\begin{proof}
+Suppose for contradiction that the inequality fails for some $k$, and let $k$ be the smallest such index. Then $x_{2k} > 2^{n-k}$, so $x_1 \ge x_2 \ge \dots \ge x_{2k} > 2^{n-k}$. Every piece of length strictly greater than $2^{n-k}$ must be a subsegment of one of Liu's $k$ largest segments, which have lengths $2^{n-k+1}, 2^{n-k+2}, \dots, 2^n$. Hence
+\[
+  x_1 + x_2 + \dots + x_{2k} \le 2^{n-k+1} + 2^{n-k+2} + \dots + 2^n.
+\]
+Since $x_{2j} \le x_{2j-1}$ for each $j = 1, \dots, k$, we obtain
+\[
+  x_2 + x_4 + \dots + x_{2k} \le \frac{x_1 + x_2 + \dots + x_{2k}}{2} \le \frac{2^{n-k+1} + \dots + 2^n}{2} = 2^{n-1} + 2^{n-2} + \dots + 2^{n-k},
+\]
+contradicting our choice of $k$.
+\end{proof}
+
+Setting $k = n$ in Claim 2 gives $X = x_2 + x_4 + \dots + x_{2n} \le 2^{n-1} + \dots + 1 = 2^n - 1$. Therefore, Liu's total length is
+\[
+  L = (2^{n+1} - 1) - X \ge 2^n.
+\]
+Scaling back to a stick of length $1$, Liu guarantees a total length of at least $\frac{2^n}{2^{n+1}-1}$.

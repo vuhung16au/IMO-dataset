@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+Using directed angles modulo $180^\circ$, since $CD \parallel AB$ and $AB$ is tangent to $\mathcal{O}_1$ at $A$, we have
+\[
+  \measuredangle EAB = \measuredangle CAB = \measuredangle(CA, AB) = \measuredangle(AC, CM) = \measuredangle(AB, AM) = \measuredangle BAM.
+\]
+Similarly, since $AB$ is tangent to $\mathcal{O}_2$ at $B$,
+\[
+  \measuredangle EBA = \measuredangle DBA = \measuredangle(DB, AB) = \measuredangle(BD, DM) = \measuredangle(BA, BM) = \measuredangle ABM.
+\]
+Note that $M$ and $E$ lie on opposite sides of $AB$: $C$ and $D$ lie on the same side of $AB$ as $M$, so the rays $CA$ and $DB$ cross $AB$ at $A$ and $B$ into the opposite half-plane. Thus $\triangle EAB \cong \triangle MAB$ by ASA, meaning $E$ is the reflection of $M$ across $AB$. In particular, $EM \perp AB$, and since $CD \parallel AB$, we have $EM \perp PQ$.
+
+Now let $X$ be the intersection of $MN$ and $AB$. (Since $M$ is closer to $AB$ than $N$, $MN$ is not parallel to $AB$.) By power of a point from $X$ to $\mathcal{O}_1$ and $\mathcal{O}_2$,
+\[
+  XA^2 = XM \cdot XN = XB^2,
+\]
+so $XA = XB$, i.e., $X$ is the midpoint of $AB$. Because $AB \parallel PQ$ and $X = MN \cap AB$, $P = NA \cap CD$, $Q = NB \cap CD$, $M = NX \cap CD$, the central projection from $N$ maps $A, X, B$ to $P, M, Q$, respectively. Hence $M$ is the midpoint of $PQ$, so $MP = MQ$. Since $EM \perp PQ$, $EM$ is the perpendicular bisector of $PQ$, and therefore $EP = EQ$.

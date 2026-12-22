@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+Let $M$ and $N$ be the midpoints of $AB$ and $CD$, respectively.
+
+First suppose that $AB \parallel CD$. Because $CD$ is tangent to the circle with diameter $AB$, the distance from $M$ to the line $CD$ is $MA = \frac{1}{2}AB$. Since $AB \parallel CD$, the distance from $N$ to the line $AB$ is also $\frac{1}{2}AB$. Thus $AB$ is tangent to the circle with diameter $CD$ if and only if this distance equals the radius $\frac{1}{2}CD$, that is, if and only if $AB = CD$. Since $ABCD$ is a convex quadrilateral with $AB \parallel CD$, we have $AB = CD$ if and only if $ABCD$ is a parallelogram, which holds if and only if $BC \parallel AD$.
+
+Now suppose that lines $AB$ and $CD$ are not parallel, and let them intersect at $O$. Since $ABCD$ is convex, $O$ cannot lie on the segments $AB$ or $CD$. Without loss of generality (swapping $(A, D)$ with $(B, C)$ if necessary), we may assume that $B$ lies between $O$ and $A$, and $C$ lies between $O$ and $D$. In particular,
+\[
+OA = OM + MA, \qquad OB = OM - MB = OM - MA,
+\]
+and
+\[
+OD = ON + ND, \qquad OC = ON - NC = ON - ND.
+\]
+
+Let $T$ be the foot of the perpendicular from $M$ to $CD$, and let $S$ be the foot of the perpendicular from $N$ to $AB$. Because $CD$ is tangent to the circle with diameter $AB$, we have $MT = MA$. The right triangles $\triangle OMT$ and $\triangle ONS$ share the angle at $O$, so they are similar, giving
+\[
+\frac{OM}{MT} = \frac{ON}{NS}, \qquad \text{or equivalently,} \qquad \frac{OM}{MA} = \frac{ON}{NS}.
+\]
+Consequently,
+\[
+\frac{OB}{OA} = \frac{OM - MA}{OM + MA} = \frac{ON - NS}{ON + NS}.
+\]
+
+Now $AB$ is tangent to the circle with diameter $CD$ if and only if $NS = NC$. Since the function $f(x) = \frac{ON - x}{ON + x} = \frac{2ON}{ON + x} - 1$ is strictly decreasing for $x > 0$, we have $NS = NC$ if and only if
+\[
+\frac{ON - NS}{ON + NS} = \frac{ON - NC}{ON + NC} = \frac{OC}{OD}.
+\]
+Combining this with $\frac{OB}{OA} = \frac{ON - NS}{ON + NS}$, we see that $AB$ is tangent to the circle with diameter $CD$ if and only if $\frac{OB}{OA} = \frac{OC}{OD}$. By the converse of Thales's intercept theorem, $\frac{OB}{OA} = \frac{OC}{OD}$ holds if and only if $BC \parallel AD$.

@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+Let $c = AB = AC$, let $H$ be the midpoint of $BC$, and let $\theta = \angle BAH = \angle CAH \in (0, \frac{\pi}{2})$. In right triangle $ABH$, we have $BH = c\sin\theta$ and $AH = c\cos\theta$.
+
+Let $O$ be the circumcenter and $R_0$ the circumradius of $\triangle ABC$. Since $AB = AC$, the altitude $AH$ lies on the perpendicular bisector of $BC$, and extending $AH$ meets the circumcircle again at $R$ such that $AR$ is a diameter. In right triangle $ABR$, $AB = AR\cos\theta$, so
+\[
+R_0 = \frac{AR}{2} = \frac{c}{2\cos\theta}.
+\]
+
+Let $\omega$ be the circle internally tangent to the circumcircle and tangent to $AB, AC$ at $P, Q$, respectively, and let $O_\omega$ be its center and $r$ its radius. By symmetry across $AR$, $O_\omega$ lies on the ray $AH$, $M$ (the midpoint of $PQ$) also lies on the ray $AH$, and $PQ \perp AH$. In right triangle $AO_\omega P$, we have
+\[
+AO_\omega = \frac{r}{\sin\theta} \qquad \text{and} \qquad AP = \frac{r}{\tan\theta} = \frac{r\cos\theta}{\sin\theta}.
+\]
+Because $\omega$ is internally tangent to the circumcircle, $OO_\omega = R_0 - r$. Note that $O_\omega$ cannot lie on the segment $AO$: if it did, we would have $R_0 - r = OO_\omega = R_0 - AO_\omega$, giving $AO_\omega = r$, which contradicts $AO_\omega = \frac{r}{\sin\theta} > r$. Hence $O$ lies on the segment $AO_\omega$, so $OO_\omega = AO_\omega - R_0$. Equating the two expressions for $OO_\omega$ gives
+\[
+\frac{r}{\sin\theta} - R_0 = R_0 - r \implies r\left(\frac{1 + \sin\theta}{\sin\theta}\right) = 2R_0 = \frac{c}{\cos\theta},
+\]
+and therefore
+\[
+r = \frac{c\sin\theta}{\cos\theta(1 + \sin\theta)}.
+\]
+
+In right triangle $AMP$, we obtain
+\[
+AM = AP\cos\theta = \frac{r\cos^2\theta}{\sin\theta} = \frac{c\cos\theta}{1 + \sin\theta}.
+\]
+On the other hand, the incenter $I$ of $\triangle ABC$ also lies on the ray $AH$, and the inradius $r_{\mathrm{in}}$ of $\triangle ABC$ is given by
+\[
+r_{\mathrm{in}} = \frac{[ABC]}{s} = \frac{BH \cdot AH}{AB + BH} = \frac{c\sin\theta \cdot c\cos\theta}{c + c\sin\theta} = \frac{c\sin\theta\cos\theta}{1 + \sin\theta},
+\]
+where $s$ is the semiperimeter of $\triangle ABC$. In right triangle $AI P'$ (where $P'$ is the touchpoint of the incircle on $AB$), we have
+\[
+AI = \frac{r_{\mathrm{in}}}{\sin\theta} = \frac{c\cos\theta}{1 + \sin\theta} = AM.
+\]
+Since $M$ and $I$ both lie on the ray $AH$ at the same distance from $A$, we conclude that $M = I$; that is, the midpoint of $PQ$ is the center of the incircle of $\triangle ABC$.

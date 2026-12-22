@@ -1,0 +1,4477 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_audit": {
+    "exit_code": 0,
+    "expected": 345,
+    "lean_file": ".cache/lean_audit/AxiomAudit.lean",
+    "missing": [],
+    "ok": true,
+    "output_file": ".cache/lean_audit/AxiomAudit.out",
+    "parse_errors": [],
+    "parsed": 345
+  },
+  "build": {
+    "exit_code": 0,
+    "file_count": 324,
+    "ok": true,
+    "tail": [
+      "⚠ Replayed Problems.Y1991.p6",
+      "warning: problems/Problems/Y1991/p6.lean:151:39: Variable name `ha` is not explicitly referenced.",
+      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+      "  [apply] _ha",
+      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "⚠ Replayed Problems.Y2002.p5",
+      "warning: problems/Problems/Y2002/p5.lean:112:8: Variable name `x` is not explicitly referenced.",
+      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+      "  [apply] _x",
+      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "warning: problems/Problems/Y2002/p5.lean:112:19: Variable name `x` is not explicitly referenced.",
+      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+      "  [apply] _x",
+      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "⚠ Replayed Problems.Y2023.p3",
+      "warning: problems/Problems/Y2023/p3.lean:47:28: Variable name `hk` is not explicitly referenced.",
+      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+      "  [apply] _hk",
+      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "Build completed successfully (19097 jobs)."
+    ],
+    "target": "Problems"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "schema_version": "1.0.0",
+  "static_scan": {
+    "files": {
+      "problems/1959/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1959/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1959/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1960/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1960/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1960/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1960/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1961/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1961/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1961/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1961/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1961/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1962/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1962/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1962/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1962/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1963/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1963/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1963/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1963/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1963/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1964/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1964/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1964/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1965/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1965/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1965/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1965/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1966/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1966/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1966/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1966/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1966/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1966/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1967/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1967/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1967/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1967/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1968/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1968/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1968/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1968/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1968/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1968/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1969/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1969/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1969/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1969/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1969/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1970/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1970/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1970/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1970/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1970/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1970/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1971/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1971/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1971/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1971/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1971/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1972/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1972/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1972/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1972/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1972/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1972/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1973/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1973/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1973/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1973/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1973/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1974/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1974/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1974/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1974/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1974/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1974/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1975/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1975/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1975/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1975/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1975/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1976/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1976/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1976/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1976/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1976/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1977/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1977/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1977/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1977/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1977/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1978/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1978/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1978/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1978/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1978/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1978/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1979/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1979/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1979/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1979/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1979/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1979/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1981/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1981/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1981/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1981/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1981/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1982/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1982/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1982/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1982/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1982/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1982/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1983/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1983/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1983/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1983/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1983/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1984/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1984/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1984/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1984/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1985/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1985/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1985/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1985/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1986/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1986/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1986/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1986/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1986/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1987/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1987/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1987/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1987/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1987/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1988/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1988/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1988/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1988/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1988/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1989/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1989/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1989/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1989/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1990/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1990/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1990/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1990/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1991/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1991/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1991/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1991/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1991/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1991/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1992/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1992/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1992/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1992/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1992/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1993/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1993/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1993/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1993/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1993/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1994/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1994/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1994/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1994/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1994/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1994/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1995/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1995/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1995/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1995/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1995/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1995/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1996/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1996/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1996/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1996/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1997/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1997/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1997/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1997/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1998/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1998/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1998/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1998/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1999/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1999/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1999/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1999/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1999/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1999/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2000/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2000/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2000/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2000/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2001/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2001/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2001/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2001/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2001/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2001/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2002/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2002/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2002/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2002/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2003/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2003/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2003/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2003/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2004/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2004/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2004/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2004/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2005/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2005/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2005/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2005/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2006/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2006/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2006/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2007/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2007/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2007/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2007/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2008/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2008/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2008/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2008/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2009/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2009/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2009/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2009/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2009/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2009/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2010/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2010/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2010/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2010/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2011/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2011/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2011/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2011/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2012/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2012/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2012/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2012/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2012/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2013/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2013/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2013/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2013/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2013/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2013/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2014/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2014/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2014/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2014/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2014/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2015/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2015/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2015/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2016/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2016/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2016/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2017/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2017/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2017/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2017/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2017/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2017/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2018/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2018/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2018/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2018/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2019/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2019/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2019/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2019/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2019/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2020/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2020/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2020/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2020/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2020/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2021/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2021/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2021/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2021/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2021/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2022/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2022/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2022/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2022/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2022/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2023/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2023/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2023/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2023/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2023/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2023/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2024/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2024/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2024/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2024/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2024/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2024/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2025/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2025/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2025/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2025/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2025/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2025/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2026/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2026/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2026/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2026/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2026/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2026/p6.lean": {
+        "issues": [],
+        "ok": true
+      }
+    },
+    "files_scanned": 324,
+    "issues": [],
+    "missing_declarations": [],
+    "missing_files": [],
+    "ok": true,
+    "path_id_mismatches": [],
+    "sorry_admit_hits": [],
+    "theorems_expected": 345,
+    "toolchain": {
+      "actual": "leanprover/lean4:v4.37.1",
+      "expected": "leanprover/lean4:v4.37.1",
+      "ok": true
+    },
+    "unlisted_lean_files": []
+  },
+  "summary": {
+    "all_ok": true,
+    "axiom_counts": {
+      "Classical.choice": 341,
+      "Quot.sound": 341,
+      "propext": 345
+    },
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "files": 324,
+    "theorems": 345,
+    "theorems_audited": 345,
+    "violations": []
+  },
+  "theorems": {
+    "Imo1959P1.imo1959_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p1.lean",
+      "ok": true
+    },
+    "Imo1959P2.imo1959_p2a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p2.lean",
+      "ok": true
+    },
+    "Imo1959P2.imo1959_p2b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p2.lean",
+      "ok": true
+    },
+    "Imo1959P2.imo1959_p2c": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p2.lean",
+      "ok": true
+    },
+    "Imo1959P3.imo1959_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p3.lean",
+      "ok": true
+    },
+    "Imo1959P3.imo1959_p3_comparison": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p3.lean",
+      "ok": true
+    },
+    "Imo1960P1.imo1960_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p1.lean",
+      "ok": true
+    },
+    "Imo1960P3.imo1960_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p3.lean",
+      "ok": true
+    },
+    "Imo1960P5.imo1960_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p5.lean",
+      "ok": true
+    },
+    "Imo1960Q2.imo1960_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p2.lean",
+      "ok": true
+    },
+    "Imo1961P1.imo1961_p1a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p1.lean",
+      "ok": true
+    },
+    "Imo1961P1.imo1961_p1b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p1.lean",
+      "ok": true
+    },
+    "Imo1961P2.imo1961_p2a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p2.lean",
+      "ok": true
+    },
+    "Imo1961P2.imo1961_p2b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p2.lean",
+      "ok": true
+    },
+    "Imo1961P3.imo1961_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p3.lean",
+      "ok": true
+    },
+    "Imo1961P4.imo1961_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p4.lean",
+      "ok": true
+    },
+    "Imo1961P6.imo1961_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p6.lean",
+      "ok": true
+    },
+    "Imo1962P1.imo1962_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p1.lean",
+      "ok": true
+    },
+    "Imo1962P2.imo1962_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p2.lean",
+      "ok": true
+    },
+    "Imo1962P3.imo1962_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p3.lean",
+      "ok": true
+    },
+    "Imo1962P4.imo1962_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p4.lean",
+      "ok": true
+    },
+    "Imo1963P1.imo1963_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1963/p1.lean",
+      "ok": true
+    },
+    "Imo1963P2.imo1963_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1963/p2.lean",
+      "ok": true
+    },
+    "Imo1963P4.imo1963_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1963/p4.lean",
+      "ok": true
+    },
+    "Imo1963P5.imo1963_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1963/p5.lean",
+      "ok": true
+    },
+    "Imo1963P6.imo1963_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1963/p6.lean",
+      "ok": true
+    },
+    "Imo1964P1.imo1964_p1a": {
+      "axioms": [
+        "propext"
+      ],
+      "lean_path": "problems/1964/p1.lean",
+      "ok": true
+    },
+    "Imo1964P1.imo1964_p1b": {
+      "axioms": [
+        "propext"
+      ],
+      "lean_path": "problems/1964/p1.lean",
+      "ok": true
+    },
+    "Imo1964P2.imo1964_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1964/p2.lean",
+      "ok": true
+    },
+    "Imo1964P4.imo1964_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1964/p4.lean",
+      "ok": true
+    },
+    "Imo1965P1.imo1965_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1965/p1.lean",
+      "ok": true
+    },
+    "Imo1965P2.imo1965_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1965/p2.lean",
+      "ok": true
+    },
+    "Imo1965P4.imo1965_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1965/p4.lean",
+      "ok": true
+    },
+    "Imo1965P6.imo1965_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1965/p6.lean",
+      "ok": true
+    },
+    "Imo1966P1.imo1966_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1966/p1.lean",
+      "ok": true
+    },
+    "Imo1966P2.imo1966_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1966/p2.lean",
+      "ok": true
+    },
+    "Imo1966P3.imo1966_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1966/p3.lean",
+      "ok": true
+    },
+    "Imo1966P4.imo1966_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1966/p4.lean",
+      "ok": true
+    },
+    "Imo1966P5.imo1966_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1966/p5.lean",
+      "ok": true
+    },
+    "Imo1966P6.imo1966_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1966/p6.lean",
+      "ok": true
+    },
+    "Imo1967P2.imo1967_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1967/p2.lean",
+      "ok": true
+    },
+    "Imo1967P3.imo1967_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1967/p3.lean",
+      "ok": true
+    },
+    "Imo1967P5.imo1967_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1967/p5.lean",
+      "ok": true
+    },
+    "Imo1967P6.imo1967_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1967/p6.lean",
+      "ok": true
+    },
+    "Imo1968P1.imo1968_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p1.lean",
+      "ok": true
+    },
+    "Imo1968P2.imo1968_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p2.lean",
+      "ok": true
+    },
+    "Imo1968P3.imo1968_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p3.lean",
+      "ok": true
+    },
+    "Imo1968P4.imo1968_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p4.lean",
+      "ok": true
+    },
+    "Imo1968P5.imo1968_p5a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p5.lean",
+      "ok": true
+    },
+    "Imo1968P5.imo1968_p5b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p5.lean",
+      "ok": true
+    },
+    "Imo1968P6.imo1968_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1968/p6.lean",
+      "ok": true
+    },
+    "Imo1969P1.imo1969_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1969/p1.lean",
+      "ok": true
+    },
+    "Imo1969P2.imo1969_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1969/p2.lean",
+      "ok": true
+    },
+    "Imo1969P3.imo1969_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1969/p3.lean",
+      "ok": true
+    },
+    "Imo1969P5.imo1969_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1969/p5.lean",
+      "ok": true
+    },
+    "Imo1969P6.imo1969_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1969/p6.lean",
+      "ok": true
+    },
+    "Imo1970P1.imo1970_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1970/p1.lean",
+      "ok": true
+    },
+    "Imo1970P2.imo1970_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1970/p2.lean",
+      "ok": true
+    },
+    "Imo1970P3.imo1970_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1970/p3.lean",
+      "ok": true
+    },
+    "Imo1970P4.imo1970_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1970/p4.lean",
+      "ok": true
+    },
+    "Imo1970P5.imo1970_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1970/p5.lean",
+      "ok": true
+    },
+    "Imo1970P6.imo1970_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1970/p6.lean",
+      "ok": true
+    },
+    "Imo1971P1.imo1971_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1971/p1.lean",
+      "ok": true
+    },
+    "Imo1971P2.imo1971_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1971/p2.lean",
+      "ok": true
+    },
+    "Imo1971P3.imo1971_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1971/p3.lean",
+      "ok": true
+    },
+    "Imo1971P5.imo1971_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1971/p5.lean",
+      "ok": true
+    },
+    "Imo1971P6.imo1971_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1971/p6.lean",
+      "ok": true
+    },
+    "Imo1972P1.imo1972_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1972/p1.lean",
+      "ok": true
+    },
+    "Imo1972P2.imo1972_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1972/p2.lean",
+      "ok": true
+    },
+    "Imo1972P3.imo1972_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1972/p3.lean",
+      "ok": true
+    },
+    "Imo1972P4.imo1972_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1972/p4.lean",
+      "ok": true
+    },
+    "Imo1972P5.imo1972_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1972/p5.lean",
+      "ok": true
+    },
+    "Imo1972P6.imo1972_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1972/p6.lean",
+      "ok": true
+    },
+    "Imo1973P1.imo1973_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1973/p1.lean",
+      "ok": true
+    },
+    "Imo1973P2.imo1973_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1973/p2.lean",
+      "ok": true
+    },
+    "Imo1973P3.imo1973_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1973/p3.lean",
+      "ok": true
+    },
+    "Imo1973P5.imo1973_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1973/p5.lean",
+      "ok": true
+    },
+    "Imo1973P6.imo1973_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1973/p6.lean",
+      "ok": true
+    },
+    "Imo1974P1.imo1974_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1974/p1.lean",
+      "ok": true
+    },
+    "Imo1974P2.imo1974_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1974/p2.lean",
+      "ok": true
+    },
+    "Imo1974P3.imo1974_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1974/p3.lean",
+      "ok": true
+    },
+    "Imo1974P4.imo1974_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1974/p4.lean",
+      "ok": true
+    },
+    "Imo1974P5.imo1974_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1974/p5.lean",
+      "ok": true
+    },
+    "Imo1974P6.imo1974_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1974/p6.lean",
+      "ok": true
+    },
+    "Imo1975P1.imo1975_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1975/p1.lean",
+      "ok": true
+    },
+    "Imo1975P2.imo1975_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1975/p2.lean",
+      "ok": true
+    },
+    "Imo1975P4.imo1975_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1975/p4.lean",
+      "ok": true
+    },
+    "Imo1975P5.imo1975_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1975/p5.lean",
+      "ok": true
+    },
+    "Imo1975P6.imo1975_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1975/p6.lean",
+      "ok": true
+    },
+    "Imo1976P2.imo1976_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1976/p2.lean",
+      "ok": true
+    },
+    "Imo1976P3.imo1976_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1976/p3.lean",
+      "ok": true
+    },
+    "Imo1976P4.imo1976_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1976/p4.lean",
+      "ok": true
+    },
+    "Imo1976P5.imo1976_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1976/p5.lean",
+      "ok": true
+    },
+    "Imo1976P6.imo1976_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1976/p6.lean",
+      "ok": true
+    },
+    "Imo1977P2.imo1977_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1977/p2.lean",
+      "ok": true
+    },
+    "Imo1977P3.imo1977_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1977/p3.lean",
+      "ok": true
+    },
+    "Imo1977P4.imo1977_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1977/p4.lean",
+      "ok": true
+    },
+    "Imo1977P5.imo1977_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1977/p5.lean",
+      "ok": true
+    },
+    "Imo1977P6.imo1977_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1977/p6.lean",
+      "ok": true
+    },
+    "Imo1978P1.imo1978_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1978/p1.lean",
+      "ok": true
+    },
+    "Imo1978P2.imo1978_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1978/p2.lean",
+      "ok": true
+    },
+    "Imo1978P3.imo1978_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1978/p3.lean",
+      "ok": true
+    },
+    "Imo1978P4.imo1978_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1978/p4.lean",
+      "ok": true
+    },
+    "Imo1978P5.imo1978_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1978/p5.lean",
+      "ok": true
+    },
+    "Imo1978P6.imo1978_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1978/p6.lean",
+      "ok": true
+    },
+    "Imo1979P1.imo1979_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1979/p1.lean",
+      "ok": true
+    },
+    "Imo1979P2.imo1979_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1979/p2.lean",
+      "ok": true
+    },
+    "Imo1979P3.imo1979_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1979/p3.lean",
+      "ok": true
+    },
+    "Imo1979P4.imo1979_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1979/p4.lean",
+      "ok": true
+    },
+    "Imo1979P5.imo1979_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1979/p5.lean",
+      "ok": true
+    },
+    "Imo1979P6.imo1979_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1979/p6.lean",
+      "ok": true
+    },
+    "Imo1981P1.imo1981_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1981/p1.lean",
+      "ok": true
+    },
+    "Imo1981P2.imo1981_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1981/p2.lean",
+      "ok": true
+    },
+    "Imo1981P3.imo1981_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1981/p3.lean",
+      "ok": true
+    },
+    "Imo1981P4.imo1981_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1981/p4.lean",
+      "ok": true
+    },
+    "Imo1981P6.imo1981_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1981/p6.lean",
+      "ok": true
+    },
+    "Imo1982P1.imo1982_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p1.lean",
+      "ok": true
+    },
+    "Imo1982P2.imo1982_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p2.lean",
+      "ok": true
+    },
+    "Imo1982P3.imo1982_p3a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p3.lean",
+      "ok": true
+    },
+    "Imo1982P3.imo1982_p3b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p3.lean",
+      "ok": true
+    },
+    "Imo1982P4.imo1982_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p4.lean",
+      "ok": true
+    },
+    "Imo1982P5.imo1982_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p5.lean",
+      "ok": true
+    },
+    "Imo1982P6.imo1982_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1982/p6.lean",
+      "ok": true
+    },
+    "Imo1983P1.imo1983_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1983/p1.lean",
+      "ok": true
+    },
+    "Imo1983P3.imo1983_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1983/p3.lean",
+      "ok": true
+    },
+    "Imo1983P4.imo1983_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1983/p4.lean",
+      "ok": true
+    },
+    "Imo1983P5.imo1983_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1983/p5.lean",
+      "ok": true
+    },
+    "Imo1983P6.imo1983_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1983/p6.lean",
+      "ok": true
+    },
+    "Imo1984P1.imo1984_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1984/p1.lean",
+      "ok": true
+    },
+    "Imo1984P2.imo1984_p2": {
+      "axioms": [
+        "propext"
+      ],
+      "lean_path": "problems/1984/p2.lean",
+      "ok": true
+    },
+    "Imo1984P3.imo1984_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1984/p3.lean",
+      "ok": true
+    },
+    "Imo1984P6.imo1984_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1984/p6.lean",
+      "ok": true
+    },
+    "Imo1985P2.imo1985_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1985/p2.lean",
+      "ok": true
+    },
+    "Imo1985P3.imo1985_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1985/p3.lean",
+      "ok": true
+    },
+    "Imo1985P4.imo1985_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1985/p4.lean",
+      "ok": true
+    },
+    "Imo1985P6.imo1985_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1985/p6.lean",
+      "ok": true
+    },
+    "Imo1986P1.imo1986_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1986/p1.lean",
+      "ok": true
+    },
+    "Imo1986P2.imo1986_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1986/p2.lean",
+      "ok": true
+    },
+    "Imo1986P3.imo1986_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1986/p3.lean",
+      "ok": true
+    },
+    "Imo1986P5.imo1986_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1986/p5.lean",
+      "ok": true
+    },
+    "Imo1986P6.imo1986_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1986/p6.lean",
+      "ok": true
+    },
+    "Imo1987P1.imo1987_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1987/p1.lean",
+      "ok": true
+    },
+    "Imo1987P3.imo1987_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1987/p3.lean",
+      "ok": true
+    },
+    "Imo1987P4.imo1987_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1987/p4.lean",
+      "ok": true
+    },
+    "Imo1987P5.imo1987_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1987/p5.lean",
+      "ok": true
+    },
+    "Imo1987P6.imo1987_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1987/p6.lean",
+      "ok": true
+    },
+    "Imo1988P1.imo1988_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1988/p1.lean",
+      "ok": true
+    },
+    "Imo1988P2.imo1988_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1988/p2.lean",
+      "ok": true
+    },
+    "Imo1988P3.imo1988_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1988/p3.lean",
+      "ok": true
+    },
+    "Imo1988P4.imo1988_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1988/p4.lean",
+      "ok": true
+    },
+    "Imo1988P6.imo1988_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1988/p6.lean",
+      "ok": true
+    },
+    "Imo1989P1.imo1989_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1989/p1.lean",
+      "ok": true
+    },
+    "Imo1989P3.imo1989_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1989/p3.lean",
+      "ok": true
+    },
+    "Imo1989P5.imo1989_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1989/p5.lean",
+      "ok": true
+    },
+    "Imo1989P6.imo1989_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1989/p6.lean",
+      "ok": true
+    },
+    "Imo1990P2.imo1990_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1990/p2.lean",
+      "ok": true
+    },
+    "Imo1990P3.imo1990_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1990/p3.lean",
+      "ok": true
+    },
+    "Imo1990P4.imo1990_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1990/p4.lean",
+      "ok": true
+    },
+    "Imo1990P5.imo1990_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1990/p5.lean",
+      "ok": true
+    },
+    "Imo1991P1.imo1991_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1991/p1.lean",
+      "ok": true
+    },
+    "Imo1991P2.imo1991_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1991/p2.lean",
+      "ok": true
+    },
+    "Imo1991P3.imo1991_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1991/p3.lean",
+      "ok": true
+    },
+    "Imo1991P4.imo1991_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1991/p4.lean",
+      "ok": true
+    },
+    "Imo1991P5.imo1991_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1991/p5.lean",
+      "ok": true
+    },
+    "Imo1991P6.imo1991_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1991/p6.lean",
+      "ok": true
+    },
+    "Imo1992P1.imo1992_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1992/p1.lean",
+      "ok": true
+    },
+    "Imo1992P2.imo1992_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1992/p2.lean",
+      "ok": true
+    },
+    "Imo1992P3.imo1992_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1992/p3.lean",
+      "ok": true
+    },
+    "Imo1992P5.imo1992_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1992/p5.lean",
+      "ok": true
+    },
+    "Imo1992P6.imo1992_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1992/p6.lean",
+      "ok": true
+    },
+    "Imo1993P1.imo1993_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p1.lean",
+      "ok": true
+    },
+    "Imo1993P3.imo1993_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p3.lean",
+      "ok": true
+    },
+    "Imo1993P4.imo1993_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p4.lean",
+      "ok": true
+    },
+    "Imo1993P5.imo1993_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p5.lean",
+      "ok": true
+    },
+    "Imo1993P6.imo1993_p6_a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p6.lean",
+      "ok": true
+    },
+    "Imo1993P6.imo1993_p6_b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p6.lean",
+      "ok": true
+    },
+    "Imo1993P6.imo1993_p6_c": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p6.lean",
+      "ok": true
+    },
+    "Imo1994P1.imo1994_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p1.lean",
+      "ok": true
+    },
+    "Imo1994P2.imo1994_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p2.lean",
+      "ok": true
+    },
+    "Imo1994P3.imo1994_p3a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p3.lean",
+      "ok": true
+    },
+    "Imo1994P3.imo1994_p3b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p3.lean",
+      "ok": true
+    },
+    "Imo1994P4.imo1994_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p4.lean",
+      "ok": true
+    },
+    "Imo1994P5.imo1994_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p5.lean",
+      "ok": true
+    },
+    "Imo1994P6.imo1994_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1994/p6.lean",
+      "ok": true
+    },
+    "Imo1995P1.imo1995_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1995/p1.lean",
+      "ok": true
+    },
+    "Imo1995P2.imo1995_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1995/p2.lean",
+      "ok": true
+    },
+    "Imo1995P3.imo1995_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1995/p3.lean",
+      "ok": true
+    },
+    "Imo1995P4.imo1995_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1995/p4.lean",
+      "ok": true
+    },
+    "Imo1995P5.imo1995_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1995/p5.lean",
+      "ok": true
+    },
+    "Imo1995P6.imo1995_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1995/p6.lean",
+      "ok": true
+    },
+    "Imo1996P1.imo1996_p1_a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p1.lean",
+      "ok": true
+    },
+    "Imo1996P1.imo1996_p1_b": {
+      "axioms": [
+        "propext"
+      ],
+      "lean_path": "problems/1996/p1.lean",
+      "ok": true
+    },
+    "Imo1996P1.imo1996_p1_c": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p1.lean",
+      "ok": true
+    },
+    "Imo1996P3.imo1996_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p3.lean",
+      "ok": true
+    },
+    "Imo1996P4.imo1996_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p4.lean",
+      "ok": true
+    },
+    "Imo1996P6.imo1996_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p6.lean",
+      "ok": true
+    },
+    "Imo1997P3.imo1997_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1997/p3.lean",
+      "ok": true
+    },
+    "Imo1997P4.imo1997_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1997/p4.lean",
+      "ok": true
+    },
+    "Imo1997P5.imo1997_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1997/p5.lean",
+      "ok": true
+    },
+    "Imo1997P6.imo1997_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1997/p6.lean",
+      "ok": true
+    },
+    "Imo1998P2.imo1998_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1998/p2.lean",
+      "ok": true
+    },
+    "Imo1998P3.imo1998_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1998/p3.lean",
+      "ok": true
+    },
+    "Imo1998P4.imo1998_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1998/p4.lean",
+      "ok": true
+    },
+    "Imo1998P6.imo1998_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1998/p6.lean",
+      "ok": true
+    },
+    "Imo1999P1.imo1999_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1999/p1.lean",
+      "ok": true
+    },
+    "Imo1999P2.imo1999_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1999/p2.lean",
+      "ok": true
+    },
+    "Imo1999P3.imo1999_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1999/p3.lean",
+      "ok": true
+    },
+    "Imo1999P4.imo1999_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1999/p4.lean",
+      "ok": true
+    },
+    "Imo1999P5.imo1999_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1999/p5.lean",
+      "ok": true
+    },
+    "Imo1999P6.imo1999_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1999/p6.lean",
+      "ok": true
+    },
+    "Imo2000P2.imo2000_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2000/p2.lean",
+      "ok": true
+    },
+    "Imo2000P3.imo2000_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2000/p3.lean",
+      "ok": true
+    },
+    "Imo2000P4.imo2000_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2000/p4.lean",
+      "ok": true
+    },
+    "Imo2000P5.imo2000_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2000/p5.lean",
+      "ok": true
+    },
+    "Imo2001P1.imo2001_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2001/p1.lean",
+      "ok": true
+    },
+    "Imo2001P2.imo2001_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2001/p2.lean",
+      "ok": true
+    },
+    "Imo2001P3.imo2001_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2001/p3.lean",
+      "ok": true
+    },
+    "Imo2001P5.imo2001_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2001/p5.lean",
+      "ok": true
+    },
+    "Imo2001P6.imo2001_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2001/p6.lean",
+      "ok": true
+    },
+    "Imo2001Q4.imo2001_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2001/p4.lean",
+      "ok": true
+    },
+    "Imo2002P1.imo2002_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2002/p1.lean",
+      "ok": true
+    },
+    "Imo2002P3.imo2002_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2002/p3.lean",
+      "ok": true
+    },
+    "Imo2002P4.imo2002_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2002/p4.lean",
+      "ok": true
+    },
+    "Imo2002P5.imo2002_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2002/p5.lean",
+      "ok": true
+    },
+    "Imo2003P1.imo2003_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p1.lean",
+      "ok": true
+    },
+    "Imo2003P2.imo2003_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p2.lean",
+      "ok": true
+    },
+    "Imo2003P5.imo2003_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p5.lean",
+      "ok": true
+    },
+    "Imo2003P5.imo2003_p5_equality": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p5.lean",
+      "ok": true
+    },
+    "Imo2003P6.imo2003_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p6.lean",
+      "ok": true
+    },
+    "Imo2004P2.imo2004_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2004/p2.lean",
+      "ok": true
+    },
+    "Imo2004P3.imo2004_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2004/p3.lean",
+      "ok": true
+    },
+    "Imo2004P4.imo2004_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2004/p4.lean",
+      "ok": true
+    },
+    "Imo2004P6.imo2004_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2004/p6.lean",
+      "ok": true
+    },
+    "Imo2005P2.imo2005_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2005/p2.lean",
+      "ok": true
+    },
+    "Imo2005P3.imo2005_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2005/p3.lean",
+      "ok": true
+    },
+    "Imo2005P4.imo2005_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2005/p4.lean",
+      "ok": true
+    },
+    "Imo2005P6.imo2005_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2005/p6.lean",
+      "ok": true
+    },
+    "Imo2006P3.imo2006_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2006/p3.lean",
+      "ok": true
+    },
+    "Imo2006P4.imo2006_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2006/p4.lean",
+      "ok": true
+    },
+    "Imo2006P5.imo2006_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2006/p5.lean",
+      "ok": true
+    },
+    "Imo2007P1.imo2007_p1a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p1.lean",
+      "ok": true
+    },
+    "Imo2007P1.imo2007_p1b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p1.lean",
+      "ok": true
+    },
+    "Imo2007P3.imo2007_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p3.lean",
+      "ok": true
+    },
+    "Imo2007P5.imo2007_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p5.lean",
+      "ok": true
+    },
+    "Imo2007P6.imo2007_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p6.lean",
+      "ok": true
+    },
+    "Imo2008P2.imo2008_p2a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p2.lean",
+      "ok": true
+    },
+    "Imo2008P2.imo2008_p2b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p2.lean",
+      "ok": true
+    },
+    "Imo2008P3.imo2008_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p3.lean",
+      "ok": true
+    },
+    "Imo2008P4.imo2008_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p4.lean",
+      "ok": true
+    },
+    "Imo2008P5.imo2008_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p5.lean",
+      "ok": true
+    },
+    "Imo2009P1.imo2009_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2009/p1.lean",
+      "ok": true
+    },
+    "Imo2009P2.imo2009_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2009/p2.lean",
+      "ok": true
+    },
+    "Imo2009P3.imo2009_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2009/p3.lean",
+      "ok": true
+    },
+    "Imo2009P4.imo2009_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2009/p4.lean",
+      "ok": true
+    },
+    "Imo2009P5.imo2009_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2009/p5.lean",
+      "ok": true
+    },
+    "Imo2009P6.imo2009_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2009/p6.lean",
+      "ok": true
+    },
+    "Imo2010P1.imo2010_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2010/p1.lean",
+      "ok": true
+    },
+    "Imo2010P3.imo2010_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2010/p3.lean",
+      "ok": true
+    },
+    "Imo2010P5.imo2010_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2010/p5.lean",
+      "ok": true
+    },
+    "Imo2010P6.imo2010_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2010/p6.lean",
+      "ok": true
+    },
+    "Imo2011P1.imo2011_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2011/p1.lean",
+      "ok": true
+    },
+    "Imo2011P3.imo2011_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2011/p3.lean",
+      "ok": true
+    },
+    "Imo2011P4.imo2011_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2011/p4.lean",
+      "ok": true
+    },
+    "Imo2011P5.imo2011_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2011/p5.lean",
+      "ok": true
+    },
+    "Imo2012P2.imo2012_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p2.lean",
+      "ok": true
+    },
+    "Imo2012P3.imo2012_p3_part_a": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p3.lean",
+      "ok": true
+    },
+    "Imo2012P3.imo2012_p3_part_b": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p3.lean",
+      "ok": true
+    },
+    "Imo2012P4.imo2012_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p4.lean",
+      "ok": true
+    },
+    "Imo2012P5.imo2012_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p5.lean",
+      "ok": true
+    },
+    "Imo2012P6.imo2012_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p6.lean",
+      "ok": true
+    },
+    "Imo2013P1.imo2013_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2013/p1.lean",
+      "ok": true
+    },
+    "Imo2013P2.imo2013_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2013/p2.lean",
+      "ok": true
+    },
+    "Imo2013P3.imo2013_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2013/p3.lean",
+      "ok": true
+    },
+    "Imo2013P4.imo2013_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2013/p4.lean",
+      "ok": true
+    },
+    "Imo2013P5.imo2013_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2013/p5.lean",
+      "ok": true
+    },
+    "Imo2013P6.imo2013_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2013/p6.lean",
+      "ok": true
+    },
+    "Imo2014P1.imo2014_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2014/p1.lean",
+      "ok": true
+    },
+    "Imo2014P2.imo2014_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2014/p2.lean",
+      "ok": true
+    },
+    "Imo2014P4.imo2014_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2014/p4.lean",
+      "ok": true
+    },
+    "Imo2014P5.imo2014_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2014/p5.lean",
+      "ok": true
+    },
+    "Imo2014P6.imo2014_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2014/p6.lean",
+      "ok": true
+    },
+    "Imo2015P2.imo2015_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2015/p2.lean",
+      "ok": true
+    },
+    "Imo2015P5.imo2015_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2015/p5.lean",
+      "ok": true
+    },
+    "Imo2015P6.imo2015_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2015/p6.lean",
+      "ok": true
+    },
+    "Imo2016P2.imo2016_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2016/p2.lean",
+      "ok": true
+    },
+    "Imo2016P4.imo2016_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2016/p4.lean",
+      "ok": true
+    },
+    "Imo2016P5.imo2016_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2016/p5.lean",
+      "ok": true
+    },
+    "Imo2017P1.imo2017_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2017/p1.lean",
+      "ok": true
+    },
+    "Imo2017P2.imo2017_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2017/p2.lean",
+      "ok": true
+    },
+    "Imo2017P3.imo2017_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2017/p3.lean",
+      "ok": true
+    },
+    "Imo2017P4.imo2017_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2017/p4.lean",
+      "ok": true
+    },
+    "Imo2017P5.imo2017_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2017/p5.lean",
+      "ok": true
+    },
+    "Imo2017P6.imo2017_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2017/p6.lean",
+      "ok": true
+    },
+    "Imo2018P2.imo2018_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2018/p2.lean",
+      "ok": true
+    },
+    "Imo2018P3.imo2018_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2018/p3.lean",
+      "ok": true
+    },
+    "Imo2018P4.imo2018_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2018/p4.lean",
+      "ok": true
+    },
+    "Imo2018P5.imo2018_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2018/p5.lean",
+      "ok": true
+    },
+    "Imo2019P1.imo2019_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p1.lean",
+      "ok": true
+    },
+    "Imo2019P2.imo2019_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p2.lean",
+      "ok": true
+    },
+    "Imo2019P3.imo2019_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p3.lean",
+      "ok": true
+    },
+    "Imo2019P4.imo2019_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p4.lean",
+      "ok": true
+    },
+    "Imo2019P5.imo2019_p5_parta": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p5.lean",
+      "ok": true
+    },
+    "Imo2019P5.imo2019_p5_partb": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p5.lean",
+      "ok": true
+    },
+    "Imo2019P5.imo2019_p5_partb_definition": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p5.lean",
+      "ok": true
+    },
+    "Imo2020P3.imo2020_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2020/p3.lean",
+      "ok": true
+    },
+    "Imo2020P4.imo2020_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2020/p4.lean",
+      "ok": true
+    },
+    "Imo2020P5.imo2020_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2020/p5.lean",
+      "ok": true
+    },
+    "Imo2020P6.imo2020_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2020/p6.lean",
+      "ok": true
+    },
+    "Imo2021P1.imo2021_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2021/p1.lean",
+      "ok": true
+    },
+    "Imo2021P2.imo2021_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2021/p2.lean",
+      "ok": true
+    },
+    "Imo2021P3.imo2021_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2021/p3.lean",
+      "ok": true
+    },
+    "Imo2021P5.imo2021_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2021/p5.lean",
+      "ok": true
+    },
+    "Imo2021P6.imo2021_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2021/p6.lean",
+      "ok": true
+    },
+    "Imo2022P1.imo2022_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2022/p1.lean",
+      "ok": true
+    },
+    "Imo2022P2.imo2022_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2022/p2.lean",
+      "ok": true
+    },
+    "Imo2022P3.imo2022_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2022/p3.lean",
+      "ok": true
+    },
+    "Imo2022P5.imo2022_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2022/p5.lean",
+      "ok": true
+    },
+    "Imo2022P6.imo2022_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2022/p6.lean",
+      "ok": true
+    },
+    "Imo2023P1.imo2023_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2023/p1.lean",
+      "ok": true
+    },
+    "Imo2023P2.imo2023_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2023/p2.lean",
+      "ok": true
+    },
+    "Imo2023P3.imo2023_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2023/p3.lean",
+      "ok": true
+    },
+    "Imo2023P4.imo2023_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2023/p4.lean",
+      "ok": true
+    },
+    "Imo2023P5.imo2023_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2023/p5.lean",
+      "ok": true
+    },
+    "Imo2023P6.imo2023_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2023/p6.lean",
+      "ok": true
+    },
+    "Imo2024P1.imo2024_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2024/p1.lean",
+      "ok": true
+    },
+    "Imo2024P2.imo2024_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2024/p2.lean",
+      "ok": true
+    },
+    "Imo2024P3.imo2024_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2024/p3.lean",
+      "ok": true
+    },
+    "Imo2024P4.imo2024_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2024/p4.lean",
+      "ok": true
+    },
+    "Imo2024P5.imo2024_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2024/p5.lean",
+      "ok": true
+    },
+    "Imo2024P6.imo2024_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2024/p6.lean",
+      "ok": true
+    },
+    "Imo2025P1.imo2025_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2025/p1.lean",
+      "ok": true
+    },
+    "Imo2025P2.imo2025_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2025/p2.lean",
+      "ok": true
+    },
+    "Imo2025P4.imo2025_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2025/p4.lean",
+      "ok": true
+    },
+    "Imo2025P5.imo2025_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2025/p5.lean",
+      "ok": true
+    },
+    "Imo2025P6.imo2025_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2025/p6.lean",
+      "ok": true
+    },
+    "Imo2026P1.imo2026_p1a_termination": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p1.lean",
+      "ok": true
+    },
+    "Imo2026P1.imo2026_p1a_unique_large": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p1.lean",
+      "ok": true
+    },
+    "Imo2026P1.imo2026_p1b_invariance": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p1.lean",
+      "ok": true
+    },
+    "Imo2026P2.imo2026_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p2.lean",
+      "ok": true
+    },
+    "Imo2026P3.imo2026_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p3.lean",
+      "ok": true
+    },
+    "Imo2026P4.imo2026_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p4.lean",
+      "ok": true
+    },
+    "Imo2026P5.imo2026_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p5.lean",
+      "ok": true
+    },
+    "Imo2026P6.imo2026_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2026/p6.lean",
+      "ok": true
+    },
+    "imo2020_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2020/p2.lean",
+      "ok": true
+    },
+    "imo2025_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2025/p3.lean",
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+For every $n \ge 2$, the desired values of $\lambda$ are precisely $\lambda \ge \frac{1}{n - 1}$.
+
+At any stage, let $R$ be the position of the rightmost flea (or the common position of the rightmost fleas), and let $X$ be the sum of the distances of all $n$ fleas from $R$. Since the fleas do not all start at the same point, the initial value $X_0$ of $X$ is strictly positive.
+
+First, suppose $\lambda < \frac{1}{n - 1}$, and set $c = \frac{1}{\lambda} - (n - 1) > 0$. Consider any move in which a flea at $A$ jumps over a flea at $B$ to $C$, with $BC = \lambda \cdot AB$.
+\begin{itemize}
+  \item If $C$ is not to the right of $R$, then $R$ does not change, the distance from the jumping flea to $R$ strictly decreases, and all other distances to $R$ remain unchanged; thus $X$ strictly decreases.
+  \item If $C$ is to the right of $R$ by a distance $z > 0$, then $R$ shifts right by $z$, so each of the $n - 1$ fleas other than the jumping flea has its distance to the rightmost position increased by $z$. Meanwhile, since $B$ is at or to the left of $R$, we have $BC \ge z$, so $AB = \frac{BC}{\lambda} \ge \frac{z}{\lambda}$, and thus the old distance $R - A \ge B - A = AB \ge \frac{z}{\lambda}$ is replaced by $0$. Hence $X$ decreases by at least
+  \[
+    \frac{z}{\lambda} - (n - 1)z = c z.
+  \]
+\end{itemize}
+Since $X \ge 0$ at all times, the sum of all rightward shifts $z$ of $R$ over any sequence of moves is at most $\frac{X_0}{c}$. Thus no flea can ever move past $R_0 + \frac{X_0}{c}$, where $R_0$ is the initial rightmost position. Choosing $M > R_0 + \frac{X_0}{c}$ shows that $\lambda < \frac{1}{n - 1}$ does not work.
+
+Conversely, suppose $\lambda \ge \frac{1}{n - 1}$, so that $k = (n - 1) - \frac{1}{\lambda} \ge 0$. Repeatedly apply the following move: choose a leftmost flea $A$ and a rightmost flea $B = R$, and jump $A$ over $B$ to $C$ with $BC = \lambda \cdot AB$. At each step, the rightmost position shifts right by $z = \lambda \cdot AB$, and $X$ changes by
+\[
+  (n - 1)z - AB = \left((n - 1) - \frac{1}{\lambda}\right)z = kz \ge 0.
+\]
+Hence $X$ never decreases, so $X \ge X_0 > 0$ at every step. Since $AB$ is the maximum distance from $B$ to any flea, we have $(n - 1)AB \ge X \ge X_0$, so each move advances the rightmost position by
+\[
+  z = \lambda \cdot AB \ge \frac{\lambda X_0}{n - 1} > 0.
+\]
+After finitely many such moves, the rightmost flea lies to the right of $M$. Then, jumping each of the remaining $n - 1$ fleas once over a rightmost flea places all $n$ fleas to the right of $M$.
+
+\subsection*{Solution 2}
+We give an alternative proof for $\lambda \ge \frac{1}{n - 1}$. Let $x_1 \le x_2 \le \dots \le x_n$ be the positions of the $n$ fleas at any moment, and let $a_i = x_{i+1} - x_i \ge 0$ for $1 \le i \le n - 1$ be the initial gaps.
+
+If $\lambda < \frac{1}{n - 1}$, note that in any move where a flea at $x_i$ jumps over a flea at $x_j$ ($i < j$) to $x_j + \lambda(x_j - x_i)$, the sum of positions $S = \sum_{k=1}^n x_k$ increases by $(1 + \lambda)(x_j - x_i)$. Wait—even more simply, Solution 1 already bounds $x_n$ directly. For $\lambda \ge \frac{1}{n - 1}$, we can instead track the step sizes when we always jump the leftmost flea over the rightmost flea. Define $z_1 = a_1, \dots, z_{n-1} = a_{n-1}$, and let $z_i$ ($i \ge n$) be the distance by which the rightmost flea advances on the $(i - n + 1)$st move. In the first move, the leftmost flea jumps over the rightmost flea, so $z_n = \lambda(a_1 + \dots + a_{n-1}) = \lambda(z_1 + \dots + z_{n-1})$. In general, before the $(k)$th move ($k = i - n + 1 \ge 1$), the gaps between the $n$ fleas in left-to-right order are $z_{i-(n-1)}, z_{i-(n-2)}, \dots, z_{i-1}$, so the distance from the leftmost to the rightmost flea is $z_{i-1} + \dots + z_{i-(n-1)}$, and thus
+\[
+  z_i = \lambda(z_{i-1} + z_{i-2} + \dots + z_{i-(n-1)}) \ge \frac{z_{i-1} + z_{i-2} + \dots + z_{i-(n-1)}}{n - 1}
+\]
+for all $i \ge n$. Since $a_1, \dots, a_{n-1}$ are not all zero, $z_n, z_{n+1}, \dots, z_{2n-2}$ are all strictly positive, and by induction $z_i \ge \min\{z_n, \dots, z_{2n-2}\} > 0$ for all $i \ge 2n - 1$. Thus $\sum_{i=n}^{\infty} z_i = \infty$, so the rightmost flea moves arbitrarily far to the right, and $n - 1$ further moves bring all fleas past $M$.

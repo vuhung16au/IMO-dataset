@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+We show that the only such function is $f(x) = \frac{1}{x}$ for all $x > 0$.
+
+First, suppose $f(k) = 1$ for some $k > 0$. Setting $y = k$ in (i) gives $f(x) = f(xf(k)) = kf(x)$. Since $f(x) > 0$, we must have $k = 1$.
+
+Now let $x > 0$ be arbitrary, and set $y = \frac{1}{f(x)} > 0$. By (i),
+\[
+f(xf(y)) = yf(x) = 1.
+\]
+By the preceding observation, the argument $xf(y)$ must equal $1$. Hence $f(1) = 1$ and $xf\bigl(\frac{1}{f(x)}\bigr) = 1$, so
+\[
+f\left(\frac{1}{f(x)}\right) = \frac{1}{x} \quad \text{for all } x > 0.
+\]
+Next, setting $x = 1$ in (i) gives $f(f(y)) = yf(1) = y$ for all $y > 0$. Replacing $x$ by $f(x)$ in $f\bigl(\frac{1}{f(x)}\bigr) = \frac{1}{x}$ yields
+\[
+f\left(\frac{1}{x}\right) = \frac{1}{f(x)} \quad \text{for all } x > 0.
+\]
+Furthermore, for any $x, y > 0$, let $z = f(y)$, so that $f(z) = f(f(y)) = y$. Applying (i) gives
+\[
+f(xy) = f(xf(z)) = zf(x) = f(x)f(y),
+\]
+so $f$ is multiplicative.
+
+For any $x > 0$, let $k = xf(x) > 0$. By (i) with $y = x$, we have $f(k) = f(xf(x)) = xf(x) = k$. By induction using multiplicativity, $f(k^n) = k^n$ for all positive integers $n$.
+\begin{itemize}
+\item If $k > 1$, then $k^n \to \infty$ as $n \to \infty$, so $f(k^n) = k^n \to \infty$, contradicting (ii).
+\item If $0 < k < 1$, then $\frac{1}{k} > 1$ and $f\bigl(\frac{1}{k}\bigr) = \frac{1}{f(k)} = \frac{1}{k}$. Thus $f\bigl((1/k)^n\bigr) = (1/k)^n \to \infty$ as $n \to \infty$, again contradicting (ii).
+\end{itemize}
+Therefore $k = 1$, which means $xf(x) = 1$, or $f(x) = \frac{1}{x}$, for all $x > 0$.
+
+Conversely, $f(x) = \frac{1}{x}$ satisfies $f(xf(y)) = f(x/y) = \frac{y}{x} = yf(x)$ and $\lim_{x \to \infty} \frac{1}{x} = 0$.

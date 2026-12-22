@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+Let $\triangle ABC$ be a right triangle with right angle at $B$, hypotenuse $AC = c$, legs $a = BC$ and $b = AB$, and median $m = BM$ to the hypotenuse $AC$. Since $M$ is the midpoint of the hypotenuse of a right triangle, $m = \frac{c}{2}$.
+
+The condition that $m$ is the geometric mean of the two legs states that
+\[
+ab = m^2 = \frac{c^2}{4}.
+\]
+On the other hand, the area of $\triangle ABC$ is $\frac{1}{2}ab = \frac{1}{2} c \cdot h_B$, where $h_B$ is the altitude from $B$ to $AC$. Substituting $ab = \frac{c^2}{4}$ gives
+\[
+\frac{1}{2} c \cdot h_B = \frac{c^2}{8} \implies h_B = \frac{c}{4}.
+\]
+This yields the following straightedge-and-compass construction:
+\begin{enumerate}
+  \item Draw a segment $AC$ of length $c$ and find its midpoint $M$.
+  \item Construct the circle with diameter $AC$ (centered at $M$ with radius $\frac{c}{2}$).
+  \item Construct a line $\ell$ parallel to $AC$ at distance $\frac{c}{4}$ from $AC$.
+  \item Let $B$ be either intersection point of $\ell$ with the circle. Since $\frac{c}{4} < \frac{c}{2}$, the line $\ell$ intersects the circle at two points (which yield congruent triangles).
+\end{enumerate}
+By Thales's theorem, $\angle ABC = 90^\circ$, and by construction $h_B = \frac{c}{4}$, so $ab = c \cdot h_B = \frac{c^2}{4} = m^2$.

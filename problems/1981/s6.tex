@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+We determine $f(x, y)$ successively for $x = 1, 2, 3, 4$ and all non-negative integers $y$.
+
+For $x = 1$, we have $f(1, 0) = f(0, 1) = 2$, and for $y \ge 0$,
+\[
+f(1, y+1) = f(0, f(1, y)) = f(1, y) + 1.
+\]
+By induction on $y$, $f(1, y) = y + 2$ for all $y \ge 0$.
+
+For $x = 2$, we have $f(2, 0) = f(1, 1) = 3$, and for $y \ge 0$,
+\[
+f(2, y+1) = f(1, f(2, y)) = f(2, y) + 2.
+\]
+By induction on $y$, $f(2, y) = 2y + 3$ for all $y \ge 0$.
+
+For $x = 3$, we have $f(3, 0) = f(2, 1) = 5$, and for $y \ge 0$,
+\[
+f(3, y+1) = f(2, f(3, y)) = 2f(3, y) + 3.
+\]
+Setting $u_y = f(3, y) + 3$, we have $u_0 = 8 = 2^3$ and $u_{y+1} = 2u_y$, so $u_y = 2^{y+3}$ by induction. Thus
+\[
+f(3, y) = 2^{y+3} - 3 \quad \text{for all } y \ge 0.
+\]
+
+Finally, for $x = 4$, we have $f(4, 0) = f(3, 1) = 2^4 - 3 = 13$, and for $y \ge 0$,
+\[
+f(4, y+1) = f(3, f(4, y)) = 2^{f(4, y) + 3} - 3.
+\]
+Let $a_y = f(4, y) + 3$. Then $a_0 = 16 = 2^{2^2}$ (an exponential tower of $3$ twos) and $a_{y+1} = 2^{a_y}$ for all $y \ge 0$. By induction on $y$, $a_y$ is an exponential tower of $y + 3$ twos (evaluated from the top down). Therefore,
+\[
+f(4, 1981) = a_{1981} - 3 = \underbrace{2^{2^{\cdot^{\cdot^{\cdot^2}}}}}_{1984\text{ twos}} - 3.
+\]

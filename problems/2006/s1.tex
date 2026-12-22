@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Since $P$ lies in the interior of $\triangle ABC$, we have $\angle PBA = \angle B - \angle PBC$ and $\angle PCA = \angle C - \angle PCB$. Substituting these into the given angle condition gives
+\[
+(\angle B - \angle PBC) + (\angle C - \angle PCB) = \angle PBC + \angle PCB,
+\]
+which simplifies to
+\[
+\angle PBC + \angle PCB = \frac{\angle B + \angle C}{2}.
+\]
+Consequently,
+\[
+\angle BPC = 180^\circ - (\angle PBC + \angle PCB) = 180^\circ - \frac{\angle B + \angle C}{2} = 90^\circ + \frac{\angle A}{2}.
+\]
+On the other hand, since $I$ is the incenter of $\triangle ABC$, we have $\angle BIC = 90^\circ + \frac{\angle A}{2} = \angle BPC$. Because both $P$ and $I$ lie inside $\triangle ABC$ (on the same side of line $BC$), it follows that $P$ lies on the circumcircle of $\triangle BIC$.
+
+Let $M$ be the midpoint of the arc $BC$ of the circumcircle of $\triangle ABC$ not containing $A$. Then $M$ lies on the internal angle bisector $AI$, and
+\[
+\angle MBI = \angle MBC + \angle CBI = \frac{\angle A}{2} + \frac{\angle B}{2} = \angle IAB + \angle IBA = \angle MIB,
+\]
+so $MB = MI$. Similarly $MC = MI$, so $M$ is the circumcenter of $\triangle BIC$. Since $P$ lies on the circumcircle of $\triangle BIC$, we have $MP = MI$.
+
+By the triangle inequality in $\triangle APM$, we obtain
+\[
+AP + PM \ge AM = AI + IM.
+\]
+Since $PM = IM$, this gives $AP \ge AI$. Equality holds if and only if $P$ lies on segment $AM$ and $PM = IM$, which—since $I$ also lies on segment $AM$—occurs if and only if $P = I$.

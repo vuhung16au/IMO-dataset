@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+Since $abc = 1$ with $a, b, c > 0$, we may write $a = \frac{x}{y}$, $b = \frac{y}{z}$, and $c = \frac{z}{x}$ for some positive real numbers $x, y, z$. The desired inequality becomes
+\[
+  \left(\frac{x}{y} - 1 + \frac{z}{y}\right)\left(\frac{y}{z} - 1 + \frac{x}{z}\right)\left(\frac{z}{x} - 1 + \frac{y}{x}\right) \le 1,
+\]
+which is equivalent to
+\[
+  (-x + y + z)(x - y + z)(x + y - z) \le xyz.
+\]
+
+At most one of the three factors $-x + y + z$, $x - y + z$, $x + y - z$ can be negative, because the sum of any two is positive (for instance, $(-x + y + z) + (x - y + z) = 2z > 0$). If one factor is negative and the other two are nonnegative, then the left-hand side is at most $0 < xyz$, so the inequality holds.
+
+Otherwise, all three factors are nonnegative. Set
+\[
+  m = -x + y + z \ge 0, \qquad n = x - y + z \ge 0, \qquad p = x + y - z \ge 0.
+\]
+Then $x = \frac{n + p}{2}$, $y = \frac{p + m}{2}$, and $z = \frac{m + n}{2}$. By the AM-GM inequality,
+\[
+  mnp \le \left(\frac{m + n}{2}\right)\left(\frac{n + p}{2}\right)\left(\frac{p + m}{2}\right) = xyz,
+\]
+completing the proof.
+
+\subsection*{Solution 2}
+Let $u = a - 1 + \frac{1}{b}$, $v = b - 1 + \frac{1}{c}$, and $w = c - 1 + \frac{1}{a}$.
+
+First suppose that not all of $u, v, w$ are positive. At most one of $u, v, w$ can be negative: for example, if $u < 0$, then $a + \frac{1}{b} < 1$, which implies $a < 1$ and $\frac{1}{b} < 1$, i.e., $b > 1$. Then $w = c - 1 + \frac{1}{a} > c > 0$, and $v = b - 1 + \frac{1}{c} > \frac{1}{c} > 0$. By cyclic symmetry, if any one of $u, v, w$ is negative, the other two are positive, so $uvw < 0 < 1$. And if any of $u, v, w$ is $0$, then $uvw = 0 < 1$.
+
+Now assume $u, v, w > 0$. Using $abc = 1$, we have $\frac{1}{bc} = a$, so
+\[
+  v = b - 1 + \frac{1}{c} = b\left(1 - \frac{1}{b} + \frac{1}{bc}\right) = b\left(a + 1 - \frac{1}{b}\right).
+\]
+Multiplying by $u = a - \left(1 - \frac{1}{b}\right)$ gives
+\[
+  uv = b\left(a^2 - \left(1 - \frac{1}{b}\right)^2\right) \le b a^2.
+\]
+Similarly, $vw \le c b^2$ and $wu \le a c^2$. Multiplying these three inequalities (all quantities being positive) yields
+\[
+  (uvw)^2 \le (b a^2)(c b^2)(a c^2) = (abc)^3 = 1,
+\]
+and since $uvw > 0$, we conclude that $uvw \le 1$.

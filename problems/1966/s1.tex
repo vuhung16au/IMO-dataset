@@ -1,0 +1,37 @@
+\subsection*{Solution 1}
+
+Let $a$, $b$, and $c$ denote the numbers of students who solved only problem $A$, only problem $B$, and only problem $C$, respectively. Let $d$ denote the number of students who solved both $B$ and $C$ but not $A$, and let $e$ denote the number of students who solved $A$ and at least one of $B$ or $C$.
+
+Since $25$ students solved at least one problem, we have
+\begin{equation*}
+a + b + c + d + e = 25.
+\end{equation*}
+The remaining conditions translate into the following equations:
+\begin{enumerate}
+    \item Among the contestants who did not solve $A$, the number who solved $B$ is $b + d$, and the number who solved $C$ is $c + d$. Thus,
+    \begin{equation*}
+    b + d = 2(c + d) \implies b = 2c + d.
+    \end{equation*}
+    \item The number of students who solved only $A$ is one more than the number who solved $A$ and at least one other problem, so
+    \begin{equation*}
+    a = e + 1 \implies e = a - 1.
+    \end{equation*}
+    \item Of all $a + b + c$ students who solved just one problem, half did not solve $A$ (these are the $b + c$ students who solved only $B$ or only $C$). Hence,
+    \begin{equation*}
+    b + c = \frac{1}{2}(a + b + c) \implies a = b + c.
+    \end{equation*}
+\end{enumerate}
+
+Substituting $a = b + c$, $d = b - 2c$, and $e = a - 1 = b + c - 1$ into $a + b + c + d + e = 25$ yields
+\begin{equation*}
+(b + c) + b + c + (b - 2c) + (b + c - 1) = 25,
+\end{equation*}
+which simplifies to
+\begin{equation*}
+4b + c = 26.
+\end{equation*}
+Since $d = b - 2c \ge 0$, we have $b \ge 2c$. Substituting $c = 26 - 4b$ into $b \ge 2c$ gives
+\begin{equation*}
+b \ge 2(26 - 4b) = 52 - 8b \implies 9b \ge 52 \implies b \ge 6.
+\end{equation*}
+On the other hand, since $c \ge 0$, we have $4b = 26 - c \le 26$, so $b \le 6$. Therefore, $b = 6$ (with $c = 2$, $d = 2$, $a = 8$, and $e = 7$, which indeed satisfies all conditions). Thus, $6$ students solved only problem $B$.

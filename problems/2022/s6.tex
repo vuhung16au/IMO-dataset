@@ -1,0 +1,45 @@
+\subsection*{Solution 1}
+
+The smallest possible total number of uphill paths is $2n^2 - 2n + 1$.
+
+\paragraph{Lower bound.}
+For $n = 1$, the single cell containing $1$ is a valley and forms $1 = 2(1)^2 - 2(1) + 1$ uphill path. Assume $n \ge 2$. First, the cell containing $1$ is a valley, giving at least one uphill path of length $1$. Second, for each of the $2n(n-1) = 2n^2 - 2n$ pairs of adjacent cells $\{u, v\}$, suppose without loss of generality that the number in $u$ is smaller than the number in $v$. Starting at $v$, moving to $u$, and then repeatedly moving to an adjacent cell with a smaller number until reaching a valley produces (upon reversing the sequence) an uphill path of length at least $2$ whose last two cells are $u$ and $v$. Since the last two cells uniquely determine the unordered pair $\{u, v\}$, these $2n^2 - 2n$ uphill paths are all distinct. Together with the path of length $1$, there are at least $2n^2 - 2n + 1$ uphill paths.
+
+\paragraph{Construction.}
+We construct a subset $T$ of cells of the $n \times n$ grid (indexed by $(r, c)$ with $0 \le r, c \le n - 1$) such that:
+\begin{enumerate}
+  \item $T$ induces a tree in the grid graph (connected and acyclic);
+  \item No two cells outside $T$ are adjacent (the complement $I$ of $T$ is an independent set).
+\end{enumerate}
+
+First, for any multiple of $3$, say $N = 3k$ ($k \ge 1$), define the independent set $I_N$ on the $N \times N$ grid $\{0, \dots, N-1\}^2$ by specifying which cells belong to $I_N$ according to $c \bmod 6$:
+\begin{itemize}
+  \item If $c \equiv 0 \text{ or } 2 \pmod{6}$, then $(r, c) \in I_N \iff r \text{ is odd}$.
+  \item If $c \equiv 3 \text{ or } 5 \pmod{6}$, then $(r, c) \in I_N \iff r \ge 2 \text{ is even}$.
+  \item If $c \equiv 4 \pmod{6}$, then $(r, c) \in I_N \iff r = 0$.
+  \item If $c \equiv 1 \pmod{6}$, then no cell in column $c$ belongs to $I_N$.
+\end{itemize}
+One directly checks that no two cells in $I_N$ are adjacent: within any column they are separated by at least one cell not in $I_N$, and between any two adjacent columns $c$ and $c+1$, either one column has no cells in $I_N$ ($c \equiv 0, 1 \pmod 6$), or $I_N$ occupies opposite parities of $r$ ($c \equiv 2, 5 \pmod 6$), or $I_N$ only has $(0, c')$ in one column while $(0, c'') \notin I_N$ in the other ($c \equiv 3, 4 \pmod 6$).
+
+Moreover, $T_N = \{0, \dots, N-1\}^2 \setminus I_N$ is a tree:
+\begin{itemize}
+  \item For each $m \in \{0, \dots, k-1\}$, consider the $3$-column block $\{3m, 3m+1, 3m+2\}$. When $m$ is even, column $3m+1$ lies entirely in $T_N$, and every cell of $T_N$ in columns $3m, 3m+2$ is adjacent to column $3m+1$ (at $r=0$ or even $r$) and has no vertical neighbors in $T_N$. When $m$ is odd, $(r, 3m+1) \in T_N$ for all $r \ge 1$, every cell of $T_N$ in columns $3m, 3m+2$ with $r \ge 1$ is a leaf attached to column $3m+1$ (at odd $r$), and $(0, 3m)$ and $(0, 3m+2)$ are leaves attached to $(1, 3m)$ and $(1, 3m+2)$, respectively. Thus each $3$-column block induces a tree.
+  \item Adjacent $3$-column blocks are joined by the single edge between $(0, 3m+2)$ and $(0, 3m+3)$, so $T_N$ is a tree.
+\end{itemize}
+
+For a general $n \ge 1$, let $N$ be the smallest multiple of $3$ with $N \ge n$, and restrict $T_N$ and $I_N$ to an $n \times n$ subgrid by deleting the bottom $N - n$ rows, together with:
+\begin{itemize}
+  \item no columns if $n \equiv 0 \pmod 3$ ($N = n$);
+  \item the rightmost column ($c = N - 1$) if $n \equiv 2 \pmod 3$ ($N = n + 1$);
+  \item both the leftmost column ($c = 0$) and the rightmost column ($c = N - 1$) if $n \equiv 1 \pmod 3$ ($N = n + 2$).
+\end{itemize}
+Deleting rows and outer columns preserves the property that $I$ is an independent set and that $T$ is acyclic; furthermore, because every deleted outer column leaves the adjacent column (either $c = 1$ or $c = N - 2$, which are full-height spines in $T_N$) intact, and deleting the bottom $0, 1,$ or $2$ rows preserves the vertical spine of every remaining $3$-column block, $T$ remains connected and hence is a tree.
+
+Now fill the $n \times n$ grid as follows: pick a root cell $r_0 \in T$ and place $1$ in $r_0$; place $2, 3, \dots, |T|$ in the remaining cells of $T$ in breadth-first search order from $r_0$ (so every cell in $T \setminus \{r_0\}$ has a larger number than its parent in $T$); and place $|T|+1, \dots, n^2$ arbitrarily in the cells of $I$.
+
+Every cell in $T \setminus \{r_0\}$ has a smaller neighbor (its parent in $T$), and for $n \ge 2$ every cell in $I$ has all of its neighbors in $T$ (which have smaller numbers). Thus $r_0$ is the unique valley, so every uphill path starts at $r_0$.
+\begin{itemize}
+  \item Any uphill path ending at a cell $v \in T$ uses only numbers $\le |T|$, so it lies entirely in $T$. Since $T$ is a tree, there is a unique simple path in $T$ from $r_0$ to $v$. This gives $|T|$ uphill paths ($1$ of length $1$ at $r_0$, and $|T|-1$ of length $\ge 2$, one per edge of $T$).
+  \item Any uphill path ending at a cell $w \in I$ must have its penultimate cell in $T$ (as $I$ is an independent set), and the prefix up to that neighbor $v \in T$ is the unique path in $T$ from $r_0$ to $v$. This gives exactly one uphill path for each edge between $T$ and $I$.
+\end{itemize}
+Since $I$ is an independent set, every edge of the $n \times n$ grid is either an edge of $T$ or an edge between $T$ and $I$. Therefore, the total number of uphill paths is $1 + 2n(n-1) = 2n^2 - 2n + 1$.

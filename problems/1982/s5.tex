@@ -1,0 +1,43 @@
+\subsection*{Solution 1}
+Assume without loss of generality that the regular hexagon $ABCDEF$ has side length $1$. The main diagonal $BE$ has length $2$ and is perpendicular to the diagonal $AC$, meeting $AC$ at its midpoint $X$. In $\triangle ABC$, we have $AB = BC = 1$ and $\angle ABC = 120^\circ$, so $BX = AB\cos 60^\circ = \frac{1}{2}$ and $XE = 2 - \frac{1}{2} = \frac{3}{2}$.
+
+Consider $\triangle XEC$ with the collinear points $B$, $M$, $N$ lying on the lines $EX$, $XC$, $CE$, respectively. By Menelaus's theorem (with directed segments),
+\[
+\frac{XM}{MC} \cdot \frac{CN}{NE} \cdot \frac{EB}{BX} = -1.
+\]
+Since $X$ is the midpoint of $AC$ and $AM = r \cdot AC$, we have $MC = (1 - r)AC$ and $XM = \bigl(r - \frac{1}{2}\bigr)AC$ (with sign), so $\frac{XM}{MC} = \frac{r - 1/2}{1 - r}$. Since $N$ is an interior point of $CE$ with $CN = r \cdot CE$, we have $\frac{CN}{NE} = \frac{r}{1 - r}$. Finally, $X$ lies between $B$ and $E$, so $\overrightarrow{EB}$ and $\overrightarrow{BX}$ have opposite directions and $\frac{EB}{BX} = -\frac{2}{1/2} = -4$. Substituting these into Menelaus's relation gives
+\[
+\frac{r - 1/2}{1 - r} \cdot \frac{r}{1 - r} \cdot (-4) = -1,
+\]
+which simplifies to
+\[
+4r\left(r - \frac{1}{2}\right) = (1 - r)^2 \iff 3r^2 = 1.
+\]
+Since $r > 0$, we obtain $r = \frac{1}{\sqrt{3}}$.
+
+\subsection*{Solution 2}
+Place the regular hexagon $ABCDEF$ of side length $1$ in the coordinate plane with
+\[
+A = (0, \sqrt{3}), \quad B = (1, \sqrt{3}), \quad C = \left(\frac{3}{2}, \frac{\sqrt{3}}{2}\right), \quad D = (1, 0), \quad E = (0, 0), \quad F = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right).
+\]
+Since $M$ divides $AC$ in the ratio $AM : AC = r$, its coordinates are
+\[
+M = (1 - r)A + rC = \left(\frac{3r}{2}, \left(1 - \frac{r}{2}\right)\sqrt{3}\right).
+\]
+Similarly, $N$ divides $CE$ in the ratio $CN : CE = r$, so
+\[
+N = (1 - r)C + rE = \left(\frac{3(1 - r)}{2}, \frac{1 - r}{2}\sqrt{3}\right).
+\]
+Thus
+\[
+\overrightarrow{BM} = \left(\frac{3r - 2}{2}, -\frac{r\sqrt{3}}{2}\right), \qquad \overrightarrow{BN} = \left(\frac{1 - 3r}{2}, -\frac{(1 + r)\sqrt{3}}{2}\right).
+\]
+The points $B$, $M$, and $N$ are collinear if and only if the determinant of $\overrightarrow{BM}$ and $\overrightarrow{BN}$ is zero:
+\[
+\frac{3r - 2}{2}\left(-\frac{(1 + r)\sqrt{3}}{2}\right) - \left(-\frac{r\sqrt{3}}{2}\right)\frac{1 - 3r}{2} = 0.
+\]
+Multiplying by $-\frac{4}{\sqrt{3}}$ gives
+\[
+(3r - 2)(1 + r) - r(1 - 3r) = 6r^2 - 2 = 0.
+\]
+Since $r \in (0, 1)$, we conclude that $r = \frac{1}{\sqrt{3}}$.

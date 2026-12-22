@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+Define the quadratic polynomial $f(x) = ax^2 + (b - 1)x + c$, whose discriminant is $\Delta = (b - 1)^2 - 4ac$. With indices taken modulo $n$ (so $x_{n+1} = x_1$), the given system of equations can be written as
+\begin{equation*}
+x_{i+1} - x_i = f(x_i) \qquad \text{for } i = 1, 2, \ldots, n.
+\end{equation*}
+Summing these $n$ equations yields
+\begin{equation*}
+\sum_{i=1}^n f(x_i) = \sum_{i=1}^n (x_{i+1} - x_i) = 0.
+\end{equation*}
+We analyze the three cases according to the sign of $\Delta$:
+
+\begin{enumerate}
+    \item[(a)] \textbf{Case $\Delta < 0$.} Since $f(x)$ has negative discriminant and $a \neq 0$, $f(x)$ has no real roots and maintains a constant strict sign for all $x \in \mathbb{R}$ (specifically, $f(x) > 0$ for all $x$ if $a > 0$, and $f(x) < 0$ for all $x$ if $a < 0$). Consequently, $\sum_{i=1}^n f(x_i)$ is a sum of $n$ strictly positive numbers or $n$ strictly negative numbers, and cannot equal $0$. Thus the system has no solution.
+
+    \item[(b)] \textbf{Case $\Delta = 0$.} Here $f(x)$ has a unique real root $r = -\frac{b-1}{2a}$, and
+    \begin{equation*}
+    f(x) = a(x - r)^2.
+    \end{equation*}
+    Thus $f(x_i)$ has the same sign as $a$ (or is $0$) for every $i = 1, 2, \ldots, n$. For $\sum_{i=1}^n f(x_i) = 0$ to hold, every term $f(x_i)$ must be $0$, which forces $x_1 = x_2 = \cdots = x_n = r$. Conversely, $x_1 = x_2 = \cdots = x_n = r$ satisfies $ar^2 + br + c = r + f(r) = r$, so it is indeed a solution. Hence the system has exactly one solution.
+
+    \item[(c)] \textbf{Case $\Delta > 0$.} In this case $f(x) = 0$ has two distinct real roots $r_1$ and $r_2$. Taking $x_1 = x_2 = \cdots = x_n = r_1$ gives one solution, and taking $x_1 = x_2 = \cdots = x_n = r_2$ gives a second, distinct solution. Therefore, the system has more than one solution.
+\end{enumerate}

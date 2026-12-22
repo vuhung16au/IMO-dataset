@@ -1,0 +1,72 @@
+\subsection*{Solution 1}
+
+(a) Suppose for the sake of contradiction that there exists a polygonal path $XYZTX$ of minimal length, where $X, Y, Z, T$ are interior points of $AB, BC, CD, DA$, respectively.
+
+Hold $T$ and $Y$ fixed, and unfold $\triangle DAB$ and $\triangle ABC$ along $AB$ into a common plane. Because $X$ is an interior point of $AB$ that minimizes $TX + XY$ as $X$ varies in the interior of $AB$, the derivative of $TX + XY$ with respect to the position of $X$ along $AB$ must vanish, which gives $\cos\angle AXT = \cos\angle BXY$, and hence
+\[
+\angle AXT = \angle BXY
+\]
+(since both angles lie in $(0^\circ, 180^\circ)$). By the same reasoning applied to $Y$ on $BC$, $Z$ on $CD$, and $T$ on $DA$, we obtain
+\[
+\angle BYX = \angle CYZ, \qquad \angle CZY = \angle DZT, \qquad \angle DTZ = \angle ATX.
+\]
+Summing the angles in $\triangle AXT$, $\triangle CYZ$, $\triangle BXY$, and $\triangle DZT$, we find
+\begin{align*}
+\angle DAB + \angle BCD
+&= (180^\circ - \angle ATX - \angle AXT) + (180^\circ - \angle CYZ - \angle CZY) \\
+&= (180^\circ - \angle DTZ - \angle DZT) + (180^\circ - \angle BXY - \angle BYX) \\
+&= \angle CDA + \angle ABC,
+\end{align*}
+contradicting $\angle DAB + \angle BCD \ne \angle CDA + \angle ABC$. Thus no path of minimal length exists.
+
+\medskip
+(b) Assume now that $\angle DAB + \angle BCD = \angle CDA + \angle ABC$. Unfold the four faces sequentially onto a single plane as follows:
+\begin{itemize}
+\item Place $\triangle DAB$ in the plane so that $A = (0, 0)$, $B$ lies on the positive $x$-axis, and $D$ lies in the upper half-plane.
+\item Unfold $\triangle ABC$ across $AB$ into the lower half-plane to $\triangle ABC_1$.
+\item Unfold $\triangle BCD$ across $BC_1$ (to the side opposite $A$) to $\triangle BC_1 D_1$.
+\item Unfold $\triangle CDA$ across $C_1 D_1$ (to the side opposite $B$) to $\triangle C_1 D_1 A_1$.
+\end{itemize}
+Let $T'$ be the point on $D_1 A_1$ corresponding to $T$ on $DA$, so that $DT = D_1 T'$. For any valid polygonal path $XYZTX$, its unfolded image is the polygonal path $TXYZT'$, whose length satisfies
+\[
+TX + XY + YZ + ZT = TX + XY + YZ + ZT' \ge TT',
+\]
+with equality if and only if $X, Y, Z$ lie on the segment $TT'$ in that order.
+
+We compute the directions of $\overrightarrow{DA}$ and $\overrightarrow{D_1 A_1}$ (measured counterclockwise from the positive $x$-axis $\overrightarrow{AB}$):
+\begin{itemize}
+\item $\overrightarrow{DA}$ has direction $\angle DAB - 180^\circ$.
+\item $\overrightarrow{BC_1}$ has direction $\angle ABC - 180^\circ$.
+\item Since $D_1$ lies on the opposite side of $BC_1$ from $A$, $\overrightarrow{C_1 D_1}$ is obtained by rotating $\overrightarrow{C_1 B}$ clockwise by $\angle BCD$, so it has direction $\angle ABC - \angle BCD$.
+\item Since $A_1$ lies on the opposite side of $C_1 D_1$ from $B$, $\overrightarrow{D_1 A_1}$ is obtained by rotating $\overrightarrow{D_1 C_1}$ counterclockwise by $\angle CDA$, so it has direction $180^\circ + \angle ABC - \angle BCD + \angle CDA$.
+\end{itemize}
+Using $\angle DAB + \angle BCD = \angle CDA + \angle ABC$, the direction of $\overrightarrow{D_1 A_1}$ equals
+\[
+180^\circ + \angle DAB \equiv \angle DAB - 180^\circ \pmod{360^\circ}.
+\]
+Hence $\overrightarrow{DA}$ and $\overrightarrow{D_1 A_1}$ have the same length and the same direction, so $DAA_1 D_1$ is a parallelogram. Consequently, $TT' = AA_1$ for every choice of $T$ on $DA$.
+
+To find $AA_1$, observe that around $C_1$, the vector $\overrightarrow{C_1 B}$ is obtained from $\overrightarrow{C_1 A}$ by a clockwise rotation of $\angle ACB$, $\overrightarrow{C_1 D_1}$ from $\overrightarrow{C_1 B}$ by a clockwise rotation of $\angle BCD$, and $\overrightarrow{C_1 A_1}$ from $\overrightarrow{C_1 D_1}$ by a clockwise rotation of $\angle DCA$. Thus the clockwise angle from $\overrightarrow{C_1 A}$ to $\overrightarrow{C_1 A_1}$ is
+\[
+\angle ACB + \angle BCD + \angle DCA.
+\]
+Using $\angle ACB = 180^\circ - \angle BAC - \angle ABC$, $\angle DCA = 180^\circ - \angle CAD - \angle CDA$, and $\angle ABC + \angle CDA - \angle BCD = \angle DAB$, this angle simplifies to
+\[
+360^\circ - (\angle BAC + \angle CAD + \angle DAB) = 360^\circ - \alpha.
+\]
+Since $C_1 A = C_1 A_1 = AC$, the isosceles triangle $AC_1 A_1$ gives
+\[
+AA_1 = 2AC \sin\frac{\alpha}{2}.
+\]
+
+It remains to verify that infinitely many segments $TT'$ intersect the interiors of $AB$, $BC_1$, and $C_1 D_1$. Let $h(P)$ denote the signed distance from a point $P$ to the line $AA_1$, oriented so that $h(B) > 0$ (note that $\overrightarrow{AA_1}$ is obtained by rotating $\overrightarrow{AC_1}$ clockwise by $90^\circ - \frac{\alpha}{2}$, so $\overrightarrow{AB}$ is at counterclockwise angle $90^\circ + \frac{\angle BAC - \angle CAD - \angle DAB}{2} \in (0^\circ, 180^\circ)$ from $\overrightarrow{AA_1}$, as all face angles are in $(0^\circ, 90^\circ)$). Similarly:
+\begin{itemize}
+\item $\overrightarrow{AD}$ is at counterclockwise angle $90^\circ + \frac{\angle BAC + \angle DAB - \angle CAD}{2} \in (0^\circ, 180^\circ)$ from $\overrightarrow{AA_1}$, so $h(D_1) = h(D) > 0 = h(A)$.
+\item $\overrightarrow{C_1 B}$ is at counterclockwise angle $90^\circ + \frac{\angle BCD + \angle DCA - \angle ACB}{2} \in (0^\circ, 180^\circ)$ from $\overrightarrow{AA_1}$, so $h(B) > h(C_1)$.
+\item $\overrightarrow{C_1 D_1}$ is at counterclockwise angle $90^\circ + \frac{\angle DCA - \angle BCD - \angle ACB}{2} \in (0^\circ, 180^\circ)$ from $\overrightarrow{AA_1}$, so $h(D_1) > h(C_1)$.
+\end{itemize}
+Therefore, $\max(h(A), h(C_1)) < \min(h(B), h(D_1))$, so the open interval
+\[
+I = \bigl(\max(h(A), h(C_1)),\, \min(h(B), h(D_1))\bigr)
+\]
+is non-empty. For every $h_0 \in I$, the segment $TT'$ at height $h_0$ lies strictly between $A$ and $D$ on $DA$ and intersects the interiors of $AB$, $BC_1$, and $C_1 D_1$ in order. This produces infinitely many shortest polygonal paths, all of common length $2AC \sin\frac{\alpha}{2}$.

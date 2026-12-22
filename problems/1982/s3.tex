@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+\textbf{(a)} For any valid sequence $x = (x_n)_{n \ge 0}$ (with $x_0 = 1$ and $x_n \ge x_{n+1} > 0$ for all $n \ge 0$), the partial sums
+\[
+S_n(x) = \sum_{i=0}^{n-1} \frac{x_i^2}{x_{i+1}}
+\]
+are positive and strictly increasing, so $S(x) = \lim_{n \to \infty} S_n(x)$ exists in $(0, \infty]$. Note that $S(x) \ge S_1(x) = \frac{1}{x_1} \ge 1$ for every valid sequence $x$.
+
+Let $k = \inf S(x)$ over all valid sequences $x$. Then $k \ge 1$, and by part (b) below, $k \le 4 < \infty$. For any $\varepsilon > 0$, there exists a valid sequence $x = (x_n)_{n \ge 0}$ with $S(x) < k + \varepsilon$. Define a new sequence $y = (y_n)_{n \ge 0}$ by $y_n = x_{n+1}/x_1$. Clearly $y_0 = 1$ and $y_n \ge y_{n+1} > 0$ for all $n \ge 0$, so $y$ is also a valid sequence and $S(y) \ge k$.
+
+Separating the first term of $S(x)$ gives
+\[
+S(x) = \frac{x_0^2}{x_1} + \sum_{i=1}^{\infty} \frac{x_i^2}{x_{i+1}} = \frac{1}{x_1} + x_1 \sum_{j=0}^{\infty} \frac{(x_{j+1}/x_1)^2}{x_{j+2}/x_1} = \frac{1}{x_1} + x_1 S(y) \ge \frac{1}{x_1} + x_1 k.
+\]
+By the AM--GM inequality,
+\[
+k + \varepsilon > S(x) \ge \frac{1}{x_1} + x_1 k \ge 2\sqrt{k}.
+\]
+Since this holds for every $\varepsilon > 0$, letting $\varepsilon \to 0^+$ yields $k \ge 2\sqrt{k}$. As $k \ge 1 > 0$, we conclude that $k \ge 4$.
+
+Consequently, for every valid sequence $x$, we have $\lim_{n \to \infty} S_n(x) = S(x) \ge 4 > 3.999$, so there exists $n \ge 1$ such that $S_n(x) \ge 3.999$.
+
+\textbf{(b)} Consider the sequence $x_n = 2^{-n}$ for all $n \ge 0$. Then $x_0 = 1$ and $0 < x_{n+1} \le x_n$ for all $n \ge 0$. For every $n \ge 1$,
+\[
+\frac{x_0^2}{x_1} + \frac{x_1^2}{x_2} + \cdots + \frac{x_{n-1}^2}{x_n} = \sum_{i=0}^{n-1} \frac{2^{-2i}}{2^{-(i+1)}} = \sum_{i=0}^{n-1} 2^{1-i} = 4 - 2^{2-n} < 4.
+\]

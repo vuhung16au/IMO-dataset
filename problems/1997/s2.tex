@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+
+Let $\Omega$ be the circumcircle of triangle $ABC$. Extend $BV$ to meet $\Omega$ again at $U_1$, and extend $CW$ to meet $\Omega$ again at $U_2$.
+
+Since $V$ lies on the perpendicular bisector of $AB$, reflecting $A$ and the line $AV = AU$ across the perpendicular bisector of $AB$ maps $A$ to $B$, fixes $V$, and maps $\Omega$ to itself. Therefore, it maps the line $AU$ to the line $BV$, and hence maps $U$ to $U_1$. Thus $AU_1UB$ is an isosceles trapezoid (with $AB \parallel UU_1$), so
+\[
+  AU = BU_1 \quad \text{and} \quad \widehat{AU_1} = \widehat{BU},
+\]
+where arcs are measured along the circle. Similarly, $U_2$ is the reflection of $U$ across the perpendicular bisector of $AC$, so $AU_2UC$ is an isosceles trapezoid, giving
+\[
+  AU = CU_2 \quad \text{and} \quad \widehat{AU_2} = \widehat{CU}.
+\]
+
+Because $\angle A < \min(\angle B, \angle C)$, the minor arc $BC$ is shorter than both minor arcs $AB$ and $AC$. Since $U$ lies in the interior of the arc $BC$ not containing $A$, we have
+\[
+  \widehat{AU_1} = \widehat{BU} < \widehat{BC} < \widehat{AC} \quad \text{and} \quad \widehat{AU_2} = \widehat{CU} < \widehat{BC} < \widehat{AB}.
+\]
+Moreover, $U_1$ lies on the arc $AB$ containing $C$ (since $U$ does, and the perpendicular bisector of $AB$ maps this arc to itself), so $U_1$ lies on the arc $AC$ not containing $B$. Analogously, $U_2$ lies on the arc $AB$ not containing $C$. Consequently, the points appear in cyclic order $A, U_2, B, U, C, U_1$ around $\Omega$.
+
+In particular, the chords $BU_1$ and $CU_2$ intersect inside $\Omega$ at $T$, so $T$ lies on segment $BU_1$ and
+\[
+  BU_1 = BT + TU_1.
+\]
+Finally, since $\widehat{U_2 A U_1} = \widehat{U_2 A} + \widehat{A U_1} = \widehat{CU} + \widehat{BU} = \widehat{BC}$, the inscribed angles $\angle U_2 C U_1$ and $\angle B U_1 C$ subtend equal arcs $\widehat{U_2 A U_1}$ and $\widehat{BC}$. Thus
+\[
+  \angle T C U_1 = \angle U_2 C U_1 = \angle B U_1 C = \angle T U_1 C,
+\]
+which implies that triangle $TU_1C$ is isosceles with $TU_1 = TC$. Therefore,
+\[
+  AU = BU_1 = BT + TU_1 = TB + TC.
+\]

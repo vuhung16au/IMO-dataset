@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+
+The only such function is $f(x) = -\frac{x}{x+1}$.
+
+First, suppose $a \in S$ is a fixed point of $f$, i.e., $f(a) = a$. Setting $x = y = a$ in condition (i) gives
+\[
+f(2a + a^2) = 2a + a^2.
+\]
+Let $b = 2a + a^2 = (a + 1)^2 - 1$. Since $a > -1$, we have $(a + 1)^2 > 0$, so $b \in S$ and $f(b) = b$.
+\begin{itemize}
+    \item If $-1 < a < 0$, then $0 < a + 1 < 1$, so $(a + 1)^2 < a + 1$ and hence $-1 < b < a < 0$. By condition (ii) on $(-1, 0)$, we must have $\frac{f(b)}{b} < \frac{f(a)}{a}$, contradicting $\frac{f(b)}{b} = 1 = \frac{f(a)}{a}$.
+    \item If $a > 0$, then $a + 1 > 1$, so $(a + 1)^2 > a + 1$ and hence $b > a > 0$. By condition (ii) on $(0, \infty)$, we must have $\frac{f(a)}{a} < \frac{f(b)}{b}$, again contradicting $\frac{f(a)}{a} = 1 = \frac{f(b)}{b}$.
+\end{itemize}
+Therefore, the only possible fixed point of $f$ in $S$ is $a = 0$.
+
+Now let $x \in S$ be arbitrary, and set $y = x$ in condition (i). Since $x, f(x) > -1$, we have
+\[
+k = x + f(x) + xf(x) = (x + 1)(f(x) + 1) - 1 > -1,
+\]
+so $k \in S$ and $f(k) = k$. Because $0$ is the only possible fixed point of $f$ in $S$, we must have $k = 0$, i.e.,
+\[
+x + f(x) + xf(x) = 0 \implies f(x)(x + 1) = -x \implies f(x) = -\frac{x}{x + 1}.
+\]
+
+Finally, we verify that $f(x) = -\frac{x}{x + 1}$ satisfies all requirements:
+\begin{itemize}
+    \item For every $x > -1$, we have $f(x) + 1 = \frac{1}{x + 1} > 0$, so $f(x) \in S$.
+    \item For all $x, y \in S$, using $1 + f(t) = \frac{1}{1 + t}$, we have
+    \[
+    1 + f(x + f(y) + xf(y)) = \frac{1}{(1 + x)(1 + f(y))} = \frac{1 + y}{1 + x} = (1 + y)(1 + f(x)) = 1 + y + f(x) + yf(x),
+    \]
+    so condition (i) holds.
+    \item For $x \in (-1, 0) \cup (0, \infty)$, we have $\frac{f(x)}{x} = -\frac{1}{x + 1}$, which is strictly increasing on $(-1, 0)$ and on $(0, \infty)$ because $x + 1 > 0$ is strictly increasing on each interval. Thus condition (ii) holds.
+\end{itemize}

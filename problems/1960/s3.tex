@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+Since $n$ is an odd integer and $\alpha$ is acute, we have $n \ge 3$ (for $n = 1$, the segment is the entire hypotenuse $BC$ and $\alpha = \angle BAC = 90^\circ$).
+
+Let $M$ be the midpoint of $BC$. Since $n$ is odd, the middle segment among the $n$ equal parts of $BC$ has midpoint $M$ and length $\frac{a}{n}$. Let $P$ and $Q$ be the endpoints of this middle segment, so that $PQ = \frac{a}{n}$ and $PM = MQ = \frac{a}{2n}$.
+
+Let $H$ be the foot of the altitude from $A$ to $BC$, so $AH = h$. Because $\triangle ABC$ is right-angled at $A$, the median $AM$ to the hypotenuse has length $\frac{a}{2}$. Introduce a coordinate axis along line $BC$ with origin at $H$, and let $m$ be the coordinate of $M$. Then $P$ and $Q$ have coordinates $m - \frac{a}{2n}$ and $m + \frac{a}{2n}$ (up to ordering), and in right triangle $AHM$ (or when $H = M$, where $m = 0$) we have
+$$h^2 + m^2 = AM^2 = \frac{a^2}{4}.$$
+
+By the Pythagorean theorem in triangles $AHP$ and $AHQ$,
+$$AP^2 = h^2 + \left(m - \frac{a}{2n}\right)^2, \qquad AQ^2 = h^2 + \left(m + \frac{a}{2n}\right)^2.$$
+Adding these two equations gives
+$$AP^2 + AQ^2 = 2(h^2 + m^2) + \frac{a^2}{2n^2} = \frac{a^2}{2} + \frac{a^2}{2n^2}.$$
+By the Law of Cosines in $\triangle APQ$ with $\alpha = \angle PAQ$,
+$$2\,AP \cdot AQ \cos\alpha = AP^2 + AQ^2 - PQ^2 = \frac{a^2}{2} + \frac{a^2}{2n^2} - \frac{a^2}{n^2} = \frac{(n^2 - 1)a^2}{2n^2}.$$
+On the other hand, computing the area of $\triangle APQ$ in two ways gives
+$$\frac{1}{2}\,AP \cdot AQ \sin\alpha = \frac{1}{2}\,PQ \cdot AH = \frac{ah}{2n},$$
+so $2\,AP \cdot AQ \sin\alpha = \frac{2ah}{n}$. Dividing this by the expression for $2\,AP \cdot AQ \cos\alpha$ yields
+$$\tan\alpha = \frac{2ah / n}{(n^2 - 1)a^2 / (2n^2)} = \frac{4nh}{(n^2 - 1)a},$$
+as required.

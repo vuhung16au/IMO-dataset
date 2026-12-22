@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+
+We first prove that for every real number $x$,
+\begin{equation*}
+\lfloor x \rfloor = \left\lfloor \frac{x}{2} \right\rfloor + \left\lfloor \frac{x + 1}{2} \right\rfloor.
+\end{equation*}
+Indeed, write $\lfloor x \rfloor = 2q + r$ with $q \in \mathbb{Z}$ and $r \in \{0, 1\}$, so that $x = 2q + r + \theta$ where $0 \le \theta < 1$.
+\begin{itemize}
+    \item If $r = 0$, then $\frac{x}{2} = q + \frac{\theta}{2}$ and $\frac{x+1}{2} = q + \frac{1 + \theta}{2}$, so $\left\lfloor \frac{x}{2} \right\rfloor = q$ and $\left\lfloor \frac{x+1}{2} \right\rfloor = q$, whose sum is $2q = \lfloor x \rfloor$.
+    \item If $r = 1$, then $\frac{x}{2} = q + \frac{1 + \theta}{2}$ and $\frac{x+1}{2} = q + 1 + \frac{\theta}{2}$, so $\left\lfloor \frac{x}{2} \right\rfloor = q$ and $\left\lfloor \frac{x+1}{2} \right\rfloor = q + 1$, whose sum is $2q + 1 = \lfloor x \rfloor$.
+\end{itemize}
+
+Applying this identity to $x = \frac{n}{2^k}$ for each integer $k \ge 0$, we obtain
+\begin{equation*}
+\left\lfloor \frac{n + 2^k}{2^{k+1}} \right\rfloor = \left\lfloor \frac{\frac{n}{2^k} + 1}{2} \right\rfloor = \left\lfloor \frac{n}{2^k} \right\rfloor - \left\lfloor \frac{n}{2^{k+1}} \right\rfloor.
+\end{equation*}
+Choose an integer $N \ge 0$ large enough that $2^{N+1} > n$. For all $k > N$, we have $2^k \ge 2^{N+1} > n$, so $0 < \frac{n + 2^k}{2^{k+1}} < \frac{2^k + 2^k}{2^{k+1}} = 1$, and hence $\left\lfloor \frac{n + 2^k}{2^{k+1}} \right\rfloor = 0$. Similarly, $\left\lfloor \frac{n}{2^{N+1}} \right\rfloor = 0$. Therefore, the infinite series is a finite telescoping sum:
+\begin{equation*}
+\sum_{k=0}^{\infty} \left\lfloor \frac{n + 2^k}{2^{k+1}} \right\rfloor = \sum_{k=0}^{N} \left(\left\lfloor \frac{n}{2^k} \right\rfloor - \left\lfloor \frac{n}{2^{k+1}} \right\rfloor\right) = \left\lfloor \frac{n}{2^0} \right\rfloor - \left\lfloor \frac{n}{2^{N+1}} \right\rfloor = n - 0 = n.
+\end{equation*}
+Thus, the sum evaluates to $n$.

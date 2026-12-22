@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+
+Suppose for the sake of contradiction that $f(x) = g(x)h(x)$ for two non-constant polynomials $g, h \in \mathbb{Z}[x]$. Since $f$ is monic, the leading coefficients of $g$ and $h$ are either both $1$ or both $-1$; replacing $(g, h)$ with $(-g, -h)$ if necessary, we may assume that $g$ and $h$ are both monic:
+\[
+g(x) = x^r + a_{r-1}x^{r-1} + \cdots + a_1 x + a_0, \qquad
+h(x) = x^s + b_{s-1}x^{s-1} + \cdots + b_1 x + b_0,
+\]
+where $r, s \ge 1$ and $r + s = n$. Setting $x = 0$ gives $a_0 b_0 = f(0) = 3$. Since $3$ is prime, one of $|a_0|, |b_0|$ is $3$ and the other is $1$. Without loss of generality, assume $|a_0| = 3$ and $|b_0| = 1$.
+
+First, we show that $r > 1$ and $s > 1$:
+\begin{itemize}
+    \item If $r = 1$, then $g(x) = x + a_0$ with $a_0 = \pm 3$, so $-a_0$ is a root of $f(x)$. Substituting $x = -a_0 = \mp 3$ into $f(x) = 0$ gives
+    \[
+    (\mp 3)^{n-1}(\mp 3 + 5) + 3 = 0.
+    \]
+    Dividing by $3$, we obtain $(\mp 3)^{n-2}(\mp 3 + 5) = \pm 1$ (since $n \ge 2$, the left-hand side is an integer). However, $\mp 3 + 5 \in \{2, 8\}$ is even, whereas $\pm 1$ is odd, a contradiction.
+    \item If $s = 1$, then $h(x) = x + b_0$ with $b_0 = \pm 1$, so $-b_0 = \mp 1$ is a root of $f(x)$. Then
+    \[
+    0 = f(\mp 1) = (\mp 1)^{n-1}(\mp 1 + 5) + 3.
+    \]
+    Since $\mp 1 + 5 \in \{4, 6\}$ is even, $(\mp 1)^{n-1}(\mp 1 + 5) + 3$ is odd and cannot equal $0$, a contradiction.
+\end{itemize}
+
+Thus $r \ge 2$ and $s \ge 2$, which implies $r = n - s \le n - 2$. Consequently, the coefficients of $x, x^2, \dots, x^r$ in $f(x) = x^n + 5x^{n-1} + 3$ are all $0$.
+
+We claim that $3 \mid a_k$ for all $0 \le k \le r - 1$. We prove this by strong induction on $k$. The base case $k = 0$ holds because $|a_0| = 3$. For the inductive step, let $1 \le k \le r - 1$ and assume $3 \mid a_i$ for all $0 \le i < k$. Setting $a_r = 1$ and $b_s = 1$, the coefficient of $x^k$ in $g(x)h(x)$ is $0$, so
+\[
+a_k b_0 + \sum_{\substack{i + j = k \\ 0 \le i < k,\, 0 \le j \le s}} a_i b_j = 0.
+\]
+By the inductive hypothesis, every $a_i$ with $0 \le i < k$ is divisible by $3$, so $3 \mid a_k b_0$. Since $|b_0| = 1$, it follows that $3 \mid a_k$, completing the induction.
+
+Finally, consider the coefficient of $x^r$ in $g(x)h(x)$. Since $r \le n - 2$, this coefficient is also $0$:
+\[
+a_r b_0 + \sum_{\substack{i + j = r \\ 0 \le i < r,\, 0 \le j \le s}} a_i b_j = 0.
+\]
+Every term in the sum is divisible by $3$ because $3 \mid a_i$ for all $0 \le i < r$. Since $a_r = 1$, reducing modulo $3$ yields $b_0 \equiv 0 \pmod{3}$, contradicting $|b_0| = 1$. Therefore, $f(x)$ cannot be expressed as the product of two non-constant polynomials with integer coefficients.

@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+We use directed angles modulo $180^\circ$. Let $X = AD \cap BC$ (if $AD$ and $BC$ are considered as lines, they intersect since $BC$ is not parallel to $DA$).
+
+First, we claim that the circumcircles of $\triangle APD$ and $\triangle BPC$ are not tangent at $P$. Indeed, if they had a common tangent line $t$ at $P$, then
+\[
+\measuredangle(DA, DP) = \measuredangle(t, PA) = \measuredangle(t, PC) = \measuredangle(BC, BP),
+\]
+and since $B, P, D$ are collinear, this would give $\measuredangle(DA, BD) = \measuredangle(BC, BD)$, implying $BC \parallel DA$, a contradiction. Thus the circumcircles of $\triangle APD$ and $\triangle BPC$ have a second intersection point $M \neq P$.
+
+We show that $M$ is the center of the rotation sending segment $BC$ to segment $DA$ (with $B \mapsto D$ and $C \mapsto A$). Since $M$ lies on $(APD)$ and $(BPC)$, we have
+\[
+\measuredangle(MA, MD) = \measuredangle(PA, PD) = \measuredangle(PC, PB) = \measuredangle(MC, MB),
+\]
+so $\measuredangle(MB, MC) = \measuredangle(MD, MA)$. Moreover,
+\[
+\measuredangle(MB, BC) = \measuredangle(MP, PC) = \measuredangle(MP, PA) = \measuredangle(MD, DA),
+\]
+and similarly $\measuredangle(MC, CB) = \measuredangle(MA, AD)$. Therefore $\triangle MBC$ and $\triangle MDA$ are directly similar. Since $BC = DA$, they are in fact congruent: $\triangle MBC \cong \triangle MDA$. Thus the rotation around $M$ by the angle $\theta = \measuredangle(BC, DA)$ maps $B$ to $D$ and $C$ to $A$.
+
+Because $E$ lies on segment $BC$ and $F$ lies on segment $DA$ with $BE = DF$, this same rotation around $M$ maps $E$ to $F$. In particular,
+\[
+\measuredangle(MB, MD) = \measuredangle(MC, MA) = \measuredangle(ME, MF) = \measuredangle(BC, DA) = \measuredangle(XB, XD) = \measuredangle(XC, XA) = \measuredangle(XE, XF).
+\]
+This implies that $M$ lies on the circumcircles of $\triangle XBD$, $\triangle XAC$, and $\triangle XEF$.
+
+By Miquel's theorem applied to the four lines $AD, BC, AC, EF$ (whose pairwise intersections are $X, A, C, E, F, R$), the second intersection $M \neq X$ of $(XAC)$ and $(XEF)$ lies on $(RAF)$. Similarly, by Miquel's theorem applied to the four lines $AD, BC, BD, EF$ (whose pairwise intersections are $X, B, D, E, F, Q$), the point $M \neq X$ lies on $(QDF)$.
+
+Finally, consider the complete quadrilateral formed by the four lines $AD, BD, EF, AC$, whose four triangles are $\triangle APD$, $\triangle QDF$, $\triangle RAF$, and $\triangle PQR$. Since $M$ lies on $(APD)$, $(QDF)$, and $(RAF)$, it is the Miquel point of this complete quadrilateral and therefore also lies on $(PQR)$. As $M$ depends only on the fixed quadrilateral $ABCD$ and $M \neq P$, the circumcircles of $\triangle PQR$ all pass through the fixed point $M$.

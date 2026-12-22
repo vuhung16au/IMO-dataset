@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+The only such function is $f(x) = x$ for all $x \in \mathbb{R}$, which clearly satisfies the given equation. We prove that no other solution exists.
+
+Let $t = f(0)$. Substituting $x = y = 0$ into the functional equation $f(x^2 + f(y)) = y + (f(x))^2$ gives $f(t) = t^2$. Next, setting $y = 0$ gives
+$$f(x^2 + t) = (f(x))^2 \qquad \text{for all } x \in \mathbb{R},$$
+and setting $x = 0$ gives
+$$f(f(y)) = y + t^2 \qquad \text{for all } y \in \mathbb{R}.$$
+In particular, taking $x = 1$ in $f(x^2 + t) = (f(x))^2$ yields $f(1 + t) = (f(1))^2$. Since $f(t) = t^2$, we have $(f(1))^2 + f(t) = t^2 + f(1 + t)$. Evaluating $f$ at this common value in two ways gives
+$$f((f(1))^2 + f(t)) = t + (f(f(1)))^2 = t + (1 + t^2)^2 = t^4 + 2t^2 + t + 1,$$
+and
+$$f(t^2 + f(1 + t)) = 1 + t + (f(t))^2 = 1 + t + t^4.$$
+Equating the two expressions yields $2t^2 = 0$, so $t = f(0) = 0$.
+
+Consequently, $f(f(y)) = y$ and $f(x^2) = (f(x))^2$ for all $x, y \in \mathbb{R}$. Replacing $y$ by $f(y)$ in the original equation and using $f(f(y)) = y$, we find
+$$f(x^2 + y) = f(x^2 + f(f(y))) = f(y) + (f(x))^2 = f(x^2) + f(y)$$
+for all $x, y \in \mathbb{R}$. Since every nonnegative real number $u$ can be written as $u = x^2$, it follows that $f(u + y) = f(u) + f(y)$ for all $u \geq 0$ and all $y \in \mathbb{R}$. Setting $y = -u$ gives $0 = f(0) = f(u) + f(-u)$, so $f(-u) = -f(u)$ for all $u \geq 0$, and hence $f(-x) = -f(x)$ for all $x \in \mathbb{R}$. For any $u < 0$ and $y \in \mathbb{R}$, we then have
+$$f(u + y) = -f(-u - y) = -(f(-u) + f(-y)) = f(u) + f(y).$$
+Thus $f$ is additive: $f(x + y) = f(x) + f(y)$ for all $x, y \in \mathbb{R}$.
+
+Finally, suppose for the sake of contradiction that $f(x) \neq x$ for some $x \in \mathbb{R}$, and set $z = f(x) - x \neq 0$. By additivity and $f(f(x)) = x$, we have
+$$f(z) = f(f(x)) - f(x) = x - f(x) = -z.$$
+Replacing $z$ by $-z$ if $z < 0$ (which preserves $f(-z) = -f(z) = z = -(-z)$), we may assume $z > 0$ and $f(z) = -z < 0$. However, writing $z = w^2$ for some $w \in \mathbb{R}$ gives $f(z) = f(w^2) = (f(w))^2 \geq 0$, a contradiction. Therefore $f(x) = x$ for all $x \in \mathbb{R}$.

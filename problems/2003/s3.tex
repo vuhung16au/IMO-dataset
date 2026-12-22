@@ -1,0 +1,68 @@
+\subsection*{Solution 1}
+
+Denote the vertices of the convex hexagon by $A, B, C, D, E, F$ in cyclic order, and identify each vertex with its position vector from a fixed origin. The condition on the opposite sides $AB$ and $DE$ states that
+\[
+\left\lvert \frac{D + E}{2} - \frac{A + B}{2} \right\rvert
+= \frac{\sqrt{3}}{2}\bigl(\lvert B - A \rvert + \lvert E - D \rvert\bigr)
+\ge \frac{\sqrt{3}}{2}\bigl\lvert (B - A) - (E - D) \bigr\rvert,
+\]
+where the inequality follows from the triangle inequality. Define the vectors
+\begin{align*}
+\vec{x} &= (B - A) - (E - D), \\
+\vec{y} &= (D - C) - (A - F), \\
+\vec{z} &= (F - E) - (C - B).
+\end{align*}
+Observe that
+\[
+\vec{y} - \vec{z} = (D - C - A + F) - (F - E - C + B) = (D + E) - (A + B),
+\]
+and similarly $\vec{z} - \vec{x} = (F + A) - (C + D)$ and $\vec{x} - \vec{y} = (B + C) - (E + F)$. Thus the three midpoint conditions yield
+\[
+\lvert \vec{y} - \vec{z} \rvert \ge \sqrt{3}\,\lvert \vec{x} \rvert, \qquad
+\lvert \vec{z} - \vec{x} \rvert \ge \sqrt{3}\,\lvert \vec{y} \rvert, \qquad
+\lvert \vec{x} - \vec{y} \rvert \ge \sqrt{3}\,\lvert \vec{z} \rvert.
+\]
+Squaring each inequality and summing them gives
+\[
+\sum_{\mathrm{cyc}} (\vec{y} - \vec{z}) \cdot (\vec{y} - \vec{z}) \ge 3 \sum_{\mathrm{cyc}} \vec{x} \cdot \vec{x}.
+\]
+Expanding and rearranging, we obtain
+\[
+-(\vec{x} + \vec{y} + \vec{z}) \cdot (\vec{x} + \vec{y} + \vec{z}) \ge 0,
+\]
+that is, $-\lvert \vec{x} + \vec{y} + \vec{z} \rvert^2 \ge 0$. Consequently, $\vec{x} + \vec{y} + \vec{z} = \mathbf{0}$, and equality must hold in every inequality above.
+
+In particular, equality in the triangle inequality $\lvert B - A \rvert + \lvert E - D \rvert = \lvert (B - A) - (E - D) \rvert$ implies that the nonzero vectors $\overrightarrow{AB}$ and $\overrightarrow{DE}$ have opposite directions (since $ABCDEF$ is convex, they cannot have the same direction). Hence $AB \parallel DE$, and similarly $BC \parallel EF$ and $CD \parallel FA$.
+
+Moreover, substituting $\vec{z} = -\vec{x} - \vec{y}$ into the equalities $\lvert \vec{y} - \vec{z} \rvert^2 = 3\lvert \vec{x} \rvert^2$ and $\lvert \vec{z} - \vec{x} \rvert^2 = 3\lvert \vec{y} \rvert^2$ gives
+\begin{align*}
+(\vec{x} + 2\vec{y}) \cdot (\vec{x} + 2\vec{y}) = 3\vec{x} \cdot \vec{x} &\implies 2\vec{y} \cdot \vec{y} - \vec{x} \cdot \vec{x} + 2\vec{x} \cdot \vec{y} = 0, \\
+(2\vec{x} + \vec{y}) \cdot (2\vec{x} + \vec{y}) = 3\vec{y} \cdot \vec{y} &\implies 2\vec{x} \cdot \vec{x} - \vec{y} \cdot \vec{y} + 2\vec{x} \cdot \vec{y} = 0.
+\end{align*}
+Subtracting the two equations yields $3(\vec{x} \cdot \vec{x} - \vec{y} \cdot \vec{y}) = 0$, so $\lvert \vec{x} \rvert = \lvert \vec{y} \rvert$. By symmetry, $\lvert \vec{x} \rvert = \lvert \vec{y} \rvert = \lvert \vec{z} \rvert > 0$. Since $\vec{x} + \vec{y} + \vec{z} = \mathbf{0}$, the three vectors form the sides of an equilateral triangle and therefore meet at angles of $120^\circ$. Because $\vec{x}, \vec{y}, \vec{z}$ are parallel to the three pairs of opposite sides of the convex hexagon, all six interior angles of $ABCDEF$ are equal to $120^\circ$.
+
+\subsection*{Solution 2}
+
+Let $ABCDEF$ be the convex hexagon, and let $P$ be the intersection of the diagonals $AD$ and $BE$. Construct equilateral triangles $ABX$ and $DEY$ on sides $AB$ and $DE$ toward the interior of the hexagon (so $X$ lies on the same side of $AB$ as the hexagon, and $Y$ lies on the same side of $DE$ as the hexagon). Let $M$ and $N$ be the midpoints of $AB$ and $DE$, respectively. Then
+\[
+MX = \frac{\sqrt{3}}{2} AB \qquad \text{and} \qquad NY = \frac{\sqrt{3}}{2} DE,
+\]
+so by the problem hypothesis, $MN = \frac{\sqrt{3}}{2}(AB + DE) = MX + NY$.
+
+Let $\omega_1$ be the circumcircle of $\triangle ABX$, with center $O_1$ and radius $r_1 = \frac{AB}{\sqrt{3}}$, and let $\omega_2$ be the circumcircle of $\triangle DEY$, with center $O_2$ and radius $r_2 = \frac{DE}{\sqrt{3}}$. Then $O_1M = \frac{r_1}{2}$ and $O_2N = \frac{r_2}{2}$, while $MN = \frac{\sqrt{3}}{2}(AB + DE) = \frac{3}{2}(r_1 + r_2)$. By the triangle inequality,
+\[
+\frac{3}{2}(r_1 + r_2) = MN \le MO_1 + O_1O_2 + O_2N = \frac{r_1}{2} + O_1O_2 + \frac{r_2}{2},
+\]
+which implies $O_1O_2 \ge r_1 + r_2$. Thus the interiors of $\omega_1$ and $\omega_2$ are disjoint.
+
+Since $P$ lies on segments $AD$ and $BE$, it lies inside the hexagon, hence on the same side of $AB$ as $X$ and on the same side of $DE$ as $Y$. If $\angle APB > 60^\circ$, then $\angle APB > \angle AXB$ and $\angle DPE = \angle APB > \angle DYE$, so $P$ would lie strictly inside both $\omega_1$ and $\omega_2$, contradicting $O_1O_2 \ge r_1 + r_2$. Therefore $\angle APB \le 60^\circ$.
+
+Applying the same argument to the other two pairs of main diagonals, let $Q = BE \cap CF$ and $R = CF \cap AD$. Then $\angle BQC \le 60^\circ$ and $\angle CRD \le 60^\circ$. On the other hand, because $A, B, C, D, E, F$ are in cyclic order around the convex hexagon, the directions of the rays $\overrightarrow{AD}, \overrightarrow{BE}, \overrightarrow{CF}$ progress monotonically around the circle, so
+\[
+\angle APB + \angle BQC + \angle CRD = 180^\circ.
+\]
+Hence $\angle APB = \angle BQC = \angle CRD = 60^\circ$.
+
+Since $\angle APB = 60^\circ = \angle AXB$ and $\angle DPE = 60^\circ = \angle DYE$, the point $P$ lies on both $\omega_1$ and $\omega_2$, so $O_1O_2 \le r_1 + r_2$. Combined with $O_1O_2 \ge r_1 + r_2$, equality holds throughout: $O_1O_2 = r_1 + r_2$, meaning $\omega_1$ and $\omega_2$ are externally tangent at $P$, and $M, O_1, P, O_2, N$ are collinear. Since $O_1$ is the center of equilateral $\triangle ABX$, the ray $MO_1$ meets $\omega_1$ at $X$, so $P = X$. Similarly, $P = Y$.
+
+Thus $\triangle ABP$ is equilateral, giving $\angle DAB = \angle PAB = 60^\circ$. By the same reasoning applied to $R = CF \cap AD$, $\triangle FAR$ is equilateral, giving $\angle FAD = \angle FAR = 60^\circ$. Therefore $\angle FAB = \angle FAD + \angle DAB = 120^\circ$. By symmetry, every interior angle of the hexagon equals $120^\circ$.

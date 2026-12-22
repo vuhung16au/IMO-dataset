@@ -1,0 +1,27 @@
+name = "imo_dataset"
+defaultTargets = ["Imo", "Problems"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+warn.sorry = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Imo"
+globs = ["Imo.ProblemImports", "Imo.ProblemImports.*"]
+
+# Proof files live at `problems/YYYY/pX.lean` (a dataset-layout requirement).
+# Lean module names cannot start with a digit, so `scripts/collect_lean.py`
+# maintains `problems/Problems.lean` plus `problems/Problems/Y####` symlinks
+# and this library builds every canonical proof through that shim.
+[[lean_lib]]
+name = "Problems"
+srcDir = "problems"
+roots = ["Problems"]
+globs = ["Problems", "Problems.*"]

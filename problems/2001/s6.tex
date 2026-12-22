@@ -1,0 +1,42 @@
+\subsection*{Solution 1}
+First, since $a > b > c > d > 0$, we have
+\begin{align*}
+  (ab + cd) - (ac + bd) &= (a - d)(b - c) > 0, \\
+  (ac + bd) - (ad + bc) &= (a - b)(c - d) > 0,
+\end{align*}
+so $ab + cd > ac + bd > ad + bc > 0$.
+
+Expanding and rearranging the given equation $ac + bd = (b + d + a - c)(b + d - a + c) = (b+d)^2 - (a-c)^2$ yields
+\[
+  a^2 - ac + c^2 = b^2 + bd + d^2.
+\]
+Using this identity, we compute
+\begin{align*}
+  (ac + bd)(b^2 + bd + d^2)
+  &= ac(b^2 + bd + d^2) + bd(a^2 - ac + c^2) \\
+  &= acb^2 + acd^2 + a^2bd + bc^2d \\
+  &= (ab + cd)(ad + bc).
+\end{align*}
+Thus $ac + bd$ divides $(ab + cd)(ad + bc)$.
+
+Suppose for the sake of contradiction that $ab + cd$ is prime. Since $0 < ac + bd < ab + cd$, the prime $ab + cd$ cannot share any factor greater than $1$ with $ac + bd$; hence $\gcd(ab + cd, ac + bd) = 1$. It follows that $ac + bd$ must divide $ad + bc$. However, $0 < ad + bc < ac + bd$, which is impossible. Therefore, $ab + cd$ is not prime.
+
+\subsection*{Solution 2}
+As in Solution 1, the given condition rearranges to
+\[
+  a^2 - ac + c^2 = b^2 + bd + d^2.
+\]
+Construct a quadrilateral $WXYZ$ with side lengths $WX = a$, $XY = c$, $YZ = b$, $ZW = d$, and diagonal $WY = \sqrt{a^2 - ac + c^2} = \sqrt{b^2 + bd + d^2}$ (such a quadrilateral exists by the triangle inequality since $a^2 - ac + c^2$ lies between $(a-c)^2$ and $(a+c)^2$, and $b^2 + bd + d^2$ lies between $(b-d)^2$ and $(b+d)^2$).
+
+By the law of cosines in $\triangle WXY$ and $\triangle WZY$, we have
+\[
+  \cos \angle WXY = \frac{a^2 + c^2 - WY^2}{2ac} = \frac{1}{2}, \qquad
+  \cos \angle WZY = \frac{b^2 + d^2 - WY^2}{2bd} = -\frac{1}{2},
+\]
+so $\angle WXY = 60^\circ$ and $\angle WZY = 120^\circ$. Hence $\angle WXY + \angle WZY = 180^\circ$, so $WXYZ$ is a cyclic quadrilateral.
+
+By Ptolemy's second theorem (giving the ratio of the diagonals of a cyclic quadrilateral), the diagonal $WY$ satisfies
+\[
+  WY^2 = \frac{(WX \cdot YZ + XY \cdot ZW)(WX \cdot ZW + XY \cdot YZ)}{WX \cdot XY + YZ \cdot ZW} = \frac{(ab + cd)(ad + bc)}{ac + bd}.
+\]
+Note that $WY^2 = a^2 - ac + c^2$ is a positive integer. Since $a > b > c > d > 0$, we have $ab + cd > ac + bd > ad + bc > 0$. If $ab + cd$ were prime, then $\gcd(ab + cd, ac + bd) = 1$, forcing $ac + bd \mid ad + bc$, which is impossible since $0 < ad + bc < ac + bd$. Thus $ab + cd$ is not prime.

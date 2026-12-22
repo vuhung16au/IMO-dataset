@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+
+Pair up the pebbles into $2n$ pairs $\{k, 4n + 1 - k\}$ for $k = 1, 2, \dots, 2n$; each pair has total weight $4n + 1$.
+
+Construct a multigraph $G$ whose $n$ vertices correspond to the $n$ colors, and whose $2n$ edges correspond to the pairs $\{k, 4n + 1 - k\}$, connecting the color of pebble $k$ to the color of pebble $4n + 1 - k$ (if both pebbles have the same color, the edge is a self-loop, which contributes $2$ to the degree of that vertex). Since there are $4$ pebbles of each color, every vertex in $G$ has degree $4$.
+
+In each connected component of $G$, every vertex has even degree $4$, so the component has an Eulerian circuit. Moreover, a connected component with $v$ vertices has $\frac{4v}{2} = 2v$ edges, which is even. Color the edges along each Eulerian circuit alternately red and blue. Because the circuit has even length, consecutive edges around the circuit (including the last and first edges) receive opposite colors.
+
+At each vertex $u$, the $4$ incident half-edges are partitioned into $2$ pairs of consecutive half-edges along the Eulerian circuit, and each pair consists of one red half-edge and one blue half-edge (even when one of the edges is a self-loop at $u$, its two half-edges belong to different pairs and receive the color of the loop, while the two adjacent edges in the circuit receive the opposite color). Thus every vertex is incident to exactly $2$ red half-edges and $2$ blue half-edges.
+
+Now form the two piles by placing both pebbles of each red edge into Pile 1 and both pebbles of each blue edge into Pile 2:
+\begin{itemize}
+  \item Each pile receives $2$ pebbles of each color (corresponding to the $2$ red half-edges and $2$ blue half-edges at each vertex).
+  \item Since every vertex has $2$ red half-edges and $2$ blue half-edges, there are $n$ red edges and $n$ blue edges in total, so each pile contains $n$ pairs of weight $4n + 1$ and hence has total weight $n(4n + 1)$.
+\end{itemize}
+Thus both conditions are satisfied.

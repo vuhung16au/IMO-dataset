@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+
+The maximum value of $x_0$ is $2^{997}$.
+
+For each $i \in \{1, 2, \ldots, 1995\}$, the given relation $x_{i-1} + \frac{2}{x_{i-1}} = 2x_i + \frac{1}{x_i}$ is equivalent to
+\[
+2x_i^2 - \left(x_{i-1} + \frac{2}{x_{i-1}}\right) x_i + 1 = 0,
+\]
+which factors as
+\[
+(2x_i - x_{i-1})\left(x_i - \frac{1}{x_{i-1}}\right) = 0.
+\]
+Hence at each step, either $x_i = \frac{x_{i-1}}{2}$ (a \emph{halving} step) or $x_i = \frac{1}{x_{i-1}}$ (an \emph{inversion} step).
+
+First, $x_0 = 2^{997}$ is achievable: set $x_i = 2^{997 - i}$ for $i = 0, 1, \ldots, 1994$ (using $1994$ halving steps), so that $x_{1994} = 2^{-997}$, and then take one inversion step to get $x_{1995} = \frac{1}{x_{1994}} = 2^{997} = x_0$.
+
+Now we show that $x_0 \leq 2^{997}$ for any valid sequence. Let $y_i = \log_2 x_i$ for $0 \leq i \leq 1995$. A halving step sends $y \mapsto y - 1$, and an inversion step sends $y \mapsto -y$. Suppose there are $k$ inversion steps in total, with $a_0$ halving steps before the first inversion, $a_1$ halving steps between the first and second inversions, and so on, ending with $a_k$ halving steps after the $k$-th inversion, where $a_0, a_1, \ldots, a_k \geq 0$ are integers satisfying
+\[
+a_0 + a_1 + \cdots + a_k = 1995 - k.
+\]
+Tracking $y_i$ across these blocks by induction on $k$, we obtain
+\[
+y_{1995} = (-1)^k y_0 - \sum_{j=0}^{k} (-1)^{k-j} a_j.
+\]
+Since $x_{1995} = x_0$, we have $y_{1995} = y_0$. We consider two cases according to the parity of $k$:
+\begin{itemize}
+    \item If $k$ is even, then $y_0 = y_0 - \sum_{j=0}^{k} (-1)^{k-j} a_j$, so
+    \[
+    \sum_{j=0}^{k} (-1)^{k-j} a_j = 0.
+    \]
+    Reducing modulo $2$ gives $\sum_{j=0}^{k} a_j \equiv 0 \pmod{2}$. However, $\sum_{j=0}^{k} a_j = 1995 - k$ is odd because $1995$ is odd and $k$ is even, a contradiction.
+    \item If $k$ is odd, then $k \geq 1$ and $y_0 = -y_0 - \sum_{j=0}^{k} (-1)^{k-j} a_j$, so
+    \[
+    2y_0 = \sum_{j=0}^{k} (-1)^{k-1-j} a_j \leq \sum_{j=0}^{k} a_j = 1995 - k \leq 1994.
+    \]
+    Thus $y_0 \leq 997$, which yields $x_0 = 2^{y_0} \leq 2^{997}$.
+\end{itemize}
+Therefore, the maximum possible value of $x_0$ is $2^{997}$.

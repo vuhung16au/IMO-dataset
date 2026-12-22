@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Suppose for the sake of contradiction that each of the triangles $AML$, $BKM$, and $CLK$ has area strictly greater than $\frac{1}{4}[ABC]$, where $[\cdot]$ denotes area.
+
+Since $K, L, M$ lie in the interiors of sides $BC, CA, AB$ respectively, the segment lengths $BK, CK, CL, AL, AM, BM$ are all positive. Comparing $[AML]$ and $[ABC]$ using the shared angle at $A$, we have
+\begin{equation*}
+\frac{[AML]}{[ABC]} = \frac{\frac{1}{2}AM \cdot AL \sin A}{\frac{1}{2}AB \cdot AC \sin A} = \frac{AM \cdot AL}{(AM + BM)(AL + CL)} > \frac{1}{4}.
+\end{equation*}
+Taking reciprocals gives
+\begin{equation*}
+4 > \left(1 + \frac{BM}{AM}\right)\left(1 + \frac{CL}{AL}\right).
+\end{equation*}
+Set $k = \frac{BK}{CK}$, $l = \frac{CL}{AL}$, and $m = \frac{AM}{BM}$; then $k, l, m > 0$, and the inequality above becomes
+\begin{equation*}
+4 > \left(1 + \frac{1}{m}\right)(1 + l) = 1 + l + \frac{1}{m} + \frac{l}{m},
+\end{equation*}
+or equivalently,
+\begin{equation*}
+3 > l + \frac{1}{m} + \frac{l}{m}.
+\end{equation*}
+Applying the same reasoning to $\triangle BKM$ and $\triangle CLK$ yields
+\begin{equation*}
+3 > m + \frac{1}{k} + \frac{m}{k} \qquad \text{and} \qquad 3 > k + \frac{1}{l} + \frac{k}{l}.
+\end{equation*}
+Adding these three inequalities together, we obtain
+\begin{equation*}
+9 > \left(k + \frac{1}{k}\right) + \left(l + \frac{1}{l}\right) + \left(m + \frac{1}{m}\right) + \left(\frac{k}{l} + \frac{l}{m} + \frac{m}{k}\right).
+\end{equation*}
+However, by the AM-GM inequality, we have $k + \frac{1}{k} \ge 2$, $l + \frac{1}{l} \ge 2$, $m + \frac{1}{m} \ge 2$, and
+\begin{equation*}
+\frac{k}{l} + \frac{l}{m} + \frac{m}{k} \ge 3\sqrt[3]{\frac{k}{l} \cdot \frac{l}{m} \cdot \frac{m}{k}} = 3.
+\end{equation*}
+Summing these lower bounds shows that the right-hand side is at least $2 + 2 + 2 + 3 = 9$, a contradiction. Therefore, at least one of the triangles $AML$, $BKM$, $CLK$ has area less than or equal to $\frac{1}{4}[ABC]$.

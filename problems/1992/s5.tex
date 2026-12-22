@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+
+If $S = \emptyset$, the inequality $0 \leq 0$ holds trivially. Assume $S \neq \emptyset$, and proceed by induction on $m$, the number of distinct $z$-coordinates among the points of $S$.
+
+For the base case $m = 1$, all points in $S$ lie in a single horizontal plane $z = z_0$. Hence $|S| = |S_z|$. Moreover, each point $(x, y, z_0) \in S$ is uniquely determined by its projection $(y, z_0) \in S_x$ onto the $yz$-plane and its projection $(x, z_0) \in S_y$ onto the $zx$-plane, so $|S| \leq |S_x| \cdot |S_y|$. Multiplying this by $|S| = |S_z|$ gives
+$$|S|^2 \leq |S_x| \cdot |S_y| \cdot |S_z|.$$
+
+Now suppose $m \geq 2$, and assume the inequality holds for all finite sets with fewer than $m$ distinct $z$-coordinates. Choose a real number $c$ strictly between two consecutive $z$-coordinates of $S$, and partition $S$ into two nonempty subsets:
+$$T = \{(x, y, z) \in S : z < c\} \qquad \text{and} \qquad U = \{(x, y, z) \in S : z > c\}.$$
+Each of $T$ and $U$ has fewer than $m$ distinct $z$-coordinates, so by the induction hypothesis,
+$$|T| \leq \sqrt{|T_x| \cdot |T_y| \cdot |T_z|} \qquad \text{and} \qquad |U| \leq \sqrt{|U_x| \cdot |U_y| \cdot |U_z|}.$$
+
+Since every point of $T$ has $z < c$ and every point of $U$ has $z > c$, the projections $T_x$ and $U_x$ onto the $yz$-plane are disjoint, and the projections $T_y$ and $U_y$ onto the $zx$-plane are disjoint. Therefore,
+$$|S_x| = |T_x| + |U_x| \qquad \text{and} \qquad |S_y| = |T_y| + |U_y|.$$
+Furthermore, since $T \subseteq S$ and $U \subseteq S$, we have $T_z \subseteq S_z$ and $U_z \subseteq S_z$, so $|T_z| \leq |S_z|$ and $|U_z| \leq |S_z|$. Applying the Cauchy--Schwarz inequality, we obtain
+\begin{align*}
+|S| = |T| + |U| &\leq \sqrt{|S_z|} \left(\sqrt{|T_x| \cdot |T_y|} + \sqrt{|U_x| \cdot |U_y|}\right) \\
+&\leq \sqrt{|S_z|} \sqrt{(|T_x| + |U_x|)(|T_y| + |U_y|)} \\
+&= \sqrt{|S_x| \cdot |S_y| \cdot |S_z|}.
+\end{align*}
+Squaring both sides yields $|S|^2 \leq |S_x| \cdot |S_y| \cdot |S_z|$, completing the induction.

@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+\begin{enumerate}
+\item[(a)] Fix $n \ge 3$, and let $\omega$ be the unit circle centered at a point $O$ in the plane. We construct a balanced set $S$ of $n$ points consisting of $O$ together with $n-1$ distinct points on $\omega$, chosen as follows:
+\begin{itemize}
+  \item If $n$ is odd, then $n-1 = 2m$ for some integer $m \ge 1$. For each $i = 1, 2, \dots, m$, place two points $A_i$ and $B_i$ on $\omega$ at polar angles $\theta_i = \frac{10^\circ \cdot i}{m}$ and $\theta_i + 60^\circ$, respectively. Since $\theta_i \in (0^\circ, 10^\circ]$ and $\theta_i + 60^\circ \in (60^\circ, 70^\circ]$, all $2m$ points on $\omega$ are distinct.
+  \item If $n$ is even, then $n \ge 4$ and $n-1 = 3 + 2m$ for some integer $m \ge 0$. Place three points $X, Y, Z$ on $\omega$ at polar angles $0^\circ, 60^\circ, 120^\circ$, and for each $i = 1, 2, \dots, m$, place two points $A_i$ and $B_i$ on $\omega$ at polar angles $\theta_i = \frac{10^\circ \cdot i}{m+1}$ and $\theta_i + 60^\circ$, respectively. Again, all $3 + 2m$ points on $\omega$ are distinct.
+\end{itemize}
+To verify that $S$ is balanced, take any two distinct points $P, Q \in S$.
+\begin{itemize}
+  \item If $P$ and $Q$ both lie on $\omega$, then $OP = OQ = 1$, so $O \in S$ satisfies the condition.
+  \item If one of the two points is $O$ and the other is $P \in S \cap \omega$, then by construction there is another point $C \in S \cap \omega$ at angular distance $60^\circ$ from $P$ (specifically, $A_i$ and $B_i$ pair with each other, $X$ and $Z$ pair with $Y$, and $Y$ pairs with $X$). Then $\triangle OPC$ is equilateral, so $CP = CO = 1$.
+\end{itemize}
+Hence $S$ is a balanced set of $n$ points.
+
+\item[(b)] We prove that a balanced centre-free set of $n$ points exists if and only if $n$ is odd.
+
+For odd $n \ge 3$, let $S$ be the set of vertices of a regular $n$-gon. For any two distinct vertices $A, B \in S$, the perpendicular bisector of segment $AB$ is an axis of symmetry of the regular $n$-gon; since $n$ is odd, this axis passes through a unique vertex $C \in S$, so $CA = CB$. Thus $S$ is balanced. Moreover, if there existed four distinct points $P, A, B, C \in S$ with $PA = PB = PC$, then $A, B, C$ would lie on both the circumcircle of the $n$-gon and the circle centered at $P$ of radius $PA$. Two distinct circles intersect in at most two points, a contradiction. Thus $S$ is centre-free.
+
+Now suppose $n \ge 4$ is even, and let $S$ be any balanced set of $n$ points. For each of the $\binom{n}{2} = \frac{n(n-1)}{2}$ unordered pairs $\{A, B\}$ of distinct points in $S$, there exists at least one point $C \in S$ with $CA = CB$. By the Pigeonhole Principle, some point $P \in S$ is equidistant from the two endpoints of at least
+\[
+\left\lceil \frac{1}{n} \binom{n}{2} \right\rceil = \left\lceil \frac{n-1}{2} \right\rceil = \frac{n}{2}
+\]
+pairs $\{A, B\} \subseteq S \setminus \{P\}$.
+
+Partition the $n-1$ points of $S \setminus \{P\}$ according to their distance from $P$. If every distance class had size at most $2$, then since $n-1$ is odd, there would be at most $\frac{n-2}{2}$ classes of size $2$ and at least one class of size $1$, yielding at most $\frac{n-2}{2} = \frac{n}{2} - 1$ pairs $\{A, B\}$ with $PA = PB$. Since $P$ has at least $\frac{n}{2}$ such pairs, at least one distance class must contain at least $3$ points $A, B, C \in S \setminus \{P\}$, giving $PA = PB = PC$. Therefore, $S$ is not centre-free.
+\end{enumerate}

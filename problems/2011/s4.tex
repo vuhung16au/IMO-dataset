@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+
+The number of ways is $(2n - 1)!! = 1 \cdot 3 \cdot 5 \cdots (2n - 1)$.
+
+Call a valid sequence of $n$ placements (specifying the order of the weights $2^0, 2^1, \dots, 2^{n-1}$ and the pan on which each is placed) a \emph{valid $n$-sequence}. Let $a_n$ denote the number of valid $n$-sequences. Clearly $a_1 = 1$, since the single weight $2^0$ must be placed on the left pan.
+
+For $n \ge 2$, we establish the recurrence $a_n = (2n - 1)a_{n-1}$ by considering the placement of the lightest weight $2^0 = 1$:
+\begin{itemize}
+  \item Given any valid $n$-sequence, delete the step in which $1$ is placed. The remaining $n - 1$ steps use the weights $2^1, 2^2, \dots, 2^{n-1}$, all of which are even. We claim that at every step of this $(n-1)$-sequence, the right pan is never heavier than the left pan. Indeed, before $1$ was placed, the difference $L - R$ (left pan weight minus right pan weight) is the same as in the original sequence, hence $\ge 0$. After $1$ was placed, the original difference $L_{\mathrm{orig}} - R_{\mathrm{orig}} \ge 0$ differs from the new difference $L - R$ by $\pm 1$. Since all remaining weights are even, $L - R$ is an even integer satisfying $L - R \ge (L_{\mathrm{orig}} - R_{\mathrm{orig}}) - 1 \ge -1$, which forces $L - R \ge 0$. Dividing all weights by $2$, we obtain a valid $(n-1)$-sequence.
+
+  \item Conversely, take any valid $(n-1)$-sequence of the weights $2^0, \dots, 2^{n-2}$, and double all weights so that it becomes a valid sequence of $2^1, \dots, 2^{n-1}$. Notice that at any step after at least one weight has been placed, the difference $L - R$ is strictly positive: if the smallest weight placed so far is $2^k$ ($k \ge 1$), then all other weights placed so far are divisible by $2^{k+1}$, so $L - R \equiv 2^k \not\equiv 0 \pmod{2^{k+1}}$, meaning $L - R \neq 0$. Since $L - R \ge 0$ is even, we have $L - R \ge 2$ at every step after the first placement.
+
+  Now we may insert the weight $1$ into any of the $n$ positions (before the first placement, between two placements, or after the last placement) and place it on either the left or right pan, \emph{except} that if we insert it at the very beginning, we cannot place it on the right pan (as that would give $L - R = -1 < 0$). In every other case, inserting $1$ decreases $L - R$ by at most $1$ at subsequent steps (where $L - R \ge 2$ prior to insertion), so $L - R \ge 1 > 0$ is maintained. This gives $2n - 1$ valid ways to insert $1$.
+\end{itemize}
+
+These two operations are inverses of each other, so $a_n = (2n - 1)a_{n-1}$ for all $n \ge 2$. By induction from $a_1 = 1$, we conclude that $a_n = (2n - 1)!!$.

@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+
+The desired pairs $(n, k)$ are all those satisfying
+\[
+  n \le k \le \left\lceil \frac{3n}{2} \right\rceil.
+\]
+
+Call a maximal chain of consecutive coins of the same type a \emph{block}. Any ordering of the $2n$ coins can be partitioned into $m$ alternating blocks of lengths $e_1, e_2, \dots, e_m$ from left to right, with $e_1 + e_2 + \dots + e_m = 2n$. Since there are $n$ coins of each type, we have $m \ge 2$, and the leftmost $n$ coins are all of the same type if and only if $m = 2$ (in which case $e_1 = e_2 = n$). Thus, we want to characterize $(n, k)$ for which $m = 2$ is eventually reached from every initial ordering.
+
+We first analyze how a single operation affects the number of blocks $m$. Suppose the $k$-th coin from the left belongs to the $j$-th block ($1 \le j \le m$). Moving the $j$-th block to the left end has the following effect:
+\begin{itemize}
+  \item If $j = 1$ (equivalently, $k \le e_1$), the ordering does not change, so $m$ stays the same.
+  \item If $j = m$ (equivalently, $e_m \ge 2n + 1 - k$) and $m$ is even, then the $m$-th block has the opposite type to the $1$-st block. Moving it to the left end cyclically shifts the block lengths from $(e_1, \dots, e_m)$ to $(e_m, e_1, \dots, e_{m-1})$, leaving $m$ unchanged.
+  \item If $j = m$ and $m$ is odd, then the $m$-th block has the same type as the $1$-st block, so moving it to the left end merges them, decreasing $m$ by $1$.
+  \item If $1 < j < m$, then removing the $j$-th block causes the $(j-1)$-st and $(j+1)$-st blocks (which have the same type) to merge, reducing the number of blocks by $2$ if the $j$-th block also merges with the $1$-st block, or by $1$ otherwise.
+\end{itemize}
+In all cases, $m$ never increases, and $m$ stays the same if and only if either $k \le e_1$, or $m$ is even and $e_m \ge 2n + 1 - k$.
+
+We now check the three regimes for $k \in \{1, \dots, 2n\}$:
+\begin{enumerate}
+  \item \textbf{Case $k < n$:} Consider an initial ordering with $m = 3$ blocks of lengths $e_1 = n - 1$, $e_2 = n$, and $e_3 = 1$ (for instance, $n - 1$ coins of type $A$, followed by $n$ of type $B$, followed by $1$ of type $A$). Since $k \le n - 1 = e_1$, every operation leaves the ordering unchanged, so $m = 3$ forever and $m = 2$ is never reached.
+
+  \item \textbf{Case $k > \lceil 3n/2 \rceil$:} Note that $n \ge 2$ here, since for $n = 1$ we have $\lceil 3n/2 \rceil = 2 = 2n$. Consider the initial ordering with $m = 4$ blocks of lengths
+  \[
+    e_1 = \left\lfloor \frac{n}{2} \right\rfloor, \quad e_2 = \left\lfloor \frac{n}{2} \right\rfloor, \quad e_3 = \left\lceil \frac{n}{2} \right\rceil, \quad e_4 = \left\lceil \frac{n}{2} \right\rceil,
+  \]
+  which uses $\lfloor n/2 \rfloor + \lceil n/2 \rceil = n$ coins of each type. Since $k \ge \lceil 3n/2 \rceil + 1 = 2n - \lfloor n/2 \rfloor + 1$, we have $2n + 1 - k \le \lfloor n/2 \rfloor \le e_i$ for all $i \in \{1, 2, 3, 4\}$. Because $m = 4$ is even and $e_4 \ge 2n + 1 - k$, every operation simply cyclically shifts $(e_1, e_2, e_3, e_4)$ to $(e_4, e_1, e_2, e_3)$, keeping $m = 4$ forever.
+
+  \item \textbf{Case $n \le k \le \lceil 3n/2 \rceil$:} Since $m$ is a nonincreasing positive integer bounded below by $2$, it must eventually stabilize at some value $m_0 \ge 2$. Suppose for the sake of contradiction that $m_0 > 2$. Once $m$ stabilizes at $m_0$, we cannot have $k \le e_1$: indeed, $e_1 \le n \le k$, and $e_1 = n$ would force $m_0 = 2$. Thus, at every step after stabilization, $m_0$ must be even (hence $m_0 \ge 4$), $e_{m_0} \ge 2n + 1 - k$, and the block lengths cyclically shift to $(e_{m_0}, e_1, \dots, e_{m_0 - 1})$. Observing three consecutive steps after stabilization shows that $e_{m_0}$, $e_{m_0 - 1}$, and $e_{m_0 - 2}$ must all be at least $2n + 1 - k$. Since $m_0 \ge 4$, the $m_0$-th and $(m_0 - 2)$-nd blocks are distinct blocks of the same coin type, so the sum of their lengths is at most $n$. Hence
+  \[
+    n \ge e_{m_0} + e_{m_0 - 2} \ge 2(2n + 1 - k) = 4n + 2 - 2k,
+  \]
+  which implies $k \ge \frac{3n}{2} + 1 > \lceil \frac{3n}{2} \rceil$, a contradiction. Therefore $m_0 = 2$, so the leftmost $n$ coins eventually all have the same type.
+\end{enumerate}

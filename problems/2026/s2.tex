@@ -1,0 +1,64 @@
+\subsection*{Solution 1}
+Let $X$ be the intersection of ray $BK$ with side $AC$, and let $Y$ be the intersection of ray $CL$ with side $AB$. (Since $K$ lies strictly inside $\triangle BMC \subset \triangle ABC$ and $L$ lies strictly inside $\triangle BNC \subset \triangle ABC$, $X$ lies strictly on segment $AC$ and $Y$ lies strictly on segment $AB$.)
+
+We translate the three angle conditions into cyclic quadrilaterals:
+\begin{itemize}
+  \item From $\angle KBA = \angle ACL$, we have $\angle XBA = \angle ACY$, so $B, Y, X, C$ are concyclic. Since $M$ and $N$ are the midpoints of $AB$ and $AC$, we have $MN \parallel BC$, so $M, Y, X, N$ are also concyclic.
+  \item Since $K$ lies strictly inside $\triangle ABL$, ray $BK$ lies between rays $BA$ and $BL$, so $A$ and $L$ lie on opposite sides of line $BK$. Since $L$ lies strictly inside $\triangle BNC$, $L$ and $C$ lie on the same side of line $BN$, and $B$ and $L$ lie on the same side of line $AC$. Thus, using directed angles modulo $180^\circ$, $\measuredangle LBX = \measuredangle LBK = \measuredangle LNC = \measuredangle LNX$, so $X, N, L, B$ are concyclic; denote this circle by $\omega_B$.
+  \item Analogously, $\angle LCK = \angle BMK$ implies that $Y, M, K, C$ are concyclic; denote this circle by $\omega_C$.
+\end{itemize}
+
+\begin{center}
+% [figure: assets/s2_fig1.asy]
+\end{center}
+
+We now work with signed lengths along lines, where $PQ \cdot PQ' > 0$ if $P$ does not lie strictly between $Q$ and $Q'$, and $PQ \cdot PQ' < 0$ otherwise. Let lines $XK$ and $XC$ meet $\omega_C$ again at $K'$ and $C'$, respectively, and let lines $YL$ and $YB$ meet $\omega_B$ again at $L'$ and $B'$, respectively.
+
+\medskip
+\noindent\textbf{Claim 1.} Points $B'$ and $C'$ are the midpoints of segments $AY$ and $AX$, respectively.
+
+\begin{proof}
+By power of a point from $A$ with respect to $\omega_C = (YMKC)$ and the cyclic quadrilateral $BYXC$, we have
+\[
+  AC' \cdot AC = AY \cdot AM = AY \cdot \frac{1}{2}AB = \frac{1}{2} AX \cdot AC.
+\]
+Dividing by $AC$ gives $AC' = \frac{1}{2}AX$ (in signed lengths), so $C'$ is the midpoint of $AX$. Similarly, $AB' \cdot AB = AX \cdot AN = \frac{1}{2} AY \cdot AB$ gives $AB' = \frac{1}{2}AY$, so $B'$ is the midpoint of $AY$.
+\end{proof}
+
+Let $E$ and $F$ be the midpoints of segments $BY$ and $CX$, respectively.
+
+\medskip
+\noindent\textbf{Claim 2.} The points $A, K, L, E, F, K', L'$ all lie on a single circle.
+
+\begin{proof}
+Since $C'$ is the midpoint of $AX$ and $F$ is the midpoint of $CX$, we have $XC' = \frac{1}{2}XA$ and $XF = \frac{1}{2}XC$ (in signed lengths). Using power of a point from $X$ with respect to $\omega_C$, we obtain
+\[
+  XK \cdot XK' = XC' \cdot XC = \left(\frac{1}{2}XA\right) \cdot XC = XA \cdot \left(\frac{1}{2}XC\right) = XA \cdot XF.
+\]
+Since $K$ and $K'$ do not lie on $AC$ (as $K$ is strictly inside $\triangle BMC$), it follows that $A, K, F, K'$ are concyclic.
+
+Similarly, since $M$ is the midpoint of $AB$ and $E$ is the midpoint of $BY$, we have $BM = \frac{1}{2}BA$ and $BE = \frac{1}{2}BY$ (in signed lengths). Using power of a point from $B$ with respect to $\omega_C$, we obtain
+\[
+  BK \cdot BK' = BM \cdot BY = \left(\frac{1}{2}BA\right) \cdot BY = BA \cdot \left(\frac{1}{2}BY\right) = BA \cdot BE,
+\]
+so $A, E, K, K'$ are concyclic. Because $A, K, K'$ are not collinear, the circles $(AKFK')$ and $(AEKK')$ coincide with $(AEF)$, meaning $K$ and $K'$ lie on $(AEF)$.
+
+By an analogous argument using $\omega_B$, $L$ and $L'$ also lie on $(AEF)$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 3.} Points $M$ and $N$ have equal power with respect to $(AEF)$.
+
+\begin{proof}
+Since $M$ is the midpoint of $AB$ and $E$ is the midpoint of $BY$, we have $ME = \frac{1}{2}AY$ and $MA = -\frac{1}{2}AB$ (in signed lengths with $A$ as origin: $E - M = \frac{B+Y}{2} - \frac{B+A}{2} = \frac{Y-A}{2}$). Thus the power of $M$ with respect to $(AEF)$ is
+\[
+  MA \cdot ME = -\frac{1}{4} AB \cdot AY.
+\]
+Similarly, the power of $N$ with respect to $(AEF)$ is
+\[
+  NA \cdot NF = -\frac{1}{4} AC \cdot AX.
+\]
+Since $BYXC$ is cyclic, $AB \cdot AY = AC \cdot AX$, so $MA \cdot ME = NA \cdot NF$.
+\end{proof}
+
+By Claim 2, $(AEF)$ is the circumcircle $(AKL)$ with center $O$ and radius $\rho$. By Claim 3, $OM^2 - \rho^2 = ON^2 - \rho^2$, whence $OM = ON$.

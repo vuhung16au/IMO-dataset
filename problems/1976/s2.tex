@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+Since $P_1(x) = x^2 - 2$ has degree $2$, an immediate induction shows that $P_n(x)$ is a polynomial of degree $2^n$. Thus the equation $P_n(x) = x$ has at most $2^n$ real roots. It therefore suffices to exhibit $2^n$ distinct real roots in $[-2, 2]$.
+
+We prove by induction on $n \ge 1$ that there exist $2^n + 1$ real numbers
+\[
+-2 = x_0 < x_1 < \cdots < x_{2^n} = 2
+\]
+such that $P_n(x_k) = (-1)^k \cdot 2$ for every $k = 0, 1, \dots, 2^n$.
+\begin{itemize}
+    \item For $n = 1$, take $x_0 = -2$, $x_1 = 0$, $x_2 = 2$; then $P_1(-2) = 2$, $P_1(0) = -2$, and $P_1(2) = 2$.
+    \item Suppose the claim holds for some $n \ge 1$. On each interval $[x_k, x_{k+1}]$ ($0 \le k < 2^n$), $P_n$ is continuous and takes values $2$ and $-2$ at the endpoints, so by the Intermediate Value Theorem there exists $y_k \in (x_k, x_{k+1})$ with $P_n(y_k) = 0$. Since $P_{n+1}(x) = P_n(x)^2 - 2$, we have
+    \[
+    P_{n+1}(x_k) = (\pm 2)^2 - 2 = 2 \quad \text{and} \quad P_{n+1}(y_k) = 0^2 - 2 = -2.
+    \]
+    Hence the $2^{n+1} + 1$ points $x_0 < y_0 < x_1 < y_1 < \cdots < y_{2^n - 1} < x_{2^n}$ satisfy the claim for $n+1$.
+\end{itemize}
+
+Now consider $f(x) = P_n(x) - x$. For each $k \in \{0, 1, \dots, 2^n - 2\}$, we have $-2 < x_k < x_{k+1} < 2$ when $k > 0$, and $x_0 = -2$ for $k = 0$.
+\begin{itemize}
+    \item If $k$ is even, then $f(x_k) = 2 - x_k > 0$ (as $x_k < 2$) and $f(x_{k+1}) = -2 - x_{k+1} < 0$ (as $x_{k+1} > -2$).
+    \item If $k$ is odd (and $k \le 2^n - 2$), then $f(x_k) = -2 - x_k < 0$ and $f(x_{k+1}) = 2 - x_{k+1} > 0$.
+\end{itemize}
+By the Intermediate Value Theorem, $f$ has at least one root in each open interval $(x_k, x_{k+1})$ for $0 \le k \le 2^n - 2$. Moreover, $x_{2^n} = 2$ is also a root, since $P_1(2) = 2$ implies $P_n(2) = 2$. These $2^n$ roots lie in the pairwise disjoint sets $(x_0, x_1), (x_1, x_2), \dots, (x_{2^n - 2}, x_{2^n - 1}), \{2\}$, so they are distinct. Since $\deg(P_n(x) - x) = 2^n$, all roots of $P_n(x) = x$ are real and distinct.
+
+\subsection*{Solution 2}
+As in Solution 1, $\deg(P_n(x) - x) = 2^n$, so it suffices to find $2^n$ distinct real roots of $P_n(x) = x$ in $[-2, 2]$.
+
+For $x \in [-2, 2]$, write $x = 2\cos\theta$ with $\theta \in [0, \pi]$. Since $P_1(2\cos\theta) = 4\cos^2\theta - 2 = 2\cos(2\theta)$, an immediate induction on $n$ gives
+\[
+P_n(2\cos\theta) = 2\cos(2^n \theta).
+\]
+Thus $P_n(x) = x$ is equivalent to $\cos(2^n \theta) = \cos\theta$, which holds if and only if $2^n \theta \equiv \pm \theta \pmod{2\pi}$, that is,
+\[
+\theta = \frac{2k\pi}{2^n - 1} \quad \text{or} \quad \theta = \frac{2k\pi}{2^n + 1}
+\]
+for some integer $k$.
+
+In the interval $[0, \pi]$, the first family yields the $2^{n-1}$ values corresponding to $k = 0, 1, \dots, 2^{n-1} - 1$, and the second family yields the $2^{n-1} + 1$ values corresponding to $k = 0, 1, \dots, 2^{n-1}$. These two sets share only $\theta = 0$ (for $k = 0$): indeed, if $\frac{2k_1\pi}{2^n - 1} = \frac{2k_2\pi}{2^n + 1}$ with $k_1, k_2 > 0$, then $k_1(2^n + 1) = k_2(2^n - 1)$. Since $\gcd(2^n - 1, 2^n + 1) = 1$, this forces $2^n - 1 \mid k_1$, which is impossible for $1 \le k_1 \le 2^{n-1} - 1$.
+
+Hence we obtain $2^{n-1} + (2^{n-1} + 1) - 1 = 2^n$ distinct values of $\theta \in [0, \pi]$. Because $\cos\theta$ is strictly decreasing on $[0, \pi]$, these produce $2^n$ distinct real roots $x = 2\cos\theta$ of $P_n(x) = x$. Therefore, all $2^n$ roots of $P_n(x) = x$ are real and distinct.

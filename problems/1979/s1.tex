@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+Grouping the negative terms separately, we rewrite the alternating sum as
+\begin{align*}
+\frac{p}{q} &= \sum_{k=1}^{1319} \frac{1}{k} - 2\sum_{k=1}^{659} \frac{1}{2k} \\
+&= \sum_{k=1}^{1319} \frac{1}{k} - \sum_{k=1}^{659} \frac{1}{k} \\
+&= \sum_{k=660}^{1319} \frac{1}{k}.
+\end{align*}
+There are $1319 - 660 + 1 = 660$ terms in this sum. Pairing $k$ with $1979 - k$ for $k = 660, 661, \dots, 989$ gives
+\[
+\frac{p}{q} = \sum_{k=660}^{989} \left(\frac{1}{k} + \frac{1}{1979 - k}\right) = \sum_{k=660}^{989} \frac{1979}{k(1979 - k)}.
+\]
+
+Let $S = \prod_{k=660}^{1319} k$. Multiplying each term by $S$ yields an integer $M = \sum_{k=660}^{989} \frac{S}{k(1979 - k)}$, so that
+\[
+\frac{p}{q} = \frac{1979M}{S}, \qquad \text{or} \qquad pS = 1979qM.
+\]
+Note that $1979$ is a prime number (it is not divisible by any prime $\le 43 < \sqrt{1979}$). Since every factor $k$ in $S$ satisfies $1 \le k \le 1319 < 1979$, we have $\gcd(1979, S) = 1$. Therefore $1979 \mid p$.

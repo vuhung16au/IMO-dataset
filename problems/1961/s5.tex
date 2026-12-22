@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+\textbf{Analysis.} Suppose $\triangle ABC$ satisfies $AC = b$, $AB = c$, and $\angle AMB = \omega < 90^\circ$, where $M$ is the midpoint of $BC$. Reflect $B$ across $A$ to obtain $N$, so that $A$ is the midpoint of $NB$ and $NB = 2c$. Since $A$ and $M$ are the midpoints of $NB$ and $CB$ respectively, $AM$ is a midline of $\triangle NBC$, so $AM \parallel NC$ and $\angle NCB = \angle AMB = \omega$.
+
+Hence $C$ must lie on the circular arc $\Gamma$ with chord $NB$ (on one side of line $NB$) consisting of points $P$ such that $\angle NPB = \omega$, and also on the circle centered at $A$ with radius $b$.
+
+\textbf{Construction.}
+\begin{enumerate}
+\item Draw a segment $NB$ of length $2c$, and let $A$ be its midpoint (so $AB = AN = c$).
+\item On one side of line $NB$, construct the circular arc $\Gamma$ with endpoints $N$ and $B$ subtending the angle $\omega$. (Specifically, construct the isosceles triangle $ONB$ on the same side of $NB$ with $\angle NOB = 2\omega$, and draw the arc of the circle centered at $O$ of radius $OB$ lying on that side of $NB$.)
+\item Draw the circle centered at $A$ with radius $b$, and let $C$ be an intersection point of this circle with the open arc $\Gamma$. (In general, there are two symmetric choices for $C$ across the perpendicular bisector of $NB$, giving congruent triangles.)
+\item Connect $A$ to $C$ and $B$ to $C$ to form $\triangle ABC$.
+\end{enumerate}
+
+By construction, $AC = b$ and $AB = c$. If $M$ is the midpoint of $BC$, then $AM$ is a midline of $\triangle NBC$, so $AM \parallel NC$ and $\angle AMB = \angle NCB = \omega$.
+
+\textbf{Existence and Equality Condition.}
+Let $X$ be the midpoint of the arc $\Gamma$, i.e., the intersection of $\Gamma$ with the perpendicular bisector of $NB$ through $A$. Since $\omega < 90^\circ$, the center $O$ of $\Gamma$ lies on the same side of $NB$ as $X$, and in right triangle $OAB$ we have $\angle AOB = \omega$ and $AB = c$, so
+$$OB = \frac{c}{\sin\omega}, \qquad OA = c\cot\omega.$$
+As $P$ moves along $\Gamma$ from $B$ to $X$, the angle $\angle AOP$ increases strictly from $\omega$ to $180^\circ$. By the Law of Cosines in $\triangle OAP$,
+$$AP^2 = OA^2 + OP^2 - 2\,OA \cdot OP\cos(\angle AOP),$$
+so $AP$ increases strictly from $AB = c$ (at $P = B$) to
+$$AX = AO + OX = c\cot\omega + \frac{c}{\sin\omega} = c\,\frac{\cos\omega + 1}{\sin\omega} = c\cot\frac{\omega}{2}$$
+(at $P = X$), and symmetrically decreases back to $AN = c$ as $P$ moves from $X$ to $N$.
+
+Therefore, the circle centered at $A$ of radius $b$ intersects the open arc $\Gamma$ (avoiding the degenerate cases $C = B$ and $C = N$) if and only if
+$$c < b \le c\cot\frac{\omega}{2},$$
+which is equivalent to
+$$b\tan\frac{\omega}{2} \le c < b.$$
+
+Equality $b\tan\frac{\omega}{2} = c$ holds if and only if $b = AX$, i.e., $C = X$. In this case, $CA$ lies on the perpendicular bisector of $NB$, so $\angle BAC = 90^\circ$ and $\angle ACB = \frac{1}{2}\angle NCB = \frac{\omega}{2}$.

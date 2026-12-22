@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+
+Since $AN$ is the interior angle bisector of $\angle BAC$ and $L$ lies on segment $BC$, the point $L$ lies strictly between $A$ and $N$. Because $LK \perp AB$, $LM \perp AC$, and $\angle KAL = \angle MAL$, the right triangles $AKL$ and $AML$ are congruent. Hence $AK = AM$ and $LK = LM$.
+
+In isosceles triangle $AKM$, the angle bisector $AL$ is also the perpendicular bisector of $KM$, so $KM \perp AN$. Since $K$ and $M$ lie on opposite sides of line $AN$, the quadrilateral $AKNM$ has perpendicular diagonals $AN$ and $KM$, and therefore its area is
+\[
+\mathrm{Area}(AKNM) = \mathrm{Area}(\triangle AKN) + \mathrm{Area}(\triangle AMN) = \frac{1}{2} \cdot AN \cdot KM.
+\]
+
+Next, since $\angle AKL = \angle AML = 90^\circ$, the points $A, K, L, M$ lie on the circle with diameter $AL$. Applying the Law of Sines to $\triangle AKM$ inscribed in this circle gives
+\[
+KM = AL \sin \angle KAM = AL \sin \angle BAC.
+\]
+
+Finally, consider triangles $ABL$ and $ANC$. We have $\angle BAL = \angle NAC$ (since $AN$ bisects $\angle BAC$) and $\angle ABL = \angle ABC = \angle ANC$ (inscribed angles subtending arc $AC$ of the circumcircle of $\triangle ABC$). Thus $\triangle ABL \sim \triangle ANC$, which yields
+\[
+\frac{AB}{AN} = \frac{AL}{AC} \implies AB \cdot AC = AN \cdot AL.
+\]
+Combining these results, we conclude that
+\[
+\mathrm{Area}(\triangle ABC) = \frac{1}{2} AB \cdot AC \sin \angle BAC = \frac{1}{2} AN \cdot AL \sin \angle BAC = \frac{1}{2} AN \cdot KM = \mathrm{Area}(AKNM).
+\]

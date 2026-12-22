@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+Consider the set of $n$ points $P_k = (k, k^2)$ for $k = 1, 2, \ldots, n$.
+
+First, we show that the distance between any two distinct points $P_i$ and $P_j$ with $1 \leq i < j \leq n$ is irrational. By the distance formula,
+\[
+P_i P_j = \sqrt{(j - i)^2 + (j^2 - i^2)^2} = (j - i)\sqrt{1 + (i + j)^2}.
+\]
+Since $i + j$ is a positive integer, we have
+\[
+(i + j)^2 < (i + j)^2 + 1 < (i + j)^2 + 2(i + j) + 1 = (i + j + 1)^2,
+\]
+so $N = 1 + (i + j)^2$ lies strictly between two consecutive perfect squares and is therefore not a perfect square. Recall that the square root of any non-square positive integer $N$ is irrational: if $\sqrt{N} = r/s$ with $\gcd(r, s) = 1$ and $s > 0$, then $r^2 = N s^2$, so $s^2 \mid r^2$, which forces $s = 1$ and $N = r^2$, a contradiction. Since $j - i$ is a nonzero integer and $\sqrt{1 + (i + j)^2}$ is irrational, $P_i P_j$ is irrational.
+
+Second, let $P_a, P_b, P_c$ be any three distinct points of the set, with $1 \leq a < b < c \leq n$. By the shoelace formula, the area of $\triangle P_a P_b P_c$ is
+\[
+\frac{1}{2} \left| \det \begin{pmatrix} a & a^2 & 1 \\ b & b^2 & 1 \\ c & c^2 & 1 \end{pmatrix} \right| = \frac{1}{2}(b - a)(c - a)(c - b).
+\]
+Since $a < b < c$ are integers, $\frac{1}{2}(b - a)(c - a)(c - b)$ is a strictly positive rational number. Thus every three points determine a non-degenerate triangle with rational area.

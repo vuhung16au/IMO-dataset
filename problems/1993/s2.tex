@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+
+(a) Construct a point $B'$ on the opposite side of line $BC$ from $A$ such that $CB' = CB$ and $\angle BCB' = \pi/2$. Since $\triangle ABC$ is acute, $\angle ACB < \pi/2$, so $\angle ACB' = \angle ACB + \pi/2 < \pi$. Thus
+\[
+\angle ADB = \angle ACB + \frac{\pi}{2} = \angle ACB'.
+\]
+Furthermore, from the given relation $AC \cdot BD = AD \cdot BC$ and $BC = B'C$, we have
+\[
+\frac{AD}{BD} = \frac{AC}{BC} = \frac{AC}{B'C}.
+\]
+By SAS similarity, $\triangle ADB \sim \triangle ACB'$. In particular,
+\[
+\frac{AB}{BD} = \frac{AB'}{B'C}, \qquad \frac{AD}{AC} = \frac{AB}{AB'}, \qquad \text{and} \qquad \angle DAB = \angle CAB'.
+\]
+
+Next, observe that because $A$ and $B'$ lie on opposite sides of $BC$ and $\angle ACB' = \angle ACB + \pi/2 < \pi$, the ray $CB$ lies inside $\angle ACB'$, so the ray $AB'$ lies inside $\angle CAB$. Since $D$ lies inside $\triangle ABC$, the ray $AD$ also lies inside $\angle CAB$. Hence
+\[
+\angle DAC = \angle CAB - \angle DAB = \angle CAB - \angle CAB' = \angle BAB'.
+\]
+Combined with $\frac{AD}{AB} = \frac{AC}{AB'}$, SAS similarity gives $\triangle DAC \sim \triangle BAB'$. Therefore,
+\[
+\frac{CD}{AC} = \frac{BB'}{AB'}.
+\]
+Multiplying the two ratios yields
+\[
+\frac{AB \cdot CD}{AC \cdot BD} = \frac{AB}{BD} \cdot \frac{CD}{AC} = \frac{AB'}{B'C} \cdot \frac{BB'}{AB'} = \frac{BB'}{B'C}.
+\]
+Since $\triangle BCB'$ is an isosceles right triangle with $CB = CB'$ and $\angle BCB' = \pi/2$, we have $BB' = \sqrt{2}\, B'C$, and thus
+\[
+\frac{AB \cdot CD}{AC \cdot BD} = \sqrt{2}.
+\]
+
+\medskip
+(b) Let $\omega_1$ and $\omega_2$ be the circumcircles of $\triangle ACD$ and $\triangle BCD$, respectively. These two circles intersect at $C$ and $D$. Since $D$ lies inside $\triangle ABC$, the point $C$ lies on the opposite side of $AD$ from $B$ and on the opposite side of $BD$ from $A$.
+
+Let $DX$ be the ray tangent to $\omega_1$ at $D$ lying on the same side of $AD$ as $B$ (opposite to $C$), and let $DY$ be the ray tangent to $\omega_2$ at $D$ lying on the same side of $BD$ as $A$ (opposite to $C$). By the tangent-chord theorem,
+\[
+\angle ADX = \angle ACD \qquad \text{and} \qquad \angle BDY = \angle BCD.
+\]
+Since $\triangle ABC$ is acute and $D$ is inside $\triangle ABC$, we have
+\[
+\angle ADX + \angle BDY = \angle ACD + \angle BCD = \angle ACB < \frac{\pi}{2} < \angle ADB.
+\]
+Thus both rays $DX$ and $DY$ lie in the interior of $\angle ADB$, and the angle between them is
+\[
+\angle XDY = \angle ADB - (\angle ADX + \angle BDY) = \angle ADB - \angle ACB = \frac{\pi}{2}.
+\]
+Hence the tangents to $\omega_1$ and $\omega_2$ at $D$ are perpendicular. Because $\omega_1$ and $\omega_2$ are symmetric about the line joining their centers (the perpendicular bisector of $CD$), the angle between their tangents at $C$ equals the angle between their tangents at $D$. Therefore, the tangents at $C$ to the circumcircles of $\triangle ACD$ and $\triangle BCD$ are perpendicular.

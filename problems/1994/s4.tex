@@ -1,0 +1,49 @@
+\subsection*{Solution 1}
+
+We first check $n \in \{1, 2, 3\}$ directly:
+\begin{itemize}
+    \item For $n = 1$, $\frac{2}{m - 1}$ is an integer, so $m - 1 \in \{1, 2\}$ (as $m \ge 1$), giving $(m, n) = (2, 1), (3, 1)$.
+    \item For $n = 2$, $\frac{9}{2m - 1}$ is an integer, so $2m - 1 \in \{1, 3, 9\}$, giving $(m, n) = (1, 2), (2, 2), (5, 2)$.
+    \item For $n = 3$, $\frac{28}{3m - 1}$ is an integer. Since $3m - 1 \ge 2$ and $3m - 1 \equiv 2 \pmod{3}$, the only valid divisors of $28$ are $2$ and $14$, giving $(m, n) = (1, 3), (5, 3)$.
+\end{itemize}
+
+Assume henceforth that $n \ge 4$. Then $mn - 1 \ge n - 1 \ge 3 > 0$, so $h = \frac{n^3 + 1}{mn - 1}$ is a positive integer satisfying
+\[
+n^3 + 1 = (mn - 1)h.
+\]
+Reducing modulo $n$ gives $1 \equiv -h \pmod{n}$, so $h \equiv -1 \pmod{n}$. Since $h \ge 1$, we can write $h = kn - 1$ for some positive integer $k$. Substituting this into the equation gives
+\[
+n^3 + 1 = (mn - 1)(kn - 1) = mkn^2 - (m + k)n + 1,
+\]
+and rearranging and dividing by $n$ yields
+\[
+m + k = n(mk - n).
+\]
+In particular, $n \mid (m + k)$. Since $m, k \ge 1$, we have $m + k = cn$ for some positive integer $c$.
+
+Note that the equation $n^3 + 1 = (mn - 1)(kn - 1)$ is symmetric in $m$ and $k$, so we may assume without loss of generality that $m \ge k$ (keeping in mind that every solution with $m > k$ also yields $(k, n)$).
+
+If $c \ge 3$, then $2m \ge m + k \ge 3n$, so $m \ge \frac{3n}{2} = n + \frac{n}{2} \ge n + 2$ (as $n \ge 4$). Since $k \ge 1$, we obtain
+\[
+(mn - 1)(kn - 1) \ge (n^2 + 2n - 1)(n - 1) = n^3 + n^2 - 3n + 1 = (n^3 + 1) + n(n - 3) > n^3 + 1,
+\]
+a contradiction. Thus $c \in \{1, 2\}$, i.e., $m + k = n$ or $m + k = 2n$.
+
+\begin{itemize}
+    \item \emph{Case 1: $m + k = n$.} Substituting $m + k = n$ into $m + k = n(mk - n)$ gives $mk = n + 1$, with $k = n - m \ge 1$.
+    \begin{itemize}
+        \item If $k = 1$ ($m = n - 1$), then $n - 1 = n + 1$, impossible.
+        \item If $k = 2$ ($m = n - 2$), then $2(n - 2) = n + 1$, so $n = 5$, $m = 3$, and $k = 2$. This gives the two solutions $(m, n) = (3, 5)$ and $(2, 5)$.
+        \item If $k \ge 3$, then since $m \ge k$ we have $m \ge \frac{n}{2}$, so $mk \ge \frac{3n}{2} > n + 1$ (since $n \ge 4$), a contradiction.
+    \end{itemize}
+    \item \emph{Case 2: $m + k = 2n$.} Substituting $m + k = 2n$ into $m + k = n(mk - n)$ gives $mk = n + 2$, with $m \ge n$ and $k \ge 1$.
+    \begin{itemize}
+        \item If $k = 1$ ($m = 2n - 1$), then $2n - 1 = n + 2$, so $n = 3$, contradicting $n \ge 4$.
+        \item If $k \ge 2$, then $mk \ge 2m \ge 2n > n + 2$ (since $n \ge 4$), a contradiction.
+    \end{itemize}
+\end{itemize}
+
+In summary, all ordered pairs $(m, n)$ satisfying the condition are
+\[
+(2, 1),\; (3, 1),\; (1, 2),\; (2, 2),\; (5, 2),\; (1, 3),\; (5, 3),\; (2, 5),\; (3, 5).
+\]

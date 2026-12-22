@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+\textbf{(a)} Let the tetrahedron be $A_1A_2A_3A_4$ (with $A_1 = S$, $A_2 = A$, $A_3 = B$, $A_4 = C$). Consider any sphere $\Sigma$ tangent to all six edge lines $A_iA_j$. In each face $\triangle A_iA_jA_k$, the intersection of $\Sigma$ with the plane of the face is a circle tangent to all three sidelines of the triangle, so it must be either the incircle (touching all three edges internally) or one of the three excircles (touching one edge internally and two edges on their extensions).
+
+Call an edge \emph{internal} for $\Sigma$ if $\Sigma$ touches the segment itself, and \emph{external} if $\Sigma$ touches its extension. Each face has either $3$ or $1$ internal edges. Let $e$ be the total number of internal edges among the $6$ edges of the tetrahedron.
+\begin{itemize}
+\item If all four faces have $3$ internal edges, then $e = 6$ (all edges are internal).
+\item If one face has $3$ internal edges and the other three faces each have $1$ internal edge, then $e = 3$ (the three edges of that face are internal, and the three edges meeting at the opposite vertex are external).
+\item Otherwise, all four faces have $1$ internal edge, so the sum of internal edges over the four faces is $4$, meaning $e = 2$ (a pair of opposite edges, say $A_1A_2$ and $A_3A_4$, are internal, and the remaining four are external). However, this is impossible: let $t_i$ be the length of the tangent segments from $A_i$ to $\Sigma$. In $\triangle A_1A_2A_3$, the internal edge is $A_1A_2$, so the circle is the $A_3$-excircle, meaning $A_2A_3$ is touched past $A_2$ and hence $t_3 > t_2$. In $\triangle A_2A_3A_4$, the internal edge is $A_3A_4$, so the circle is the $A_2$-excircle, meaning $A_2A_3$ is touched past $A_3$ and hence $t_2 > t_3$, a contradiction.
+\end{itemize}
+Thus there are at most five possible configurations for $\Sigma$: one with all edges internal ($\Sigma_0$), and four with the three edges of a face internal and the three edges at the opposite vertex external ($\Sigma_1, \Sigma_2, \Sigma_3, \Sigma_4$, where $\Sigma_k$ is opposite $A_k$). Moreover, in each configuration, the tangent lengths $t_i$ from $A_i$ are uniquely determined by the edge lengths (since $A_iA_j = t_i + t_j$ for internal edges and $A_iA_j = t_k - t_i$ for external edges at $A_k$), which uniquely determines the six tangency points and hence the sphere itself.
+
+Because five such spheres exist, all five configurations $\Sigma_0, \Sigma_1, \Sigma_2, \Sigma_3, \Sigma_4$ must occur. For $\Sigma_0$, let $a_i$ be the tangent length from $A_i$, so that $A_iA_j = a_i + a_j$ for all $i \neq j$. For $\Sigma_1$, the edges of face $A_2A_3A_4$ are internal, so the tangent lengths from $A_2, A_3, A_4$ to $\Sigma_1$ satisfy $t_2 + t_3 = a_2 + a_3$, $t_3 + t_4 = a_3 + a_4$, $t_4 + t_2 = a_4 + a_2$, yielding $t_2 = a_2$, $t_3 = a_3$, $t_4 = a_4$. Since $A_1A_2, A_1A_3, A_1A_4$ are touched on their extensions past $A_2, A_3, A_4$, the tangent length $t_1$ from $A_1$ to $\Sigma_1$ satisfies
+$$t_1 = A_1A_2 + t_2 = a_1 + 2a_2, \qquad t_1 = A_1A_3 + t_3 = a_1 + 2a_3, \qquad t_1 = A_1A_4 + t_4 = a_1 + 2a_4.$$
+Hence $a_2 = a_3 = a_4$. Applying the same reasoning to $\Sigma_2$ gives $a_1 = a_3 = a_4$. Thus $a_1 = a_2 = a_3 = a_4$, so all six edges have the same length $2a_1$, and the tetrahedron is regular.
+
+\textbf{(b)} Conversely, let $SABC$ be a regular tetrahedron of edge length $a$.
+\begin{enumerate}
+\item By symmetry, the center $O$ of the tetrahedron is equidistant from all six edges (at distance $\frac{a}{2\sqrt{2}}$ from the midpoint of each edge). Thus the sphere centered at $O$ of radius $\frac{a}{2\sqrt{2}}$ is tangent to all six edges.
+
+\item Let $H$ be the center of face $ABC$ (the foot of the altitude from $S$). The altitude has length $h = SH = \sqrt{\frac{2}{3}}\,a$, and in face $ABC$ the inradius is $HM = \frac{a}{2\sqrt{3}}$ (where $M$ is the midpoint of $BC$) while the circumradius is $HA = \frac{a}{\sqrt{3}}$.
+
+Any point $P$ on the line $SH$ is equidistant from $AB, BC, CA$ by symmetry, and also equidistant from $SA, SB, SC$. Let $z$ be the signed distance of $P$ from $H$ along the ray $HS$ (so $P = H$ at $z = 0$ and $P = S$ at $z = h$). The distance from $P$ to $BC$ is $\sqrt{HM^2 + z^2} = \sqrt{\frac{a^2}{12} + z^2}$, and the distance from $P$ to $SA$ is $|h - z|\sin(\angle ASH) = |h - z|\frac{HA}{SA} = \frac{|h - z|}{\sqrt{3}}$. Setting these equal gives
+$$\frac{a^2}{12} + z^2 = \frac{h^2 - 2hz + z^2}{3} \implies 8z^2 + 8hz - \frac{5}{3}a^2 = 0.$$
+Since $O$ corresponds to $z = \frac{h}{4}$, one root is $z = \frac{h}{4}$. By Vieta's formulas, the second root is $z = -h - \frac{h}{4} = -\frac{5}{4}h$. The point $P$ at $z = -\frac{5}{4}h$ (on the extension of $SH$ beyond $H$) is equidistant from all six edge lines at distance
+$$R = \frac{h - z}{\sqrt{3}} = \frac{9h}{4\sqrt{3}} = \frac{3\sqrt{2}}{4}\,a.$$
+Hence the sphere centered at $P$ of radius $\frac{3\sqrt{2}}{4}\,a$ is tangent to all six edge lines (to $AB, BC, CA$ at their midpoints and to the extensions of $SA, SB, SC$).
+\end{enumerate}
+By symmetry, there is one such sphere opposite each of the four vertices $S, A, B, C$, giving five spheres in total.

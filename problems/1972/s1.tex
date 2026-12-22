@@ -1,0 +1,8 @@
+\subsection*{Solution 1}
+There are $2^{10} - 1 = 1023$ nonempty subsets of the given set of ten distinct two-digit numbers. Since each two-digit number lies between $10$ and $99$ inclusive, the sum of the elements of any nonempty subset is at least $10$ and at most
+\[
+90 + 91 + \dots + 99 = 945.
+\]
+Thus, there are at most $945 - 10 + 1 = 936$ possible values for the sum of a nonempty subset. Since $1023 > 936$, by the Pigeonhole Principle there exist two distinct nonempty subsets $A$ and $B$ with the same sum.
+
+Let $A' = A \setminus B$ and $B' = B \setminus A$. Then $A'$ and $B'$ are disjoint subsets, and removing the common elements $A \cap B$ from both $A$ and $B$ preserves the equality of their sums. Moreover, since $A \neq B$, at least one of $A'$ and $B'$ is nonempty; because all elements are positive, their common sum must be positive, so both $A'$ and $B'$ are nonempty. Hence $A'$ and $B'$ are two disjoint nonempty subsets with the same sum.

@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+The set of all possible values of $S$ is the open interval $(1, 2)$.
+
+First, we show that $1 < S < 2$ for all positive real numbers $a, b, c, d$. Replacing each denominator by the larger quantity $a + b + c + d$ gives
+\[
+S > \frac{a}{a+b+c+d} + \frac{b}{a+b+c+d} + \frac{c}{a+b+c+d} + \frac{d}{a+b+c+d} = 1.
+\]
+On the other hand, since $a + b + d > a + b$, $a + b + c > a + b$, $b + c + d > c + d$, and $a + c + d > c + d$, we have
+\[
+S < \frac{a}{a+b} + \frac{b}{a+b} + \frac{c}{c+d} + \frac{d}{c+d} = 1 + 1 = 2.
+\]
+
+Next, we show that every value in $(1, 2)$ is attained. Let $S(a, b, c, d)$ denote the given expression.
+\begin{itemize}
+    \item For $t \in (0, 1]$, consider
+    \[
+    f(t) = S(1, t, 1, t) = \frac{2}{1 + 2t} + \frac{2t}{2 + t}.
+    \]
+    The function $f$ is continuous on $(0, 1]$, with $f(1) = \frac{4}{3}$ and $\lim_{t \to 0^+} f(t) = 2$. By the Intermediate Value Theorem, $f$ takes every value in $\left[\frac{4}{3}, 2\right)$.
+
+    \item For $t \in (0, 1]$, consider
+    \[
+    g(t) = S(1, t, t^2, t^2) = \frac{1 + t}{1 + t + t^2} + \frac{t}{1 + 2t} + \frac{t^2}{1 + 2t^2}.
+    \]
+    The function $g$ is continuous on $(0, 1]$, with $g(1) = \frac{4}{3}$ and $\lim_{t \to 0^+} g(t) = 1$. By the Intermediate Value Theorem, $g$ takes every value in $\left(1, \frac{4}{3}\right]$.
+\end{itemize}
+Combining both ranges, $S$ attains every value in the open interval $(1, 2)$.

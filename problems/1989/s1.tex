@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+Observe that $1989 = 117 \times 17$, and the sum of all elements in $\{1, 2, \ldots, 1989\}$ is
+\[
+\frac{1989 \cdot 1990}{2} = 117 \cdot 17 \cdot 995.
+\]
+Thus, each subset $A_i$ must have sum $17 \cdot 995 = 16915$.
+
+Notice that $\{1, 2, \ldots, 1989\}$ consists of the number $995$ together with the $994$ complementary pairs $\{r, 1990 - r\}$ for $r = 1, 2, \ldots, 994$, each pair summing to $1990$.
+
+We first construct $117$ pairwise disjoint $3$-element subsets $T_1, T_2, \ldots, T_{117} \subset \{1, 2, \ldots, 1989\}$, each with sum $3 \cdot 995 = 2985$, such that their union $U = \bigcup_{i=1}^{117} T_i$ consists of $995$ and $175$ complementary pairs $\{r, 1990 - r\}$. For $k = 0, 1, \ldots, 57$, define
+\[
+S_k = \{301 + k, \; 801 + k, \; 1883 - 2k\}
+\]
+and its complementary triple
+\[
+S'_k = \{1990 - (301 + k), \; 1990 - (801 + k), \; 1990 - (1883 - 2k)\} = \{1689 - k, \; 1189 - k, \; 107 + 2k\}.
+\]
+Each of these $58 \times 2 = 116$ triples has sum $2985$. Moreover, as $k$ ranges over $\{0, 1, \ldots, 57\}$, the elements of $S_k$ and $S'_k$ lie in the six pairwise disjoint intervals
+\[
+[107, 221], \quad [301, 358], \quad [801, 858], \quad [1132, 1189], \quad [1632, 1689], \quad [1769, 1883],
+\]
+and all elements within each interval are distinct (the first and last intervals consist of odd integers). Let $T_1, \ldots, T_{116}$ be these $116$ triples, and set
+\[
+T_{117} = \{1, 995, 1989\}.
+\]
+Clearly $T_{117}$ is disjoint from the six intervals above, has sum $1 + 995 + 1989 = 2985$, and $\{1, 1989\}$ is a complementary pair.
+
+Thus $U = \bigcup_{i=1}^{117} T_i$ consists of $995$ and $175$ complementary pairs, so its complement $\{1, 2, \ldots, 1989\} \setminus U$ consists of the remaining $994 - 175 = 819 = 117 \times 7$ complementary pairs. Partitioning these $819$ pairs into $117$ groups of $7$ pairs and adjoining one group to each $T_i$ produces $117$ pairwise disjoint $17$-element subsets $A_1, \ldots, A_{117}$ whose union is $\{1, 2, \ldots, 1989\}$, each having sum
+\[
+2985 + 7 \cdot 1990 = 16915.
+\]

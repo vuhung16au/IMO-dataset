@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+
+Let $N$ be the number of pairs $(P, \{A, B\})$ where $P, A, B \in S$ with $A \neq B$ and $PA = PB$ (that is, $P$ lies on the perpendicular bisector of segment $AB$).
+
+For each of the $n$ points $P \in S$, condition (ii) guarantees that there are at least $k$ points of $S$ at some common distance from $P$. Any two of these $k$ points form an unordered pair $\{A, B\}$ with $PA = PB$, so each $P \in S$ belongs to at least $\binom{k}{2} = \frac{k(k - 1)}{2}$ such pairs. Hence
+\[
+N \geq \frac{nk(k - 1)}{2}.
+\]
+
+On the other hand, there are $\binom{n}{2} = \frac{n(n - 1)}{2}$ unordered pairs $\{A, B\}$ of distinct points in $S$. For each such pair $\{A, B\}$, every point $P \in S$ with $PA = PB$ lies on the perpendicular bisector of $AB$. By condition (i), no three points of $S$ are collinear, so at most $2$ points of $S$ can lie on this perpendicular bisector. Thus
+\[
+N \leq 2 \cdot \frac{n(n - 1)}{2} = n(n - 1).
+\]
+
+Combining the two bounds gives
+\[
+\frac{nk(k - 1)}{2} \leq n(n - 1) \implies k(k - 1) \leq 2n - 2 < 2n - \frac{1}{4}.
+\]
+Completing the square yields $\left(k - \frac{1}{2}\right)^2 < 2n$, and since $k \geq 1$, we conclude that $k < \frac{1}{2} + \sqrt{2n}$.
+
+\subsection*{Solution 2}
+
+For each point $P_i \in S$ ($i = 1, 2, \ldots, n$), choose a circle $C_i$ centered at $P_i$ containing at least $k$ points of $S$, and let $S_i \subseteq S \cap C_i$ be a subset of size $k$. Since $\sum_{i=1}^{n} |S_i| = nk$, by the Pigeonhole Principle there is some point $P \in S$ that belongs to at least $k$ of the sets $S_1, \ldots, S_n$, say $S_{i_1}, S_{i_2}, \ldots, S_{i_k}$.
+
+For each $j = 1, 2, \ldots, k$, let $T_j = S_{i_j} \setminus \{P\}$, so $|T_j| = k - 1$. Since two distinct circles intersect in at most $2$ points and $P$ is already a common point of $C_{i_a}$ and $C_{i_b}$ for $a \neq b$, we have $|T_a \cap T_b| \leq 1$ for all $1 \leq a < b \leq k$.
+
+Observe that for any finite sets $T_1, \ldots, T_k$,
+\[
+\left| \bigcup_{j=1}^{k} T_j \right| \geq \sum_{j=1}^{k} |T_j| - \sum_{1 \leq a < b \leq k} |T_a \cap T_b|,
+\]
+because any element belonging to $r \geq 1$ of the sets $T_j$ contributes $1$ to the left-hand side and $r - \binom{r}{2} = 1 - \frac{(r-1)(r-2)}{2} \leq 1$ to the right-hand side. Applying this to $T_1, \ldots, T_k$ gives
+\[
+\left| \bigcup_{j=1}^{k} T_j \right| \geq k(k - 1) - \binom{k}{2} \cdot 1 = \frac{k(k - 1)}{2}.
+\]
+Since $\{P\}$ and $\bigcup_{j=1}^{k} T_j$ are disjoint subsets of $S$, we have
+\[
+n = |S| \geq 1 + \frac{k(k - 1)}{2},
+\]
+so $k(k - 1) \leq 2n - 2 < 2n - \frac{1}{4}$, which again yields $\left(k - \frac{1}{2}\right)^2 < 2n$ and $k < \frac{1}{2} + \sqrt{2n}$.

@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Let $\alpha = \angle PAD$ and $\beta = \angle CBP$. From the given angle ratios, we have
+\[
+\angle PAD = \alpha, \quad \angle PBA = 2\alpha, \quad \angle DPA = 3\alpha,
+\]
+and
+\[
+\angle CBP = \beta, \quad \angle BAP = 2\beta, \quad \angle BPC = 3\beta.
+\]
+In $\triangle BPC$, the angle sum gives $\angle BCP = 180^\circ - \beta - 3\beta = 180^\circ - 4\beta > 0^\circ$, so $\beta < 45^\circ$ and $2\beta < 90^\circ$. Similarly, in $\triangle APD$, $\angle ADP = 180^\circ - 4\alpha > 0^\circ$, so $\alpha < 45^\circ$ and $2\alpha < 90^\circ$.
+
+Let $O$ be the circumcenter of $\triangle PAB$. Clearly, $O$ lies on the perpendicular bisector of segment $AB$.
+
+Since $\angle BAP = 2\beta < 90^\circ$, the point $O$ lies on the same side of line $BP$ as $A$, and the central angle subtending arc $BP$ is $\angle BOP = 2\angle BAP = 4\beta$. Because $P$ lies in the interior of convex quadrilateral $ABCD$, the points $A$ and $C$ lie on opposite sides of line $BP$, so $O$ and $C$ lie on opposite sides of $BP$. Moreover,
+\[
+\angle BOP + \angle BCP = 4\beta + (180^\circ - 4\beta) = 180^\circ,
+\]
+which implies that $B, O, P, C$ are concyclic. Since $OB = OP$ (both are radii of the circumcircle of $\triangle PAB$), $O$ is the midpoint of the arc $BP$ of $(BOPC)$ not containing $C$, and therefore $CO$ is the internal angle bisector of $\angle PCB$.
+
+By the symmetric argument, $\angle ABP = 2\alpha < 90^\circ$ implies that $O$ lies on the same side of line $AP$ as $B$ (hence on the opposite side of $AP$ from $D$) with $\angle AOP = 2\angle ABP = 4\alpha$. Since
+\[
+\angle AOP + \angle ADP = 4\alpha + (180^\circ - 4\alpha) = 180^\circ,
+\]
+the points $A, O, P, D$ are concyclic. Because $OA = OP$, $O$ lies on the internal angle bisector of $\angle ADP$.
+
+Thus the internal angle bisectors of $\angle ADP$ and $\angle PCB$ and the perpendicular bisector of $AB$ all pass through $O$.

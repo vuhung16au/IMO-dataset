@@ -1,0 +1,45 @@
+\subsection*{Solution 1}
+
+The only such integer is $n = 4$.
+
+For $n = 4$, let $A_1, A_2, A_3, A_4$ be the vertices of a unit square and set $r_1 = r_2 = r_3 = r_4 = \frac{1}{6}$. Every triangle formed by three of these four points has area $\frac{1}{2} = \frac{1}{6} + \frac{1}{6} + \frac{1}{6}$, so $n = 4$ works.
+
+Now suppose an arrangement exists for some $n \geq 5$. Restricting to the first five points $A_1, A_2, A_3, A_4, A_5$ and $r_1, r_2, r_3, r_4, r_5$ gives a valid arrangement for $n = 5$. We show that no arrangement exists for $n = 5$.
+
+First, we claim that $r_1, r_2, r_3, r_4, r_5$ must be pairwise distinct. Suppose for contradiction that two of them are equal, say $r_4 = r_5$. Then for every pair $1 \leq i < j \leq 3$, triangles $A_iA_jA_4$ and $A_iA_jA_5$ have the same area:
+\[
+[A_iA_jA_4] = r_i + r_j + r_4 = r_i + r_j + r_5 = [A_iA_jA_5].
+\]
+Thus $A_4$ and $A_5$ are at equal distances from each of the three lines $A_1A_2$, $A_2A_3$, and $A_3A_1$. For each such line $\ell$:
+\begin{itemize}
+    \item if $A_4$ and $A_5$ lie on the same side of $\ell$, then $A_4A_5 \parallel \ell$;
+    \item if $A_4$ and $A_5$ lie on opposite sides of $\ell$, then the midpoint $M$ of segment $A_4A_5$ lies on $\ell$.
+\end{itemize}
+(Neither $A_4$ nor $A_5$ can lie on $\ell$, as no three points are collinear.) By the pigeonhole principle, among the three lines $A_1A_2, A_2A_3, A_3A_1$, either at least two are parallel to $A_4A_5$, or at least two pass through $M$.
+\begin{itemize}
+    \item If two of the lines are parallel to $A_4A_5$, then those two lines are parallel to each other; since they share a vertex among $\{A_1, A_2, A_3\}$, the points $A_1, A_2, A_3$ would be collinear, a contradiction.
+    \item If $M$ lies on two of the lines $A_1A_2, A_2A_3, A_3A_1$, then since $A_1, A_2, A_3$ are not collinear, $M$ must be their intersection, which is one of $A_1, A_2, A_3$. That would mean $A_4, A_5$, and this vertex are collinear, again a contradiction.
+\end{itemize}
+Hence all $r_i$ must be distinct.
+
+Now consider the convex hull of $\{A_1, A_2, A_3, A_4, A_5\}$. Since no three points are collinear, the convex hull is a convex polygon with $3$, $4$, or $5$ vertices.
+
+\textbf{Case 1: The convex hull is a pentagon.} Without loss of generality, let the vertices in order be $A_1, A_2, A_3, A_4, A_5$. In the convex quadrilateral $A_1A_2A_3A_4$, triangulating along the two diagonals gives
+\[
+[A_1A_2A_3] + [A_1A_3A_4] = [A_1A_2A_4] + [A_2A_3A_4],
+\]
+which simplifies to
+\[
+(r_1 + r_2 + r_3) + (r_1 + r_3 + r_4) = (r_1 + r_2 + r_4) + (r_2 + r_3 + r_4),
+\]
+or $r_1 + r_3 = r_2 + r_4$. Similarly, the convex quadrilateral $A_1A_2A_3A_5$ yields $r_1 + r_3 = r_2 + r_5$. Hence $r_4 = r_5$, a contradiction.
+
+\textbf{Case 2: The convex hull is a quadrilateral.} Without loss of generality, let it be $A_1A_2A_3A_4$ in order, with $A_5$ in its interior. The diagonal $A_2A_4$ divides $A_1A_2A_3A_4$ into $\triangle A_1A_2A_4$ and $\triangle A_2A_3A_4$. Since no three points are collinear, $A_5$ lies strictly inside one of these two triangles, say $\triangle A_2A_3A_4$. Then $A_5$ lies on the opposite side of $A_2A_4$ from $A_1$ and inside $\angle A_2A_4A_1$ and $\angle A_4A_2A_1$, so $A_1A_2A_5A_4$ is also a convex quadrilateral. Applying the quadrilateral area identity to $A_1A_2A_3A_4$ and $A_1A_2A_5A_4$ gives $r_2 + r_4 = r_1 + r_3$ and $r_2 + r_4 = r_1 + r_5$, whence $r_3 = r_5$, a contradiction.
+
+\textbf{Case 3: The convex hull is a triangle.} Without loss of generality, let it be $\triangle A_1A_2A_3$, with $A_4$ and $A_5$ in its interior. For each $k \in \{4, 5\}$, the point $A_k$ partitions $\triangle A_1A_2A_3$ into three triangles, so
+\[
+[A_1A_2A_3] = [A_1A_2A_k] + [A_2A_3A_k] + [A_3A_1A_k] = 2(r_1 + r_2 + r_3) + 3r_k.
+\]
+Comparing $k = 4$ and $k = 5$ gives $3r_4 = 3r_5$, so $r_4 = r_5$, a contradiction.
+
+Thus no arrangement is possible for $n \geq 5$, and $n = 4$ is the unique solution.

@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+
+Suppose for the sake of contradiction that the system has a nonzero solution $(x_1, x_2, x_3) \neq (0, 0, 0)$. Let $M = \max(|x_1|, |x_2|, |x_3|) > 0$. By symmetry of the hypotheses, we may assume without loss of generality that $|x_1| = M$.
+
+From the first equation,
+\[
+a_{11} x_1 = -a_{12} x_2 - a_{13} x_3.
+\]
+By condition (a), $a_{11} > 0$, and by condition (b), $-a_{12} > 0$ and $-a_{13} > 0$. Taking absolute values and applying the triangle inequality gives
+\[
+a_{11}|x_1| = |-a_{12} x_2 - a_{13} x_3| \le (-a_{12})|x_2| + (-a_{13})|x_3| \le (-a_{12} - a_{13})|x_1|.
+\]
+Dividing both sides by $|x_1| = M > 0$, we obtain
+\[
+a_{11} \le -a_{12} - a_{13}, \qquad \text{or} \qquad a_{11} + a_{12} + a_{13} \le 0.
+\]
+This contradicts condition (c), which states that $a_{11} + a_{12} + a_{13} > 0$. Therefore, the only solution to the system is $x_1 = x_2 = x_3 = 0$.

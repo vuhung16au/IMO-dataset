@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+For each integer $n \ge 1$, define
+\[
+b_n = \sum_{k=1}^{n-1} (a_n - a_k),
+\]
+where the empty sum for $n = 1$ gives $b_1 = 0$. Notice that
+\[
+a_n < \frac{a_0 + a_1 + \dots + a_n}{n} \le a_{n+1}
+\]
+is equivalent, upon multiplying by $n$ and subtracting $a_1 + \dots + a_n$, to
+\[
+n a_n - (a_1 + \dots + a_n) < a_0 \le n a_{n+1} - (a_1 + \dots + a_n),
+\]
+which simplifies to
+\[
+b_n < a_0 \le b_{n+1}.
+\]
+
+For every $n \ge 1$, since $a_{n+1} > a_n$ and the sequence consists of integers, we have $a_{n+1} - a_n \ge 1$, and thus
+\[
+b_{n+1} - b_n = (a_{n+1} - a_n) + \sum_{k=1}^{n-1} \bigl((a_{n+1} - a_k) - (a_n - a_k)\bigr) = n(a_{n+1} - a_n) \ge n \ge 1.
+\]
+Hence $(b_n)_{n \ge 1}$ is a strictly increasing sequence of integers with $b_1 = 0 < a_0$ and $\lim_{n \to \infty} b_n = \infty$. Therefore, there is a unique integer $n \ge 1$ (namely, the largest $n \ge 1$ for which $b_n < a_0$) satisfying $b_n < a_0 \le b_{n+1}$, and this $n$ uniquely satisfies the desired inequalities.

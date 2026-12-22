@@ -1,0 +1,14 @@
+\subsection*{Solution 1}
+Yes, it is possible.
+
+Consider the set $T$ of all non-negative integers whose base-$3$ representation has at most $11$ digits and uses only the digits $0$ and $1$. There are $2^{11} = 2048$ such integers, and the largest among them is
+\[
+\sum_{i=0}^{10} 3^i = \frac{3^{11} - 1}{2} = \frac{177147 - 1}{2} = 88573.
+\]
+Define $S = \{t + 1 : t \in T\}$. Then $S$ consists of $2048$ distinct positive integers, all at most $88574 < 10^5$.
+
+We claim that no three distinct elements of $S$ form an arithmetic progression. Suppose for contradiction that $a < b < c$ are elements of $S$ with $a + c = 2b$. Let $x = a - 1$, $y = b - 1$, and $z = c - 1$; then $x, y, z \in T$ with $x < y < z$ and $x + z = 2y$.
+
+In base $3$, every digit of $2y$ is either $0$ or $2$. On the other hand, since every digit of $x$ and $z$ is $0$ or $1$, adding $x$ and $z$ in base $3$ produces no carries, so each digit of $x + z$ is simply the sum of the corresponding digits of $x$ and $z$. For a digit of $x + z$ to equal $0$ or $2$, the corresponding digits of $x$ and $z$ must be either both $0$ or both $1$. Hence $x$ and $z$ have the exact same base-$3$ digits, so $x = z$, contradicting $x < z$.
+
+Choosing any $1983$ elements from $S$ (which is possible since $2048 \ge 1983$) yields the desired set.

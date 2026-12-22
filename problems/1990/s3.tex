@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+
+The only such integer is $n = 3$. For $n = 3$, we have $\frac{2^3 + 1}{3^2} = 1$, which is an integer. We prove that no other integer $n > 1$ works.
+
+Suppose $n > 1$ satisfies $n^2 \mid 2^n + 1$. Since $2^n + 1$ is odd, $n$ must be odd. Let $p$ be the smallest prime divisor of $n$, and let $d = \operatorname{ord}_p(2)$ be the smallest positive integer such that $2^d \equiv 1 \pmod{p}$. Since $p \mid n^2 \mid 2^n + 1$, we have $2^n \equiv -1 \pmod{p}$ and hence $2^{2n} \equiv 1 \pmod{p}$. Because $p$ is odd, $2^n \equiv -1 \not\equiv 1 \pmod{p}$, so $d \mid 2n$ and $d \nmid n$. Thus $d$ must be even; writing $d = 2x$, we have $x \mid n$. By Fermat's Little Theorem, $d \mid p - 1$, so $x < p$. Since $p$ is the smallest prime divisor of $n$, it follows that $x = 1$, so $d = 2$. Hence $p \mid 2^2 - 1 = 3$, which forces $p = 3$.
+
+Next, let $3^m$ ($m \geq 1$) be the exact power of $3$ dividing $n$, and write $n = 3^m a$ with $3 \nmid a$. Since $n$ is odd, $(-1)^n = -1$, so the binomial theorem gives
+$$2^n + 1 = (3 - 1)^n + 1 = 1 + \sum_{b=0}^{n} (-1)^{n-b} \binom{n}{b} 3^b = \sum_{b=1}^{n} (-1)^{b-1} \binom{n}{b} 3^b.$$
+Let us examine the $3$-adic valuation of each term in this sum:
+\begin{itemize}
+\item For $b = 1$, the term is $3n$, which is divisible by $3^{m+1}$ but not by $3^{m+2}$.
+\item For $b = 2$, the term is $-\frac{n(n-1)}{2} \cdot 9$, which is divisible by $3^{m+2}$ because $3^m \mid n$ and $n - 1$ is even.
+\item For $b \geq 3$, let $3^k$ be the highest power of $3$ dividing $b$, and write $b = 3^k c$ with $3 \nmid c$. From the identity $b \binom{n}{b} = n \binom{n-1}{b-1}$, we have
+$$3^k c \binom{n}{b} = n \binom{n-1}{b-1}.$$
+Since $3^m \mid n$ and $\gcd(3^m, c) = 1$, it follows that $3^m \mid 3^k \binom{n}{b}$, so $3^{m + b - k}$ divides $\binom{n}{b} 3^b$. Moreover, for all $b \geq 3$, we have $3^k \leq b \leq 3^{b-2}$ (which holds for $b = 3$ and $b = 4$, and for larger $b$ by induction since $3^{b-1} = 3 \cdot 3^{b-2} \geq 3b > b + 1$). Thus $k \leq b - 2$, so $m + b - k \geq m + 2$. Hence every term with $b \geq 3$ is divisible by $3^{m+2}$.
+\end{itemize}
+Consequently, the exact power of $3$ dividing $2^n + 1$ is $3^{m+1}$. Since $n^2 \mid 2^n + 1$, we must have $3^{2m} \mid 3^{m+1}$, so $2m \leq m + 1$, which gives $m = 1$.
+
+Thus $n = 3a$ with $3 \nmid a$. Suppose for the sake of contradiction that $a > 1$, and let $q$ be the smallest prime divisor of $a$. Then $q > 3$. Let $d' = \operatorname{ord}_q(2)$. As above, $2^n \equiv -1 \pmod{q}$ implies $d' \mid 2n$ and $d' \nmid n$, so $d' = 2w$ for some divisor $w$ of $n$. Also $d' \mid q - 1$, so $w < q$. Because $q$ is the smallest prime divisor of $a$ and $n = 3a$, the only divisors of $n$ smaller than $q$ are $1$ and $3$, so $w \in \{1, 3\}$. Since $2^w \equiv -1 \pmod{q}$ (as $2^{2w} \equiv 1$ and $2^w \not\equiv 1 \pmod{q}$), we obtain either $q \mid 2^1 + 1 = 3$ or $q \mid 2^3 + 1 = 9$, both of which force $q = 3$, contradicting $q > 3$.
+
+Therefore $a = 1$, and $n = 3$ is the unique solution.

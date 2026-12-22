@@ -1,0 +1,42 @@
+\subsection*{Solution 1}
+The only solutions are $f(x) = 0$, $f(x) = \frac{1}{2}$, and $f(x) = x^2$ for all $x \in \mathbb{R}$. It is straightforward to verify that each of these three functions satisfies the given equation.
+
+Let $P(x, y, u, v)$ denote the given relation:
+\[
+  \big(f(x) + f(y)\big)\big(f(u) + f(v)\big) = f(xu - yv) + f(xv + yu).
+\]
+
+Setting $x = y = 0$ and $u = v$ in $P(0, 0, u, u)$ gives $4f(0)f(u) = 2f(0)$ for all $u \in \mathbb{R}$. If $f(0) \neq 0$, then $f(u) = \frac{1}{2}$ for all $u \in \mathbb{R}$.
+
+Assume now that $f(0) = 0$. Setting $y = v = 0$ in $P(x, 0, u, 0)$ yields
+\[
+  f(x)f(u) = f(xu) \qquad \text{for all } x, u \in \mathbb{R}.
+\]
+In particular, $f(1)^2 = f(1)$, so $f(1) \in \{0, 1\}$. If $f(1) = 0$, then $P(1, 1, u, 0)$ gives $0 = 2f(u)$ for all $u \in \mathbb{R}$, so $f(u) = 0$ identically.
+
+Assume henceforth that $f(0) = 0$ and $f(1) = 1$. From $P(0, y, 1, 1)$ we obtain $2f(y) = f(-y) + f(y)$, so $f(-y) = f(y)$ for all $y \in \mathbb{R}$; that is, $f$ is even. Moreover, for every $x \in \mathbb{R}$,
+\[
+  f(x) = f(|x|) = f\left(\sqrt{|x|}\right)^2 \ge 0.
+\]
+
+Next, we prove by induction on $n \ge 0$ that $f(n) = n^2$ for all non-negative integers $n$. The base cases $n = 0$ and $n = 1$ hold since $f(0) = 0$ and $f(1) = 1$. Suppose $f(n-1) = (n-1)^2$ and $f(n) = n^2$ for some $n \ge 1$. Applying $P(n, 1, 1, 1)$ gives
+\[
+  \big(f(n) + f(1)\big)\big(f(1) + f(1)\big) = f(n - 1) + f(n + 1),
+\]
+so $2(n^2 + 1) = (n - 1)^2 + f(n + 1)$, which yields $f(n + 1) = (n + 1)^2$. Thus $f(n) = n^2$ for all integers $n \ge 0$, and by evenness for all $n \in \mathbb{Z}$. Since $f(xu) = f(x)f(u)$, for any rational number $q = \frac{a}{b}$ ($a, b \in \mathbb{Z}$, $b \neq 0$) we have $f(b)f(q) = f(a)$, so $f(q) = \frac{a^2}{b^2} = q^2$.
+
+Finally, applying $P(x, y, y, x)$ gives
+\[
+  \big(f(x) + f(y)\big)^2 = f(0) + f(x^2 + y^2) = f(x^2 + y^2),
+\]
+so for all $x, y \in \mathbb{R}$,
+\[
+  f(x^2 + y^2) = f(x)^2 + 2f(x)f(y) + f(y)^2 \ge f(x)^2 = f(x^2)
+\]
+because $f \ge 0$. For any real numbers $u > v \ge 0$, writing $v = x^2$ and $u = x^2 + y^2$ shows that $f(u) \ge f(v)$, so $f$ is non-decreasing on $[0, \infty)$.
+
+Now let $x \ge 0$ be any real number. Choose sequences of non-negative rationals $(r_n)$ and $(s_n)$ converging to $x$ with $r_n \le x \le s_n$ for all $n$. By monotonicity,
+\[
+  r_n^2 = f(r_n) \le f(x) \le f(s_n) = s_n^2.
+\]
+Taking the limit as $n \to \infty$ gives $f(x) = x^2$ for all $x \ge 0$, and by evenness $f(x) = x^2$ for all $x \in \mathbb{R}$.

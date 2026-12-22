@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Yes, it is possible to find $1975$ such points.
+
+Identify the plane with $\mathbb{C}$ so that the unit circle is $\{w \in \mathbb{C} : |w| = 1\}$. Let
+\[
+z = \frac{4 + 3i}{5}.
+\]
+Since $4^2 + 3^2 = 5^2$, we have $|z| = 1$. Consider the $1975$ points on the unit circle given by
+\[
+P_k = z^{2k} \qquad (k = 1, 2, \ldots, 1975).
+\]
+
+First, we show that all $1975$ points are distinct. Suppose $P_j = P_k$ for some $1 \le j < k \le 1975$. Setting $n = 2(k - j) \ge 2$, we have $z^n = 1$, or equivalently $(4 + 3i)^n = 5^n$. Write $(4 + 3i)^n = x_n + i y_n$ with $x_n, y_n \in \mathbb{Z}$. Then $x_1 = 4$, $y_1 = 3$, and for every $m \ge 1$,
+\[
+x_{m+1} + i y_{m+1} = (4 + 3i)(x_m + i y_m) = (4x_m - 3y_m) + i(3x_m + 4y_m).
+\]
+Hence
+\[
+2x_{m+1} + y_{m+1} = 11x_m - 2y_m \equiv x_m + 3y_m \equiv 3(2x_m + y_m) \pmod{5}.
+\]
+Since $2x_1 + y_1 = 11 \equiv 1 \pmod{5}$, induction gives $2x_n + y_n \equiv 3^{n-1} \not\equiv 0 \pmod{5}$. However, $(4 + 3i)^n = 5^n$ would imply $x_n = 5^n$ and $y_n = 0$, giving $2x_n + y_n = 2 \cdot 5^n \equiv 0 \pmod{5}$, a contradiction. Thus the points $P_1, \ldots, P_{1975}$ are pairwise distinct.
+
+Second, we show that the distance between any two points $P_j$ and $P_k$ ($1 \le j < k \le 1975$) is rational. Because $|z| = 1$, we have $\overline{z} = z^{-1}$, so
+\[
+|P_k - P_j| = |z^{2k} - z^{2j}| = |z^{k+j}| \cdot |z^{k-j} - z^{-(k-j)}| = |z^{k-j} - \overline{z^{k-j}}| = 2\,\bigl|\operatorname{Im}(z^{k-j})\bigr|.
+\]
+Since $z = \frac{4}{5} + \frac{3}{5}i$ has rational real and imaginary parts, every power $z^{k-j}$ also has rational real and imaginary parts. Therefore $2\,\bigl|\operatorname{Im}(z^{k-j})\bigr|$ is a rational number.

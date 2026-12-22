@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+Since $\gcd(b, 4ab - 1) = 1$, the divisibility $4ab - 1 \mid (4a^2 - 1)^2$ is equivalent to $4ab - 1 \mid b^2(4a^2 - 1)^2$. Observing that
+\[
+b(4a^2 - 1) = a(4ab - 1) + (a - b) \equiv a - b \pmod{4ab - 1},
+\]
+we obtain $4ab - 1 \mid (a - b)^2$.
+
+Let
+\[
+k = \frac{(a - b)^2}{4ab - 1},
+\]
+which is a nonnegative integer. If $k = 0$, then $a = b$ and we are done. Suppose for contradiction that $k > 0$. Among all pairs $(a, b)$ of positive integers satisfying $(a - b)^2 = k(4ab - 1)$ for this fixed $k$, choose one with $a + b$ minimal. Since $k > 0$, we have $a \neq b$; by symmetry, assume $a > b$.
+
+Viewing the equation as a quadratic in $a$, we have
+\[
+a^2 - 2(2k + 1)ba + (b^2 + k) = 0.
+\]
+By Vieta's formulas, the second root $a'$ satisfies
+\[
+a' = 2(2k + 1)b - a = \frac{b^2 + k}{a}.
+\]
+The first expression shows that $a'$ is an integer, and the second shows that $a' > 0$. Thus $(a', b)$ is also a pair of positive integers satisfying $(a' - b)^2 = k(4a'b - 1)$. By the minimality of $a + b$, we must have $a' \ge a$, so $\frac{b^2 + k}{a} \ge a$, which rearranges to $k \ge a^2 - b^2$.
+
+Substituting $k = \frac{(a - b)^2}{4ab - 1}$ and dividing by $a - b > 0$ yields
+\[
+\frac{a - b}{4ab - 1} \ge a + b \implies a - b \ge (4ab - 1)(a + b).
+\]
+However, since $a > b \ge 1$, we have $4ab - 1 \ge 7 > 1$ and $a + b > a - b > 0$, so $(4ab - 1)(a + b) > a - b$, a contradiction. Therefore $k = 0$ and $a = b$.

@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+
+Consider the integer
+\[
+N = \frac{p^p - 1}{p - 1} = 1 + p + p^2 + \cdots + p^{p-1}.
+\]
+Since $N \equiv 1 + p \pmod{p^2}$, we have $N \not\equiv 1 \pmod{p^2}$ and $\gcd(N, p) = 1$. Because $N > 1$ is a product of primes and not all of its prime factors can be congruent to $1$ modulo $p^2$, there exists a prime factor $q$ of $N$ such that $q \not\equiv 1 \pmod{p^2}$.
+
+We claim that $q$ has the required property. First, note that $q \neq p$ since $N \equiv 1 \pmod{p}$. Also, $p \not\equiv 1 \pmod{q}$: otherwise, $0 \equiv N = 1 + p + \cdots + p^{p-1} \equiv p \pmod{q}$, which would imply $q \mid p$, impossible.
+
+Since $q \mid N$ and $N \mid p^p - 1$, we have $p^p \equiv 1 \pmod{q}$. As $p \not\equiv 1 \pmod{q}$ and $p$ is prime, the multiplicative order of $p$ modulo $q$ is $p$. By Fermat's Little Theorem, $p \mid q - 1$, so we may write $q - 1 = pk$ for some positive integer $k$. Because $q \not\equiv 1 \pmod{p^2}$, we have $p \nmid k$.
+
+Suppose for contradiction that $q \mid n^p - p$ for some positive integer $n$, so that $n^p \equiv p \pmod{q}$. Since $q \neq p$, we have $q \nmid n$. Applying Fermat's Little Theorem to $n$ gives
+\[
+1 \equiv n^{q-1} = n^{pk} = (n^p)^k \equiv p^k \pmod{q}.
+\]
+However, since $p$ has order $p$ modulo $q$, this forces $p \mid k$, a contradiction. Therefore $n^p - p$ is never divisible by $q$.

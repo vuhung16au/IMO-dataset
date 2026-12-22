@@ -1,0 +1,15 @@
+\subsection*{Solution 1}
+Observe that for any real numbers $x \ge x'$ and $w \le w'$, we have $(x - x')(w' - w) \ge 0$, which expands to
+\[
+x w' + x' w \le x w + x' w'.
+\]
+Multiplying by $-2$ and adding $x^2 + (x')^2 + w^2 + (w')^2$ to both sides yields
+\[
+(x - w')^2 + (x' - w)^2 \le (x - w)^2 + (x' - w')^2.
+\]
+Thus, if a permutation $(z_1, z_2, \ldots, z_n)$ of $(y_1, y_2, \ldots, y_n)$ has a pair of indices $i < j$ with $z_i < z_j$, then since $x_i \ge x_j$, swapping $z_i$ and $z_j$ does not increase the sum $\sum_{k=1}^n (x_k - z_k)^2$, while strictly decreasing the number of inversions (pairs $i < j$ with $z_i < z_j$).
+
+Starting from any permutation $(z_1, \ldots, z_n)$ of $(y_1, \ldots, y_n)$, we may repeatedly swap pairs $(z_i, z_j)$ with $i < j$ and $z_i < z_j$ until no such pairs remain. Because each swap strictly reduces the finite number of inversions, this process terminates in finitely many steps at the non-increasing ordering $(y_1, y_2, \ldots, y_n)$. Since the sum of squares never increases at any step, we conclude that
+\[
+\sum_{i=1}^n (x_i - y_i)^2 \le \sum_{i=1}^n (x_i - z_i)^2.
+\]

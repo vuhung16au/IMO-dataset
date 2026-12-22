@@ -1,0 +1,41 @@
+\subsection*{Solution 1}
+
+The only solutions are $(k, n) = (1, 1)$ and $(k, n) = (3, 2)$.
+
+Let $A = \prod_{i=0}^{n-1} (2^n - 2^i) = 2^{n(n-1)/2} \prod_{j=1}^n (2^j - 1)$.
+For $n = 1$, $A = 1 = 1!$, giving $(k, n) = (1, 1)$.
+For $n = 2$, $A = 3 \cdot 2 = 6 = 3!$, giving $(k, n) = (3, 2)$.
+
+Now suppose $n \geq 3$ and $A = k!$. Note that $k \geq 5$ since $A \geq (8-1)(8-2)(8-4) = 168 > 4!$. Let $\nu_p(x)$ denote the $p$-adic valuation of a positive integer $x$.
+
+First, by Legendre's formula,
+\[
+\frac{n(n-1)}{2} = \nu_2(A) = \nu_2(k!) = \sum_{m=1}^{\infty} \left\lfloor \frac{k}{2^m} \right\rfloor < \sum_{m=1}^{\infty} \frac{k}{2^m} = k.
+\]
+
+Second, for any positive integer $j$, if $j$ is odd then $2^j - 1 \equiv (-1)^j - 1 \equiv 1 \pmod{3}$, so $\nu_3(2^j - 1) = 0$. If $j = 2t$ is even, then by the Lifting the Exponent Lemma,
+\[
+\nu_3(2^{2t} - 1) = \nu_3(4^t - 1) = \nu_3(4 - 1) + \nu_3(t) = 1 + \nu_3(t).
+\]
+Summing over $1 \leq j \leq n$ gives
+\[
+\nu_3(A) = \sum_{t=1}^{\lfloor n/2 \rfloor} \bigl(1 + \nu_3(t)\bigr) = \left\lfloor \frac{n}{2} \right\rfloor + \nu_3\bigl(\lfloor n/2 \rfloor!\bigr) = \sum_{m=0}^{\infty} \left\lfloor \frac{n}{2 \cdot 3^m} \right\rfloor < \sum_{m=0}^{\infty} \frac{n}{2 \cdot 3^m} = \frac{3n}{4}.
+\]
+On the other hand, $\nu_3(k!) \geq \lfloor k/3 \rfloor > \frac{k}{3} - 1$. Thus
+\[
+\frac{k}{3} - 1 < \frac{3n}{4} \implies k < \frac{9n}{4} + 3.
+\]
+
+Combining the upper and lower bounds on $k$ yields
+\[
+\frac{n(n-1)}{2} < \frac{9n}{4} + 3 \iff 2n^2 - 11n - 12 < 0.
+\]
+For $n \geq 7$, $2n^2 - 11n - 12 = n(2n - 11) - 12 \geq 7 \cdot 3 - 12 = 9 > 0$, so we must have $3 \leq n \leq 6$.
+
+Checking the remaining values of $n$:
+\begin{itemize}
+  \item For $n = 3$, $A = 7 \cdot 6 \cdot 4 = 168$, which is not a factorial ($5! = 120 < 168 < 720 = 6!$).
+  \item For $n = 4$, $A = 15 \cdot 14 \cdot 12 \cdot 8 = 20160$, which is not a factorial ($7! = 5040 < 20160 < 40320 = 8!$).
+  \item For $n = 5$ and $n = 6$, $2^5 - 1 = 31$ divides $A = k!$, which requires $k \geq 31$, contradicting $k < \frac{9 \cdot 6}{4} + 3 = 16.5$.
+\end{itemize}
+Hence $(1, 1)$ and $(3, 2)$ are the only solutions.

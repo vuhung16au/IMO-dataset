@@ -1,0 +1,75 @@
+\subsection*{Solution 1}
+The possible values of $a_1$ are all integers of the form $a_1 = 12^e \cdot 6 \cdot \ell$, where $e \ge 0$ and $\ell \ge 1$ are integers with $\gcd(\ell, 10) = 1$.
+
+Let $\mathbf{S}$ denote the set of positive integers having at least three proper divisors. For $x \in \mathbf{S}$, let $\psi(x)$ denote the sum of the three largest proper divisors of $x$, so that $a_{n+1} = \psi(a_n)$ for all $n \ge 1$.
+
+First, we verify that every $a_1 = 12^e \cdot 6 \cdot \ell$ with $e \ge 0$, $\ell \ge 1$, and $\gcd(\ell, 10) = 1$ yields a valid infinite sequence. Since $6 \mid x$, any such $x$ has at least the three proper divisors $1, 2, 3$, so $x \in \mathbf{S}$.
+\begin{itemize}
+  \item If $e = 0$, then $4 \nmid x$ and $5 \nmid x$, so the three smallest divisors of $x$ greater than $1$ are $2$, $3$, and $6$. Thus the three largest proper divisors of $x$ are $x/2$, $x/3$, and $x/6$, and $\psi(x) = x(1/2 + 1/3 + 1/6) = x$. Hence $a_n = a_1 \in \mathbf{S}$ for all $n \ge 1$.
+  \item If $e > 0$, then $12 \mid x$, so the three smallest divisors of $x$ greater than $1$ are $2$, $3$, and $4$. Thus the three largest proper divisors of $x$ are $x/2$, $x/3$, and $x/4$, and $\psi(x) = \frac{13}{12}x = 12^{e-1} \cdot 6 \cdot (13\ell)$. Since $\gcd(13\ell, 10) = 1$, induction on $e$ shows that $a_n \in \mathbf{S}$ for all $n \ge 1$.
+\end{itemize}
+
+Conversely, suppose $a_1, a_2, \dots$ is a valid sequence. We prove that $a_1$ must have the stated form.
+
+\medskip
+\noindent\textbf{Claim 1.} If $x \in \mathbf{S}$ is odd, then $\psi(x)$ is odd and $\psi(x) < x$.
+
+\begin{proof}
+If $x$ is odd, every divisor of $x$ is odd, so $\psi(x)$ is the sum of three odd integers and is therefore odd. Moreover, the three largest proper divisors of $x$ are at most $x/3$, $x/5$, and $x/7$, so
+\[
+  \psi(x) \le \left(\frac{1}{3} + \frac{1}{5} + \frac{1}{7}\right)x = \frac{71}{105}x < x. \qedhere
+\]
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 2.} If $x \in \mathbf{S}$ is even and $3 \nmid x$, then either $\psi(x)$ is odd or $3 \nmid \psi(x)$, and in all cases $\psi(x) < x$.
+
+\begin{proof}
+Since $x$ is even and $3 \nmid x$, the three largest proper divisors of $x$ are at most $x/2$, $x/4$, and $x/5$, so
+\[
+  \psi(x) \le \left(\frac{1}{2} + \frac{1}{4} + \frac{1}{5}\right)x = \frac{19}{20}x < x.
+\]
+We now consider two cases:
+\begin{itemize}
+  \item If $4 \mid x$, then the two largest proper divisors of $x$ are $x/2$ and $x/4$. Let $d$ be the third largest proper divisor of $x$. Since $3 \nmid x$, we have $3 \nmid d$, so
+  \[
+    \psi(x) = \frac{x}{2} + \frac{x}{4} + d = \frac{3}{4}x + d \equiv d \not\equiv 0 \pmod 3.
+  \]
+  \item If $4 \nmid x$, let $p > 3$ be the smallest odd prime dividing $x$. Then the two largest proper divisors of $x$ are $x/2$ and $x/p$. Since $p^2 > 2p$, the third largest proper divisor of $x$ is either $x/(2p)$ or $x/q$ for some odd prime $q > p$ dividing $x$.
+  \begin{itemize}
+    \item If the third largest proper divisor is $x/(2p)$, then
+    \[
+      \psi(x) = \frac{x}{2} + \frac{x}{p} + \frac{x}{2p} = \frac{x}{2} + \frac{3x}{2p} \equiv \frac{x}{2} \not\equiv 0 \pmod 3
+    \]
+    because $3 \nmid x$.
+    \item If the third largest proper divisor is $x/q$, then since $x \equiv 2 \pmod 4$ and $p, q$ are odd, $x/2$ is odd while $x/p$ and $x/q$ are both even. Hence $\psi(x)$ is odd. \qedhere
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 3.} Every term $a_n$ is divisible by $6$.
+
+\begin{proof}
+If any $a_k$ were odd, then by Claim 1 the tail $a_k, a_{k+1}, \dots$ would be a strictly decreasing sequence of positive integers, which is impossible. Thus every $a_n$ is even.
+
+If any $a_k$ were not divisible by $3$, then since every $a_n$ is even, Claim 2 implies that $3 \nmid a_{k+1}$ as well, and $a_{k+1} < a_k$. By induction, $a_k, a_{k+1}, \dots$ would again be a strictly decreasing sequence of positive integers, which is impossible. Therefore, $6 \mid a_n$ for all $n \ge 1$.
+\end{proof}
+
+Now, for any $x \in \mathbf{S}$ divisible by $6$, we can compute $\psi(x)$ directly by considering its three smallest divisors greater than $1$:
+\[
+  \psi(x) = \begin{cases}
+    \frac{13}{12}x & \text{if } 4 \mid x, \\
+    \frac{31}{30}x & \text{if } 4 \nmid x \text{ and } 5 \mid x, \\
+    x & \text{if } 4 \nmid x \text{ and } 5 \nmid x.
+  \end{cases}
+\]
+If $a_n$ were in the middle case ($4 \nmid a_n$ and $5 \mid a_n$), then since $2 \parallel a_n$, we would have $\nu_2(a_{n+1}) = \nu_2\left(\frac{31}{30}a_n\right) = 0$, so $a_{n+1}$ would be odd, contradicting Claim 3. Thus, for every $n \ge 1$, either
+\[
+  a_{n+1} = \frac{13}{12}a_n \qquad \text{or} \qquad a_{n+1} = a_n,
+\]
+and once $a_{T+1} = a_T$ for some index $T$, we have $a_n = a_T$ for all $n \ge T$. Since $a_n$ cannot be multiplied by $13/12$ infinitely many times (as $12 \mid a_n$ would require $12^k \mid a_1$ for all $k$), there exists a smallest index $T \ge 1$ such that $a_T = a_{T+1}$. For this $T$, we have $4 \nmid a_T$ and $5 \nmid a_T$, while $6 \mid a_T$, so $a_T = 6\ell$ for some positive integer $\ell$ with $\gcd(\ell, 10) = 1$. Since $a_T = (13/12)^{T-1} a_1$, we obtain
+\[
+  a_1 = 12^{T-1} \cdot \frac{6\ell}{13^{T-1}}.
+\]
+Because $\gcd(12, 13) = 1$ and $a_1$ is an integer, $13^{T-1}$ must divide $\ell$. Writing $\ell' = \ell / 13^{T-1}$, we have $\gcd(\ell', 10) = 1$ and $a_1 = 12^{T-1} \cdot 6 \cdot \ell'$, completing the proof.

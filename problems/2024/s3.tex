@@ -1,0 +1,46 @@
+\subsection*{Solution 1}
+Let $M = \max(a_1, \dots, a_N)$. We model the sequence geometrically using towers labeled $1, 2, 3, \dots$ that are initially empty. At step $i = 1, 2, \dots$, we place a block $B_i$ onto tower $a_i$. Color the first $N$ blocks $B_1, \dots, B_N$ red, and color all subsequent blocks $B_i$ ($i > N$) yellow. By definition, for $i > N$, the term $a_{i+1}$ is the height of tower $a_i$ right after $B_i$ is placed, so $B_{i+1}$ is placed on tower $a_{i+1}$. We say that $B_i$ \emph{contributes} $B_{i+1}$. Note that towers with label greater than $M$ contain only yellow blocks.
+
+Let $h_\ell(n)$ denote the height of tower $\ell$ after $n$ blocks have been placed (we omit $n$ when clear from context).
+
+\paragraph{Step 1: Downward closure of unbounded towers and boundedness of consecutive large terms.}
+\begin{itemize}
+  \item \emph{Claim 1:} For every $k \ge 1$, there exists a constant $C_k$ (in fact, one can take $C_k = N + 1$ for all $k$) such that $h_k(n) \ge h_{k+1}(n) - C_k$ for all $n$.
+  \begin{proof}
+    Consider any yellow block $B_i$ ($i > N + 1$) in tower $k + 1$ such that its predecessor $B_{i-1}$ is also yellow and the block $B_r$ immediately below $B_{i-1}$ in tower $a_{i-1}$ is yellow (this excludes at most $N + 1$ blocks $B_i$ in tower $k+1$). Since $B_{i-1}$ sits at height $k+1$ in tower $a_{i-1}$, the block $B_r$ sits at height $k$ in tower $a_{i-1}$. Because $B_r$ is yellow, $r > N$, so $B_{r+1}$ is placed in tower $k$. The correspondence $B_i \mapsto B_{i-1} \mapsto B_r \mapsto B_{r+1}$ is injective, mapping all but finitely many blocks of tower $k + 1$ to distinct blocks in tower $k$.
+  \end{proof}
+
+  \item \emph{Claim 2:} If $a_n > M$, then $a_{n+1} \le M$.
+  \begin{proof}
+    Suppose for contradiction that $n$ is the smallest index with $a_n > M$ and $a_{n+1} > M$. Because $a_n > M$, every block in tower $a_n$ is yellow, and the height of tower $a_n$ after placing $B_n$ is $a_{n+1} > M$. Each of these $a_{n+1}$ yellow blocks $B_j$ ($j \le n$) in tower $a_n$ was contributed by a block $B_{j-1}$ placed at height $a_n > M$ in some tower $a_{j-1}$. Since $j - 1 < n$, the minimality of $n$ implies $a_{j-1} \le M$. However, these $a_{n+1} > M$ blocks $B_{j-1}$ occupy height $a_n$ in distinct towers $a_{j-1} \in \{1, \dots, M\}$, which is impossible by the pigeonhole principle.
+  \end{proof}
+\end{itemize}
+
+\paragraph{Step 2: Separating bounded and unbounded towers.}
+By Claim 2, whenever $a_n > M$ we have $a_{n+1} \le M$, so at least half of the terms are at most $M$. Hence at least one value in $\{1, \dots, M\}$ appears infinitely often. By Claim 1, the set of tower labels whose heights grow unboundedly is downwards closed, so there exists $L \in \{1, \dots, M\}$ such that towers $1, \dots, L$ grow unboundedly while towers $L+1, \dots, M$ remain bounded.
+
+Choose a threshold $N' > N$ sufficiently large such that:
+\begin{enumerate}
+  \item Towers $1, \dots, L$ already have height greater than $\max(M, N)$;
+  \item Towers $L+1, \dots, M$ receive no further blocks after step $N'$;
+  \item $a_{N'} \le L$.
+\end{enumerate}
+After step $N'$, every term $a_n \le M$ must satisfy $a_n \le L$ and produces a next term $a_{n+1} > \max(M, N) \ge M$. By Claim 2, $a_{n+1} > M$ forces $a_{n+2} \le M$, hence $a_{n+2} \le L$. Therefore, for all $n \ge N'$:
+\[
+n \equiv N' \pmod{2} \implies a_n \le L, \qquad n \not\equiv N' \pmod{2} \implies a_n > M.
+\]
+
+\paragraph{Step 3: Finite-state automaton and periodicity.}
+For $n \ge N'$ with $n \equiv N' \pmod{2}$, consider the relative-height state
+\[
+T(n) = \bigl(h_1(n) - h_2(n), \; h_2(n) - h_3(n), \; \dots, \; h_{L-1}(n) - h_L(n); \; a_n\bigr).
+\]
+At step $n$, block $B_n$ is placed in tower $a_n \le L$, bringing it to height $a_{n+1} = h_{a_n}(n)$ (where $h_{a_n}(n)$ already includes $B_n$). Then $B_{n+1}$ is placed in tower $a_{n+1} > M$. Because no blocks are ever placed in tower $a_{n+1}$ when $n$ has the same parity as $N'$, the height of tower $a_{n+1}$ after placing $B_{n+1}$ equals the number of earlier indices $k$ where $h_{a_k}$ reached at least $a_{n+1}$; more directly, since towers $1, \dots, L$ are the only ones whose heights exceed $M$ infinitely often and after $N'$ all small terms are $\le L$, $a_{n+2}$ is determined solely by the relative heights $h_i(n) - h_{a_n}(n)$ for $1 \le i \le L$, and then $h_{a_{n+2}}$ increases by $1$. Thus $T(n+2)$ is uniquely determined by $T(n)$.
+
+It remains to show that $T(n)$ takes only finitely many values. From Claim 1, $h_k(n) - h_{k+1}(n) \ge -C_k$ is bounded below. Suppose for contradiction that $h_\ell(n) - h_{\ell+1}(n)$ is unbounded above for some $1 \le \ell < L$. Choosing $n > N'$ at a moment when $h_\ell$ is incremented and $h_\ell(n) - h_{\ell+1}(n)$ is sufficiently large compared to $\sum_{k=1}^{L-1} C_k$, we obtain
+\[
+\min(h_1(n), \dots, h_\ell(n)) > q \coloneq \max(h_{\ell+1}(n), \dots, h_L(n)).
+\]
+From that moment on, every block placed in towers $1, \dots, \ell$ produces a height $> q$, so the subsequent block lands in a tower with label $> q$, which in turn has height equal to the number of towers reaching that height—at most $\ell$, so the next small term lies in $\{1, \dots, \ell\}$. Thus towers $\ell+1, \dots, L$ never receive another block, contradicting their unboundedness.
+
+Therefore all differences $h_k(n) - h_{k+1}(n)$ are bounded both above and below, so $T(n)$ has finitely many possible states. By the pigeonhole principle, $T(n)$—and hence the subsequence $(a_{N'}, a_{N'+2}, a_{N'+4}, \dots)$—is eventually periodic.

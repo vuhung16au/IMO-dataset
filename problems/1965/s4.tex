@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+
+Let $t = x_1 x_2 x_3 x_4$. First observe that $t \neq 0$: if some $x_i$ were $0$, say $x_1 = 0$, then $x_1 + x_2 x_3 x_4 = 2$ would give $x_2 x_3 x_4 = 2$, whereas the other three equations would give $x_2 = x_3 = x_4 = 2$, yielding $x_2 x_3 x_4 = 8 \neq 2$, a contradiction.
+
+Thus $x_i \neq 0$ for all $i \in \{1, 2, 3, 4\}$, and each equation $x_i + \frac{t}{x_i} = 2$ shows that every $x_i$ is a root of the quadratic equation
+\[
+x^2 - 2x + t = 0.
+\]
+Let $r_1, r_2 \in \mathbb{R}$ be the two (not necessarily distinct) roots of this quadratic, so $r_1 r_2 = t$.
+
+\textbf{Case 1:} All four numbers are equal, say $x_1 = x_2 = x_3 = x_4 = x$.
+Then $x + x^3 = 2$, which factors as $(x - 1)(x^2 + x + 2) = 0$. Since $x^2 + x + 2 > 0$ for all real $x$, we obtain $x = 1$, giving the solution $(1, 1, 1, 1)$.
+
+\textbf{Case 2:} Not all four numbers are equal.
+Then $r_1 \neq r_2$, and both roots appear among $x_1, x_2, x_3, x_4$. Without loss of generality, let $x_1 = r_1$ and $x_2 = r_2$. Then $x_1 x_2 = r_1 r_2 = t$, and since $x_1 x_2 x_3 x_4 = t \neq 0$, we must have $x_3 x_4 = 1$.
+
+If $x_3 \neq x_4$, then $\{x_3, x_4\} = \{r_1, r_2\}$, so $x_3 x_4 = t$, forcing $t = 1$. However, for $t = 1$ the quadratic $x^2 - 2x + 1 = 0$ has a double root $r_1 = r_2 = 1$, contradicting $r_1 \neq r_2$.
+
+Therefore $x_3 = x_4$, and since $x_3 x_4 = 1$, we have $x_3 = x_4 = 1$ or $x_3 = x_4 = -1$.
+\begin{itemize}
+\item If $x_3 = x_4 = 1$, substituting $x = 1$ into $x^2 - 2x + t = 0$ gives $t = 1$, again contradicting $r_1 \neq r_2$.
+\item If $x_3 = x_4 = -1$, substituting $x = -1$ into $x^2 - 2x + t = 0$ gives $1 + 2 + t = 0$, so $t = -3$. The quadratic becomes $x^2 - 2x - 3 = 0$, whose roots are $3$ and $-1$. Since $x_1 x_2 = t = -3$, one of $x_1, x_2$ is $3$ and the other is $-1$.
+\end{itemize}
+Checking $(3, -1, -1, -1)$ confirms that $3 + (-1)^3 = 2$ and $-1 + 3(-1)(-1) = 2$.
+
+In summary, the solutions are $(1, 1, 1, 1)$ and the four permutations of $(3, -1, -1, -1)$.

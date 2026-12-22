@@ -1,0 +1,20 @@
+\subsection*{Solution 1}
+
+The smallest such positive integer is $k = n^2 - n + 1$.
+
+First, we show that $k = n^2 - n$ is not sufficient. Label the stations $1, 2, \dots, n^2$ in increasing order of altitude, and partition them into $n$ blocks $B_i = \{(i-1)n + 1, \dots, in\}$ for $i = 1, 2, \dots, n$.
+\begin{itemize}
+  \item Let company $A$ operate the $n(n-1) = n^2 - n$ cable cars $x \to x + 1$ for all $x \in \{1, \dots, n^2\}$ with $n \nmid x$. These have distinct starting points, distinct finishing points, and $x < x' \implies x + 1 < x' + 1$. Two stations are linked by $A$ if and only if they belong to the same block $B_i$.
+  \item Let company $B$ operate the $n(n-1) = n^2 - n$ cable cars $x \to x + n$ for all $1 \leq x \leq n^2 - n$. These also have distinct starting points, distinct finishing points, and $x < x' \implies x + n < x' + n$. Two stations are linked by $B$ if and only if they are congruent modulo $n$.
+\end{itemize}
+Since each block $B_i$ consists of $n$ consecutive integers, no two distinct stations in the same block are congruent modulo $n$. Hence no two stations are linked by both companies.
+
+Second, we show that $k = n^2 - n + 1$ is sufficient. Represent the cable cars of $A$ and $B$ as directed graphs $G_A$ and $G_B$ on the $n^2$ stations. Because the $k$ starting points of $A$ are distinct and the $k$ finishing points of $A$ are distinct, every vertex in $G_A$ has in-degree at most $1$ and out-degree at most $1$. Since every cable car goes to a strictly higher station, $G_A$ is acyclic, so $G_A$ is a disjoint union of directed paths (including isolated vertices as paths of length $0$). In particular, two stations are linked by $A$ if and only if they lie in the same connected component of $G_A$. The same holds for $G_B$.
+
+A forest on $n^2$ vertices with $k = n^2 - n + 1$ edges has exactly
+\[
+n^2 - k = n - 1
+\]
+connected components. Since $n^2$ vertices are partitioned into $n - 1$ connected components of $G_A$, and $(n - 1)n < n^2$, the Pigeonhole Principle guarantees that some connected component $C$ of $G_A$ contains at least $n + 1$ stations.
+
+Because $G_B$ also has only $n - 1$ connected components and $|C| \geq n + 1 > n - 1$, the Pigeonhole Principle implies that at least two stations in $C$ belong to the same connected component of $G_B$. These two stations are linked by both $A$ and $B$.

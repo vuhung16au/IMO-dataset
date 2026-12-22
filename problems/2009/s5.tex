@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+The only such function is the identity function $f(n) = n$ for all positive integers $n$.
+
+First, if $f(n) = n$, then for all positive integers $a$ and $b$, the side lengths are $a$, $b$, and $a + b - 1$. Since $a, b \ge 1$, we have $a + b > a + b - 1$, $a + (a + b - 1) = 2a + b - 1 > b$, and $b + (a + b - 1) = a + 2b - 1 > a$, so these lengths always form a non-degenerate triangle.
+
+Conversely, suppose $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ satisfies the condition. Let $P(a, b)$ denote the assertion that $a$, $f(b)$, and $f(b + f(a) - 1)$ are the side lengths of a non-degenerate triangle.
+
+We first prove that $f(1) = 1$ and $f(f(n)) = n$ for all $n \ge 1$. By $P(1, b)$, the numbers $1$, $f(b)$, and $f(b + f(1) - 1)$ form a non-degenerate triangle, so the triangle inequality gives
+\[
+\bigl|f(b + f(1) - 1) - f(b)\bigr| < 1,
+\]
+which implies $f(b + f(1) - 1) = f(b)$ for all $b \ge 1$. If $N = f(1) - 1 \ge 1$, then $f$ is periodic with period $N$, and hence $f$ is bounded above by some constant $M = \max\{f(1), \dots, f(N)\}$. However, $P(2M + 1, 1)$ requires $2M + 1 < f(1) + f(1 + f(2M + 1) - 1) \le 2M$, a contradiction. Thus $f(1) = 1$.
+
+Now $P(n, 1)$ states that $n$, $f(1) = 1$, and $f(f(n))$ form a non-degenerate triangle, so $|f(f(n)) - n| < 1$, which forces $f(f(n)) = n$ for all $n \ge 1$. In particular, $f$ is a bijection on $\mathbb{Z}_{>0}$.
+
+Next, let $\delta = f(2) - 1$. Since $f$ is injective and $f(1) = 1$, we have $f(2) \neq 1$, so $\delta \ge 1$. For any $n \ge 1$, applying $P(2, f(n))$ shows that $2$, $f(f(n)) = n$, and $y = f(f(n) + \delta)$ form a non-degenerate triangle. By the triangle inequality, $|y - n| < 2$, so $y \in \{n - 1, n, n + 1\}$. Since $f$ is an involution, $f(y) = f(n) + \delta \neq f(n)$, so $y \neq n$. Hence, for every $n \ge 1$,
+\[
+f(n + 1) = f(n) + \delta \qquad \text{or} \qquad f(n - 1) = f(n) + \delta
+\]
+(where for $n = 1$, only $f(2) = f(1) + \delta$ is possible).
+
+We now prove by induction that $f(n) = 1 + (n - 1)\delta$ for all $n \ge 1$. The base cases $n = 1$ and $n = 2$ hold by $f(1) = 1$ and $f(2) = 1 + \delta$. Assume the formula holds up to some $n \ge 2$. Then $f(n - 1) = 1 + (n - 2)\delta < 1 + n\delta = f(n) + \delta$, so the second alternative $f(n - 1) = f(n) + \delta$ cannot occur, forcing $f(n + 1) = f(n) + \delta = 1 + n\delta$. This completes the induction.
+
+Finally, $2 = f(f(2)) = f(1 + \delta) = 1 + \delta^2$, which gives $\delta^2 = 1$ and thus $\delta = 1$ (since $\delta \ge 1$). Therefore, $f(n) = n$ for all $n \ge 1$.

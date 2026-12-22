@@ -1,0 +1,44 @@
+\subsection*{Solution 1}
+
+We use barycentric coordinates with reference to $\triangle ABC$. Let $a = BC$, $b = CA$, $c = AB$, and $s = \frac{a + b + c}{2}$.
+
+Since the $A$-excircle is tangent to $BC$ at $M$, to ray $AB$ beyond $B$ at $K$, and to ray $AC$ beyond $C$ at $L$, we have $BM = BK = s - c$, $CM = CL = s - b$, and $AK = AL = s$. Thus, in barycentric coordinates:
+\[
+  K = (-(s - c) : s : 0), \qquad M = (0 : s - b : s - c), \qquad J = (-a : b : c).
+\]
+
+A point on the line $CJ$ (other than $C = (0 : 0 : 1)$) has the form $(-a : b : z)$. For this point $G = KM \cap CJ$ to lie on the line $KM$, we must have
+\[
+  \det \begin{pmatrix}
+    -a & b & z \\
+    -(s - c) & s & 0 \\
+    0 & s - b & s - c
+  \end{pmatrix} = 0.
+\]
+Expanding this determinant along the third column gives
+\[
+  -z(s - c)(s - b) + (s - c)\bigl(-as + b(s - c)\bigr) = 0.
+\]
+Since $s - c > 0$ and $s - b > 0$, we obtain $z = \frac{-as + b(s - c)}{s - b}$, so
+\[
+  G = \left(-a : b : \frac{-as + b(s - c)}{s - b}\right).
+\]
+
+Since $T$ is the intersection of $AG$ and $BC$, its $A$-coordinate is $0$ and its $B$- and $C$-coordinates are in the same ratio as those of $G$:
+\[
+  T = \left(0 : b : \frac{-as + b(s - c)}{s - b}\right) = \bigl(0 : b(s - b) : b(s - c) - as\bigr).
+\]
+The sum of the coordinates of $T$ is
+\[
+  b(s - b) + b(s - c) - as = b(2s - b - c) - as = ba - as = -a(s - b) \neq 0.
+\]
+Dividing by $-a(s - b)$ normalizes the coordinates of $T$ to
+\[
+  T = \left(0, -\frac{b}{a}, 1 + \frac{b}{a}\right).
+\]
+
+Because $T$ has $B$-coordinate $-b/a < 0$ and $C$-coordinate $1 + b/a > 1$, $T$ lies on the line $BC$ beyond $C$, at directed distance $a\left(1 + \frac{b}{a}\right) = a + b$ from $B$ toward $C$. Meanwhile, $M$ lies on segment $BC$ at distance $BM = s - c$ from $B$ toward $C$. Hence $T$ lies on the ray $MC$ with
+\[
+  MT = (a + b) - (s - c) = a + b + c - s = 2s - s = s.
+\]
+By symmetry (interchanging $B \leftrightarrow C$, $b \leftrightarrow c$, $K \leftrightarrow L$, $G \leftrightarrow F$, and $T \leftrightarrow S$), the point $S$ lies on the ray $MB$ with $MS = s$. Since $S$ and $T$ lie on opposite rays of the line $BC$ starting from $M$ and $MS = MT = s$, we conclude that $M$ is the midpoint of $ST$.

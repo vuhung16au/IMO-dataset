@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+
+Let $k = \frac{a^2 + b^2}{ab + 1}$, which is a positive integer. Fix $k$, and among all pairs $(x, y)$ of positive integers satisfying
+\[
+x^2 + y^2 = k(xy + 1),
+\]
+choose a pair $(A, B)$ minimizing $A + B$. Without loss of generality, assume $A \geq B \geq 1$.
+
+Consider the quadratic equation in $t$:
+\[
+t^2 - kBt + (B^2 - k) = 0.
+\]
+By construction, $t = A$ is a root. Let $C$ be the other root. By Vieta's formulas,
+\[
+A + C = kB \quad \text{and} \quad AC = B^2 - k.
+\]
+From $C = kB - A$, we see that $C$ is an integer. Moreover, $C^2 + B^2 = k(CB + 1)$.
+
+\begin{itemize}
+\item Suppose $C \geq 1$. Then $(C, B)$ is also a pair of positive integers satisfying $C^2 + B^2 = k(CB + 1)$. However, since $k \geq 1$ and $A \geq B \geq 1$,
+\[
+C = \frac{B^2 - k}{A} < \frac{B^2}{A} \leq B \leq A,
+\]
+so $C + B < A + B$, contradicting the minimality of $A + B$.
+\item Suppose $C \leq -1$. Since $B \geq 1$ and $k \geq 1$, we have $CB + 1 \leq -B + 1 \leq 0$, so $k(CB + 1) \leq 0$. On the other hand, $C^2 + B^2 \geq 1 + 1 > 0$, contradicting $C^2 + B^2 = k(CB + 1)$.
+\end{itemize}
+
+Therefore, $C = 0$. Substituting $C = 0$ into $AC = B^2 - k$ gives $k = B^2$, which is the square of an integer.

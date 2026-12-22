@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+
+Since $ABCDEF$ is a convex hexagon with opposite sides parallel ($AB \parallel DE$, $BC \parallel EF$, and $CD \parallel FA$), opposite interior angles are equal:
+\[
+A = D, \qquad B = E, \qquad C = F,
+\]
+and all six interior angles lie in $(0, \pi)$, so their sines are positive. By the extended law of sines applied to triangles $FAB$, $BCD$, and $DEF$,
+\[
+2R_A = \frac{BF}{\sin A}, \qquad 2R_C = \frac{BD}{\sin C}, \qquad 2R_E = \frac{FD}{\sin E}.
+\]
+
+Consider the parallel lines $BC$ and $EF$. Because $ABCDEF$ is convex, the entire hexagon lies in the strip between $BC$ and $EF$, and the distance $h$ between these two parallel lines is at most the length of the segment $BF$ connecting $B \in BC$ and $F \in EF$:
+\[
+BF \geq h.
+\]
+On the other hand, $h$ equals the sum of the distances from $A$ to $BC$ and from $A$ to $EF$, which is $AB \sin B + AF \sin F$. Similarly, using $D$ instead of $A$, we have $h = CD \sin C + DE \sin E$. Adding these two bounds gives
+\[
+2BF \geq AB \sin B + AF \sin F + CD \sin C + DE \sin E.
+\]
+Applying the same strip-width argument to the parallel pairs $(AB, DE)$ with segment $BD$, and $(CD, FA)$ with segment $FD$, we obtain
+\[
+2BD \geq BC \sin B + CD \sin D + AF \sin A + EF \sin E,
+\]
+\[
+2FD \geq EF \sin F + DE \sin D + AB \sin A + BC \sin C.
+\]
+
+Dividing these three inequalities by $\sin A$, $\sin C$, and $\sin E$, respectively, and adding them together yields
+\begin{align*}
+4(R_A + R_C + R_E) &= 2\left(\frac{BF}{\sin A} + \frac{BD}{\sin C} + \frac{FD}{\sin E}\right) \\
+&\geq AB\left(\frac{\sin B}{\sin A} + \frac{\sin A}{\sin E}\right) + BC\left(\frac{\sin B}{\sin C} + \frac{\sin C}{\sin E}\right) \\
+&\quad + CD\left(\frac{\sin C}{\sin A} + \frac{\sin D}{\sin C}\right) + DE\left(\frac{\sin E}{\sin A} + \frac{\sin D}{\sin E}\right) \\
+&\quad + EF\left(\frac{\sin E}{\sin C} + \frac{\sin F}{\sin E}\right) + AF\left(\frac{\sin F}{\sin A} + \frac{\sin A}{\sin C}\right).
+\end{align*}
+Using $A = D$, $B = E$, and $C = F$, each parenthetical factor has the form $\frac{u}{v} + \frac{v}{u}$ for positive real numbers $u, v$, which is at least $2$ by AM--GM. Therefore,
+\[
+4(R_A + R_C + R_E) \geq 2(AB + BC + CD + DE + EF + FA) = 2P,
+\]
+and dividing by $4$ gives $R_A + R_C + R_E \geq \frac{P}{2}$.

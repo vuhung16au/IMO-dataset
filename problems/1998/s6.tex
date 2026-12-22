@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+
+The least possible value of $f(1998)$ is $120$.
+
+Let $f : \mathbb{N} \to \mathbb{N}$ be any function satisfying $f(t^2 f(s)) = s f(t)^2$ for all $s, t \in \mathbb{N}$, and set $d = f(1)$.
+\begin{itemize}
+  \item Setting $s = t = 1$ gives $f(d) = d^2$.
+  \item Setting $t = 1$ gives $f(f(s)) = d^2 s$ for all $s \in \mathbb{N}$. In particular, $f$ is injective.
+  \item Setting $s = 1$ gives $f(d t^2) = f(t)^2$ for all $t \in \mathbb{N}$.
+\end{itemize}
+Using these three identities, for any $a, b \in \mathbb{N}$ we obtain
+\[
+  f(dab)^2 = f\bigl(d(dab)^2\bigr) = f\bigl(b^2 \cdot d^3 a^2\bigr) = f\bigl(b^2 f(f(da^2))\bigr) = f(da^2) f(b)^2 = f(a)^2 f(b)^2.
+\]
+Taking positive square roots gives
+\[
+  f(dab) = f(a) f(b).
+\]
+Setting $b = 1$ yields $f(da) = d f(a)$, and hence $d f(ab) = f(a) f(b)$ for all $a, b \in \mathbb{N}$.
+
+Next, we show that $d \mid f(n)$ for all $n \in \mathbb{N}$. By induction on $k \ge 1$, the relation $d f(ab) = f(a) f(b)$ gives $d^{k-1} f(n^k) = f(n)^k$. For any prime $p$, if $v_p(f(n)) < v_p(d)$, then choosing $k$ sufficiently large makes $k v_p(f(n)) < (k-1) v_p(d) \le v_p(d^{k-1} f(n^k))$, a contradiction. Thus $v_p(d) \le v_p(f(n))$ for every prime $p$, so $d \mid f(n)$.
+
+Define $g(n) = f(n) / d \in \mathbb{N}$. Then $g(1) = 1$, $g(ab) = g(a)g(b)$ for all $a, b \in \mathbb{N}$, and
+\[
+  d^2 g(g(n)) = d f(g(n)) = f(d g(n)) = f(f(n)) = d^2 n,
+\]
+so $g(g(n)) = n$ for all $n \in \mathbb{N}$. Furthermore, for any prime $p$, if $g(p) = uv$ with $u, v \in \mathbb{N}$, then $p = g(g(p)) = g(u)g(v)$, so one of $g(u)$ or $g(v)$ equals $1$, whence $u = g(g(u)) = g(1) = 1$ or $v = 1$. Therefore $g$ maps primes to primes and acts as an involution on the set of primes.
+
+Conversely, let $g : \mathbb{N} \to \mathbb{N}$ be any completely multiplicative function whose restriction to the primes is an involution. Then $g(g(n)) = n$ for all $n \in \mathbb{N}$, and $f(n) = g(n)$ (corresponding to $d = 1$) satisfies $f(t^2 f(s)) = g(t^2 g(s)) = g(t)^2 g(g(s)) = s g(t)^2 = s f(t)^2$.
+
+Now $1998 = 2 \cdot 3^3 \cdot 37$. For any valid function $f$, we have
+\[
+  f(1998) = d g(1998) \ge g(2) g(3)^3 g(37),
+\]
+where $g(2)$, $g(3)$, and $g(37)$ are three distinct primes. The product of the cube of one prime and the first powers of two other distinct primes is at least $2^3 \cdot 3 \cdot 5 = 120$. Equality is achieved by taking $d = 1$ and the prime involution $g$ that swaps $2 \leftrightarrow 3$, swaps $5 \leftrightarrow 37$, and fixes all other primes, which gives $f(1998) = 3 \cdot 2^3 \cdot 5 = 120$.

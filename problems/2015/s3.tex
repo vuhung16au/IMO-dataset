@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Because $\triangle ABC$ is acute, its orthocentre $H$ lies strictly inside $\triangle ABC$ and hence strictly inside $\Gamma$. Let $R$ be the circumradius of $\triangle ABC$ and $O$ its circumcentre, so $R^2 - HO^2 > 0$. Consider the negative inversion $\Psi$ centered at $H$ with power $-\frac{1}{2}(R^2 - HO^2)$; that is, $\Psi$ maps each point $P \neq H$ to the point $P'$ on the ray opposite to $\overrightarrow{HP}$ such that $HP \cdot HP' = \frac{1}{2}(R^2 - HO^2)$.
+
+For any point $P \in \Gamma$, let $P^*$ be the second intersection of line $HP$ with $\Gamma$. Then $P^*$ lies on the ray opposite to $\overrightarrow{HP}$ and $HP \cdot HP^* = R^2 - HO^2$, so $\Psi(P)$ is the midpoint of segment $HP^*$. In particular, $\Psi$ maps $\Gamma$ to its nine-point circle $\omega_9$ of $\triangle ABC$ (since $\omega_9$ is the image of $\Gamma$ under the homothety centered at $H$ with ratio $\frac{1}{2}$). Let us check the images of $A, Q, K$ under $\Psi$:
+\begin{itemize}
+  \item For $A$, the second intersection $A^*$ of $AH$ with $\Gamma$ is the reflection of $H$ across $BC$, so the foot $F$ of the altitude from $A$ is the midpoint of $HA^*$. Thus $\Psi(A) = F$.
+  \item For $Q$, since $\angle HQA = 90^\circ$, the second intersection $Q^*$ of $QH$ with $\Gamma$ satisfies $\angle AQQ^* = 90^\circ$, so $AQ^*$ is a diameter of $\Gamma$. It is well known that the midpoint $M$ of $BC$ is the midpoint of $HQ^*$ (since $HBQ^*C$ is a parallelogram). Thus $\Psi(Q) = M$.
+  \item Let $L = \Psi(K) \in \omega_9$. Since $L$ lies on the ray opposite to $\overrightarrow{HK}$ and $M$ lies on the ray opposite to $\overrightarrow{HQ}$ with $HK \cdot HL = HQ \cdot HM$, we have $\triangle HKQ \sim \triangle HML$. Hence $\angle HML = \angle HKQ = 90^\circ$.
+\end{itemize}
+
+Because $H$ lies on the circumcircle $(KQH)$, its image $\Psi((KQH))$ is the line $LM$. Moreover, $H$ does not lie on $(FKM)$ (as we will show below that $A, Q, L$ are not collinear, so $\Psi^{-1}$ maps $(AQL)$ to the circle $(FKM)$). Since $\Psi$ is conformal and preserves tangency, proving that $(KQH)$ and $(FKM)$ are tangent at $K$ is equivalent to proving that line $LM$ is tangent to $(AQL)$ at $L$.
+
+\textbf{Claim 1.} Line $LM$ is parallel to line $AQ$ (and distinct from it).
+\begin{proof}
+Since $M = \Psi(Q)$, the points $Q, H, M$ are collinear. Both $AQ$ and $LM$ are perpendicular to line $HM$ because $\angle HQA = 90^\circ$ and $\angle HML = 90^\circ$. Moreover, $M$ lies strictly inside $\Gamma$ while $Q \in \Gamma$, so $M \neq Q$; since $HM$ meets $AQ$ only at $Q$, we have $M \notin AQ$, and thus $LM$ and $AQ$ are distinct parallel lines.
+\end{proof}
+
+\textbf{Claim 2.} $LA = LQ$.
+\begin{proof}
+Let $T$ be the midpoint of $AH$ and $N$ be the midpoint of $HQ$. Because $T \in \omega_9$ and $M \in \omega_9$ are the midpoints of $HA$ and $HQ^*$ respectively, and $O$ is the midpoint of $AQ^*$, the segment $OT$ is a midline of $\triangle AHQ^*$. Hence $OT \parallel HQ^*$, which is line $HQ$. In addition, $TH$ and $OM$ are equal and parallel (since $OM = \frac{1}{2}AH = TH$ and $OM \parallel AH$), so $THMO$ is a parallelogram; its diagonals $TM$ and $HO$ bisect each other at the nine-point centre, meaning $TM$ is a diameter of $\omega_9$.
+
+Since $L \in \omega_9$, we have $\angle TLM = 90^\circ$. In $\triangle HQA$, $TN$ is a midline, so $\angle HNT = \angle HQA = 90^\circ$. Combined with $\angle HML = 90^\circ$, the quadrilateral $LTNM$ has three right angles and is therefore a rectangle. Consequently, $LT \parallel MN$, which is line $HQ$. Since $OT \parallel HQ$ as well, the points $L, T, O$ are collinear.
+
+Because $O$ is the circumcentre of $\triangle ABC$ and $A, Q \in \Gamma$, we have $OA = OQ$. Furthermore, $LO$ is parallel to $HQ$ and hence perpendicular to $AQ$. Thus $LO$ is the perpendicular bisector of $AQ$, which implies $LA = LQ$ (and in particular $L \notin AQ$ since $A \neq Q$, confirming that $A, Q, L$ are not collinear).
+\end{proof}
+
+Since $LA = LQ$ and $LM \parallel AQ$, the tangent to $(AQL)$ at $L$ is parallel to $AQ$ and therefore coincides with line $LM$. Applying $\Psi^{-1}$, we conclude that the circumcircles of triangles $KQH$ and $FKM$ are tangent to each other at $K$.

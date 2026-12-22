@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+The solutions are $(a, b) = (7k^2, 7k)$ for all positive integers $k$, together with $(11, 1)$ and $(49, 1)$.
+
+Since $ab^2 + b + 7$ divides $a^2b + a + b$, it also divides
+\[
+  a(ab^2 + b + 7) - b(a^2b + a + b) = 7a - b^2.
+\]
+We consider three cases according to the sign of $7a - b^2$:
+
+\begin{itemize}
+  \item \textbf{Case 1: $7a - b^2 = 0$.} Then $b^2 = 7a$, so $7 \mid b$. Writing $b = 7k$ for a positive integer $k$ gives $a = 7k^2$. Conversely, for $(a, b) = (7k^2, 7k)$ we have
+  \[
+    ab^2 + b + 7 = 7(49k^4 + k + 1) \quad \text{and} \quad a^2b + a + b = 7k(49k^4 + k + 1),
+  \]
+  so divisibility holds for every $k \ge 1$.
+
+  \item \textbf{Case 2: $7a - b^2 < 0$.} Then $0 < b^2 - 7a < b^2 < ab^2 + b + 7$ (since $a \ge 1$), which contradicts $ab^2 + b + 7 \mid b^2 - 7a$.
+
+  \item \textbf{Case 3: $7a - b^2 > 0$.} Then $ab^2 + b + 7 \le 7a - b^2 < 7a$, which implies $b^2 < 7$, so $b \in \{1, 2\}$.
+  \begin{itemize}
+    \item If $b = 1$, the condition is $a + 8 \mid a^2 + a + 1$. Since $a^2 + a + 1 = (a + 8)(a - 7) + 57$, this is equivalent to $a + 8 \mid 57$. As $a + 8 \ge 9$ and $57 = 3 \cdot 19$, we must have $a + 8 \in \{19, 57\}$, yielding $a = 11$ and $a = 49$. Both $(11, 1)$ and $(49, 1)$ satisfy the divisibility condition.
+
+    \item If $b = 2$, the condition is $4a + 9 \mid 2a^2 + a + 2$. Multiplying the right-hand side by $8$ gives
+    \[
+      8(2a^2 + a + 2) = 16a^2 + 8a + 16 = (4a + 9)(4a - 7) + 79,
+    \]
+    so $4a + 9 \mid 79$. Since $4a + 9 \ge 13$ and $79$ is prime, we must have $4a + 9 = 79$, which gives $4a = 70$, impossible for an integer $a$.
+  \end{itemize}
+\end{itemize}

@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+Since $abc = 1$, we may substitute $a = \frac{1}{x}$, $b = \frac{1}{y}$, and $c = \frac{1}{z}$, where $x, y, z$ are positive real numbers satisfying $xyz = 1$. Then each term of the given sum becomes
+\[
+\frac{1}{a^3(b+c)} = \frac{x^3}{\frac{1}{y} + \frac{1}{z}} = \frac{x^3 yz}{y+z} = \frac{x^2}{y+z}.
+\]
+Let $E$ denote the left-hand side of the desired inequality, so
+\[
+E = \frac{x^2}{y+z} + \frac{y^2}{z+x} + \frac{z^2}{x+y}.
+\]
+By the Cauchy--Schwarz inequality,
+\[
+\big((y+z) + (z+x) + (x+y)\big) E \geq (x + y + z)^2.
+\]
+Since $(y+z) + (z+x) + (x+y) = 2(x + y + z) > 0$, dividing both sides by $2(x+y+z)$ yields
+\[
+E \geq \frac{x + y + z}{2}.
+\]
+By the AM--GM inequality,
+\[
+x + y + z \geq 3\sqrt[3]{xyz} = 3.
+\]
+Combining the two inequalities gives $E \geq \frac{3}{2}$, with equality when $x = y = z = 1$ (that is, $a = b = c = 1$).

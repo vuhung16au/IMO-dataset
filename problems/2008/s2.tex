@@ -1,0 +1,43 @@
+\subsection*{Solution 1}
+(a) Set
+\[
+u = \frac{x}{x-1}, \qquad v = \frac{y}{y-1}, \qquad w = \frac{z}{z-1}.
+\]
+Note that $u - 1 = \frac{1}{x-1}$, so $\frac{u}{u-1} = x$, and similarly $\frac{v}{v-1} = y$ and $\frac{w}{w-1} = z$. Since $xyz = 1$, we obtain
+\[
+uvw = (u-1)(v-1)(w-1) = uvw - (uv + vw + wu) + (u + v + w) - 1,
+\]
+which simplifies to
+\[
+uv + vw + wu - (u + v + w) = -1.
+\]
+Therefore,
+\[
+u^2 + v^2 + w^2 - 1 = (u + v + w - 1)^2 - 2\bigl(uv + vw + wu - (u + v + w) + 1\bigr) = (u + v + w - 1)^2 \ge 0.
+\]
+Hence
+\[
+\frac{x^2}{(x-1)^2} + \frac{y^2}{(y-1)^2} + \frac{z^2}{(z-1)^2} = u^2 + v^2 + w^2 \ge 1.
+\]
+
+(b) From the identity in part (a), equality holds if and only if $u + v + w = 1$. Writing $x = \frac{1}{q}$, $y = pq$, and $z = \frac{1}{p}$ for nonzero rational numbers $p, q$ automatically ensures $xyz = 1$, and $x, y, z \neq 1$ holds as long as $p \neq 1$, $q \neq 1$, and $pq \neq 1$. Substituting these into $u + v + w = 1$ gives
+\[
+\frac{1}{1-q} + \frac{pq}{pq-1} + \frac{1}{1-p} = 1,
+\]
+which rearranges to
+\[
+\frac{(1-p)(1-q)(pq-1) - (1-p)(pq-1) - pq(1-p)(1-q) - (1-q)(pq-1)}{(1-p)(1-q)(pq-1)} = 0.
+\]
+Expanding the numerator, we find it equals $p^2 q + pq^2 - 3pq + 1$, so equality holds whenever
+\[
+p + q + \frac{1}{pq} = 3 \iff pq^2 + (p^2 - 3p)q + 1 = 0.
+\]
+The discriminant of this quadratic in $q$ is
+\[
+(p^2 - 3p)^2 - 4p = p(p^3 - 6p^2 + 9p - 4) = p(p-1)^2(p-4) = p^2(p-1)^2\left(1 - \frac{4}{p}\right).
+\]
+For each integer $n \ge 4$, set $p = -\frac{4}{n^2 - 1} \in \mathbb{Q}$. Then $1 - \frac{4}{p} = n^2$, so the quadratic has the rational root
+\[
+q = \frac{3 - p + (p-1)n}{2} \in \mathbb{Q}.
+\]
+Since $n \ge 4$, we have $-1 < p < 0$, so $3 - p < 4$ and $(p-1)n < -4$, which gives $q < 0$. In particular, $p \neq 0, 1$ and $q \neq 0, 1$. Moreover, $pq \neq 1$, because $pq = 1$ would imply $p + \frac{1}{p} + 1 = 3$, forcing $p = 1$. Thus each integer $n \ge 4$ yields a distinct rational triple $(x, y, z) = \left(\frac{1}{q}, pq, \frac{1}{p}\right)$ with $xyz = 1$ and $x, y, z \neq 1$ for which equality holds.

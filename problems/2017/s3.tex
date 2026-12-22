@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+No, the hunter cannot guarantee that $A_N B_N \le 100$ after $N = 10^9$ rounds. We describe a strategy for the rabbit and an adversarial choice of tracking points $P_n$ that forces $A_N B_N > 100$.
+
+\textbf{Claim.} Suppose at the start of some round the rabbit is at $A$ and the hunter is at $B$ with $AB = d \ge 1$. For any integer $n \ge 4d$, the rabbit and the tracking device can act over the next $n$ rounds so that at the end of those $n$ rounds, the distance between the rabbit and the hunter is strictly greater than $\sqrt{d^2 + \frac{1}{2}}$.
+\begin{proof}
+Let $\ell$ be the line $AB$, and let $M$ be the point on ray $BA$ beyond $A$ such that $AM = \sqrt{n^2 - 1}$. Let $X$ and $Y$ be the two points at distance $1$ from $M$ on the line through $M$ perpendicular to $\ell$, so $XY = 2$ and $AX = AY = \sqrt{AM^2 + 1} = n$.
+
+Over the next $n$ rounds, the rabbit chooses one of the two points $X$ or $Y$ (to be selected based on the hunter's final position, as explained below) and walks along the straight line segment from $A$ to that point in $n$ steps of length $1$. At the $k$-th step ($1 \le k \le n$), the rabbit is at distance $\frac{k}{n} \le 1$ from $\ell$, so the tracking device can report $P_k$ to be the orthogonal projection of the rabbit's position onto $\ell$. Note that the sequence of reported points $P_1, \dots, P_n$ is identical whether the rabbit walks toward $X$ or toward $Y$, so the hunter's final position $H$ after these $n$ rounds is independent of this choice. Since the hunter takes $n$ steps of length $1$, we have $BH \le n$.
+
+Because $P_1, \dots, P_n$ do not distinguish between $X$ and $Y$, the rabbit may choose the target $Z \in \{X, Y\}$ that maximizes $HZ$; by symmetry across $\ell$, $H$ and the other point lie on the same side of $\ell$ (or $H \in \ell$). Letting $H'$ be the orthogonal projection of $H$ onto $\ell$, we therefore have $HZ \ge H'Z$. Furthermore, $BH' \le BH \le n$, and since $n \ge 4d \ge 4$, we have $\sqrt{n^2 - 1} > n - \frac{1}{n}$, so
+\[
+BM - BH' \ge d + \sqrt{n^2 - 1} - n > d - \frac{1}{n} > 0.
+\]
+Hence $H'M \ge BM - BH' > d - \frac{1}{n}$, and therefore
+\[
+HZ^2 \ge (H'Z)^2 = 1 + (H'M)^2 > 1 + \left(d - \frac{1}{n}\right)^2 = d^2 + 1 - \frac{2d}{n} + \frac{1}{n^2} > d^2 + 1 - \frac{2d}{4d} = d^2 + \frac{1}{2},
+\]
+as claimed.
+\end{proof}
+
+To defeat the hunter at $N = 10^9$, the rabbit moves arbitrarily for the first $N - 8{,}000{,}001$ rounds. Let $A$ and $B$ be the positions of the rabbit and hunter at that moment. On the next round, the rabbit picks two opposite points $X, Y$ at distance $1$ from $A$ (so $XY = 2$) and the tracking device reports $P = A$. Whichever point $B'$ the hunter moves to, the parallelogram law gives
+\[
+B'X^2 + B'Y^2 = 2(B'A^2 + AX^2) \ge 2,
+\]
+so at least one of $X, Y$ has distance at least $1$ from $B'$; the rabbit chooses that point, achieving distance $d \ge 1$ with $8{,}000{,}000$ rounds remaining.
+
+The rabbit now partitions the remaining $8{,}000{,}000$ rounds into $20{,}000$ blocks of $400$ rounds (or single rounds once $d > 100$):
+\begin{itemize}
+  \item Whenever $1 \le d \le 100$ at the start of a block, the rabbit applies the Claim with $n = 400 \ge 4d$, increasing $d^2$ by more than $\frac{1}{2}$ in $400$ rounds.
+  \item Once $d > 100$ is reached, on each remaining round the rabbit simply steps $1$ unit directly away from the hunter's current position $B_{t-1}$; then $B_{t-1} A_t = d + 1$, so by the triangle inequality $A_t B_t \ge (d + 1) - 1 = d > 100$.
+\end{itemize}
+Since $d^2$ starts at least $1$ and increases by more than $\frac{1}{2}$ in each $400$-round block while $d \le 100$, the distance $d$ must exceed $100$ within at most $20{,}000$ blocks ($8{,}000{,}000$ rounds), as $1 + 20{,}000 \cdot \frac{1}{2} = 10{,}001 > 100^2$. Thus $A_N B_N > 100$.

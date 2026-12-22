@@ -1,0 +1,52 @@
+\subsection*{Solution 1}
+
+(a) Represent the configuration after $t$ steps ($t \ge 0$, so steps $s_0, \dots, s_{t-1}$ have been performed) by the state $(v_t, t \bmod n)$, where $v_t \in \{0, 1\}^n$ records whether each lamp $L_0, \dots, L_{n-1}$ is off ($0$) or on ($1$). Since there are only $n \cdot 2^n$ possible states, by the pigeonhole principle there exist integers $0 \le a < b$ such that
+\[
+(v_a, a \bmod n) = (v_b, b \bmod n).
+\]
+Observe that each transition $(v_i, i \bmod n) \mapsto (v_{i+1}, (i+1) \bmod n)$ is injective: given $(v_{i+1}, (i+1) \bmod n)$, we know $i \bmod n$, and since step $s_i$ only possibly changes $L_i$ while leaving $L_{i-1}$ unchanged, $v_i$ is uniquely recovered from $v_{i+1}$ by toggling $L_i$ if and only if $L_{i-1}$ is on in $v_{i+1}$.
+
+By backward induction from $a$ and $b$, $(v_a, a \bmod n) = (v_b, b \bmod n)$ implies $(v_{a-1}, (a-1) \bmod n) = (v_{b-1}, (b-1) \bmod n)$, and continuing down to $0$ yields $(v_0, 0) = (v_{b-a}, (b-a) \bmod n)$. Thus, after $M(n) = b - a > 0$ steps, all lamps are on again.
+
+\medskip
+(b) We prove by induction on $k \ge 1$ that for $n = 2^k$ lamps, the following two properties hold:
+\begin{enumerate}
+    \item[(i)] During the first $n - 1$ full rounds (steps $s_0, \dots, s_{n(n-1)-1}$), lamp $L_{n-1}$ is never toggled and thus remains on throughout.
+    \item[(ii)] After $n(n - 1)$ steps, lamps $L_0, \dots, L_{n-2}$ are all off and $L_{n-1}$ is on.
+\end{enumerate}
+Note that (i) and (ii) immediately imply the desired result: in the next $n - 1$ steps $s_{n(n-1)}, \dots, s_{n^2 - 2}$, lamp $L_{n-1}$ is on so $L_0$ turns on, then $L_1$ turns on, and inductively $L_0, \dots, L_{n-2}$ all turn on. Hence after $n(n - 1) + (n - 1) = n^2 - 1$ steps, all $n$ lamps are on.
+
+For the base case $k = 1$ ($n = 2$), $n - 1 = 1$ round consists of $s_0$ (which turns $L_0$ off) and $s_1$ (since $L_0$ is off, $L_1$ is not toggled). Thus $L_1$ remains on, and after $2$ steps $L_0$ is off and $L_1$ is on, verifying (i) and (ii).
+
+For the inductive step, assume (i) and (ii) hold for $n = 2^k$, and consider $2n = 2^{k+1}$ lamps $L_0, \dots, L_{2n-1}$, all initially on.
+\begin{itemize}
+    \item \emph{First $n - 1$ rounds ($2n(n - 1)$ steps):} As long as $L_{n-1}$ and $L_{2n-1}$ remain on, the block $L_0, \dots, L_{n-1}$ receives the exact same sequence of triggers as an isolated circle of $n$ lamps, and likewise for $L_n, \dots, L_{2n-1}$. By (i) for $n$, neither $L_{n-1}$ nor $L_{2n-1}$ is toggled during these $n - 1$ rounds. By (ii) for $n$, after $n - 1$ rounds, $L_0, \dots, L_{n-2}$ and $L_n, \dots, L_{2n-2}$ are off, while $L_{n-1}$ and $L_{2n-1}$ are on.
+    \item \emph{Round $n$ ($2n$ steps):} Since $L_{2n-1}$ is on, $L_0$ turns on, followed sequentially by $L_1, \dots, L_{n-2}$. Then $L_{n-1}$ sees $L_{n-2}$ on, so $L_{n-1}$ turns off. Consequently, $L_n$ sees $L_{n-1}$ off and remains off, as do $L_{n+1}, \dots, L_{2n-2}$. Finally, $L_{2n-1}$ sees $L_{2n-2}$ off and remains on. Thus, after $n$ rounds, $L_0, \dots, L_{n-2}$ and $L_{2n-1}$ are on, while $L_{n-1}, \dots, L_{2n-2}$ are off.
+    \item \emph{Next $n - 1$ rounds ($2n(n - 1)$ steps):} Throughout these $n - 1$ rounds, $L_0, \dots, L_{n-2}$ start on and $L_{2n-1}$ is on, so $L_0, \dots, L_{n-2}$ undergo the exact same transitions as the first $n - 1$ lamps of an $n$-lamp circle in its first $n - 1$ rounds. By (i) for $n$, $L_{n-2}$ is off at the end of each of these $n - 1$ rounds, so $L_{n-1}$ is never toggled and remains off. Because $L_{n-1}$ stays off, $L_n, \dots, L_{2n-2}$ are never toggled and remain off, and $L_{2n-1}$ is never toggled and remains on. By (ii) for $n$, after these $n - 1$ rounds (a total of $2n - 1$ rounds), $L_0, \dots, L_{2n-2}$ are all off and $L_{2n-1}$ is on.
+\end{itemize}
+In all $2n - 1$ rounds, $L_{2n-1}$ was never toggled, completing the induction.
+
+\medskip
+(c) Let $N = 2^k$, so $n = N + 1$. We compare the $n$-lamp circle $L_0, \dots, L_{n-1}$ with an $N$-lamp circle $L'_0, \dots, L'_{N-1}$ (both initially all on). We prove by induction on $m \in \{1, 2, \dots, N - 1\}$ that after $m$ full rounds ($mn$ steps in the $n$-lamp circle and $mN$ steps in the $N$-lamp circle):
+\begin{itemize}
+    \item $L_0$ is off and $L_1$ is on, and
+    \item $L_{i+2}$ has the same state as $L'_i$ for all $i = 0, 1, \dots, N - 2$.
+\end{itemize}
+For $m = 1$: in the $n$-lamp circle, $L_0$ turns off, $L_1$ stays on, $L_2$ turns off, $L_3$ stays on, and in general $L_j$ is off for even $j$ and on for odd $j$ (since $n - 1 = N$ is even, $L_{n-1}$ turns off). In the $N$-lamp circle, $L'_i$ is similarly off for even $i$ and on for odd $i$. Thus $L_{i+2} = L'_i$ for $0 \le i \le N - 2$.
+
+Assume the claim holds after $m$ rounds, where $1 \le m \le N - 2$. Consider round $m + 1$ in the $n$-lamp circle:
+\begin{itemize}
+    \item First, $L_0$ acts. Its predecessor is $L_{n-1} = L_{(N-2)+2}$, which has the same state as $L'_{N-2}$ after $m$ rounds. By the proof of (b) (specifically, since $L'_{N-1}$ is never toggled in the first $N - 1$ rounds of the $N$-lamp circle), $L'_{N-2}$ is off after each of rounds $1, \dots, N - 2$. Hence $L_{n-1}$ is off, so $L_0$ is not toggled and remains off.
+    \item Next, $L_1$ acts. Since $L_0$ is off, $L_1$ is not toggled and remains on.
+    \item Next, $L_2$ acts. Its predecessor $L_1$ is on, just as $L'_{N-1}$ (the predecessor of $L'_0$) is on throughout the first $N - 1$ rounds of the $N$-lamp circle. Since $L_2$ and $L'_0$ have the same state before round $m + 1$, they have the same state after acting.
+    \item Sequentially for $i = 1, 2, \dots, N - 2$, $L_{i+2}$ has predecessor $L_{i+1} = L'_{i-1}$ and initial state $L'_i$, so it ends round $m + 1$ in the same state as $L'_i$.
+\end{itemize}
+This completes the induction.
+
+Setting $m = N - 1 = n - 2$, after $(n - 2)n$ steps, $L_0$ is off, $L_1$ is on, and $L_{i+2}$ has the same state as $L'_i$ after $N(N - 1)$ steps. By part (b), $L'_0, \dots, L'_{N-2}$ are all off, so $L_2, \dots, L_{n-1}$ are all off. Thus, after $(n - 2)n$ steps, $L_1$ is on and all other lamps are off.
+
+In the next $n + 1$ steps: $L_0$ sees $L_{n-1}$ off and stays off; $L_1$ sees $L_0$ off and stays on; then $L_2, L_3, \dots, L_{n-1}, L_0$ each see their predecessor on and turn on in succession. Therefore, after
+\[
+(n - 2)n + (n + 1) = n^2 - n + 1
+\]
+steps, all $n$ lamps are on again.

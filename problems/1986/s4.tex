@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+Let $A_1, A_2, \dots, A_n$ be the vertices of the regular $n$-gon in cyclic order, with $A_1 = A$ and $A_2 = B$. Since $\triangle XYZ \cong \triangle OAB$, we have $YZ = AB$, $XY = XZ = OA$, and $\angle YXZ = \frac{2\pi}{n}$, $\angle XYZ = \angle XZY = \frac{\pi}{2} - \frac{\pi}{n}$.
+
+Consider a phase of the motion in which $Z$ lies on side $A_1 A_2$ and $Y$ lies on the adjacent side $A_2 A_3$ (initially $Z = A_2 = B$ and $Y = A_3$, so $X = O$). In $\triangle Y A_2 Z$, the interior angle at $A_2$ is
+\[
+\angle Y A_2 Z = \pi - \frac{2\pi}{n}.
+\]
+Because $X$ lies inside the polygon, $X$ and $A_2$ lie on opposite sides of the line $YZ$. Moreover,
+\[
+\angle Y A_2 Z + \angle Y X Z = \left(\pi - \frac{2\pi}{n}\right) + \frac{2\pi}{n} = \pi,
+\]
+so the quadrilateral $A_2 Y X Z$ is cyclic. In this circle, the equal chords $XY = XZ$ subtend equal inscribed angles at $A_2$, so $\angle Y A_2 X = \angle Z A_2 X$. Thus $A_2 X$ bisects $\angle A_1 A_2 A_3$, which means $X$ lies on the line $A_2 O$.
+
+By the Law of Sines in $\triangle Y A_2 Z$, the circumdiameter $D$ of $A_2 Y X Z$ is constant and equal to
+\[
+D = \frac{YZ}{\sin \angle Y A_2 Z} = \frac{AB}{\sin\left(\pi - \frac{2\pi}{n}\right)} = \frac{AB}{\sin \frac{2\pi}{n}}.
+\]
+Let $\theta = \angle A_2 Z Y$. As $Z$ moves along $A_2 A_1$ from $A_2$ to $A_1$ and $Y$ moves along $A_3 A_2$ from $A_3$ to $A_2$, the angle $\theta$ varies continuously over $\left[0, \frac{2\pi}{n}\right]$ (since $\angle A_2 Z Y + \angle A_2 Y Z = \frac{2\pi}{n}$). In $\triangle A_2 Z X$, we have
+\[
+\angle A_2 Z X = \theta + \angle Y Z X = \theta + \frac{\pi}{2} - \frac{\pi}{n},
+\]
+which varies over $\left[\frac{\pi}{2} - \frac{\pi}{n}, \frac{\pi}{2} + \frac{\pi}{n}\right]$. By the Law of Sines in $\triangle A_2 Z X$,
+\[
+A_2 X = D \sin \angle A_2 Z X = \frac{AB}{\sin \frac{2\pi}{n}} \sin\left(\theta + \frac{\pi}{2} - \frac{\pi}{n}\right).
+\]
+At the endpoints $\theta = 0$ and $\theta = \frac{2\pi}{n}$, we obtain
+\[
+A_2 X = \frac{AB \cos \frac{\pi}{n}}{\sin \frac{2\pi}{n}} = \frac{AB}{2 \sin \frac{\pi}{n}} = A_2 O,
+\]
+so $X = O$. The maximum value of $A_2 X$ occurs when $\theta = \frac{\pi}{n}$ (so $\angle A_2 Z X = \frac{\pi}{2}$), giving
+\[
+A_2 X_{\max} = \frac{AB}{\sin \frac{2\pi}{n}} = \frac{A_2 O}{\cos \frac{\pi}{n}} > A_2 O.
+\]
+Hence $X$ moves along the ray $A_2 O$ beyond $O$, tracing out a line segment $O P_2$ of length
+\[
+O P_2 = A_2 X_{\max} - A_2 O = A_2 O \left(\frac{1}{\cos \frac{\pi}{n}} - 1\right) = \frac{AB\left(1 - \cos \frac{\pi}{n}\right)}{\sin \frac{2\pi}{n}},
+\]
+and then returning to $O$. (Note that $P_2$ lies strictly inside the $n$-gon: when $n$ is even, the opposite vertex is at distance $A_2 O$ from $O$ and $\sec \frac{\pi}{n} - 1 < 1$ for $n \geq 5$; when $n$ is odd, the opposite side is at distance $A_2 O \cos \frac{\pi}{n}$ from $O$ and $\sec \frac{\pi}{n} - 1 < \cos \frac{\pi}{n}$ since $\cos^2 \frac{\pi}{n} + \cos \frac{\pi}{n} - 1 > 0$ for $n \geq 5$.)
+
+Repeating this as $Y$ and $Z$ trace out all $n$ sides of the polygon, the locus of $X$ is the union of $n$ congruent line segments radiating from $O$, each of length $\frac{AB(1 - \cos(\pi/n))}{\sin(2\pi/n)}$, lying along the rays $A_k O$ extended past $O$ for $k = 1, 2, \dots, n$.

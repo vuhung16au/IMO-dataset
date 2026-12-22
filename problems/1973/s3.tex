@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+The minimum value of $a^2 + b^2$ is $\frac{4}{5}$.
+
+Since $x = 0$ is not a root of $x^4 + ax^3 + bx^2 + ax + 1 = 0$, we may divide by $x^2$ to obtain
+\[
+\left(x^2 + \frac{1}{x^2}\right) + a\left(x + \frac{1}{x}\right) + b = 0.
+\]
+Setting $y = x + \frac{1}{x}$, we have $x^2 + \frac{1}{x^2} = y^2 - 2$, so the equation becomes
+\[
+y^2 + ay + b - 2 = 0.
+\]
+For a real number $y$, the equation $x + \frac{1}{x} = y$ (equivalently, $x^2 - yx + 1 = 0$) has a real solution $x$ if and only if $y^2 - 4 \ge 0$, i.e., $|y| \ge 2$. Therefore, the original quartic has at least one real root if and only if the quadratic $y^2 + ay + b - 2 = 0$ has a real root $y$ with $|y| \ge 2$.
+
+For a real root of $y^2 + ay + b - 2 = 0$ to exist, its discriminant $\Delta = a^2 + 8 - 4b$ must be non-negative, and the two roots are
+\[
+y_{\pm} = \frac{-a \pm \sqrt{a^2 + 8 - 4b}}{2}.
+\]
+The larger absolute value among $y_+$ and $y_-$ is $\frac{|a| + \sqrt{a^2 + 8 - 4b}}{2}$, so the condition that at least one root satisfies $|y| \ge 2$ is equivalent to
+\[
+|a| + \sqrt{a^2 + 8 - 4b} \ge 4, \qquad \text{or} \qquad \sqrt{a^2 + 8 - 4b} \ge 4 - |a|.
+\]
+
+If $|a| > 1$, then $a^2 + b^2 \ge a^2 > 1 > \frac{4}{5}$.
+
+Now suppose $|a| \le 1$. Then $4 - |a| > 0$, so squaring both sides of $\sqrt{a^2 + 8 - 4b} \ge 4 - |a|$ yields
+\[
+a^2 + 8 - 4b \ge 16 - 8|a| + a^2 \implies b \le 2|a| - 2.
+\]
+Since $|a| \le 1$, we have $2|a| - 2 \le 0$, and hence $|b| \ge 2 - 2|a| \ge 0$. It follows that
+\[
+a^2 + b^2 \ge a^2 + (2 - 2|a|)^2 = 5a^2 - 8|a| + 4 = 5\left(|a| - \frac{4}{5}\right)^2 + \frac{4}{5} \ge \frac{4}{5}.
+\]
+
+Finally, equality $a^2 + b^2 = \frac{4}{5}$ is achieved when $(a, b) = \left(\frac{4}{5}, -\frac{2}{5}\right)$ (or $\left(-\frac{4}{5}, -\frac{2}{5}\right)$). Indeed, for $(a, b) = \left(\frac{4}{5}, -\frac{2}{5}\right)$, the equation factors as
+\[
+x^4 + \frac{4}{5}x^3 - \frac{2}{5}x^2 + \frac{4}{5}x + 1 = (x + 1)^2\left(x^2 - \frac{6}{5}x + 1\right) = 0,
+\]
+which has the real root $x = -1$. Thus the minimum value of $a^2 + b^2$ is $\frac{4}{5}$.

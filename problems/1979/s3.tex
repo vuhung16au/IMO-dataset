@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+Let the two circles have centers $O$ and $O'$. If the two circles coincide, then $O = O'$ and the two points coincide at all times, so $P = O$ satisfies the condition trivially. Assume henceforth that the circles are distinct, so $O \neq O'$.
+
+Let $P$ be the reflection of $A$ across the perpendicular bisector $\ell$ of the segment $OO'$ (if $A$ lies on $\ell$, then $P = A$). Since reflection across $\ell$ swaps $O$ and $O'$ and swaps $A$ and $P$, we have
+\[
+O'P = OA \qquad \text{and} \qquad OP = O'A.
+\]
+Moreover, reflection across $\ell$ is an orientation-reversing isometry that maps the pair of vectors $(\overrightarrow{OA}, \overrightarrow{OP})$ to $(\overrightarrow{O'P}, \overrightarrow{O'A})$. Working with directed angles modulo $2\pi$, we therefore have
+\[
+\angle(\overrightarrow{OA}, \overrightarrow{OP}) \equiv -\angle(\overrightarrow{O'P}, \overrightarrow{O'A}) \equiv \angle(\overrightarrow{O'A}, \overrightarrow{O'P}) \pmod{2\pi}.
+\]
+
+Let $X$ and $X'$ be the positions of the two moving points at an arbitrary time $t$ on the circles centered at $O$ and $O'$, respectively. Because the two points start simultaneously at $A$, move at constant speeds in the same sense, and complete one revolution in the same time, the directed angles $\angle(\overrightarrow{OA}, \overrightarrow{OX})$ and $\angle(\overrightarrow{O'A}, \overrightarrow{O'X'})$ are equal to the same angle $\theta$ modulo $2\pi$. Consequently,
+\begin{align*}
+\angle(\overrightarrow{OX}, \overrightarrow{OP}) &\equiv \angle(\overrightarrow{OA}, \overrightarrow{OP}) - \theta \pmod{2\pi}, \\
+\angle(\overrightarrow{O'P}, \overrightarrow{O'X'}) &\equiv \angle(\overrightarrow{O'P}, \overrightarrow{O'A}) + \theta \equiv -\angle(\overrightarrow{OA}, \overrightarrow{OP}) + \theta \equiv -\angle(\overrightarrow{OX}, \overrightarrow{OP}) \pmod{2\pi}.
+\end{align*}
+Thus $\cos\angle(\overrightarrow{OX}, \overrightarrow{OP}) = \cos\angle(\overrightarrow{O'P}, \overrightarrow{O'X'})$. Since $OX = OA = O'P$ and $OP = O'A = O'X'$, the Law of Cosines applied to triangles $POX$ and $PO'X'$ gives
+\begin{align*}
+PX^2 &= OP^2 + OX^2 - 2\cdot OP \cdot OX \cos\angle(\overrightarrow{OX}, \overrightarrow{OP}) \\
+&= O'X'^2 + O'P^2 - 2\cdot O'X' \cdot O'P \cos\angle(\overrightarrow{O'P}, \overrightarrow{O'X'}) = PX'^2.
+\end{align*}
+Hence $PX = PX'$ at all times.

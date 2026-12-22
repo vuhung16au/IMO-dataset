@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+
+Since $|\sin 2x| \le 1$ for all real $x$, both $\sqrt{1+\sin 2x}$ and $\sqrt{1-\sin 2x}$ are real and well-defined for all $x \in [0, 2\pi]$. Let
+\[
+y = \left|\sqrt{1+\sin 2x} - \sqrt{1-\sin 2x}\right| \ge 0.
+\]
+Squaring $y$ gives
+\[
+y^2 = (1 + \sin 2x) + (1 - \sin 2x) - 2\sqrt{1 - \sin^2 2x} = 2 - 2|\cos 2x|.
+\]
+Because $|\cos 2x| \ge 0$, we have $y^2 \le 2$, so $y \le \sqrt{2}$ holds for every $x \in [0, 2\pi]$.
+
+It remains to determine all $x \in [0, 2\pi]$ satisfying $2\cos x \le y$. We consider two cases according to the sign of $\cos 2x$:
+
+\textbf{Case 1:} $\cos 2x \ge 0$, which on $[0, 2\pi]$ corresponds to $x \in \left[0, \frac{\pi}{4}\right] \cup \left[\frac{3\pi}{4}, \frac{5\pi}{4}\right] \cup \left[\frac{7\pi}{4}, 2\pi\right]$.
+Here $|\cos 2x| = \cos 2x$, so
+\[
+y^2 = 2 - 2\cos 2x = 4\sin^2 x,
+\]
+and hence $y = 2|\sin x|$. The inequality $2\cos x \le y$ becomes $\cos x \le |\sin x|$.
+\begin{itemize}
+\item For $x \in \left[0, \frac{\pi}{4}\right]$, we have $\cos x \ge \sin x = |\sin x|$, with equality only at $x = \frac{\pi}{4}$.
+\item For $x \in \left[\frac{3\pi}{4}, \frac{5\pi}{4}\right]$, we have $\cos x < 0 \le |\sin x|$, so the inequality holds on the entire interval.
+\item For $x \in \left[\frac{7\pi}{4}, 2\pi\right]$, we have $\cos x \ge |\sin x|$, with equality only at $x = \frac{7\pi}{4}$.
+\end{itemize}
+Thus Case~1 yields $x \in \left\{\frac{\pi}{4}\right\} \cup \left[\frac{3\pi}{4}, \frac{5\pi}{4}\right] \cup \left\{\frac{7\pi}{4}\right\}$.
+
+\textbf{Case 2:} $\cos 2x < 0$, which on $[0, 2\pi]$ corresponds to $x \in \left(\frac{\pi}{4}, \frac{3\pi}{4}\right) \cup \left(\frac{5\pi}{4}, \frac{7\pi}{4}\right)$.
+Here $|\cos 2x| = -\cos 2x$, so
+\[
+y^2 = 2 + 2\cos 2x = 4\cos^2 x,
+\]
+and hence $y = 2|\cos x|$. The inequality $2\cos x \le 2|\cos x|$ holds for all $x$ in these intervals.
+
+Combining both cases, the given inequalities hold precisely for
+\[
+\frac{\pi}{4} \le x \le \frac{7\pi}{4}.
+\]

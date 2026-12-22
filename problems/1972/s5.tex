@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+Let
+\[
+M = \sup_{x \in \mathbb{R}} |f(x)|.
+\]
+Since $f$ is not identically zero and $|f(x)| \le 1$ for all $x \in \mathbb{R}$, we have $0 < M \le 1$.
+
+Suppose for the sake of contradiction that there exists $y_0 \in \mathbb{R}$ such that $|g(y_0)| > 1$. Then for every $x \in \mathbb{R}$, the triangle inequality gives
+\[
+2 |f(x)|\, |g(y_0)| = |2f(x)g(y_0)| = |f(x+y_0) + f(x-y_0)| \le |f(x+y_0)| + |f(x-y_0)| \le 2M.
+\]
+Dividing both sides by $2|g(y_0)|$, we obtain
+\[
+|f(x)| \le \frac{M}{|g(y_0)|}
+\]
+for all $x \in \mathbb{R}$. Since $|g(y_0)| > 1$ and $M > 0$, we have $\frac{M}{|g(y_0)|} < M$, which contradicts the definition of $M$ as the least upper bound of $|f(x)|$. Therefore, $|g(y)| \le 1$ for all $y \in \mathbb{R}$.

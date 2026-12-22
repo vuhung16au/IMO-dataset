@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+
+The only such function is $f(x) = \frac{1}{x}$ for all $x \in \mathbb{R}^+$.
+
+First, if $f(x) = \frac{1}{x}$, then by the AM-GM inequality we have
+\[
+  x f(y) + y f(x) = \frac{x}{y} + \frac{y}{x} \ge 2
+\]
+for all $x, y \in \mathbb{R}^+$, with equality if and only if $x = y$. Thus $y = x$ is the unique positive real number satisfying $x f(y) + y f(x) \le 2$.
+
+Conversely, suppose $f \colon \mathbb{R}^+ \to \mathbb{R}^+$ satisfies the problem condition. For each $x \in \mathbb{R}^+$, call the unique $y \in \mathbb{R}^+$ satisfying $x f(y) + y f(x) \le 2$ the \emph{partner} of $x$. Because the inequality $x f(y) + y f(x) \le 2$ is symmetric in $x$ and $y$, if $y$ is the partner of $x$, then $x$ satisfies the inequality for $y$, and by uniqueness $x$ must also be the partner of $y$.
+
+We claim that every $x \in \mathbb{R}^+$ is its own partner. Assume for the sake of contradiction that there exist $a \neq b$ in $\mathbb{R}^+$ that are partners of each other. Since $a$ is not its own partner, we have $a f(a) + a f(a) > 2$, so $f(a) > \frac{1}{a}$. Similarly, $f(b) > \frac{1}{b}$. Adding these yields
+\[
+  2 \ge a f(b) + b f(a) > \frac{a}{b} + \frac{b}{a} \ge 2,
+\]
+where the last step is AM-GM, a contradiction.
+
+Thus every $x \in \mathbb{R}^+$ is its own unique partner, which means
+\[
+  f(x) \le \frac{1}{x} \quad \text{for all } x \in \mathbb{R}^+,
+\]
+and
+\[
+  x f(y) + y f(x) > 2 \quad \text{for all } x \neq y \text{ in } \mathbb{R}^+.
+\]
+Fix any $x \in \mathbb{R}^+$. For every $\varepsilon > 0$, setting $y = x + \varepsilon \neq x$ gives
+\[
+  2 < x f(x + \varepsilon) + (x + \varepsilon) f(x) \le \frac{x}{x + \varepsilon} + (x + \varepsilon) f(x).
+\]
+Solving for $f(x)$ yields
+\[
+  f(x) > \frac{x + 2\varepsilon}{(x + \varepsilon)^2} = \frac{1}{x + \frac{\varepsilon^2}{x + 2\varepsilon}}.
+\]
+Letting $\varepsilon \to 0^+$, we obtain $f(x) \ge \frac{1}{x}$. Combined with $f(x) \le \frac{1}{x}$, this forces $f(x) = \frac{1}{x}$ for all $x \in \mathbb{R}^+$.

@@ -1,0 +1,46 @@
+\subsection*{Solution 1}
+
+Set $a_1 = x_1 y_1 - z_1^2 > 0$ and $a_2 = x_2 y_2 - z_2^2 > 0$. Since $x_1 > 0$ and $x_1 y_1 > z_1^2 \ge 0$, we have $y_1 > 0$; similarly, $y_2 > 0$. Let
+\[
+a = (x_1 + x_2)(y_1 + y_2) - (z_1 + z_2)^2.
+\]
+Expanding $a$ gives
+\[
+a = (x_1 y_1 - z_1^2) + (x_2 y_2 - z_2^2) + (x_1 y_2 + x_2 y_1 - 2z_1 z_2) = a_1 + a_2 + (x_1 y_2 + x_2 y_1 - 2z_1 z_2).
+\]
+Substituting $x_1 = \frac{a_1 + z_1^2}{y_1}$ and $x_2 = \frac{a_2 + z_2^2}{y_2}$, we obtain
+\[
+x_1 y_2 + x_2 y_1 - 2z_1 z_2 = \left(\frac{a_1 y_2}{y_1} + \frac{a_2 y_1}{y_2}\right) + \left(\frac{z_1^2 y_2}{y_1} + \frac{z_2^2 y_1}{y_2} - 2z_1 z_2\right).
+\]
+By the AM-GM inequality,
+\[
+\frac{a_1 y_2}{y_1} + \frac{a_2 y_1}{y_2} \ge 2\sqrt{a_1 a_2},
+\]
+with equality if and only if $\frac{a_1 y_2}{y_1} = \frac{a_2 y_1}{y_2}$. Furthermore,
+\[
+\frac{z_1^2 y_2}{y_1} + \frac{z_2^2 y_1}{y_2} - 2z_1 z_2 = y_1 y_2 \left(\frac{z_1}{y_1} - \frac{z_2}{y_2}\right)^2 \ge 0,
+\]
+with equality if and only if $\frac{z_1}{y_1} = \frac{z_2}{y_2}$. Combining these two estimates yields
+\begin{equation*}
+x_1 y_2 + x_2 y_1 - 2z_1 z_2 \ge 2\sqrt{a_1 a_2}.
+\end{equation*}
+In particular, $a \ge a_1 + a_2 + 2\sqrt{a_1 a_2} = (\sqrt{a_1} + \sqrt{a_2})^2 > 0$.
+
+Applying the AM-GM inequality again, we have $a_1 + a_2 \ge 2\sqrt{a_1 a_2}$ (with equality if and only if $a_1 = a_2$), and hence
+\[
+(a_1 + a_2)(x_1 y_2 + x_2 y_1 - 2z_1 z_2) \ge 2\sqrt{a_1 a_2} \cdot 2\sqrt{a_1 a_2} = 4a_1 a_2.
+\]
+We also have $(a_1 + a_2)^2 \ge 4a_1 a_2$ (since $(a_1 - a_2)^2 \ge 0$, with equality if and only if $a_1 = a_2$). Adding these two inequalities gives
+\[
+a(a_1 + a_2) = (a_1 + a_2)^2 + (a_1 + a_2)(x_1 y_2 + x_2 y_1 - 2z_1 z_2) \ge 8a_1 a_2.
+\]
+Dividing both sides by $a_1 a_2 a > 0$ yields the desired inequality:
+\[
+\frac{8}{(x_1 + x_2)(y_1 + y_2) - (z_1 + z_2)^2} \le \frac{1}{x_1 y_1 - z_1^2} + \frac{1}{x_2 y_2 - z_2^2}.
+\]
+
+Equality holds if and only if all intermediate inequalities are equalities, namely:
+\[
+a_1 = a_2, \qquad \frac{a_1 y_2}{y_1} = \frac{a_2 y_1}{y_2}, \qquad \text{and} \qquad \frac{z_1}{y_1} = \frac{z_2}{y_2}.
+\]
+From $a_1 = a_2 > 0$ and the second condition, we get $y_1^2 = y_2^2$, which implies $y_1 = y_2$ since $y_1, y_2 > 0$. Then the third condition gives $z_1 = z_2$, and finally $x_1 = \frac{a_1 + z_1^2}{y_1} = \frac{a_2 + z_2^2}{y_2} = x_2$. Conversely, if $x_1 = x_2$, $y_1 = y_2$, and $z_1 = z_2$, both sides equal $\frac{2}{x_1 y_1 - z_1^2}$. Thus, equality holds if and only if $x_1 = x_2$, $y_1 = y_2$, and $z_1 = z_2$.

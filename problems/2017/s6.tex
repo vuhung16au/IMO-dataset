@@ -1,0 +1,61 @@
+\subsection*{Solution 1}
+We proceed by induction on $|S| \ge 1$. For the base case $S = \{(x_1, y_1)\}$, since $\gcd(x_1, y_1) = 1$, B\'{e}zout's lemma gives integers $a_0, a_1$ such that $a_0 x_1 + a_1 y_1 = 1$, which is a homogeneous polynomial of degree $n = 1$.
+
+For the inductive step, let $|S| = m + 1 \ge 2$, and choose one point $(x_0, y_0) \in S$. By B\'{e}zout's lemma, there exist integers $u, v$ such that $u x_0 + v y_0 = 1$. Consider the integer matrix
+\[
+T = \begin{pmatrix} u & v \\ -y_0 & x_0 \end{pmatrix}.
+\]
+Since $\det T = u x_0 + v y_0 = 1$, the inverse matrix $T^{-1}$ also has integer entries, so $T$ maps primitive points bijectively to primitive points and sends $(x_0, y_0)$ to $(1, 0)$. Moreover, if a homogeneous integer polynomial $f(x, y)$ satisfies $f(T(x, y)) = 1$ for all $(x, y) \in S$, then $f(ux + vy, -y_0 x + x_0 y)$ is a homogeneous integer polynomial of the same degree that equals $1$ on $S$. Thus we may assume without loss of generality that $(x_0, y_0) = (1, 0)$, and denote the remaining $m$ points of $S$ by $(a_1, b_1), \dots, (a_m, b_m)$.
+
+By the induction hypothesis, there exists a nonconstant homogeneous integer polynomial $g(x, y)$ of some degree $d \ge 1$ such that $g(a_i, b_i) = 1$ for all $i = 1, \dots, m$. We look for a polynomial of the form
+\[
+f(x, y) = g(x, y)^M - C x^{dM - m} \prod_{i=1}^m (b_i x - a_i y),
+\]
+where $M \ge 1$ and $C \in \mathbb{Z}$ are chosen with $dM > m$. Then $f$ is homogeneous of degree $dM \ge 1$ with integer coefficients, and $f(a_i, b_i) = g(a_i, b_i)^M = 1$ for all $i = 1, \dots, m$. It remains to ensure that
+\[
+1 = f(1, 0) = g(1, 0)^M - C \prod_{i=1}^m b_i.
+\]
+\begin{itemize}
+  \item If $\prod_{i=1}^m b_i = 0$, then $b_i = 0$ for some $i$. Since $\gcd(a_i, b_i) = 1$, we must have $a_i = \pm 1$. By homogeneity of $g$, $1 = g(a_i, 0) = (\pm 1)^d g(1, 0)$, so $g(1, 0) = \pm 1$. Taking $C = 0$ and $M$ even with $dM > m$ gives $f(1, 0) = g(1, 0)^M = 1$.
+  \item If $\prod_{i=1}^m b_i \neq 0$, let $B = \prod_{i=1}^m |b_i| \ge 1$. For each $i$, reducing $1 = g(a_i, b_i)$ modulo $|b_i|$ gives $1 \equiv g(a_i, 0) = a_i^d g(1, 0) \pmod{|b_i|}$, so $\gcd(g(1, 0), |b_i|) = 1$. Hence $\gcd(g(1, 0), B) = 1$. By Euler's theorem, choosing $M = k \varphi(B)$ for a sufficiently large integer $k \ge 1$ (so that $dM > m$) yields $g(1, 0)^M \equiv 1 \pmod{B}$. Thus there exists an integer $C$ such that $g(1, 0)^M - C \prod_{i=1}^m b_i = 1$.
+\end{itemize}
+This completes the induction.
+
+\subsection*{Solution 2}
+We first establish a modular building block.
+
+\textbf{Claim.} For every positive integer $N$, there exists a nonconstant homogeneous integer polynomial $P(x, y)$ such that $P(x, y) \equiv 1 \pmod{N}$ for every primitive point $(x, y)$.
+\begin{proof}
+First suppose $N = p^e$ is a prime power.
+\begin{itemize}
+  \item If $p$ is odd, take $P_{p^e}(x, y) = (x^{p-1} + y^{p-1})^{\varphi(p^e)}$. Since $\gcd(x, y) = 1$, at least one of $x, y$ is not divisible by $p$, so $x^{p-1} + y^{p-1} \equiv 1$ or $2 \pmod{p}$. In either case, $x^{p-1} + y^{p-1}$ is coprime to $p$, so by Euler's theorem $P_{p^e}(x, y) \equiv 1 \pmod{p^e}$.
+  \item If $p = 2$, take $P_{2^e}(x, y) = (x^2 + xy + y^2)^{\varphi(2^e)}$. Since $\gcd(x, y) = 1$, at least one of $x, y$ is odd, so $x^2 + xy + y^2$ is always odd, and hence $P_{2^e}(x, y) \equiv 1 \pmod{2^e}$.
+\end{itemize}
+For a general $N = \prod_{j=1}^r p_j^{e_j}$, raise each $P_{p_j^{e_j}}$ to a positive integer power so that all $r$ polynomials have the same degree $D$ (for instance, the least common multiple of their degrees); each still satisfies $\equiv 1 \pmod{p_j^{e_j}}$ for all primitive $(x, y)$. By the Chinese Remainder Theorem, there exist integers $c_1, \dots, c_r$ such that $c_j \equiv 1 \pmod{p_j^{e_j}}$ and $c_j \equiv 0 \pmod{p_i^{e_i}}$ for $i \neq j$. Then $P(x, y) = \sum_{j=1}^r c_j P_{p_j^{e_j}}(x, y)^{D / \deg P_{p_j^{e_j}}}$ is homogeneous of degree $D$ and satisfies $P(x, y) \equiv 1 \pmod{N}$ for all primitive $(x, y)$.
+\end{proof}
+
+Now let $S' \subseteq S$ be obtained by keeping at most one point from each opposite pair $\{(a, b), (-a, -b)\}$. If we construct a homogeneous integer polynomial $f(x, y)$ of \emph{even} degree $n \ge 2$ such that $f(x, y) = 1$ on $S'$, then $f(-x, -y) = (-1)^n f(x, y) = f(x, y) = 1$, so $f$ works on all of $S$.
+
+Write $S' = \{(a_1, b_1), \dots, (a_m, b_m)\}$. If $m = 1$, we can square the degree-$1$ polynomial from B\'{e}zout's lemma. Assume $m \ge 2$, and for each $k = 1, \dots, m$, define
+\[
+L_k(x, y) = \prod_{i \neq k} (b_i x - a_i y),
+\]
+which is homogeneous of degree $m - 1$. Because no two points in $S'$ are scalar multiples of each other, $L_k(a_k, b_k) \neq 0$ for every $k$, while $L_k(a_i, b_i) = 0$ for all $i \neq k$.
+
+Let $N = \prod_{k=1}^m |L_k(a_k, b_k)| \ge 1$, and let $P(x, y)$ be a polynomial from the Claim for this $N$. Choose an even positive integer $C$ large enough that $C \deg P > m - 1$. For each $k = 1, \dots, m$, since $L_k(a_k, b_k) \mid N$ and $P(a_k, b_k) \equiv 1 \pmod{N}$, the number
+\[
+r_k = \frac{P(a_k, b_k)^C - 1}{L_k(a_k, b_k)}
+\]
+is an integer. Using B\'{e}zout's lemma to pick integers $u_k, v_k$ with $u_k a_k + v_k b_k = 1$, define
+\[
+Q_k(x, y) = r_k (u_k x + v_k y)^{C \deg P - (m - 1)},
+\]
+which is a homogeneous integer polynomial of degree $C \deg P - (m - 1) \ge 1$ satisfying $Q_k(a_k, b_k) = r_k$. Finally, set
+\[
+f(x, y) = P(x, y)^C - \sum_{k=1}^m L_k(x, y) Q_k(x, y).
+\]
+Then $f$ is homogeneous of even degree $C \deg P$, and for every $j \in \{1, \dots, m\}$,
+\[
+f(a_j, b_j) = P(a_j, b_j)^C - L_j(a_j, b_j) r_j = P(a_j, b_j)^C - \bigl(P(a_j, b_j)^C - 1\bigr) = 1.
+\]
+Hence $f$ satisfies all required conditions.

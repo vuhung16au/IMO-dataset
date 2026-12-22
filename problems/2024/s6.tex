@@ -1,0 +1,54 @@
+\subsection*{Solution 1}
+The smallest possible value is $c = 2$.
+
+\paragraph{Example achieving $2$ values.}
+Consider the function $f \colon \mathbb{Q} \to \mathbb{Q}$ defined by
+\[
+f(x) = \lfloor 2x \rfloor - x.
+\]
+Let us verify that $f$ is aquaesulian. Write $2x = m + \alpha$ and $2y = n + \beta$ with $m, n \in \mathbb{Z}$ and $\alpha, \beta \in [0, 1)$.
+\begin{itemize}
+  \item If $\alpha + \beta < 1$ (equivalently, $\lfloor 2x + 2y \rfloor = m + n$), note that
+  \[
+  2(x + f(y)) = 2x + 2\lfloor 2y \rfloor - 2y = m + \alpha + 2n - (n + \beta) = (m + n) + (\alpha - \beta).
+  \]
+  Since $-1 < \alpha - \beta < 1$: if $\alpha \ge \beta$, then $\lfloor 2(x + f(y)) \rfloor = m + n = \lfloor 2x \rfloor + \lfloor 2y \rfloor$, which gives
+  \[
+  f(x + f(y)) = \lfloor 2x \rfloor + \lfloor 2y \rfloor - (x + \lfloor 2y \rfloor - y) = (\lfloor 2x \rfloor - x) + y = f(x) + y.
+  \]
+  Symmetrically, if $\beta \ge \alpha$, then $f(f(x) + y) = x + f(y)$.
+  \item If $\alpha + \beta \ge 1$, then $0 < \alpha - \beta + 1 < 2$ and $\lfloor 2x + 2y \rfloor = m + n + 1$; checking the cases $\alpha \ge \beta$ and $\beta > \alpha$ similarly shows that at least one of $f(x + f(y)) = f(x) + y$ or $f(f(x) + y) = x + f(y)$ holds.
+\end{itemize}
+For this function, $f(0) + f(0) = 0$ while $f(1/3) + f(-1/3) = -1/3 + (-2/3) = -1$, so $\{f(r) + f(-r) : r \in \mathbb{Q}\}$ has at least $2$ distinct elements.
+
+\paragraph{Proof that at most $2$ values can occur.}
+For $x, y \in \mathbb{Q}$, write $x \to y$ to mean $f(x + f(y)) = f(x) + y$. The aquaesulian condition states that for all $x, y \in \mathbb{Q}$, either $x \to y$ or $y \to x$. In particular, taking $y = x$ gives $x \to x$, so
+\[
+f(x + f(x)) = x + f(x) \quad \text{for all } x \in \mathbb{Q}.
+\]
+
+\begin{enumerate}
+  \item \emph{Claim 1: $f$ is injective.}
+  Suppose $f(a) = f(b)$. Without loss of generality, $a \to b$. Then
+  \[
+  f(a) + a = f(a + f(a)) = f(a + f(b)) = f(a) + b,
+  \]
+  so $a = b$.
+
+  \item \emph{Claim 2: If $s \to r$, then either $f(r) + f(-r) = 0$ or $f(f(s)) = s + f(r) + f(-r)$.}
+  Apply the aquaesulian condition to $x = s + f(r)$ and $y = -r$. Then
+  \[
+  x + f(y) = s + f(r) + f(-r), \qquad f(x) + y = f(s + f(r)) - r = f(s),
+  \]
+  where the second equality uses $s \to r$.
+  \begin{itemize}
+    \item If $x \to y$, then $f(x + f(y)) = f(x) + y = f(s)$, so $f(s + f(r) + f(-r)) = f(s)$. By injectivity of $f$, $s + f(r) + f(-r) = s$, hence $f(r) + f(-r) = 0$.
+    \item If $y \to x$, then $f(f(x) + y) = x + f(y)$, which gives $f(f(s)) = s + f(r) + f(-r)$.
+  \end{itemize}
+\end{enumerate}
+
+Now suppose $a, b \in \mathbb{Q}$ are two rationals such that $f(a) + f(-a) \neq 0$ and $f(b) + f(-b) \neq 0$. Without loss of generality, $a \to b$. Applying Claim 2 to $a \to a$ (since $f(a) + f(-a) \neq 0$) gives $f(f(a)) = a + f(a) + f(-a)$. Applying Claim 2 to $a \to b$ (since $f(b) + f(-b) \neq 0$) gives $f(f(a)) = a + f(b) + f(-b)$. Comparing the two expressions for $f(f(a))$ yields
+\[
+f(a) + f(-a) = f(b) + f(-b).
+\]
+Thus there is at most one nonzero value of $f(r) + f(-r)$, and together with $0$ there are at most $2$ distinct values in total.

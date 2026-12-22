@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+The numbers on the cards must be equal for all integers $n > 1$.
+
+Suppose for contradiction that there exist $n > 1$ positive integers $a_1, a_2, \dots, a_n$, not all equal, satisfying the given property. Dividing every $a_i$ by $\gcd(a_1, a_2, \dots, a_n)$ preserves the property, so we may assume without loss of generality that $\gcd(a_1, a_2, \dots, a_n) = 1$. Ordering the numbers, we may also assume $a_1 \geq a_2 \geq \dots \geq a_n \geq 1$.
+
+Since the numbers are not all equal and $\gcd(a_1, \dots, a_n) = 1$, we have $a_1 > a_n \geq 1$, so $a_1 \geq 2$. Let $p$ be a prime divisor of $a_1$. Since $\gcd(a_1, \dots, a_n) = 1$, not all $a_i$ are divisible by $p$; let $k \in \{2, \dots, n\}$ be the smallest index such that $p \nmid a_k$. Note that $a_1 > a_k$ (as $p \mid a_1$ and $p \nmid a_k$).
+
+Consider the arithmetic mean
+\[
+M = \frac{a_1 + a_k}{2}.
+\]
+By hypothesis, there exist indices $i_1, i_2, \dots, i_m \in \{1, \dots, n\}$ (with $m \geq 1$) such that
+\[
+M = \sqrt[m]{a_{i_1} a_{i_2} \cdots a_{i_m}}.
+\]
+Since $M$ is rational and $M^m = a_{i_1} a_{i_2} \cdots a_{i_m}$ is an integer, $M$ must be an integer. In particular, $a_1 + a_k$ is even, so $p$ cannot be $2$ (otherwise $a_1$ would be even and $a_k$ odd, making $a_1 + a_k$ odd). Since $p$ is odd, $p \mid a_1$, and $p \nmid a_k$, we have $p \nmid (a_1 + a_k)$, and hence $p \nmid M$.
+
+Consequently, $p \nmid M^m = a_{i_1} a_{i_2} \cdots a_{i_m}$, so none of $a_{i_1}, \dots, a_{i_m}$ is divisible by $p$. By the minimality of $k$, we must have $i_j \geq k$ for all $1 \leq j \leq m$, which means $a_{i_j} \leq a_k$ for all $1 \leq j \leq m$. Therefore,
+\[
+M = \sqrt[m]{a_{i_1} a_{i_2} \cdots a_{i_m}} \leq a_k.
+\]
+On the other hand, $a_1 > a_k$ implies $M = \frac{a_1 + a_k}{2} > a_k$, a contradiction.

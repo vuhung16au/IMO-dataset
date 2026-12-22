@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+
+Let $p_1 < p_2 < p_3 < \cdots$ be the sequence of all prime numbers in increasing order (so $p_1 = 2$, $p_2 = 3$, $p_3 = 5$, and so on). Define $A$ to be the set of all square-free positive integers $x > 1$ such that, if $x$ is the product of $r$ distinct primes, then its smallest prime factor is strictly greater than $p_r$. By unique prime factorization, $r$ and the smallest prime factor of $x$ are uniquely determined, so $A$ is well-defined.
+
+Now let $S = \{p_{i_1}, p_{i_2}, p_{i_3}, \dots\}$ be any infinite set of primes, with $1 \le i_1 < i_2 < i_3 < \cdots$. We consider two cases:
+\begin{itemize}
+    \item \emph{Case 1: $i_1 \ge 2$.} Set $k = i_1 \ge 2$, and consider
+    \[
+    n = p_{i_1} p_{i_2} \cdots p_{i_k} \qquad \text{and} \qquad m = p_{i_2} p_{i_3} \cdots p_{i_{k+1}}.
+    \]
+    Both $m$ and $n$ are products of $k$ distinct elements of $S$. The smallest prime factor of $n$ is $p_{i_1} = p_k$, which is not strictly greater than $p_k$, so $n \notin A$. The smallest prime factor of $m$ is $p_{i_2} > p_{i_1} = p_k$, so $m \in A$.
+    \item \emph{Case 2: $i_1 = 1$ (i.e., $2 \in S$).} Set $k = 2$, and consider
+    \[
+    n = p_{i_1} p_{i_2} \qquad \text{and} \qquad m = p_{i_3} p_{i_4}.
+    \]
+    Both $m$ and $n$ are products of $2$ distinct elements of $S$. The smallest prime factor of $n$ is $p_1 = 2 < p_2$, so $n \notin A$. Since $1 = i_1 < i_2 < i_3$, we have $i_3 \ge 3$, so the smallest prime factor of $m$ is $p_{i_3} \ge p_3 > p_2$, and hence $m \in A$.
+\end{itemize}
+In both cases, $A$ satisfies the required property.

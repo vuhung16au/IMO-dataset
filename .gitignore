@@ -1,0 +1,8 @@
+.cache/
+.lake/
+formal-imo-main/
+formal-imo-main.zip
+TODOs/
+__pycache__/
+*.pyc
+.DS_Store

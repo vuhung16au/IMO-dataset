@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+The smallest such value is $n = 33$.
+
+First, we construct a coloring of $32$ edges (leaving $4$ of the $\binom{9}{2} = 36$ edges uncolored) that contains no monochromatic triangle. Label the $9$ points as $R_1, R_2, R_3, R_4, B_1, B_2, B_3, B_4,$ and $X$. Leave the four edges $R_1 R_3, R_2 R_4, B_1 B_3, B_2 B_4$ uncolored, and color the remaining $32$ edges as follows:
+\begin{itemize}
+\item Color $R_1 R_2, R_2 R_3, R_3 R_4, R_4 R_1$ red, and color $B_1 B_2, B_2 B_3, B_3 B_4, B_4 B_1$ blue.
+\item Color $X R_i$ blue and $X B_j$ red for all $i, j \in \{1, 2, 3, 4\}$.
+\item Color $R_i B_j$ red if $i \equiv j \pmod{2}$, and blue if $i \not\equiv j \pmod{2}$.
+\end{itemize}
+
+We verify that no triangle has all three edges of the same color:
+\begin{itemize}
+\item Any triangle with three vertices in $\{R_1, R_2, R_3, R_4\}$ or three vertices in $\{B_1, B_2, B_3, B_4\}$ contains one of the uncolored edges $R_1 R_3, R_2 R_4, B_1 B_3, B_2 B_4$.
+\item Any triangle containing $X$ has two edges incident to $X$: if both other vertices are in $\{R_1, R_2, R_3, R_4\}$, those two edges are blue while the third edge is either red or uncolored; if both are in $\{B_1, B_2, B_3, B_4\}$, those two edges are red while the third edge is either blue or uncolored; and if one is $R_i$ and the other is $B_j$, then $X R_i$ is blue while $X B_j$ is red.
+\item Any triangle of the form $R_i R_j B_k$ has $R_i R_j$ uncolored if $i \equiv j \pmod{2}$, while if $i \not\equiv j \pmod{2}$, then $R_i B_k$ and $R_j B_k$ have opposite colors.
+\item Symmetrically, any triangle of the form $B_i B_j R_k$ has $B_i B_j$ uncolored if $i \equiv j \pmod{2}$, and $B_i R_k, B_j R_k$ of opposite colors if $i \not\equiv j \pmod{2}$.
+\end{itemize}
+Hence $n = 32$ is not sufficient.
+
+Now suppose $n = 33$ edges are colored. Then there are $36 - 33 = 3$ uncolored edges. By selecting one endpoint from each of the $3$ uncolored edges and removing these (at most $3$) points, we are left with at least $9 - 3 = 6$ points such that every edge between any two of them is colored either red or blue.
+
+Choose one of these $6$ points, say $A$. Of the $5$ edges joining $A$ to the other $5$ points, by the Pigeonhole Principle at least $3$ have the same color; without loss of generality, suppose $AB, AC,$ and $AD$ are all red. If any of the edges $BC, CD,$ or $DB$ is red, it forms a red triangle with $A$. Otherwise, $BC, CD,$ and $DB$ are all blue, forming a blue triangle $BCD$. In either case, there is a monochromatic triangle, so $n = 33$ is the smallest such value.

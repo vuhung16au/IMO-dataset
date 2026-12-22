@@ -1,0 +1,42 @@
+\subsection*{Solution 1}
+
+The $m \times n$ rectangles that can be covered by hooks are precisely those satisfying:
+\begin{enumerate}
+  \item $m, n \notin \{1, 2, 5\}$,
+  \item $3 \mid m$ or $3 \mid n$, and
+  \item $4 \mid m$ or $4 \mid n$.
+\end{enumerate}
+
+\textbf{Sufficiency.}
+First, a $3 \times 4$ rectangle with cells $(r, c)$ ($1 \le r \le 3$, $1 \le c \le 4$) can be tiled by two hooks:
+\[
+\{(1,1), (1,2), (1,3), (2,1), (2,3), (3,1)\} \quad \text{and} \quad \{(3,4), (3,3), (3,2), (2,4), (2,2), (1,4)\}.
+\]
+We show that any $m \times n$ rectangle satisfying (1)--(3) can be tiled by $3 \times 4$ rectangles (and hence by hooks). If $3 \mid m$ and $4 \mid n$ (or $4 \mid m$ and $3 \mid n$), this is immediate. Otherwise, one of the dimensions is divisible by $12$; without loss of generality, $12 \mid m$, while $3 \nmid n$ and $4 \nmid n$. By condition (1), $n \notin \{1, 2, 5\}$, so $n \ge 7$. Choose $a \in \{1, 2, 3\}$ such that $3a \equiv n \pmod{4}$. Since $n \ge 7$ and $4 \nmid n$, we have $n - 3a \ge 7 - 9 = -2$, and as a multiple of $4$ it must be a nonnegative integer $4b$. Partitioning the $m \times n$ rectangle into an $m \times 3a$ rectangle and an $m \times 4b$ rectangle, both can be tiled by $3 \times 4$ rectangles since $4 \mid m$ and $3 \mid m$.
+
+\textbf{Necessity.}
+Suppose an $m \times n$ rectangle can be tiled by hooks. Since each hook has a $3 \times 3$ bounding box, we must have $m, n \ge 3$.
+
+Every hook has a unique ``hole''---the center of its $3 \times 3$ bounding box---which is surrounded on three sides by unit squares of that hook. Consequently, the only way another hook can cover this hole without overlapping the first hook is by placing its unique degree-$1$ unit square (the bottom-left square in the problem's orientation) into the hole. Up to rotation and reflection, suppose the first hook occupies
+\[
+H_1 = \{(1,1), (1,2), (1,3), (2,1), (2,3), (3,1)\},
+\]
+with hole $(2,2)$. Then the second hook $H_2$ must have its degree-$1$ square at $(2,2)$ and its adjacent square at $(3,2)$. Since $(1,2)$ and $(3,1)$ are occupied by $H_1$, there are only two possibilities for $H_2$:
+\begin{itemize}
+  \item $H_2 = \{(3,4), (3,3), (3,2), (2,4), (2,2), (1,4)\}$, so $H_1 \cup H_2$ is a $3 \times 4$ rectangle; or
+  \item $H_2 = \{(2,2), (3,2), (4,2), (4,1), (4,0), (3,0)\}$, in which case $H_1 \cup H_2$ is a $12$-square shape whose four rows each have $3$ squares and whose four columns have $2, 4, 4, 2$ squares, respectively.
+\end{itemize}
+(The other orientation of $H_2$ with $(2,2), (3,2), (4,2)$ and $(4,3), (4,4), (3,4)$ encloses an unreachable empty square at $(3,3)$.)
+
+In both cases, $H_1$ and $H_2$ fill each other's holes mutually. Thus the hooks in any tiling partition into $12$-square \emph{tiles} of these two shapes (up to rotation and reflection). In particular, $12 \mid mn$.
+
+We next rule out $m = 5$ (and symmetrically $n = 5$). Consider column $1$ of a $5 \times n$ rectangle. Every tile intersecting column $1$ has column $1$ as its leftmost column. In every tile (of either shape or orientation), the leftmost column consists of $2$, $3$, or $4$ consecutive squares. Moreover, the only tile whose leftmost column has $2$ squares is the second shape oriented with $4$ rows of $3$ squares, where those $2$ squares lie in the middle two rows of its $4 \times 4$ bounding box; hence such a tile cannot cover $(1,1)$ or $(5,1)$. Thus the $5$ squares of column $1$ would have to be partitioned into a $2$-square block---either $\{(2,1),(3,1)\}$ or $\{(3,1),(4,1)\}$---and a $3$-square block, leaving the remaining $3$ squares non-consecutive, which is impossible. Therefore $m, n \notin \{1, 2, 5\}$.
+
+Finally, we verify conditions (2) and (3). Since $12 \mid mn$, if conditions (2) and (3) do not both hold, then one dimension is divisible by $6$ (say $m = 6a$) and the other is even (say $n = 2b$), with $a$ and $b$ both odd. Classify the $12$-square tiles into two types:
+\begin{itemize}
+  \item \emph{Type 1}: tiles spanning $4$ consecutive columns, each containing $3$ squares, such that every row contains an even number of squares ($2$ or $4$).
+  \item \emph{Type 2}: tiles spanning $4$ consecutive rows, each containing $3$ squares, such that every column contains an even number of squares ($2$ or $4$).
+\end{itemize}
+Color every fourth column (columns $4, 8, 12, \ldots$) red. Since $m = 6a$ is even, the total number of red squares is even. Each Type 1 tile hits exactly one red column and covers $3$ (an odd number of) red squares, whereas each Type 2 tile covers an even number of squares in every column, hence an even number of red squares. Therefore the number of Type 1 tiles is even.
+
+By symmetry (coloring every fourth row, each of which has $n = 2b$ squares, an even number), the number of Type 2 tiles is also even. Thus the total number of tiles is even, so $24 \mid mn$. However, $mn = 12ab$ with $a$ and $b$ odd is not divisible by $24$, a contradiction. Hence conditions (2) and (3) must hold.

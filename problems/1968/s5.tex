@@ -1,0 +1,43 @@
+\subsection*{Solution 1}
+
+\begin{enumerate}
+    \item[(a)] From the given equation
+    \begin{equation*}
+    f(x + a) = \frac{1}{2} + \sqrt{f(x) - f(x)^2},
+    \end{equation*}
+    since the square root is nonnegative, we have $f(x + a) \ge \frac{1}{2}$ for all $x \in \mathbb{R}$. Replacing $x$ by $x - a$ shows that $f(x) \ge \frac{1}{2}$ for all $x \in \mathbb{R}$.
+
+    Now substitute $x + a$ in place of $x$ in the functional equation:
+    \begin{equation*}
+    f(x + 2a) = \frac{1}{2} + \sqrt{f(x + a) - f(x + a)^2}.
+    \end{equation*}
+    From the original equation, $f(x + a) - \frac{1}{2} = \sqrt{f(x) - f(x)^2}$, so squaring both sides gives
+    \begin{equation*}
+    \left(f(x + a) - \frac{1}{2}\right)^2 = f(x) - f(x)^2.
+    \end{equation*}
+    Therefore,
+    \begin{align*}
+    f(x + a) - f(x + a)^2 &= \frac{1}{4} - \left(f(x + a) - \frac{1}{2}\right)^2 \\
+    &= \frac{1}{4} - \bigl(f(x) - f(x)^2\bigr) \\
+    &= \left(f(x) - \frac{1}{2}\right)^2.
+    \end{align*}
+    Because $f(x) \ge \frac{1}{2}$, taking the nonnegative square root gives $\sqrt{f(x + a) - f(x + a)^2} = f(x) - \frac{1}{2}$. Substituting this back yields
+    \begin{equation*}
+    f(x + 2a) = \frac{1}{2} + \left(f(x) - \frac{1}{2}\right) = f(x)
+    \end{equation*}
+    for all $x \in \mathbb{R}$. Hence $f$ is periodic with period $b = 2a > 0$.
+
+    \item[(b)] For $a = 1$, define $f : \mathbb{R} \to \mathbb{R}$ with period $2$ by
+    \begin{equation*}
+    f(x) = \begin{cases}
+    1 & \text{if } x - 2\lfloor x/2 \rfloor \in [0, 1), \\
+    \frac{1}{2} & \text{if } x - 2\lfloor x/2 \rfloor \in [1, 2).
+    \end{cases}
+    \end{equation*}
+    Clearly $f$ is non-constant. For any $x \in \mathbb{R}$:
+    \begin{itemize}
+        \item if $f(x) = 1$, then $f(x + 1) = \frac{1}{2} = \frac{1}{2} + \sqrt{1 - 1^2}$;
+        \item if $f(x) = \frac{1}{2}$, then $f(x + 1) = 1 = \frac{1}{2} + \sqrt{\frac{1}{2} - \left(\frac{1}{2}\right)^2}$.
+    \end{itemize}
+    Thus $f$ satisfies the required equation for all $x \in \mathbb{R}$.
+\end{enumerate}

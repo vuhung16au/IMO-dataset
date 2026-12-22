@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+The only solutions are the functions $g(n) = n + c$, where $c \ge 0$ is a nonnegative integer.
+
+First, if $g(n) = n + c$ with $c \ge 0$, then for all $m, n \in \mathbb{N}$,
+\[
+\bigl(g(m) + n\bigr)\bigl(m + g(n)\bigr) = (m + n + c)^2,
+\]
+which is a perfect square.
+
+Conversely, suppose $g : \mathbb{N} \to \mathbb{N}$ satisfies the given condition. We first establish the following key property: for any prime $p$ and any $n, n' \in \mathbb{N}$, if $g(n) \equiv g(n') \pmod{p}$, then $n \equiv n' \pmod{p}$.
+
+To prove this, we show that there exists $M \in \mathbb{N}$ such that the $p$-adic valuations $\nu_p(M + g(n))$ and $\nu_p(M + g(n'))$ are both odd:
+\begin{itemize}
+  \item If $g(n) = g(n')$, choose $M \in \mathbb{N}$ such that $M + g(n) \equiv p \pmod{p^2}$; then $\nu_p(M + g(n)) = \nu_p(M + g(n')) = 1$.
+  \item If $g(n) \neq g(n')$, let $k = \nu_p(g(n) - g(n')) \ge 1$.
+  \begin{itemize}
+    \item If $k$ is even (so $k \ge 2$), choose $M \in \mathbb{N}$ with $M + g(n) \equiv p \pmod{p^2}$. Then $\nu_p(M + g(n)) = 1$ and $\nu_p(M + g(n')) = \min(1, k) = 1$, both of which are odd.
+    \item If $k$ is odd, choose $M \in \mathbb{N}$ with $M + g(n) \equiv p^{k+2} \pmod{p^{k+3}}$. Then $\nu_p(M + g(n)) = k + 2$ and $\nu_p(M + g(n')) = \min(k + 2, k) = k$, both of which are odd.
+  \end{itemize}
+\end{itemize}
+In all cases, since $\bigl(M + g(n)\bigr)\bigl(n + g(M)\bigr)$ and $\bigl(M + g(n')\bigr)\bigl(n' + g(M)\bigr)$ are both perfect squares, both $\nu_p(n + g(M))$ and $\nu_p(n' + g(M))$ must be odd, and in particular at least $1$. Thus
+\[
+n \equiv -g(M) \equiv n' \pmod{p},
+\]
+proving the claim.
+
+From this claim, we deduce two consequences:
+\begin{enumerate}
+  \item $g$ is injective: if $g(n) = g(n')$, then $g(n) \equiv g(n') \pmod{p}$ for every prime $p$, so $n \equiv n' \pmod{p}$ for every prime $p$, forcing $n = n'$.
+  \item $|g(n+1) - g(n)| = 1$ for every $n \in \mathbb{N}$: by injectivity, $g(n+1) \neq g(n)$. If $|g(n+1) - g(n)| > 1$, then $g(n+1) - g(n)$ would have a prime divisor $p$, so $g(n+1) \equiv g(n) \pmod{p}$. The claim would then yield $n + 1 \equiv n \pmod{p}$, which is impossible.
+\end{enumerate}
+
+Since $g(n+1) - g(n) \in \{1, -1\}$ for all $n \in \mathbb{N}$ and $g$ is injective, consecutive differences cannot have opposite signs (otherwise $g(n+2) = g(n)$). Hence $g(n+1) - g(n)$ is constant, equal to either $1$ for all $n$ or $-1$ for all $n$. Because $g$ takes values in $\mathbb{N}$, it cannot be strictly decreasing, so $g(n+1) - g(n) = 1$ for all $n \in \mathbb{N}$. Setting $c = g(1) - 1 \ge 0$, we conclude that $g(n) = n + c$ for all $n \in \mathbb{N}$.

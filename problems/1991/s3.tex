@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+The smallest such integer is $n = 217$.
+
+First, we show that $n = 216$ is not sufficient. Let $A \subset S$ be the set of all elements of $S$ divisible by at least one of the primes $2, 3, 5,$ or $7$. For any positive integer $m$, let $c_m = \lfloor 280 / m \rfloor$ be the number of multiples of $m$ in $S$. Then
+$$c_2 = 140, \quad c_3 = 93, \quad c_5 = 56, \quad c_6 = 46, \quad c_{10} = 28, \quad c_{15} = 18, \quad c_{30} = 9.$$
+By the Principle of Inclusion-Exclusion, the number of elements in $S$ divisible by $2, 3,$ or $5$ is
+$$c_2 + c_3 + c_5 - c_6 - c_{10} - c_{15} + c_{30} = 140 + 93 + 56 - 46 - 28 - 18 + 9 = 206.$$
+The multiples of $7$ in $S$ that are not divisible by $2, 3,$ or $5$ are of the form $7k$ with $1 \leq k \leq 40$ and $\gcd(k, 30) = 1$. These are the $10$ numbers
+$$7 \cdot 1, \; 7 \cdot 7, \; 7 \cdot 11, \; 7 \cdot 13, \; 7 \cdot 17, \; 7 \cdot 19, \; 7 \cdot 23, \; 7 \cdot 29, \; 7 \cdot 31, \; 7 \cdot 37,$$
+all of which lie in $S$ (the largest being $259$). Hence $|A| = 206 + 10 = 216$. Because every element of $A$ is divisible by one of the four primes $2, 3, 5, 7$, the Pigeonhole Principle implies that among any five elements of $A$, at least two share a prime factor. Thus $A$ contains no five pairwise relatively prime numbers, so $n \geq 217$.
+
+Next, we prove that every $217$-element subset $T \subseteq S$ contains five pairwise relatively prime numbers. Let $P$ be the set consisting of $1$ together with all $59$ primes less than $280$, so $|P| = 60$. Also define the following five sets of composite numbers in $S$:
+\begin{align*}
+A_1 &= \{2 \cdot 41, \; 3 \cdot 37, \; 5 \cdot 31, \; 7 \cdot 29, \; 11 \cdot 23, \; 13 \cdot 19\}, \\
+A_2 &= \{2 \cdot 37, \; 3 \cdot 31, \; 5 \cdot 29, \; 7 \cdot 23, \; 11 \cdot 19, \; 13 \cdot 17\}, \\
+A_3 &= \{2 \cdot 31, \; 3 \cdot 29, \; 5 \cdot 23, \; 7 \cdot 19, \; 11 \cdot 17, \; 13 \cdot 13\}, \\
+B_1 &= \{2 \cdot 29, \; 3 \cdot 23, \; 5 \cdot 19, \; 7 \cdot 17, \; 11 \cdot 13\}, \\
+B_2 &= \{2 \cdot 23, \; 3 \cdot 19, \; 5 \cdot 17, \; 7 \cdot 13, \; 11 \cdot 11\}.
+\end{align*}
+Every element in these five sets is at most $13 \cdot 19 = 247 \leq 280$, so all six sets $P, A_1, A_2, A_3, B_1, B_2$ are subsets of $S$. By unique prime factorization, these six sets are pairwise disjoint, and the elements within any single one of the six sets are pairwise relatively prime.
+
+The total number of elements in their union $U = P \cup A_1 \cup A_2 \cup A_3 \cup B_1 \cup B_2$ is
+$$|U| = 60 + 6 + 6 + 6 + 5 + 5 = 88.$$
+Since $|T| = 217$, $T$ omits at most $280 - 217 = 63$ elements of $S$, and therefore
+$$|T \cap U| \geq 88 - 63 = 25.$$
+Because $U$ is partitioned into six sets and $6 \cdot 4 = 24 < 25$, the Pigeonhole Principle guarantees that $T$ contains at least five elements from one of the six sets $P, A_1, A_2, A_3, B_1, B_2$. Those five elements are pairwise relatively prime.

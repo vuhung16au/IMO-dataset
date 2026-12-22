@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+Since $BC = CD$ and $\angle BCD = \frac{\pi}{3}$, triangle $BCD$ is equilateral, so $BD = BC = AB$. Similarly, since $EF = FA$ and $\angle EFA = \frac{\pi}{3}$, triangle $EFA$ is equilateral, so $ED = EF = EA$. Because $BA = BD$ and $EA = ED$, the line $BE$ is the perpendicular bisector of $AD$.
+
+Let $C'$ and $F'$ be the reflections of $C$ and $F$, respectively, across the line $BE$. Since reflection across $BE$ is an isometry that swaps $A$ with $D$ and fixes $B$ and $E$, it maps $\triangle BCD$ to $\triangle BAC'$ and $\triangle EFA$ to $\triangle EDF'$. Hence both $\triangle ABC'$ and $\triangle DEF'$ are equilateral, and $CF = C'F'$.
+
+Consider a $60^\circ$ rotation about $B$ that sends $C'$ to $A$, and let $G'$ be the image of $G$ under this rotation. Then $\triangle BGG'$ is equilateral, so $GG' = BG$, and $\triangle BGC' \cong \triangle BG'A$, so $AG' = C'G$. By the triangle inequality on $A, G, G'$,
+\[
+AG + GB = AG + GG' \geq AG' = C'G.
+\]
+By the same argument applied to equilateral triangle $DEF'$ and point $H$ (rotating by $60^\circ$ about $E$ so that $F'$ goes to $D$), we obtain
+\[
+DH + HE \geq F'H.
+\]
+Finally, by the triangle inequality along $C' \to G \to H \to F'$,
+\[
+CF = C'F' \leq C'G + GH + HF' \leq AG + GB + GH + DH + HE,
+\]
+as required.

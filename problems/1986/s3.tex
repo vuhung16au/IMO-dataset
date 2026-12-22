@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Yes, the procedure necessarily comes to an end after a finite number of steps.
+
+Let the integers assigned to the five vertices in cyclic order be $a, b, c, d, e$, and let $s = a + b + c + d + e$. By hypothesis, $s > 0$. Observe that every allowed operation preserves the sum of the five numbers: if $b < 0$ and $(a, b, c, d, e)$ is replaced by $(a + b, -b, c + b, d, e)$, the new sum is
+\[
+(a + b) + (-b) + (c + b) + d + e = a + b + c + d + e = s.
+\]
+
+Consider the non-negative integer
+\[
+T = (a - c)^2 + (b - d)^2 + (c - e)^2 + (d - a)^2 + (e - b)^2.
+\]
+Suppose we perform an operation at a vertex with negative value $b < 0$, replacing $(a, b, c, d, e)$ by $(a + b, -b, c + b, d, e)$. Let $T'$ be the new value of $T$. Computing the change in each of the five terms:
+\begin{itemize}
+\item $(a - c)^2$ becomes $\bigl((a + b) - (c + b)\bigr)^2 = (a - c)^2$, a change of $0$;
+\item $(b - d)^2$ becomes $(-b - d)^2 = (b + d)^2$, a change of $4bd$;
+\item $(c - e)^2$ becomes $(c + b - e)^2$, a change of $2b(c - e) + b^2$;
+\item $(d - a)^2$ becomes $(d - a - b)^2$, a change of $-2b(d - a) + b^2$;
+\item $(e - b)^2$ becomes $(e + b)^2$, a change of $4be$.
+\end{itemize}
+Summing these changes gives
+\begin{align*}
+T' - T &= 4bd + 2bc - 2be + b^2 - 2bd + 2ab + b^2 + 4be \\
+&= 2b^2 + 2ab + 2bc + 2bd + 2be \\
+&= 2b(a + b + c + d + e) = 2bs.
+\end{align*}
+Since $b < 0$ and $s > 0$, we have $T' - T = 2bs < 0$, so $T' < T$. Because $T$ is a non-negative integer that strictly decreases at each step, the procedure must terminate after a finite number of steps.

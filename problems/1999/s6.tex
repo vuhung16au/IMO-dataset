@@ -1,0 +1,79 @@
+\subsection*{Solution 1}
+The unique solution is $f(x) = 1 - \frac{1}{2} x^2$.
+
+First, we verify that $f(x) = 1 - \frac{1}{2} x^2$ satisfies the equation:
+\begin{align*}
+  f(x - f(y)) &= 1 - \frac{1}{2} (x - f(y))^2 = 1 - \frac{1}{2} x^2 + x f(y) - \frac{1}{2} f(y)^2, \\
+  f(f(y)) + x f(y) + f(x) - 1 &= \left(1 - \frac{1}{2} f(y)^2\right) + x f(y) + \left(1 - \frac{1}{2} x^2\right) - 1,
+\end{align*}
+which are equal for all $x, y \in \mathbb{R}$.
+
+Conversely, suppose $f \colon \mathbb{R} \to \mathbb{R}$ satisfies the functional equation. Let $c = f(0)$ and let $A = f(\mathbb{R})$ be the image of $f$. For any $a \in A$, write $a = f(y)$ and set $x = a$ in the given equation:
+\[
+  f(0) = f(a - a) = f(a) + a^2 + f(a) - 1,
+\]
+which gives
+\begin{equation*}
+  f(a) = \frac{1 + c}{2} - \frac{a^2}{2} \qquad \text{for all } a \in A. \tag{1}
+\end{equation*}
+
+Next, we show that $c \neq 0$ and $A - A = \mathbb{R}$. If $c = 0$, setting $y = 0$ in the functional equation yields $f(x) = f(0) + 0 + f(x) - 1 = f(x) - 1$, a contradiction. Thus $c \neq 0$. Setting $y = 0$ again gives
+\[
+  f(x - c) - f(x) = c x + f(c) - 1 \qquad \text{for all } x \in \mathbb{R}.
+\]
+Because $c \neq 0$, as $x$ ranges over $\mathbb{R}$, the linear function $c x + f(c) - 1$ takes every real value. Since $f(x - c) \in A$ and $f(x) \in A$, every real number can be written in the form $a - b$ with $a, b \in A$.
+
+Now let $x \in \mathbb{R}$ be arbitrary, and choose $a, b \in A$ such that $x = a - b$. Writing $b = f(y)$ and applying the functional equation with $(a, y)$ gives
+\[
+  f(x) = f(a - b) = f(b) + ab + f(a) - 1.
+\]
+Using (1) for both $a$ and $b$, we obtain
+\[
+  f(x) = \left(\frac{1 + c}{2} - \frac{b^2}{2}\right) + ab + \left(\frac{1 + c}{2} - \frac{a^2}{2}\right) - 1 = c - \frac{(a - b)^2}{2} = c - \frac{x^2}{2}.
+\]
+In particular, comparing this with (1) at any $a \in A$ gives $c - \frac{a^2}{2} = \frac{1+c}{2} - \frac{a^2}{2}$, whence $c = 1$. Therefore $f(x) = 1 - \frac{1}{2} x^2$ for all $x \in \mathbb{R}$.
+
+\subsection*{Solution 2}
+As in Solution 1, $f(x) = 1 - \frac{1}{2} x^2$ works, and letting $c = \frac{f(0) - 1}{2}$ and $S = f(\mathbb{R})$, setting $x = f(y)$ gives
+\[
+  f(s) = -\frac{1}{2} s^2 + c + 1 \qquad \text{for all } s \in S.
+\]
+Substituting this into the functional equation for $s = f(y) \in S$ gives
+\[
+  f(x - s) = -\frac{1}{2} s^2 + sx + f(x) - c \qquad \text{for all } x \in \mathbb{R},\; s \in S. \tag{$*$}
+\]
+Note that $S$ contains a nonzero element $s_0$: otherwise $f$ is identically $0$, which fails the equation.
+
+We claim that there exists a function $g \colon \mathbb{R} \to \mathbb{R}$ such that
+\[
+  f(x - z) = zx + f(x) + g(z) \qquad \text{for all } x, z \in \mathbb{R}. \tag{$\dagger$}
+\]
+For $z = 0$, this holds with $g(0) = 0$. For $z \neq 0$, choose $x_0 \in \mathbb{R}$ such that $-\frac{1}{2} s_0^2 + s_0 x_0 - c = z$. Setting $u = f(x_0 - s_0) \in S$ and $v = f(x_0) \in S$, $(*)$ yields $u - v = z$. Applying $(*)$ to $(x + v, u)$ and noting that $f(x) = f((x + v) - v) = -\frac{1}{2} v^2 + v(x + v) + f(x + v) - c$ gives $f(x + v) - f(x) = -vx - \frac{1}{2} v^2 + c$, we compute
+\begin{align*}
+  f(x - z) - f(x)
+  &= f((x + v) - u) - f(x) \\
+  &= \bigl(f(x + v) - f(x)\bigr) + u(x + v) - \frac{1}{2} u^2 - c \\
+  &= \left(-vx - \frac{1}{2} v^2 + c\right) + u(x + v) - \frac{1}{2} u^2 - c \\
+  &= (u - v)x + uv - \frac{1}{2}(u^2 + v^2) = zx + g(z),
+\end{align*}
+where $g(z) = uv - \frac{1}{2}(u^2 + v^2)$ depends only on $z$.
+
+Setting $x = z$ in $(\dagger)$ gives $f(0) = z^2 + f(z) + g(z)$, so $g(z) = f(0) - z^2 - f(z) = 2c + 1 - z^2 - f(z)$. Define
+\[
+  h(x) = \frac{1}{2} x^2 + f(x) - (2c + 1).
+\]
+Substituting $f(x) = h(x) - \frac{1}{2} x^2 + 2c + 1$ and $g(z) = -h(z) - \frac{1}{2} z^2$ into $(\dagger)$ yields
+\[
+  h(x - z) - \frac{1}{2}(x - z)^2 + 2c + 1 = zx + h(x) - \frac{1}{2} x^2 + 2c + 1 - h(z) - \frac{1}{2} z^2,
+\]
+which simplifies to $h(x - z) = h(x) - h(z)$ for all $x, z \in \mathbb{R}$. Thus $h$ is additive.
+
+On $S$, we know $f(s) = -\frac{1}{2} s^2 + c + 1$, so $h(s) = -c$ for all $s \in S$. Writing $s = f(x) = h(x) - \frac{1}{2} x^2 + 2c + 1$, we obtain
+\[
+  h\left(h(x) - \frac{1}{2} x^2 + (2c + 1)\right) = -c \qquad \text{for all } x \in \mathbb{R}.
+\]
+Replacing $x$ by $2x$ gives $h\bigl(h(2x) - 2x^2 + (2c + 1)\bigr) = -c$, while multiplying the original relation by $2$ and using additivity of $h$ gives $h\bigl(2h(x) - x^2 + 2(2c + 1)\bigr) = -2c$. Subtracting these two equations and using $h(2x) = 2h(x)$ yields
+\[
+  h\bigl(-x^2 - (2c + 1)\bigr) = c \qquad \text{for all } x \in \mathbb{R}.
+\]
+By additivity, $h(x^2) = -c - h(2c + 1)$ is constant for all $x \in \mathbb{R}$. Setting $x = 0$ shows this constant is $h(0) = 0$, so $h(y) = 0$ for all $y \ge 0$, and hence $h(y) = 0$ for all $y \in \mathbb{R}$. Thus $c = h(0) = 0$, and $f(x) = 1 - \frac{1}{2} x^2$.

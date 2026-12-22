@@ -1,0 +1,56 @@
+\subsection*{Solution 1}
+
+Since $\angle ABC = \angle CDA = 90^\circ$, the points $A, B, C, D$ lie on the circle with diameter $AC$. Let $AC = 2R$, $b = AD$, $d = AB$, and $h = AH$. Because $\angle AHB = 90^\circ = \angle ADC$ and $\angle ABH = \angle ABD = \angle ACD$, we have $\triangle ABH \sim \triangle ADC$, which gives $\frac{AH}{AD} = \frac{AB}{AC}$, so $h = \frac{bd}{2R}$.
+
+We first use the angle condition $\angle THC - \angle DTC = 90^\circ$ to locate the circumcenter $O$ of $\triangle CTH$. Since $H$ lies inside $\triangle SCT$, we have $\angle THC = 90^\circ + \angle DTC > 90^\circ$, and ray $TH$ lies inside $\angle ATC$. Therefore,
+\[
+\angle ATH = \angle ATC - \angle HTC = (180^\circ - \angle DTC) - (180^\circ - \angle THC - \angle TCH) = \angle THC - \angle DTC + \angle TCH = 90^\circ + \angle TCH.
+\]
+It follows that $\angle DTH = 180^\circ - \angle ATH = 90^\circ - \angle TCH$. On the other hand, since $\angle THC > 90^\circ$, $\angle TCH$ is acute, and the circumcenter $O$ of $\triangle CTH$ lies on the same side of $TH$ as $C$ (and $D$) with $\angle TOH = 2\angle TCH$, so $\angle OTH = 90^\circ - \angle TCH = \angle DTH$. Hence $O$ lies on ray $TD$ beyond $T$ (since $\angle ATH > 90^\circ$ and $\angle OTH < 90^\circ$ are supplementary), so $T$ lies strictly between $A$ and $O$ on line $AD$.
+
+Let $P$ be the intersection of the perpendicular bisector of $TH$ with line $AH$ (note that $TH$ is not parallel to $BD$, so this perpendicular bisector is not parallel to $AH$). Because $OT = OH$ and $P$ lies on the perpendicular bisector of $TH$, line $OP$ is the internal angle bisector of $\angle TOH = \angle AOH$. Thus $P$ lies on segment $AH$, and by the angle bisector theorem in $\triangle AOH$,
+\[
+\frac{AP}{PH} = \frac{AO}{HO}.
+\]
+It suffices to show that $\frac{AO}{HO}$ is symmetric in $b = AD$ and $d = AB$: by symmetry, the perpendicular bisector of $SH$ will then meet segment $AH$ at the same point $P$, making $P$ the circumcenter of $\triangle TSH$. Since $PH \perp BD$, line $BD$ will be tangent to $(TSH)$ at $H$.
+
+Let $x = AO$ and $r = HO = OC$. In right $\triangle ADC$, $\cos \angle CAO = \cos \angle CAD = \frac{b}{2R}$. Also, $\angle HAO = 90^\circ - \angle ADB = 90^\circ - \angle ACB$, so $\cos \angle HAO = \sin \angle ACB = \frac{d}{2R}$. Applying the law of cosines to $\triangle ACO$ and $\triangle AHO$ gives
+\[
+r^2 = x^2 + 4R^2 - 2bx = x^2 + h^2 - 2xh \cdot \frac{d}{2R}.
+\]
+Equating the two expressions for $r^2 - x^2$ yields
+\[
+4R^2 - 2bx = h^2 - \frac{hd}{R}x \implies x = \frac{4R^2 - h^2}{2\left(b - \frac{hd}{2R}\right)},
+\]
+where $b - \frac{hd}{2R} = b\left(1 - \frac{d^2}{4R^2}\right) > 0$. Consequently,
+\[
+\frac{1}{2}\left(\frac{r^2}{x^2} - 1\right) = \frac{1}{x}\left(\frac{2R^2}{x} - b\right) = \frac{2\left(b - \frac{hd}{2R}\right)}{4R^2 - h^2}\left(\frac{4R^2\left(b - \frac{hd}{2R}\right)}{4R^2 - h^2} - b\right) = \frac{2\left(b - \frac{hd}{2R}\right)(bh^2 - 2hdR)}{(4R^2 - h^2)^2}.
+\]
+Substituting $h = \frac{bd}{2R}$ into the two factors in the numerator gives
+\[
+b - \frac{hd}{2R} = \frac{b(4R^2 - d^2)}{4R^2}
+\qquad\text{and}\qquad
+bh^2 - 2hdR = h\left(\frac{b^2 d}{2R} - 2dR\right) = -\frac{hd(4R^2 - b^2)}{2R}.
+\]
+Therefore,
+\[
+\frac{1}{2}\left(\frac{r^2}{x^2} - 1\right) = -\frac{bdh(4R^2 - b^2)(4R^2 - d^2)}{4R^3(4R^2 - h^2)^2},
+\]
+which is completely symmetric in $b$ and $d$ (since $h = \frac{bd}{2R}$ is symmetric in $b$ and $d$). Hence $\frac{AP}{PH} = \frac{x}{r}$ is symmetric in $b$ and $d$, completing the proof.
+
+\subsection*{Solution 2}
+
+Perform a negative inversion centered at $H$ with power $-HB \cdot HD$ (that is, inversion in the circle centered at $H$ with radius $\sqrt{HB \cdot HD}$ composed with a $180^\circ$ rotation about $H$), and denote the image of any point $P$ by $P^\ast$. Since $A, B, C, D$ lie on the circle $\Gamma$ with diameter $AC$, and $H$ lies on chord $BD$ with power $-HB \cdot HD$ with respect to $\Gamma$, this inversion maps $\Gamma$ to itself and swaps $B$ and $D$. In particular, $A^\ast$ is the second intersection of $AH$ with $\Gamma$, and $C^\ast$ lies on $\Gamma$.
+
+As shown in Solution 1, the angle conditions $\angle THC - \angle DTC = 90^\circ$ and $\angle CHS - \angle CSB = 90^\circ$ are equivalent to $AD \perp (THC)$ and $AB \perp (SHC)$. Since $T \in AD$ and $S \in AB$, we have $T^\ast \in (HA^\ast D^\ast) = (HA^\ast B)$ and $S^\ast \in (HA^\ast B^\ast) = (HA^\ast D)$. Because $\angle A^\ast H B = \angle A^\ast H D = 90^\circ$, the segments $A^\ast B$ and $A^\ast D$ are diameters of $(HA^\ast B)$ and $(HA^\ast D)$, respectively; let $M$ and $N$ be their midpoints (centers).
+
+Under the inversion, $AD \perp (THC)$ becomes $(HA^\ast B) \perp T^\ast C^\ast$, so line $T^\ast C^\ast$ passes through the center $M$ of $(HA^\ast B)$. Similarly, line $S^\ast C^\ast$ passes through the center $N$ of $(HA^\ast D)$. Note also that $T^\ast$ and $S^\ast$ lie on the arcs $A^\ast B$ and $A^\ast D$ not containing $H$, so $T^\ast$ and $S^\ast$ lie on the $A^\ast$-side of the midline $MN$ of $\triangle A^\ast B D$, whereas $C^\ast$ (the inverse of $C$) lies on the $A$-side of $BD$ and hence on the opposite side of $MN$. Thus $M$ lies on segment $C^\ast T^\ast$ and $N$ lies on segment $C^\ast S^\ast$.
+
+We wish to prove that $BD$ is tangent to $(TSH)$ at $H$, which in the inverted configuration is equivalent to $T^\ast S^\ast \parallel BD$. Since $MN \parallel BD$, this is equivalent to $T^\ast S^\ast \parallel MN$, or $\frac{C^\ast M}{M T^\ast} = \frac{C^\ast N}{N S^\ast}$. Because $M T^\ast = M H$ and $N S^\ast = N H$, it suffices to show that
+\[
+\frac{C^\ast M}{C^\ast N} = \frac{HM}{HN}.
+\]
+
+Let $\omega = (A^\ast H C^\ast)$. Since $\omega$ is the inverse of line $AC$ and $AC \perp \Gamma$, the circle $\omega$ is orthogonal to $\Gamma$. Moreover, $(A^\ast M N)$ is the image of $\Gamma = (A^\ast B D)$ under a homothety centered at $A^\ast$ with ratio $\frac{1}{2}$, so $\Gamma$ and $(A^\ast M N)$ are tangent at $A^\ast$. Hence $\omega$ is also orthogonal to $(A^\ast M N)$.
+
+Finally, $MN$ is the perpendicular bisector of $A^\ast H$, so the center $O$ of $\omega$ lies on line $MN$. Because $\omega \perp (A^\ast M N)$, the power of $O$ with respect to $(A^\ast M N)$ is $r(\omega)^2 = OH^2$, which also equals $OM \cdot ON$. Thus $\triangle OMH \sim \triangle OHN$, meaning $\omega$ is the $H$-Apollonius circle with respect to $M$ and $N$. Since $C^\ast \in \omega$, we conclude that $\frac{C^\ast M}{C^\ast N} = \frac{HM}{HN}$, as desired.

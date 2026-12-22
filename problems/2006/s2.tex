@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+
+The maximum number of such isosceles triangles is $1003$.
+
+First, we show that $1003$ is achievable. Label the vertices of $P$ in cyclic order as $A_1, A_2, \dots, A_{2006}$. Draw the $1003$ diagonals $A_1A_3, A_3A_5, \dots, A_{2005}A_1$ (each cutting off $2$ sides on one arc and $2004$ on the other), and triangulate the remaining $1003$-gon $A_1A_3A_5\dots A_{2005}$ arbitrarily using $1000$ more diagonals. Then each of the $1003$ triangles $A_{2i-1}A_{2i}A_{2i+1}$ ($1 \le i \le 1003$, indices modulo $2006$) is isosceles with two good sides $A_{2i-1}A_{2i}$ and $A_{2i}A_{2i+1}$.
+
+To prove the upper bound, call a triangle in the dissection \emph{special} if it is isosceles and has at least two good sides. Call a good side or good diagonal \emph{special} if it belongs to a special triangle. We first establish two basic properties:
+\begin{enumerate}
+\item \emph{In any special triangle, the two good sides are congruent, and the third side is not good.} Indeed, a chord of the circumcircle of $P$ is good if and only if it subtends an odd number of sides of $P$. If two sides of a triangle subtend odd numbers of polygon sides, the third side subtends an even number of sides (the sum or difference of two odd numbers), so it is not good. Since two chords of a regular $2006$-gon have equal length if and only if their minor arcs contain the same number of polygon sides, the non-good side cannot be congruent to either good side. Thus the two good sides must be the two congruent sides of the isosceles triangle.
+\item \emph{No two special triangles share a good side.} Suppose a good diagonal $d$ (which cannot be a polygon side) is shared by two triangles. Let $d$ divide the boundary of $P$ into two arcs of odd lengths $k$ and $2006 - k$ with $k \le 1003$. Any triangle $\triangle XYZ$ with $XY = d$ and $Z$ on the arc of length $k$ has $XZ$ and $YZ$ subtending strictly fewer than $k$ sides on that arc, so $XZ < d$ and $YZ < d$. Hence $d$ cannot be one of the two congruent sides of $\triangle XYZ$, so $\triangle XYZ$ cannot be special. Thus at most one side of $d$ (the side with the strictly longer arc, if $k < 1003$) can host a special triangle using $d$.
+\end{enumerate}
+
+For each special good side or diagonal $s$, let $A(s)$ denote the minor arc of the boundary of $P$ cut off by $s$ (if $s$ is a polygon side, $A(s)$ consists of $s$ alone). By property (2), $s$ cannot be a diameter of $P$, so $A(s)$ is uniquely defined and consists of an odd number of polygon sides, and every special triangle lies outside the minor arcs $A(s)$ of its two special good sides.
+
+Consider any special good side $s$. Because no two diagonals in the dissection cross, any other special good side $s'$ whose minor arc $A(s')$ intersects $A(s)$ must satisfy $A(s') \subsetneq A(s)$. Let $s_1, \dots, s_r$ be the special good sides whose minor arcs $A(s_i)$ are maximal proper sub-arcs of $A(s)$. Every special triangle contained in the region bounded by $s$ and $A(s)$ contributes either $0$ or $2$ to the list $s_1, \dots, s_r$ (if one of its special good sides is in the list, the other must also be maximal, since it cannot lie inside $A(s_i)$ for any $i$). Hence $r$ is even. Since $A(s)$ and each $A(s_i)$ contain an odd number of polygon sides, the number of polygon sides in $A(s) \setminus \bigcup_{i=1}^r A(s_i)$ is odd, and hence at least $1$.
+
+Assigning to each special good side $s$ one such polygon side in $A(s) \setminus \bigcup_{i=1}^r A(s_i)$ gives an injective map from the set of special good sides to the $2006$ sides of $P$. Since each special triangle has $2$ special good sides and no two share one, there are at most $2006 / 2 = 1003$ special triangles.
+
+\subsection*{Solution 2}
+
+We achieve $1003$ special triangles as in Solution 1, and prove the upper bound using the dual graph of the triangulation.
+
+Let $T$ be the dual tree whose $2004$ vertices are the triangles of the dissection, with two vertices joined by an edge if they share a diagonal. Let $k$ be the number of good diagonals in the dissection, and let $F$ be the forest obtained from $T$ by deleting the $k$ edges corresponding to good diagonals. Then $F$ consists of $k + 1$ trees.
+
+For any triangle in the dissection, the numbers of polygon sides subtended by its three sides sum to $2006$ (if we take the arcs facing away from the triangle), which is even; hence every triangle has either $0$ or $2$ good sides.
+\begin{itemize}
+\item A triangle with $0$ good sides has $3$ bad sides, all of which must be diagonals (since polygon sides are good), so it has degree $3$ in $F$.
+\item A triangle with $2$ good sides has $1$ bad side, which must be a diagonal, so it has degree $1$ in $F$.
+\end{itemize}
+Thus every vertex of $F$ has degree $1$ or $3$, and every special triangle is a leaf (degree-$1$ vertex) of $F$.
+
+If a tree in $F$ has $n_i$ vertices and $L_i$ leaves, the handshaking lemma gives $L_i + 3(n_i - L_i) = 2(n_i - 1)$, so $L_i = \frac{n_i + 2}{2}$. Summing over the $k + 1$ trees in $F$ yields
+\[
+\sum_{i=0}^{k} L_i = \sum_{i=0}^{k} \frac{n_i + 2}{2} = \frac{2004 + 2(k + 1)}{2} = 1003 + k
+\]
+leaves in $F$.
+
+As shown in property (2) of Solution 1, for each of the $k$ good diagonals $d$, the triangle $T_d$ adjacent to $d$ on its minor-arc side (or either side if $d$ is a diameter) has $d$ as a good side—so it is a leaf of $F$—but cannot be special. Moreover, the triangles $T_d$ for distinct good diagonals $d$ are distinct: if a leaf $T_d$ had two good diagonals $d$ and $d'$, it could not lie on the minor-arc side of both, because the sum of the minor-arc lengths of $d$ and $d'$ would be less than $2006$? More precisely, if $T_d = \triangle XYZ$ lies on the minor-arc side of $XY$ (so the arc $XZ$ plus arc $ZY$ has $\le 1003$ sides), then the arc $YZ$ not containing $X$ has at least $1003$ sides, so $T_d$ does not lie on the strictly-minor-arc side of $YZ$ (and if $YZ$ is a diameter, we may assign $YZ$ to the other triangle sharing $YZ$). Hence there are at least $k$ non-special leaves in $F$, leaving at most $(1003 + k) - k = 1003$ special triangles.

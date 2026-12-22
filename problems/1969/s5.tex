@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+We first show that among any $5$ of the given points, at least $4$ form the vertices of a convex quadrilateral. Consider the convex hull of these $5$ points. If the convex hull has $4$ or $5$ vertices, then any $4$ of its vertices form a convex quadrilateral. Otherwise, the convex hull is a triangle $ABC$, and the remaining two points $D$ and $E$ lie strictly inside $\triangle ABC$ (since no three points are collinear).
+
+Because no three points are collinear, the line $DE$ does not pass through $A$, $B$, or $C$. Thus, at least two of the vertices $A, B, C$—say $A$ and $B$—lie on the same side of the line $DE$. We claim that $A, B, D, E$ form a convex quadrilateral. Indeed, neither $A$ nor $B$ can lie inside the triangle formed by the other three points because $A$ and $B$ are vertices of the convex hull of all five points. Moreover, $D$ cannot lie inside $\triangle ABE$: if it did, the line $DE$ would intersect the boundary of $\triangle ABE$ again on the segment $AB$, which would force $A$ and $B$ to lie on opposite sides of $DE$. Similarly, $E$ cannot lie inside $\triangle ABD$. Hence none of $A, B, D, E$ lies in the convex hull of the other three, so $ABDE$ is a convex quadrilateral.
+
+Now consider all $\binom{n}{5}$ subsets of $5$ points from the given $n$ points. By the above, each $5$-element subset contains at least one convex quadrilateral. On the other hand, each convex quadrilateral formed by $4$ of the given points is contained in exactly $n - 4$ subsets of $5$ points. Therefore, the total number of convex quadrilaterals is at least
+\[
+\frac{1}{n - 4}\binom{n}{5} = \frac{n(n - 1)(n - 2)(n - 3)}{120}.
+\]
+
+It remains to verify that for all integers $n \ge 5$,
+\[
+\frac{n(n - 1)(n - 2)(n - 3)}{120} \ge \binom{n - 3}{2} = \frac{(n - 3)(n - 4)}{2}.
+\]
+Since $n - 3 > 0$, this is equivalent to
+\[
+n(n - 1)(n - 2) - 60(n - 4) \ge 0.
+\]
+Expanding and factoring the left-hand side gives
+\[
+n^3 - 3n^2 - 58n + 240 = (n - 5)(n - 6)(n + 8).
+\]
+For every integer $n \ge 5$, we have $(n - 5)(n - 6) \ge 0$ and $n + 8 > 0$, so $(n - 5)(n - 6)(n + 8) \ge 0$. This proves that there are at least $\binom{n - 3}{2}$ convex quadrilaterals.

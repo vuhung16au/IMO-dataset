@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+Let $\omega$ be tangent to the ray $BA$ beyond $A$ at $X$, to the ray $BC$ beyond $C$ at $Y$, to the line $AD$ at $Z$, and to the line $CD$ at $W$. Because $\omega$ lies inside $\angle ABC$ and is tangent to rays $BA$ beyond $A$ and $BC$ beyond $C$, while $ABCD$ is convex, $D$ lies between $\overline{AC}$ and $\omega$; hence $Z$ lies on the ray $AD$ beyond $D$, and $W$ lies on the ray $CD$ beyond $D$. Using equal tangents from $B$, $A$, $C$, and $D$ to $\omega$, we have
+\[
+BA + AD + DZ = BA + AZ = BA + AX = BX = BY = BC + CY = BC + CW = BC + CD + DW,
+\]
+and since $DZ = DW$, we obtain
+\[
+BA + AD = BC + CD.
+\]
+
+Let $\omega_1$ be tangent to $\overline{AC}$ at $P$, and let $\omega_2$ be tangent to $\overline{AC}$ at $T$. Then
+\[
+AP = \frac{AB + AC - BC}{2} \quad \text{and} \quad CT = \frac{CD + AC - AD}{2}.
+\]
+Since $BA - BC = CD - AD$, it follows that $AP = CT$, so $P$ and $T$ are symmetric with respect to the midpoint of $\overline{AC}$. In particular, $P \neq T$ because $BA \neq BC$.
+
+Let $\overline{PQ}$ be the diameter of $\omega_1$ perpendicular to $\overline{AC}$ (so $Q$ lies on the $B$-side of $\omega_1$), and let $\overline{ST}$ be the diameter of $\omega_2$ perpendicular to $\overline{AC}$ (so $S$ lies on the $D$-side of $\omega_2$). Let $K$ be the point on $\omega$ whose tangent is parallel to $\overline{AC}$ and which lies on the side of $\omega$ closer to $\overline{AC}$ (the $B$-side of $\omega$).
+
+Consider the homothety centered at $B$ mapping $\omega_1$ to $\omega$. Both circles lie inside $\angle ABC$ on the same side of $B$, so this homothety has positive ratio and maps $Q$ to $K$. On the other hand, the $B$-excircle of $\triangle ABC$ is tangent to $\overline{AC}$ at the point $T'$ with $CT' = \frac{AB + AC - BC}{2} = AP = CT$, so $T' = T$; the homothety at $B$ mapping $\omega_1$ to this excircle (which has negative ratio with respect to $\overline{AC}$, or rather maps the diameter $\overline{PQ}$ to the diameter of the excircle with $Q$ mapping to $T$) shows that $B$, $Q$, and $T$ are collinear. Combining these, $K$, $T$, and $Q$ are collinear.
+
+Similarly, consider the homothety centered at $D$ mapping $\omega_2$ to $\omega$. Since $D$ lies between $\omega_2$ and $\omega$, this homothety has negative ratio and maps $S$ (the point of $\omega_2$ closest to $D$ along the perpendicular to $\overline{AC}$) to $K$ (the point of $\omega$ closest to $\overline{AC}$). Meanwhile, the $D$-excircle of $\triangle ADC$ is tangent to $\overline{AC}$ at $P$ (since $AP = CT$), so the homothety at $D$ mapping $\omega_2$ to this excircle maps $S$ to $P$. Hence $D$, $P$, $S$, and $K$ are collinear.
+
+Because $P \neq T$, the lines $QT$ and $PS$ are distinct and intersect at $K$. Moreover, $\overline{PQ}$ and $\overline{ST}$ are parallel diameters of $\omega_1$ and $\omega_2$ pointing in the same direction (from the $D$-side of $\overline{AC}$ toward the $B$-side). Thus $K$ is the center of the positive homothety mapping $\omega_1$ to $\omega_2$ (the exsimilicenter of $\omega_1$ and $\omega_2$), which is the intersection of their common external tangents. Therefore, the common external tangents of $\omega_1$ and $\omega_2$ intersect on $\omega$.

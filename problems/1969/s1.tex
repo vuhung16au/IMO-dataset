@@ -1,0 +1,11 @@
+\subsection*{Solution 1}
+
+For any integer $k \ge 2$, set $a = 4k^4$. Then for every natural number $n$, we have the Sophie Germain factorization
+\[
+z = n^4 + 4k^4 = (n^2 + 2kn + 2k^2)(n^2 - 2kn + 2k^2) = \bigl((n+k)^2 + k^2\bigr)\bigl((n-k)^2 + k^2\bigr).
+\]
+Since $k \ge 2$, both factors satisfy
+\[
+(n+k)^2 + k^2 \ge k^2 \ge 4 > 1 \qquad \text{and} \qquad (n-k)^2 + k^2 \ge k^2 \ge 4 > 1.
+\]
+Hence $z$ is the product of two integers strictly greater than $1$, so $z$ is composite (and therefore not prime) for every natural number $n$. As there are infinitely many integers $k \ge 2$, there are infinitely many such natural numbers $a = 4k^4$.

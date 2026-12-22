@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Represent the social network as a simple graph $G$ on $2019$ vertices, and call the described event a \emph{toggle} on $(A, B, C)$. Note that each toggle decreases the number of edges by $1$ and preserves the parity of every vertex's degree (as $\deg(A)$ decreases by $2$, while $\deg(B)$ and $\deg(C)$ are unchanged).
+
+Initially, $G$ is connected: for any two non-adjacent vertices $u$ and $v$, we have $\deg(u) + \deg(v) \geq 1009 + 1009 = 2018 > 2017$, so by the Pigeonhole Principle, $u$ and $v$ share a common neighbor.
+
+\paragraph{Claim.}
+If $G$ is a connected graph that is not a clique, not a cycle, and not a tree, then there exists a toggle on $G$ that leaves $G$ connected.
+
+\begin{proof}
+Since $G$ is connected and not a tree, $G$ contains a cycle. Let $C$ be a shortest cycle in $G$, so $C$ has no chords.
+
+\emph{Case 1: $G$ is triangle-free.}
+Since $G$ is not a cycle and $C$ has no chords, $V(C) \neq V(G)$. Because $G$ is connected, there is an edge $ab$ with $a \in V(C)$ and $b \notin V(C)$. Let $c \in V(C)$ be a neighbor of $a$ on $C$. Since $G$ is triangle-free, $bc \notin E(G)$, so we can toggle $(a, b, c)$ by removing $ab, ac$ and adding $bc$. In the resulting graph, $C - ac$ is still a path connecting $a$ and $c$, and $b$ is adjacent to $c$, so the graph remains connected.
+
+\emph{Case 2: $G$ contains a triangle.}
+Let $K$ be a maximal clique of $G$; then $|V(K)| \geq 3$. Since $G$ is not a clique, $V(K) \neq V(G)$, and by connectivity there is an edge $ab$ with $a \in V(K)$ and $b \notin V(K)$. By the maximality of $K$, there exists $c \in V(K)$ such that $bc \notin E(G)$ (necessarily $c \neq a$ since $ab \in E(G)$). Toggle $(a, b, c)$ by removing $ab, ac$ and adding $bc$. Since $|V(K)| \geq 3$, there is a third vertex $d \in V(K) \setminus \{a, c\}$, so $a$ and $c$ remain connected via $a - d - c$, and $b$ is connected to $c$ via $bc$. Hence the graph remains connected.
+\end{proof}
+
+Starting from the initial graph $G$, repeatedly apply toggles that preserve connectivity as long as $G$ is not a clique, cycle, or tree. Since each toggle reduces the number of edges by $1$, this process must terminate. Moreover:
+\begin{itemize}
+  \item $G$ can never become a cycle, because initially there are $1010$ vertices of odd degree $1009$, and toggles preserve degree parities, whereas every vertex in a cycle has even degree.
+  \item $G$ can never become a clique, because $K_{2019}$ has $\binom{2019}{2}$ edges, whereas initially $G$ has $\frac{1010 \cdot 1009 + 1009 \cdot 1010}{2} = 1009 \cdot 1010 < \binom{2019}{2}$ edges, and toggles strictly decrease the number of edges.
+\end{itemize}
+Therefore, the process must reach a tree.
+
+Once $G$ is a tree, repeatedly perform arbitrary toggles as long as any vertex has degree at least $2$. Note that if $G$ is a forest and $A$ is adjacent to $B$ and $C$, then $bc \notin E(G)$ (as $G$ is acyclic), and toggling $(A, B, C)$ cannot create a cycle (any cycle using the new edge $BC$ would yield a cycle using $B - A - C$ in the previous graph). Thus $G$ remains acyclic at every step, and the process terminates only when every vertex has degree at most $1$, i.e., each user is friends with at most one other user.

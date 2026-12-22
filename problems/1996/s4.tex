@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Let $15a + 16b = m^2$ and $16a - 15b = n^2$, where $m$ and $n$ are positive integers. Squaring and adding these two equations gives
+\[
+m^4 + n^4 = (15a + 16b)^2 + (16a - 15b)^2 = (15^2 + 16^2)(a^2 + b^2) = 481(a^2 + b^2) = 13 \cdot 37 (a^2 + b^2).
+\]
+
+Let $p \in \{13, 37\}$. Then $m^4 + n^4 \equiv 0 \pmod{p}$. Suppose for contradiction that $p$ does not divide $m$. Then $p$ also does not divide $n$, and there exists an integer $k$ such that $km \equiv 1 \pmod{p}$. Multiplying the congruence $m^4 + n^4 \equiv 0 \pmod{p}$ by $k^4$ yields
+\[
+(kn)^4 \equiv -(km)^4 \equiv -1 \pmod{p}.
+\]
+Note that $\frac{p - 1}{4}$ is odd for both $p = 13$ (where $\frac{13 - 1}{4} = 3$) and $p = 37$ (where $\frac{37 - 1}{4} = 9$). Raising both sides to the odd power $\frac{p - 1}{4}$ gives
+\[
+(kn)^{p - 1} \equiv (-1)^{(p - 1)/4} = -1 \pmod{p},
+\]
+which contradicts Fermat's little theorem since $p \nmid kn$.
+
+Hence both $13$ and $37$ divide $m$ and $n$, so $481 \mid m$ and $481 \mid n$. Write $m = 481m'$ and $n = 481n'$ for positive integers $m', n' \geq 1$. It follows that $\min(m^2, n^2) \geq 481^2 = 231361$.
+
+To see that $481^2$ is attainable, solve the linear system for $a$ and $b$:
+\[
+481a = 15m^2 + 16n^2 \implies a = 481(15m'^2 + 16n'^2),
+\]
+\[
+481b = 16m^2 - 15n^2 \implies b = 481(16m'^2 - 15n'^2).
+\]
+Setting $m' = n' = 1$ gives $a = 481 \cdot 31 = 14911$ and $b = 481$, which are positive integers satisfying $15a + 16b = 481^2$ and $16a - 15b = 481^2$. Thus the least possible value of the smaller square is $481^2 = 231361$.

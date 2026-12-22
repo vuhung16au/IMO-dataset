@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+We use directed angles modulo $180^\circ$. Since $F$ lies in the interior of segment $DC$, we have $F \neq C$ and $G \neq C$ (otherwise $\ell = AC$ would meet $DC$ at $C$). Also $E \neq C$, since $EC = EF > 0$.
+
+Let $M$, $N$, and $P$ be the midpoints of $CF$, $CG$, and $AC$, respectively. Since $ABCD$ is a parallelogram, $P$ is also the midpoint of $BD$. Under the homothety centered at $C$ with ratio $\frac{1}{2}$, the line $\ell = AFG$ maps to the line $MNP$, so $M, N, P$ are collinear and $MN \parallel \ell$.
+
+Because $EF = EC = EG$, the triangles $EFC$ and $EGC$ are isosceles, so $EM \perp CD$ and $EN \perp BC$. Thus $M$ and $N$ are the feet of the perpendiculars from $E$ to $CD$ and $BC$, respectively. Since $E$ lies on the circumcircle of $\triangle BCD$, the line $MN$ is the Simson line of $E$ with respect to $\triangle BCD$. Note that $M \notin BD$ (since $M$ lies in the interior of segment $CD$), so $MN$ is not the line $BD$; hence $P = MN \cap BD$ is the foot of the perpendicular from $E$ to $BD$.
+
+Since $EP \perp BD$ and $P$ is the midpoint of $BD$, $EP$ is the perpendicular bisector of $BD$, so $EB = ED$. Because $BCED$ is cyclic, it follows that $CE$ is either the internal or external angle bisector of $\angle BCD$, meaning that $2\measuredangle(CE, CB) = \measuredangle(CD, CB)$.
+
+Furthermore, $\angle EMC = \angle ENC = 90^\circ$, so $C, M, E, N$ are concyclic on the circle with diameter $CE$. Using $AB \parallel CD$ and $MN \parallel \ell$, we obtain
+\[
+\measuredangle(AB, \ell) = \measuredangle(CD, MN) = \measuredangle(CM, MN) = \measuredangle(CE, EN) = \measuredangle(CE, CB) + 90^\circ.
+\]
+Doubling both sides modulo $180^\circ$ and using $AD \parallel BC$ and $AB \parallel CD$ gives
+\[
+2\measuredangle(AB, \ell) = 2\measuredangle(CE, CB) = \measuredangle(CD, CB) = \measuredangle(AB, AD).
+\]
+Thus $\ell$ is parallel to one of the angle bisectors of $\angle DAB$. Since $\ell$ passes through $A$ and meets the interior of segment $DC$, it lies inside $\angle DAB$ and is therefore the internal bisector of $\angle DAB$.

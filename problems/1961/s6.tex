@@ -1,0 +1,12 @@
+\subsection*{Solution 1}
+Let $G_0$ be the centroid of $\triangle ABC$, and for any choice of $A', B', C' \in \epsilon$, let $G'$ be the centroid of $A', B', C'$ (viewed as $\frac{A' + B' + C'}{3}$ in position vectors). Since $L, M, N$ are the midpoints of $AA', BB', CC'$, the centroid $G$ of $\triangle LMN$ is given by
+$$G = \frac{L + M + N}{3} = \frac{1}{3}\left(\frac{A + A'}{2} + \frac{B + B'}{2} + \frac{C + C'}{2}\right) = \frac{G_0 + G'}{2}.$$
+Thus $G$ is the midpoint of the segment $G_0G'$.
+
+Because $G_0$ is fixed (on the same side of $\epsilon$ as $A, B, C$) and $G'$ lies in $\epsilon$, every such point $G$ lies on the plane $\epsilon'$ parallel to $\epsilon$ and located halfway between $\epsilon$ and $G_0$ (that is, the image of $\epsilon$ under the homothety centered at $G_0$ with ratio $\frac{1}{2}$).
+
+Conversely, we show that every point $P \in \epsilon'$ belongs to the locus. Given $P \in \epsilon'$, the point $G' = 2P - G_0$ lies in $\epsilon$. To ensure that $L, M, N$ are not collinear while keeping $\frac{A' + B' + C'}{3} = G'$, set $A' = G'$, choose $B' = G' + \mathbf{u}$ for a vector $\mathbf{u}$ parallel to $\epsilon$, and set $C' = G' - \mathbf{u}$. Then $A', B', C' \in \epsilon$ have centroid $G'$, and
+$$\overrightarrow{LM} = \frac{B - A + \mathbf{u}}{2}, \qquad \overrightarrow{LN} = \frac{C - A - \mathbf{u}}{2}.$$
+Since the plane $ABC$ is not parallel to $\epsilon$, at least one of $B - A$ or $C - A$ is not parallel to $\epsilon$ (say $B - A$ has nonzero component perpendicular to $\epsilon$). If $\overrightarrow{LM}$ and $\overrightarrow{LN}$ were parallel, then $\frac{C - A - \mathbf{u}}{2} = \lambda \frac{B - A + \mathbf{u}}{2}$ for some scalar $\lambda$, which fixes $\lambda$ as the ratio of the components perpendicular to $\epsilon$ and therefore imposes at most one linear condition on $\mathbf{u}$ (namely $(1 + \lambda)\mathbf{u} = (C - A)_\parallel - \lambda(B - A)_\parallel$, where the subscript denotes projection onto $\epsilon$). Since $\epsilon$ is two-dimensional, we can choose $\mathbf{u}$ parallel to $\epsilon$ so that $\overrightarrow{LM}$ and $\overrightarrow{LN}$ are not parallel, making $L, M, N$ non-collinear.
+
+Therefore, the locus of $G$ is the entire plane $\epsilon'$ parallel to $\epsilon$ and midway between $\epsilon$ and the centroid $G_0$ of $\triangle ABC$.

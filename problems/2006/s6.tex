@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+Call a polygon \emph{almost convex} if all of its interior angles are at most $180^\circ$ (that is, a convex polygon possibly with extra vertices placed along its sides). Subdividing a side of an almost convex polygon by adding intermediate vertices does not change its area, nor does it change the maximum distance from a point of the polygon to the line containing any side.
+
+\begin{lemma*}
+Let $N$ be an even positive integer. Then any almost convex $N$-gon of area $S$ contains an inscribed triangle $\Delta$—whose vertices are vertices of the $N$-gon and one of whose sides is a side of the $N$-gon—with area at least $\frac{2S}{N}$.
+\end{lemma*}
+
+\begin{proof}
+Label the vertices of the $N$-gon in cyclic order as $P_0, P_1, \dots, P_{N-1}$, with indices taken modulo $N$. For each $i \in \{0, 1, \dots, N/2 - 1\}$, consider the major diagonals $P_i P_{i+N/2}$ and $P_{i+1} P_{i+1+N/2}$. Since $P_i, P_{i+1}, P_{i+N/2}, P_{i+1+N/2}$ appear in cyclic order along the boundary of the almost convex $N$-gon, these two diagonals intersect at a point $O_i$ in the polygon, forming a \emph{butterfly} $B_i = \triangle P_i P_{i+1} O_i \cup \triangle P_{i+N/2} P_{i+1+N/2} O_i$.
+
+We claim that every point $X$ in the interior of the $N$-gon not lying on the line $P_0 P_{N/2}$ belongs to at least one butterfly $B_i$. Indeed, start with the oriented line $\ell_0 = \overrightarrow{P_0 P_{N/2}}$. For each $i = 0, 1, \dots, N/2 - 1$ in turn, rotate $\ell_i = \overrightarrow{P_i P_{i+N/2}}$ about $O_i$ through the double wedge bounded by $P_i P_{i+N/2}$ and $P_{i+1} P_{i+1+N/2}$ that contains $P_i P_{i+1}$ and $P_{i+N/2} P_{i+1+N/2}$ to obtain $\ell_{i+1} = \overrightarrow{P_{i+1} P_{i+1+N/2}}$. After $N/2$ steps, the line returns to $\ell_{N/2} = \overrightarrow{P_{N/2} P_0}$, which is $\ell_0$ with the opposite orientation. Thus $X$ must switch sides relative to the moving oriented line at some step $i$, meaning $X$ lies in the intersection of that double wedge with the polygon, which is $B_i$.
+
+Because the union of the $N/2$ butterflies covers the $N$-gon up to a set of area zero, at least one butterfly $B_i$ has area at least $S / (N/2) = \frac{2S}{N}$. Write $A = P_i$, $B = P_{i+1}$, $D = P_{i+1+N/2}$, $C = P_{i+N/2}$, and $O = O_i$, and let $a = AO$, $b = BO$, $c = CO$, $d = DO$. Without loss of generality, assume $d = \min(a, b, c, d)$. Since $b \ge d$, we have $\operatorname{Area}(\triangle BOC) \ge \operatorname{Area}(\triangle COD)$, and therefore
+\[
+\operatorname{Area}(\triangle ABC) = \operatorname{Area}(\triangle AOB) + \operatorname{Area}(\triangle BOC) \ge \operatorname{Area}(\triangle AOB) + \operatorname{Area}(\triangle COD) = \operatorname{Area}(B_i) \ge \frac{2S}{N}.
+\]
+Moreover, $\triangle ABC$ has $AB = P_i P_{i+1}$, a side of the $N$-gon, as one of its sides.
+\end{proof}
+
+Now let $P$ be the given convex $n$-gon of area $S$, and let $a_1, \dots, a_n$ be the areas assigned to its sides. Suppose for contradiction that $a_1 + \dots + a_n < 2S$. Then $\sum_{i=1}^n \frac{a_i}{2S} < 1$, so we can choose positive rational numbers $r_1, \dots, r_n$ with $\sum_{i=1}^n r_i = 1$ and $r_i > \frac{a_i}{2S}$ for all $i$. Writing these rationals with a common even denominator $N = m_1 + \dots + m_n$, where $r_i = \frac{m_i}{N}$ and each $m_i$ is a positive even integer, we have
+\[
+\frac{a_i}{S} < \frac{2m_i}{N} \qquad \text{for all } i = 1, \dots, n.
+\]
+
+Subdivide the $i$-th side of $P$ into $m_i$ equal segments for each $i = 1, \dots, n$. This produces an almost convex $N$-gon of area $S$. By the lemma, there is a triangle $\Delta$ inscribed in this $N$-gon, using one of its sides—say, a subsegment of the $i$-th side of $P$—with $\operatorname{Area}(\Delta) \ge \frac{2S}{N}$. Replacing that subsegment by the full $i$-th side of $P$ (while keeping the third vertex fixed) produces a triangle contained in $P$ with the $i$-th side of $P$ as a side and area
+\[
+m_i \operatorname{Area}(\Delta) \ge \frac{2m_i S}{N} > a_i,
+\]
+contradicting the definition of $a_i$. Therefore $a_1 + \dots + a_n \ge 2S$.

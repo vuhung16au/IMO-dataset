@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+For each $i \in \{1, 2, \dots, k-1\}$, the divisor $d_{k+1-i}$ is the $i$-th largest positive divisor of $n$. Since $1 = \frac{n}{n} < \frac{n}{d_{k-1}} < \dots < \frac{n}{d_1} = n$ are also the positive divisors of $n$ in increasing order, we must have $d_{k+1-i} \le \frac{n}{i}$ for all $1 \le i \le k$. (Indeed, the $i$ largest divisors of $n$ are at most $n, \frac{n}{2}, \dots, \frac{n}{i}$, respectively, because $\frac{n}{d_{k+1-i}} \ge i$.)
+
+Therefore,
+\begin{align*}
+  d
+  = \sum_{i=1}^{k-1} d_{k-i} d_{k+1-i}
+  &\le \sum_{i=1}^{k-1} \frac{n}{i+1} \cdot \frac{n}{i} \\
+  &= n^2 \sum_{i=1}^{k-1} \left(\frac{1}{i} - \frac{1}{i+1}\right) \\
+  &= n^2 \left(1 - \frac{1}{k}\right) < n^2,
+\end{align*}
+which proves the first part.
+
+For the second part, we show that $d \mid n^2$ if and only if $n$ is prime.
+\begin{itemize}
+  \item If $n$ is prime, then $k = 2$, $d_1 = 1$, and $d_2 = n$, so $d = 1 \cdot n = n$, which clearly divides $n^2$.
+  \item If $n$ is composite, then $k \ge 3$. Let $p$ be the smallest prime factor of $n$. Then $d_{k-1} = \frac{n}{p}$, so
+  \[
+    d = d_{k-1} d_k + d_{k-2} d_{k-1} + \dots + d_1 d_2 > d_{k-1} d_k = \frac{n^2}{p}.
+  \]
+  Since $p$ is the smallest prime factor of $n^2$, the largest proper divisor of $n^2$ is $\frac{n^2}{p}$. Because $\frac{n^2}{p} < d < n^2$, $d$ cannot divide $n^2$.
+\end{itemize}
+Thus $d \mid n^2$ if and only if $n$ is prime.

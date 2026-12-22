@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Let $|S| = n + 1 \ge 2$. First, we show that there exists a point $P \in S$ and a directed line $\ell$ through $P$ containing no other point of $S$ such that there are $\lfloor n/2 \rfloor$ points of $S$ strictly to the left of $\ell$ and $\lceil n/2 \rceil$ points of $S$ strictly to the right of $\ell$.
+
+To see this, pick any point $P \in S$ and a directed line $\ell_0$ through $P$ that contains no other point of $S$. Let $L$ be the number of points of $S \setminus \{P\}$ strictly to the left of $\ell_0$, and $R = n - L$ be the number strictly to the right. As we rotate $\ell_0$ continuously clockwise by $180^\circ$ about $P$, we obtain the oppositely oriented line $-\ell_0$, which has $R$ points to its left and $L$ points to its right. Since no three points of $S$ are collinear, each time the rotating line passes through a point of $S \setminus \{P\}$, the number of points on its left changes by $\pm 1$ (it cannot pass through two points of $S \setminus \{P\}$ simultaneously). Hence the left count takes every integer value between $L$ and $R = n - L$, and in particular attains $\lfloor n/2 \rfloor$ at some angle where the line contains no other point of $S$. We choose this point $P$ and this directed line $\ell$ as our starting configuration.
+
+Now we run the windmill process starting from $(P, \ell)$, keeping track of the orientation of $\ell$ as it rotates continuously clockwise. At any instant when $\ell$ contains only its current pivot, let $L(\ell)$ and $R(\ell)$ denote the numbers of points of $S$ strictly to the left and strictly to the right of $\ell$, respectively. We claim that $L(\ell)$ and $R(\ell)$ remain invariant throughout the process.
+
+Indeed, suppose $\ell$ rotates clockwise about a pivot $A$ until it hits another point $B \in S$ (since no three points of $S$ are collinear, it hits only one point at a time). There are two cases:
+\begin{itemize}
+  \item If the forward ray of $\ell$ from $A$ hits $B$, then just before the collision $B$ lies strictly to the left of $\ell$. Once $B$ becomes the new pivot and $\ell$ continues rotating clockwise, $A$ lies on the backward ray of $\ell$ from $B$ and therefore moves strictly to the left of $\ell$. All other points of $S$ remain on the same side of $\ell$ as before, so $L(\ell)$ and $R(\ell)$ are unchanged.
+  \item If the backward ray of $\ell$ from $A$ hits $B$, then just before the collision $B$ lies strictly to the right of $\ell$, and immediately after the pivot transfers to $B$, $A$ moves strictly to the right of $\ell$. Again, $L(\ell)$ and $R(\ell)$ are unchanged.
+\end{itemize}
+Thus, at every moment when $\ell$ contains only one point of $S$, we have $L(\ell) = \lfloor n/2 \rfloor$ and $R(\ell) = \lceil n/2 \rceil$.
+
+Because $S$ is finite, there are only finitely many directions determined by pairs of points in $S$. We may choose an initial angle (by slightly perturbing $\ell$ if necessary, without changing $L(\ell)$ or $R(\ell)$) so that $\ell$ contains only one point of $S$ at time $t = 0$ and also after rotating clockwise by $180^\circ$ (at time $t = \pi$) and by $360^\circ$ (at time $t = 2\pi$). Let $\ell(t)$ denote the directed line at rotation angle $t$.
+
+We show that every point $X \in S$ is used as a pivot at least once during the interval $t \in [0, \pi]$. Choose Cartesian coordinates such that $\ell(0)$ is the $y$-axis directed upwards in the $(0, 1)$ direction. Then the left side of $\ell(0)$ is $\{x < 0\}$, containing $\lfloor n/2 \rfloor$ points of $S$, and the right side of $\ell(0)$ is $\{x > 0\}$, containing $\lceil n/2 \rceil$ points of $S$. At $t = \pi$, the line $\ell(\pi)$ points downwards in the $(0, -1)$ direction, so it has the form $\{x = c\}$ for some $c \in \mathbb{R}$ (with the pivot of $\ell(\pi)$ on $x = c$). Its left side is $\{x > c\}$, which must contain $\lfloor n/2 \rfloor$ points of $S$, and its right side is $\{x < c\}$, which must contain $\lceil n/2 \rceil$ points of $S$.
+\begin{itemize}
+  \item If $n$ is even, then $\lfloor n/2 \rfloor = \lceil n/2 \rceil = n/2$. Both $\{x < 0\}$ and $\{x < c\}$ contain $n/2$ points of $S$, while $x = 0$ and $x = c$ each contain $1$ point of $S$, so we must have $c = 0$.
+  \item If $n$ is odd, then $\lfloor n/2 \rfloor = (n-1)/2$ and $\lceil n/2 \rceil = (n+1)/2$. Since $\{x > 0\}$ has $(n+1)/2$ points of $S$ and $\{x > c\}$ has $(n-1)/2$ points of $S$, we must have $c > 0$.
+\end{itemize}
+In both cases, $c \ge 0$. Now consider any point $X = (x_0, y_0) \in S$:
+\begin{itemize}
+  \item If $x_0 = 0$, then $X$ is the pivot at $t = 0$.
+  \item If $x_0 = c$, then $X$ is the pivot at $t = \pi$.
+  \item If $x_0 < 0$, then $X$ lies strictly to the left of $\ell(0)$ and (since $x_0 < 0 \le c$) strictly to the right of $\ell(\pi)$.
+  \item If $x_0 > c$, then $X$ lies strictly to the right of $\ell(0)$ (since $x_0 > c \ge 0$) and strictly to the left of $\ell(\pi)$.
+\end{itemize}
+Note that when $n$ is odd, there are no points of $S$ with $0 < x_0 < c$, because $\{x > 0\}$ has $(n+1)/2$ points, $\{x > c\}$ has $(n-1)/2$ points, and $x = c$ has $1$ point.
+Whenever $X$ is on opposite sides of $\ell(0)$ and $\ell(\pi)$, the signed distance from $X$ to the continuously moving directed line $\ell(t)$ changes sign on $(0, \pi)$, so $X$ must lie on $\ell(t)$ for some $t \in (0, \pi)$, at which point $X$ becomes a pivot.
+
+Since the windmill process continues indefinitely, $\ell$ completes infinitely many $180^\circ$ rotations, and hence every point of $S$ is used as a pivot infinitely many times.

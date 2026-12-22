@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+First observe two properties of $w$:
+\begin{enumerate}
+\item For any polynomials $A, B \in \mathbb{Z}[x]$, we have $w(A + B) + w(B) \geq w(A)$. Indeed, since $A = (A + B) - B$, if the $x^t$-coefficient of $A$ is odd, then at least one of the $x^t$-coefficients of $A + B$ and $B$ must be odd.
+\item If $m = 2^k$ is a power of $2$ ($k \geq 1$), then all coefficients of $Q_m(x) = (1 + x)^m$ except the constant term and $x^m$ are even. Indeed, for $0 < r < m$, the identity $\binom{m}{r} = \frac{m}{r}\binom{m - 1}{r - 1}$ shows that $\binom{m}{r}$ is even, because $m = 2^k$ is divisible by a strictly higher power of $2$ than $r$. Consequently, $Q_m(x) \equiv 1 + x^m \pmod{2}$. In particular, if $P \in \mathbb{Z}[x]$ has $\deg P < m$, then the terms of $P$ and $x^m P$ have disjoint degrees, so
+\[
+w\bigl(Q_m P\bigr) = w\bigl((1 + x^m)P\bigr) = w(P) + w(x^m P) = 2w(P).
+\]
+\end{enumerate}
+
+We now prove the inequality $w(Q_{i_1} + Q_{i_2} + \cdots + Q_{i_n}) \geq w(Q_{i_1})$ by induction on $i_n$.
+
+For the base case $i_n = 0$, we must have $n = 1$ and $i_1 = 0$, so $w(Q_0) = w(Q_0)$ holds trivially.
+
+For the inductive step, let $i_n \geq 1$ and assume the result holds whenever the largest index is strictly less than $i_n$. Let $m = 2^k$ be the unique power of $2$ such that $m \leq i_n < 2m$. We consider two cases.
+
+\textbf{Case 1: $i_1 \geq m$.}
+Set $j_t = i_t - m$ for $1 \leq t \leq n$, so that $0 \leq j_1 < j_2 < \cdots < j_n < m$. Let $A = Q_{j_1}$ and $B = Q_{j_1} + Q_{j_2} + \cdots + Q_{j_n}$. Both $A$ and $B$ have degree at most $j_n < m$, and $Q_{i_1} = (1 + x)^m A$, while $Q_{i_1} + \cdots + Q_{i_n} = (1 + x)^m B$. Since $j_n < i_n$, the inductive hypothesis gives $w(B) \geq w(A)$. Using property 2, we obtain
+\[
+w(Q_{i_1} + \cdots + Q_{i_n}) = w(Q_m B) = 2w(B) \geq 2w(A) = w(Q_m A) = w(Q_{i_1}).
+\]
+
+\textbf{Case 2: $i_1 < m$.}
+Since $i_n \geq m$, there is an index $r$ with $1 \leq r \leq n - 1$ such that $i_r < m \leq i_{r+1}$. Let
+\[
+A = Q_{i_1} + \cdots + Q_{i_r} \qquad \text{and} \qquad B = Q_{i_{r+1} - m} + \cdots + Q_{i_n - m},
+\]
+so that $Q_{i_{r+1}} + \cdots + Q_{i_n} = Q_m B$, with $\deg A \leq i_r < m$ and $\deg B \leq i_n - m < m$. Because $Q_m \equiv 1 + x^m \pmod{2}$, we have
+\[
+Q_{i_1} + \cdots + Q_{i_n} = A + Q_m B \equiv (A + B) + x^m B \pmod{2}.
+\]
+Since $\deg(A + B) < m$, the polynomials $A + B$ and $x^m B$ have no overlapping degrees, so
+\[
+w(Q_{i_1} + \cdots + Q_{i_n}) = w(A + B) + w(B).
+\]
+By property 1, $w(A + B) + w(B) \geq w(A)$, and by the inductive hypothesis applied to $A$ (since $i_r < m \leq i_n$), we have $w(A) \geq w(Q_{i_1})$. Hence $w(Q_{i_1} + \cdots + Q_{i_n}) \geq w(Q_{i_1})$, completing the induction.

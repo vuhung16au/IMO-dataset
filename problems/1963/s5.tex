@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+Consider the polynomial $z^7 + 1 = 0$. Its seven roots in $\mathbb{C}$ are
+\[
+z_k = e^{i(2k+1)\pi/7}, \qquad k = 0, 1, 2, 3, 4, 5, 6.
+\]
+Because the coefficient of $z^6$ in $z^7 + 1$ is $0$, the sum of the roots is $0$:
+\[
+\sum_{k=0}^6 e^{i(2k+1)\pi/7} = 0.
+\]
+Taking the real part of both sides yields
+\[
+\sum_{k=0}^6 \cos\frac{(2k+1)\pi}{7} = 0.
+\]
+Note that for $k = 3$, $\cos\frac{7\pi}{7} = \cos\pi = -1$. Moreover, for $k \in \{0, 1, 2\}$, we have
+\[
+\cos\frac{(13 - 2k)\pi}{7} = \cos\left(2\pi - \frac{(2k+1)\pi}{7}\right) = \cos\frac{(2k+1)\pi}{7}.
+\]
+Grouping the remaining terms in pairs therefore gives
+\[
+2\left(\cos\frac{\pi}{7} + \cos\frac{3\pi}{7} + \cos\frac{5\pi}{7}\right) - 1 = 0,
+\]
+so
+\[
+\cos\frac{\pi}{7} + \cos\frac{3\pi}{7} + \cos\frac{5\pi}{7} = \frac{1}{2}.
+\]
+Finally, since $\cos\frac{5\pi}{7} = \cos\left(\pi - \frac{2\pi}{7}\right) = -\cos\frac{2\pi}{7}$, we obtain
+\[
+\cos\frac{\pi}{7} - \cos\frac{2\pi}{7} + \cos\frac{3\pi}{7} = \frac{1}{2}.
+\]

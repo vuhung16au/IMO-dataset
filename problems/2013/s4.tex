@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+
+If $W$ is the foot of the altitude from $A$ to $BC$, then $H$ lies on $AW$ and $AW \perp BC$. Since $\angle BNH = \angle BWH = 90^\circ$, the points $B, W, N, H$ are concyclic, so $H$ lies on $\omega_1$. Because $WX$ is a diameter of $\omega_1$, we have $\angle XHW = 90^\circ$, so $XH \perp AW$ and hence $XH \parallel BC$. By the same argument on $\omega_2$, $\angle YHW = 90^\circ$, so $YH \parallel BC$. Thus $X, Y, H$ are collinear.
+
+Assume now that $W$ is not the foot of the altitude from $A$ to $BC$. Since $B, W, C$ are collinear and $N$ does not lie on $BC$, the circles $\omega_1$ and $\omega_2$ are distinct and intersect at $W$ and a second point $P$. Because $\angle BNC = \angle BMC = 90^\circ$, the points $B, N, M, C$ lie on the circle $\omega_3$ with diameter $BC$. Consider the three circles $\omega_1, \omega_2, \omega_3$:
+\begin{itemize}
+  \item the radical axis of $\omega_1$ and $\omega_3$ is line $BN$, which is $AB$;
+  \item the radical axis of $\omega_2$ and $\omega_3$ is line $CM$, which is $AC$;
+  \item the radical axis of $\omega_1$ and $\omega_2$ is line $PW$.
+\end{itemize}
+Since $AB$ and $AC$ intersect at $A$, the radical center of $\omega_1, \omega_2, \omega_3$ is $A$. Therefore $A$ lies on $PW$, meaning $A, P, W$ are collinear.
+
+Since $W$ lies strictly between $B$ and $C$, line $AW$ is neither $AB$ nor $AC$, so $P \neq A, M, N$. Using directed angles modulo $180^\circ$, we have
+\[
+\measuredangle NPA = \measuredangle NPW = \measuredangle NBW = \measuredangle ABC = \measuredangle NMC = \measuredangle NMA,
+\]
+where $\measuredangle ABC = \measuredangle NMC$ because $B, N, M, C$ are concyclic. Thus $P$ lies on the circumcircle of $\triangle AMN$. Because $\angle ANH = \angle AMH = 90^\circ$, the circle $(AMN)$ has diameter $AH$. Note that $P \neq H$, for otherwise $\angle BWH = \angle BNH = 90^\circ$ (since $B, W, N, H$ would be concyclic), contradicting our assumption that $W$ is not the foot of the altitude from $A$. Hence $\angle APH = 90^\circ$.
+
+On the other hand, $WX$ is a diameter of $\omega_1$ and $P$ lies on $\omega_1$. Moreover, $P \neq X$ (if $P = X$, then $A, W, X$ would be collinear, so $AW \perp BC$ since $\angle XBW = 90^\circ$, again a contradiction). Therefore $\angle WPX = 90^\circ$, i.e., $PX \perp PA$. Combining this with $\angle APH = 90^\circ$ shows that $P, H, X$ are collinear. By symmetry, $P, H, Y$ are also collinear. Since $P \neq H$, it follows that $X, Y, H$ are collinear.
+
+\subsection*{Solution 2}
+
+Fix $\triangle ABC$ and allow $W$ to vary along line $BC$. Let $\ell_B$ and $\ell_C$ be the lines through $B$ and $C$, respectively, perpendicular to $BC$. Since $WX$ is a diameter of $\omega_1 = (BWN)$, we have $\angle XBW = 90^\circ$ and $\angle XNW = 90^\circ$ (with the circle degenerating to the circle through $B, N$ tangent to $BC$ at $B$ when $W = B$). In particular, $X$ always lies on $\ell_B$, and $\overrightarrow{NX} \cdot \overrightarrow{NW} = 0$.
+
+Introduce Cartesian coordinates with $B = (0, 0)$ and $C = (c, 0)$ ($c > 0$), so $W = (w, 0)$ for $w \in \mathbb{R}$, $X = (0, x(w)) \in \ell_B$, and $N = (x_N, y_N)$ with $y_N \neq 0$. The condition $\overrightarrow{NX} \cdot \overrightarrow{NW} = 0$ gives
+\[
+-x_N(w - x_N) - y_N(x(w) - y_N) = 0 \implies x(w) = y_N - \frac{x_N}{y_N}(w - x_N),
+\]
+so $x(w)$ is an affine function of $w$. Similarly, $Y = (c, y(w)) \in \ell_C$, where $y(w)$ is an affine function of $w$.
+
+Since $\triangle ABC$ is acute, $H$ lies strictly inside $\triangle ABC$, so $H$ does not lie on $\ell_B$ or $\ell_C$. Because $\ell_B \parallel \ell_C$, the central projection from $H$ sending $X \in \ell_B$ to $Y' = XH \cap \ell_C$ is a homothety centered at $H$ (with negative ratio), so the $y$-coordinate $y'(w)$ of $Y'$ is also an affine function of $w$.
+
+To prove that $Y = Y'$ for all $W$ (and hence $X, Y, H$ are collinear), it suffices to verify $Y = Y'$ at two distinct positions of $W$:
+\begin{itemize}
+  \item When $W = B$, the condition $\overrightarrow{MY} \cdot \overrightarrow{MB} = 0$ implies $MY \perp BM$, so $Y$ lies on $AC$; thus $Y = AC \cap \ell_C = C$. Meanwhile, $\overrightarrow{NX} \cdot \overrightarrow{NB} = 0$ implies $NX \perp BN$, so $X$ lies on $CN$. Since $H$ also lies on $CN$, line $XH$ is $CN$, which meets $\ell_C$ at $C$. Hence $Y' = C = Y$.
+  \item When $W = C$, symmetrically $X = B$ and $Y = BM \cap \ell_C$. Since $H$ lies on $BM$, line $YH$ is $BM$, which meets $\ell_B$ at $B = X$. Thus $X, Y, H$ are collinear, so $Y' = Y$.
+\end{itemize}
+Since the affine functions $y(w)$ and $y'(w)$ agree at $W = B$ and $W = C$, they agree for all $w \in \mathbb{R}$, completing the proof.

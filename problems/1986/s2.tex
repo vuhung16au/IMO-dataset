@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+Identify the plane with the complex plane $\mathbb{C}$, and let $a_1, a_2, a_3 \in \mathbb{C}$ represent the vertices $A_1, A_2, A_3$, respectively. Let $\omega = e^{-2\pi i/3} = -\frac{1}{2} - i\frac{\sqrt{3}}{2}$, so that multiplication by $\omega$ corresponds to a $120^\circ$ clockwise rotation about the origin, $\omega^3 = 1$, and $1 + \omega + \omega^2 = 0$.
+
+For $j \in \{1, 2, 3\}$, the $120^\circ$ clockwise rotation $R_j$ about $A_j$ is given by
+\[
+R_j(z) = a_j + \omega(z - a_j) = \omega z + (1 - \omega)a_j.
+\]
+Composing the three rotations $R_1$, $R_2$, $R_3$ in order gives $T = R_3 \circ R_2 \circ R_1$:
+\begin{align*}
+T(z) &= \omega\Bigl(\omega\bigl(\omega z + (1 - \omega)a_1\bigr) + (1 - \omega)a_2\Bigr) + (1 - \omega)a_3 \\
+&= \omega^3 z + (1 - \omega)(\omega^2 a_1 + \omega a_2 + a_3) \\
+&= z + (1 - \omega)(\omega^2 a_1 + \omega a_2 + a_3).
+\end{align*}
+Thus $T$ is a translation by the vector $v = (1 - \omega)(\omega^2 a_1 + \omega a_2 + a_3)$.
+
+Since $A_s = A_{s-3}$ for $s \geq 4$ and $1986 = 3 \times 662$, the point $P_{1986}$ is obtained by applying $T$ a total of $662$ times to $P_0$:
+\[
+P_{1986} = T^{662}(P_0) = P_0 + 662 v.
+\]
+Because $P_{1986} = P_0$, we must have $662 v = 0$, so $v = 0$. Since $1 - \omega \neq 0$, this gives
+\[
+\omega^2 a_1 + \omega a_2 + a_3 = 0.
+\]
+Using $\omega^2 = -1 - \omega$, we rewrite this as
+\[
+(-1 - \omega)a_1 + \omega a_2 + a_3 = 0 \implies a_3 - a_1 = -\omega(a_2 - a_1) = e^{\pi i/3}(a_2 - a_1).
+\]
+Hence $A_3$ is the image of $A_2$ under a $60^\circ$ counterclockwise rotation about $A_1$, which proves that $\triangle A_1 A_2 A_3$ is equilateral.

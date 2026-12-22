@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+Consider the set $S = \{-p, -p+1, \dots, p\}^q$ of all $q$-tuples $y = (y_1, y_2, \dots, y_q)$ of integers satisfying $|y_j| \le p$ for all $j = 1, 2, \dots, q$. Since there are $2p + 1$ choices for each coordinate and $q = 2p$, the number of tuples in $S$ is
+\[
+|S| = (2p + 1)^{2p} = (4p^2 + 4p + 1)^p.
+\]
+
+For each $y \in S$ and each $i \in \{1, 2, \dots, p\}$, define
+\[
+L_i(y) = \sum_{j=1}^q a_{ij} y_j.
+\]
+Since $a_{ij} \in \{-1, 0, 1\}$ and $|y_j| \le p$, each $L_i(y)$ is an integer satisfying
+\[
+|L_i(y)| \le \sum_{j=1}^q |y_j| \le qp = 2p^2.
+\]
+Therefore, each $L_i(y)$ can take at most $4p^2 + 1$ possible values, so the vector
+\[
+L(y) = \bigl(L_1(y), L_2(y), \dots, L_p(y)\bigr)
+\]
+can take at most $(4p^2 + 1)^p$ possible values as $y$ ranges over $S$.
+
+Because $4p^2 + 4p + 1 > 4p^2 + 1$ for every positive integer $p$, we have
+\[
+|S| = (4p^2 + 4p + 1)^p > (4p^2 + 1)^p.
+\]
+By the Pigeonhole Principle, there exist two distinct tuples $y, y' \in S$ such that $L(y) = L(y')$. Set $x_j = y_j - y'_j$ for $j = 1, 2, \dots, q$. Then:
+\begin{enumerate}
+    \item[(a)] Each $x_j$ is an integer, and by linearity,
+    \[
+    \sum_{j=1}^q a_{ij} x_j = L_i(y) - L_i(y') = 0 \quad \text{for all } i = 1, 2, \dots, p,
+    \]
+    so $(x_1, x_2, \dots, x_q)$ is a solution to the system.
+    \item[(b)] Since $y \neq y'$, there is at least one index $j$ with $x_j \neq 0$.
+    \item[(c)] For every $j = 1, 2, \dots, q$, we have $|x_j| = |y_j - y'_j| \le |y_j| + |y'_j| \le p + p = 2p = q$.
+\end{enumerate}
+Thus $(x_1, x_2, \dots, x_q)$ satisfies all required conditions.

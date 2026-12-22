@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+Let the vertices of the square $S$ in cyclic order be $A', B', C', D'$. Parameterize the polygonal path $L$ by arc length as $\gamma : [0, \ell] \to S$, where $\ell$ is the total length of $L$. Since $L$ does not intersect itself, $\gamma$ is continuous and injective.
+
+We say that a subset $K \subseteq L$ \emph{approaches} a point $P' \in \partial S$ if there exists $P \in K$ with $PP' \le \frac{1}{2}$. For each vertex $V \in \{A', B', C', D'\}$, the set $\{t \in [0, \ell] : \gamma(t)V \le \frac{1}{2}\}$ is non-empty and compact, so it has a minimum $t_V$. Without loss of generality, let $A'$ be the vertex for which $t_V$ is smallest, and among $B'$ and $D'$, assume $t_{B'} < t_{D'}$ (note that $t_{B'} \neq t_{D'}$ because $B'D' = 100\sqrt{2} > 1$).
+
+Let $B = \gamma(t_{B'})$, and split $L$ at $B$ into the two compact subpaths $L_1 = \gamma([0, t_{B'}])$ and $L_2 = \gamma([t_{B'}, \ell])$. By the definition of $t_{B'}$ and the inequality $t_{A'} < t_{B'} < t_{D'}$, the subpath $L_1$ approaches $A'$ but does not approach $D'$.
+
+Let $U_1$ be the set of points on segment $A'D'$ approached by $L_1$. Since $L_1$ is compact and distance is continuous, $U_1$ is a closed (hence compact) subset of $A'D'$. Moreover, $A' \in U_1$ and $D' \notin U_1$. Let $X'$ be the point of $U_1$ closest to $D'$, and choose $X \in L_1$ such that $XX' \le \frac{1}{2}$.
+
+Because $X' \neq D'$, the half-open segment $(X'D']$ is non-empty, and by the choice of $X'$ no point of $(X'D']$ is approached by $L_1$. Since every point of $\partial S$ is approached by $L = L_1 \cup L_2$, every point of $(X'D']$ must be approached by $L_2$. Let $U_2$ be the set of points on $A'D'$ approached by $L_2$. Again, $U_2$ is closed by compactness of $L_2$. Since $(X'D'] \subseteq U_2$ and $X'$ lies in the closure of $(X'D']$, we have $X' \in U_2$. Thus there exists $Y \in L_2$ such that $YX' \le \frac{1}{2}$.
+
+By the triangle inequality,
+\[
+XY \le XX' + X'Y \le \frac{1}{2} + \frac{1}{2} = 1.
+\]
+Furthermore, since $X \in L_1$ and $Y \in L_2$, the point $B$ lies on the part of $L$ between $X$ and $Y$, so the length of $L$ between $X$ and $Y$ is at least $XB + BY$. Since $X'$ lies on $A'D'$ and $\angle B'A'D' = 90^\circ$, we have $X'B' \ge A'B' = 100$. Using $BB' \le \frac{1}{2}$ and the triangle inequality, we obtain
+\[
+XB \ge X'B' - XX' - BB' \ge 100 - \frac{1}{2} - \frac{1}{2} = 99,
+\]
+and similarly
+\[
+BY \ge B'X' - BB' - X'Y \ge 100 - \frac{1}{2} - \frac{1}{2} = 99.
+\]
+Therefore, the length of the part of $L$ between $X$ and $Y$ is at least $XB + BY \ge 99 + 99 = 198$.

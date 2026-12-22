@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+Let $ABCD$ be the convex quadrilateral of area $32$. Without loss of generality, assume that the two opposite sides and the diagonal whose lengths sum to $16$ are $AB$, $CD$, and $AC$, so that
+\[
+AB + AC + CD = 16.
+\]
+Let $x = AC > 0$, and let $h_B$ and $h_D$ be the lengths of the altitudes from $B$ and $D$ to the line $AC$, respectively. Since $ABCD$ is convex, $B$ and $D$ lie on opposite sides of $AC$, so the area of $ABCD$ is the sum of the areas of $\triangle ABC$ and $\triangle ACD$:
+\[
+32 = [ABCD] = [ABC] + [ACD] = \frac{1}{2} x (h_B + h_D).
+\]
+Because the perpendicular distance from a point to a line does not exceed the distance to any point on that line, we have $h_B \le AB$ (with equality if and only if $AB \perp AC$) and $h_D \le CD$ (with equality if and only if $CD \perp AC$). Hence,
+\[
+h_B + h_D \le AB + CD = 16 - x.
+\]
+Substituting this into the area relation yields
+\[
+32 = \frac{1}{2} x (h_B + h_D) \le \frac{1}{2} x (16 - x) = 32 - \frac{1}{2}(x - 8)^2 \le 32.
+\]
+Therefore, equality must hold throughout, which forces
+\[
+x = 8, \qquad h_B = AB, \qquad h_D = CD.
+\]
+Consequently, $AC = 8$, $AB \perp AC$, $CD \perp AC$, and $AB + CD = 8$.
+
+To compute the length of the other diagonal $BD$, project $BD$ onto the line $AC$ and onto a line perpendicular to $AC$. Since $B$ and $D$ lie on opposite sides of $AC$ and $AB, CD \perp AC$, the projection of $BD$ onto $AC$ has length $AC = 8$, and its projection perpendicular to $AC$ has length $AB + CD = 8$. By the Pythagorean theorem,
+\[
+BD = \sqrt{AC^2 + (AB + CD)^2} = \sqrt{8^2 + 8^2} = 8\sqrt{2}.
+\]
+Conversely, taking $A = (0,0)$, $B = (0,4)$, $C = (8,0)$, and $D = (8,-4)$ gives a convex quadrilateral satisfying all the given conditions with $BD = 8\sqrt{2}$. Thus, the only possible length of the other diagonal is $8\sqrt{2}$.

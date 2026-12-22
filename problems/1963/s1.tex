@@ -1,0 +1,58 @@
+\subsection*{Solution 1}
+
+For the square roots to be real, we require $x^2 - p \ge 0$ and $x^2 - 1 \ge 0$. Since the left-hand side of
+\[
+\sqrt{x^2-p} + 2\sqrt{x^2-1} = x
+\]
+is non-negative, we must have $x \ge 0$. Combined with $x^2 \ge 1$, this implies $x \ge 1$.
+
+Moreover, $2\sqrt{x^2-1} \le x$. Since $x > 0$, squaring both sides yields $4(x^2-1) \le x^2$, so $3x^2 \le 4$, or $x \le \frac{2}{\sqrt{3}}$. Similarly, $\sqrt{x^2-p} \le x$ implies $x^2 - p \le x^2$, so $p \ge 0$.
+
+Now isolate $\sqrt{x^2-p}$ and square both sides:
+\[
+x^2 - p = \bigl(x - 2\sqrt{x^2-1}\bigr)^2 = x^2 - 4x\sqrt{x^2-1} + 4(x^2-1),
+\]
+which simplifies to
+\[
+4x\sqrt{x^2-1} = 4x^2 + p - 4.
+\]
+Squaring both sides again gives
+\[
+16x^2(x^2-1) = (4x^2 + p - 4)^2 = 16x^4 + 8(p-4)x^2 + (p-4)^2.
+\]
+Rearranging terms yields
+\[
+8(2-p)x^2 = (p-4)^2.
+\]
+If $p = 2$, this gives $0 = 4$, which is impossible. Since $x^2 > 0$ and $(p-4)^2 \ge 0$, we must have $2 - p > 0$ (so $p < 2$) and
+\[
+x^2 = \frac{(p-4)^2}{8(2-p)}.
+\]
+The condition $x^2 \le \frac{4}{3}$ becomes
+\[
+3(p-4)^2 \le 32(2-p) \iff 3p^2 + 8p - 16 \le 0 \iff (3p-4)(p+4) \le 0,
+\]
+so $-4 \le p \le \frac{4}{3}$. Combining this with $p \ge 0$, any real root can exist only when $0 \le p \le \frac{4}{3}$, and since $x > 0$, the only possible candidate is
+\[
+x = \frac{4-p}{2\sqrt{2(2-p)}}.
+\]
+
+Conversely, suppose $0 \le p \le \frac{4}{3}$, and set $x = \frac{4-p}{2\sqrt{2(2-p)}} > 0$. Then
+\[
+x^2 - 1 = \frac{(p-4)^2 - 8(2-p)}{8(2-p)} = \frac{p^2}{8(2-p)} \ge 0,
+\]
+and
+\[
+x^2 - p = \frac{(p-4)^2 - 8p(2-p)}{8(2-p)} = \frac{9p^2 - 24p + 16}{8(2-p)} = \frac{(3p-4)^2}{8(2-p)} \ge 0.
+\]
+Thus both square roots are defined, and
+\[
+\sqrt{x^2-p} + 2\sqrt{x^2-1} = \frac{|3p-4| + 2|p|}{2\sqrt{2(2-p)}}.
+\]
+Because $0 \le p \le \frac{4}{3}$, we have $|3p-4| = 4 - 3p$ and $2|p| = 2p$, so $|3p-4| + 2|p| = 4 - p$. Hence
+\[
+\sqrt{x^2-p} + 2\sqrt{x^2-1} = \frac{4-p}{2\sqrt{2(2-p)}} = x,
+\]
+confirming that $x$ is indeed a solution.
+
+In conclusion, for $0 \le p \le \frac{4}{3}$ there is a unique real root $x = \frac{4-p}{2\sqrt{2(2-p)}}$, and for all other real values of $p$ there are no real roots.

@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+Let $T = \{x_1, x_2, \ldots, x_n\} \subseteq S$ be a subset of maximum possible size such that the translated sets
+\[
+A + x_i = \{a + x_i \mid a \in A\} \qquad (1 \le i \le n)
+\]
+are pairwise disjoint. We claim that $n \ge 100$.
+
+By the maximality of $T$, no element $x \in S$ can be added to $T$. This means that for every $x \in S$, either $x \in T$, or there exist an index $i \in \{1, \ldots, n\}$ and elements $a, b \in A$ such that $a + x = b + x_i$, i.e.,
+\[
+x = x_i + b - a.
+\]
+If $a = b$, then $x = x_i \in T$. Thus every element $x \in S \setminus T$ must be of the form $x_i + b - a$ for some $i \in \{1, \ldots, n\}$ and some pair of distinct elements $a, b \in A$.
+
+Since $|T| = n$ and there are $101 \cdot 100$ ordered pairs $(a, b)$ of distinct elements of $A$, the number of elements in $S$ is at most
+\[
+n + n \cdot 101 \cdot 100 = 10101n.
+\]
+Hence $10101n \ge 1\,000\,000$. Since $10101 \cdot 99 = 999\,999 < 1\,000\,000$, we must have $n \ge 100$. Taking any $100$ elements of $T$ gives the desired $x_1, x_2, \ldots, x_{100}$.

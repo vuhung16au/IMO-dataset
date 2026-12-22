@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+Let the tetrahedron be $ABCD$, and assume without loss of generality that $AB > 1$ is the unique edge of length greater than $1$, so that $AC, AD, BC, BD, CD \le 1$.
+
+Let $x = CD$, so $0 < x \le 1$. Let $h_A$ be the altitude from $A$ to the plane $BCD$, let $h'_A$ be the altitude from $A$ to the line $CD$ in $\triangle ACD$, and let $h_B$ be the altitude from $B$ to the line $CD$ in $\triangle BCD$. Since the distance from $A$ to the plane $BCD$ is at most the distance from $A$ to any line in that plane, we have $h_A \le h'_A$. Therefore, the volume $V$ of tetrahedron $ABCD$ satisfies
+\begin{equation*}
+V = \frac{1}{3}[BCD]\, h_A = \frac{1}{6} \cdot CD \cdot h_B \cdot h_A \le \frac{1}{6} x\, h_B\, h'_A.
+\end{equation*}
+
+Let $H_A$ be the foot of the perpendicular from $A$ to the line $CD$. By the triangle inequality, $CH_A + DH_A \ge CD = x$, so $\max(CH_A, DH_A) \ge \frac{x}{2}$. Using $AC \le 1$ and $AD \le 1$, it follows from the Pythagorean theorem that
+\begin{equation*}
+(h'_A)^2 = AC^2 - CH_A^2 = AD^2 - DH_A^2 \le 1 - \left(\frac{x}{2}\right)^2 = 1 - \frac{x^2}{4}.
+\end{equation*}
+By the exact same reasoning in $\triangle BCD$ (using $BC \le 1$ and $BD \le 1$), we also have
+\begin{equation*}
+h_B^2 \le 1 - \frac{x^2}{4}.
+\end{equation*}
+Multiplying these bounds together yields
+\begin{equation*}
+V \le \frac{1}{6} x \left(1 - \frac{x^2}{4}\right).
+\end{equation*}
+To compare this with $\frac{1}{8}$, note that
+\begin{equation*}
+\frac{1}{8} - \frac{1}{6} x \left(1 - \frac{x^2}{4}\right) = \frac{3 - 4x + x^3}{24} = \frac{(1 - x)(3 - x - x^2)}{24}.
+\end{equation*}
+Since $0 < x \le 1$, we have $1 - x \ge 0$ and $3 - x - x^2 \ge 3 - 1 - 1 = 1 > 0$. Hence
+\begin{equation*}
+V \le \frac{1}{6} x \left(1 - \frac{x^2}{4}\right) \le \frac{1}{8},
+\end{equation*}
+with equality achieved when $CD = AC = AD = BC = BD = 1$ and the planes $ACD$ and $BCD$ are perpendicular (in which case $AB = \sqrt{\frac{3}{4} + \frac{3}{4}} = \frac{\sqrt{6}}{2} > 1$).

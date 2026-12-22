@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+Let $t = 2^{-a}$. Since $a > 1$, we have $0 < t < \frac{1}{2}$, so
+$$c = 1 - \frac{t}{1 - t} = \frac{1 - 2t}{1 - t} > 0.$$
+Every nonnegative integer $n$ has a unique binary expansion
+$$n = \sum_{r=0}^{\infty} b_r(n) 2^r,$$
+where $b_r(n) \in \{0, 1\}$ for all $r \geq 0$ and only finitely many $b_r(n)$ are nonzero. Define the sequence $(x_n)_{n \geq 0}$ by
+$$x_n = \frac{1}{c} \sum_{r=0}^{\infty} b_r(n) t^r.$$
+
+First, the sequence is bounded: for every $n \geq 0$,
+$$0 \leq x_n \leq \frac{1}{c} \sum_{r=0}^{\infty} t^r = \frac{1}{c(1 - t)} = \frac{1}{1 - 2t}.$$
+
+Second, let $i$ and $j$ be any two distinct nonnegative integers. Let $k \geq 0$ be the smallest index such that $b_k(i) \neq b_k(j)$. Then $b_r(i) = b_r(j)$ for all $0 \leq r < k$, which means $2^k$ divides $i - j$. Since $i \neq j$, it follows that
+$$|i - j| \geq 2^k.$$
+On the other hand, $|b_k(i) - b_k(j)| = 1$ and $|b_r(i) - b_r(j)| \leq 1$ for all $r > k$. By the triangle inequality,
+$$c |x_i - x_j| = \left| (b_k(i) - b_k(j)) t^k + \sum_{r=k+1}^{\infty} (b_r(i) - b_r(j)) t^r \right| \geq t^k - \sum_{r=k+1}^{\infty} t^r = t^k - \frac{t^{k+1}}{1 - t} = c t^k.$$
+Dividing by $c > 0$ yields $|x_i - x_j| \geq t^k = 2^{-ak}$. Therefore,
+$$|x_i - x_j| \cdot |i - j|^a \geq 2^{-ak} \cdot (2^k)^a = 1,$$
+as required.

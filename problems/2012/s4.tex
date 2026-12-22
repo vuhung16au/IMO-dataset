@@ -1,0 +1,59 @@
+\subsection*{Solution 1}
+
+The solutions are all functions of the following three families, for any integer $k \in \mathbb{Z}$:
+\begin{enumerate}
+  \item[(i)] $f(x) = kx^2$ for all $x \in \mathbb{Z}$;
+  \item[(ii)] $f(x) = 0$ for even $x$, and $f(x) = k$ for odd $x$;
+  \item[(iii)] $f(x) = 0$ for $x \equiv 0 \pmod{4}$, $f(x) = k$ for odd $x$, and $f(x) = 4k$ for $x \equiv 2 \pmod{4}$.
+\end{enumerate}
+
+First, we verify that all three families satisfy the functional equation.
+For (i), if $a + b + c = 0$, then $c^2 = (a + b)^2$, and
+\[
+  k^2\bigl(a^4 + b^4 + (a+b)^4 - 2a^2b^2 - 2a^2(a+b)^2 - 2b^2(a+b)^2\bigr) = 0,
+\]
+since $(a^2 + b^2 - (a+b)^2)^2 = (-2ab)^2 = 4a^2b^2$.
+For (ii), if $a + b + c = 0$, either all three are even (giving $0 = 0$) or two are odd and one is even (giving $k^2 + k^2 = 2k^2$).
+For (iii), if $a + b + c = 0$: if all three are even, then $(a/2) + (b/2) + (c/2) = 0$, so either all three are $0 \pmod 4$ (giving $0 = 0$) or two are $2 \pmod 4$ and one is $0 \pmod 4$ (giving $(4k)^2 + (4k)^2 = 2(4k)^2$); if two are odd and one is even, either the even one is $0 \pmod 4$ (giving $k^2 + k^2 = 2k^2$) or $2 \pmod 4$ (giving $k^2 + k^2 + (4k)^2 = 18k^2 = 2(k^2 + 4k^2 + 4k^2)$).
+
+Now suppose $f \colon \mathbb{Z} \to \mathbb{Z}$ satisfies the given equation.
+Setting $a = b = c = 0$ gives $3f(0)^2 = 6f(0)^2$, so $f(0) = 0$.
+Setting $c = 0$ and $b = -a$ gives $f(a)^2 + f(-a)^2 = 2f(a)f(-a)$, so $(f(a) - f(-a))^2 = 0$, meaning $f(-a) = f(a)$ for all $a \in \mathbb{Z}$ ($f$ is even).
+
+For arbitrary $a, b \in \mathbb{Z}$, set $c = -(a + b)$. Since $f(c) = f(a + b)$, the equation becomes
+\[
+  \bigl(f(a + b) - f(a) - f(b)\bigr)^2 = 4f(a)f(b).
+\]
+In particular, $f(a)f(b)$ is a nonnegative perfect square for all $a, b \in \mathbb{Z}$. If $f$ is identically $0$, this is (i) with $k = 0$. Otherwise, fix some $m$ with $f(m) \neq 0$, and write $f(m) = \lambda r^2$ where $\lambda \in \mathbb{Z} \setminus \{0\}$ is squarefree (carrying the sign of $f(m)$). Since $\lambda r^2 f(n) = f(m)f(n)$ is a nonnegative square for every $n \in \mathbb{Z}$, we can write
+\[
+  f(n) = \lambda g(n)^2
+\]
+for a unique nonnegative integer $g(n) \ge 0$, with $g(0) = 0$ and $g(-n) = g(n)$. Substituting $f = \lambda g^2$ into $(f(a+b) - f(a) - f(b))^2 = 4f(a)f(b)$ and dividing by $\lambda^2$ yields
+\[
+  \bigl(g(a+b)^2 - g(a)^2 - g(b)^2\bigr)^2 = 4g(a)^2 g(b)^2,
+\]
+so $g(a + b)^2 = (g(a) \pm g(b))^2$, and since $g \ge 0$,
+\[
+  g(a + b) = |g(a) \pm g(b)| \qquad \text{for all } a, b \in \mathbb{Z}.
+\]
+
+Let $c_1 = g(1)$. If $c_1 = 0$, then $g(a + 1) = |g(a) \pm 0| = g(a)$ for all $a \in \mathbb{Z}$, so $g(n) = g(0) = 0$ for all $n$, giving $f \equiv 0$. Assume now that $c_1 > 0$. Setting $a = b = 1$ gives $g(2) \in \{0, 2c_1\}$.
+\begin{itemize}
+  \item \textbf{Case 1: $g(2) = 0$.} Then $g(a + 2) = |g(a) \pm g(2)| = g(a)$ for all $a \in \mathbb{Z}$. Since $g(0) = 0$ and $g(1) = c_1$, we get $g(n) = 0$ for even $n$ and $g(n) = c_1$ for odd $n$. Then $f(n) = \lambda g(n)^2$ gives family (ii) with $k = \lambda c_1^2$.
+
+  \item \textbf{Case 2: $g(2) = 2c_1$.} Setting $a = b = 2$ gives $g(4) \in \{0, 4c_1\}$.
+  \begin{itemize}
+    \item \textbf{Subcase 2a: $g(4) = 0$.} Then $g(a + 4) = |g(a) \pm g(4)| = g(a)$ for all $a \in \mathbb{Z}$, so $g$ is periodic with period $4$. Since $g$ is even, $g(3) = g(-1) = g(1) = c_1$. Thus $(g(0), g(1), g(2), g(3)) = (0, c_1, 2c_1, c_1)$ repeating, and $f(n) = \lambda g(n)^2$ gives family (iii) with $k = \lambda c_1^2$.
+
+    \item \textbf{Subcase 2b: $g(4) = 4c_1$.} Since $g(3) = |g(2) \pm g(1)| \in \{c_1, 3c_1\}$ and $g(4) = |g(3) \pm g(1)| = 4c_1$ with $c_1 > 0$, we must have $g(3) = 3c_1$. We prove by strong induction that $g(n) = nc_1$ for all $n \ge 0$. The base cases $n = 0, 1, 2, 3, 4$ hold. For $n \ge 5$, applying the relation to $(n - 1) + 1 = n$ gives
+    \[
+      g(n) \in \{(n - 1)c_1 + c_1, (n - 1)c_1 - c_1\} = \{nc_1, (n - 2)c_1\},
+    \]
+    while applying it to $(n - 2) + 2 = n$ gives
+    \[
+      g(n) \in \{(n - 2)c_1 + 2c_1, (n - 2)c_1 - 2c_1\} = \{nc_1, (n - 4)c_1\}.
+    \]
+    Since $c_1 > 0$, we have $(n - 2)c_1 \neq (n - 4)c_1$, so $g(n) = nc_1$. Because $g$ is even, $g(n)^2 = c_1^2 n^2$ for all $n \in \mathbb{Z}$, and $f(n) = \lambda g(n)^2$ gives family (i) with $k = \lambda c_1^2$.
+  \end{itemize}
+\end{itemize}
+This completes the classification.

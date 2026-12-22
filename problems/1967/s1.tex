@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Suppose first that the four unit circles centered at $A$, $B$, $C$, and $D$ cover the parallelogram $ABCD$. Since $\triangle ABD$ is acute-angled, its circumcenter $O$ lies strictly inside $\triangle ABD$, and in particular $O \in ABCD$. Let $R = OA = OB = OD$ be the circumradius of $\triangle ABD$, and let $M$ be the midpoint of $BD$.
+
+Because $ABCD$ is a parallelogram, $M$ is also the midpoint of $AC$, so $\overrightarrow{MC} = -\overrightarrow{MA}$. Moreover, $OM \perp BD$ since $OB = OD$, and both $O$ and $A$ lie on the same side of the line $BD$ (as $O$ is strictly inside $\triangle ABD$). Hence $\overrightarrow{MO} \cdot \overrightarrow{MA} > 0$, which implies $\overrightarrow{MO} \cdot \overrightarrow{MC} = -\overrightarrow{MO} \cdot \overrightarrow{MA} < 0$. Therefore,
+\begin{equation*}
+OC^2 = |\overrightarrow{MC} - \overrightarrow{MO}|^2 = MA^2 + MO^2 + 2\overrightarrow{MA}\cdot\overrightarrow{MO} > MA^2 + MO^2 - 2\overrightarrow{MA}\cdot\overrightarrow{MO} = OA^2 = R^2,
+\end{equation*}
+so $OC > R$. Since $O$ is covered by at least one of the four unit circles centered at $A, B, C, D$, we must have $\min(OA, OB, OC, OD) \le 1$, and hence $R \le 1$.
+
+Conversely, suppose $R \le 1$. Let $P$, $Q$, and $S$ be the midpoints of $BD$, $DA$, and $AB$, respectively. Since $\triangle ABD$ is acute, $O$ lies inside $\triangle ABD$, and $\triangle ABD$ is partitioned into the three convex quadrilaterals $AQOS$, $BSOP$, and $DPOQ$. For any point in the convex quadrilateral $AQOS$, its distance to $A$ is at most $\max(AQ, AO, AS)$. Since $AQ = \frac{1}{2}AD = \frac{1}{2} < 1$, $AO = R \le 1$, and $AS = \frac{1}{2}AB \le R \le 1$ (as $AB$ is a chord of the circumcircle of radius $R$), the unit circle centered at $A$ covers $AQOS$. By the same reasoning, the unit circle centered at $B$ covers $BSOP$ (since $BS \le R \le 1$, $BO = R \le 1$, and $BP = \frac{1}{2}BD \le R \le 1$), and the unit circle centered at $D$ covers $DPOQ$ (since $DP \le R \le 1$, $DO = R \le 1$, and $DQ = \frac{1}{2} < 1$). Thus the circles centered at $A, B, D$ cover $\triangle ABD$. By symmetry of the parallelogram about $M$ (which sends $\triangle ABD$ to $\triangle CDB$ and $\{A, B, D\}$ to $\{C, D, B\}$), the circles centered at $C, D, B$ cover $\triangle CDB$. Hence the four unit circles cover the entire parallelogram $ABCD$.
+
+It remains to show that $R \le 1$ is equivalent to $a \le \cos\alpha + \sqrt{3}\sin\alpha$. By the Law of Sines and the Law of Cosines in $\triangle ABD$, we have
+\begin{equation*}
+BD = 2R\sin\alpha \qquad \text{and} \qquad BD^2 = a^2 + 1 - 2a\cos\alpha.
+\end{equation*}
+Thus $R \le 1$ is equivalent to $BD^2 \le 4\sin^2\alpha$, which expands as
+\begin{align*}
+a^2 + 1 - 2a\cos\alpha &\le 4(1 - \cos^2\alpha) \\
+\iff a^2 - 2a\cos\alpha + \cos^2\alpha &\le 3(1 - \cos^2\alpha) \\
+\iff (a - \cos\alpha)^2 &\le 3\sin^2\alpha.
+\end{align*}
+Since $\triangle ABD$ is acute, both $\angle BAD = \alpha$ and $\angle ABD$ are acute. Hence the foot of the perpendicular from $D$ to $AB$ lies in the interior of segment $AB$, so $a = AB > AD\cos\alpha = \cos\alpha$. Because $a - \cos\alpha > 0$ and $\sin\alpha > 0$ (as $0^\circ < \alpha < 90^\circ$), taking square roots gives the equivalent condition
+\begin{equation*}
+a - \cos\alpha \le \sqrt{3}\sin\alpha, \qquad \text{or} \qquad a \le \cos\alpha + \sqrt{3}\sin\alpha.
+\end{equation*}
+This completes the proof.

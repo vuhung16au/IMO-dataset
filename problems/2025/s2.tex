@@ -1,0 +1,106 @@
+\subsection*{Solution 1}
+Throughout this solution, we use directed angles modulo $180^\circ$. Define
+\begin{align*}
+  \alpha &= \measuredangle DCA = \measuredangle BCD, \\
+  \beta &= \measuredangle ADC = \measuredangle CDB.
+\end{align*}
+Since $MN$ is the perpendicular bisector of $AB$, we have $CD \perp AB$ and $\triangle CAB$ is isosceles with $CA = CB$. Thus
+\begin{align*}
+  \measuredangle CAB &= \measuredangle ABC = 90^\circ - \alpha, \\
+  \measuredangle BAD &= \measuredangle DBA = 90^\circ - \beta.
+\end{align*}
+Furthermore, since $P$ is the circumcenter of $\triangle ACD$, we have $\measuredangle APD = 2\measuredangle ACD = -2\alpha$, so
+\[
+  \measuredangle PAD = 90^\circ - \alpha, \qquad \text{and similarly} \qquad \measuredangle CAP = 90^\circ - \beta.
+\]
+
+\medskip
+\noindent\textbf{Claim 1.} We have $CE \parallel AD$ and $DF \parallel AC$.
+
+\begin{proof}
+Since $A, E, C, B$ lie on $\Omega$, we have
+\[
+  \measuredangle AEC = \measuredangle ABC = 90^\circ - \alpha = \measuredangle PAD = \measuredangle EAD,
+\]
+so $CE \parallel AD$. Similarly, since $A, F, D, B$ lie on $\Gamma$,
+\[
+  \measuredangle DFA = \measuredangle DBA = 90^\circ - \beta = \measuredangle CAP = \measuredangle CAF,
+\]
+so $DF \parallel AC$.
+\end{proof}
+
+Let $A'$ be the intersection of lines $CE$ and $DF$. By Claim 1, $ACA'D$ is a parallelogram. Since $B$ is the reflection of $A$ across $CD$, $B$ and $A'$ lie on the same side of $CD$ at the same distance from $CD$, so $BA' \parallel CD$.
+
+Let $T$ be the circumcenter of $\triangle A'EF$.
+
+\medskip
+\noindent\textbf{Claim 2.} Point $T$ lies on line $BA'$ and on the circumcircle $(BEF)$ of $\triangle BEF$, with $TE = TF$.
+
+\begin{proof}
+Computing the directed angles of $\triangle A'EF$, we have
+\begin{align*}
+  \measuredangle FEA' &= \measuredangle AEC = 90^\circ - \alpha, \\
+  \measuredangle A'FE &= \measuredangle DFA = 90^\circ - \beta, \\
+  \measuredangle EA'F &= 180^\circ - (90^\circ - \alpha) - (90^\circ - \beta) = \alpha + \beta.
+\end{align*}
+Since $T$ is the circumcenter of $\triangle A'EF$, we obtain
+\[
+  \measuredangle CA'T = \measuredangle EA'T = 90^\circ - \measuredangle A'FE = \beta.
+\]
+On the other hand, since $BA' \parallel CD$ and $CA' \parallel AD$, we have $\measuredangle CA'B = \measuredangle A'CD = \measuredangle ADC = \beta$. Hence $\measuredangle CA'T = \measuredangle CA'B$, so $T$ lies on line $BA'$.
+
+Next, since $T$ is the circumcenter of $\triangle A'EF$, we have $TE = TF$ and
+\[
+  \measuredangle ETF = 2\measuredangle EA'F = 2(\alpha + \beta).
+\]
+Meanwhile, using parallelogram $ACA'D$,
+\begin{align*}
+  \measuredangle EBF &= \measuredangle EBA + \measuredangle ABF = \measuredangle ECA + \measuredangle ADF \\
+  &= \measuredangle A'CA + \measuredangle ADA' = (\alpha + \beta) + (\alpha + \beta) = 2(\alpha + \beta).
+\end{align*}
+Thus $\measuredangle ETF = \measuredangle EBF$, which shows that $T$ lies on $(BEF)$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 3.} Point $T$ lies on both lines $ME$ and $NF$.
+
+\begin{proof}
+Since $EA' \parallel AD$, the homothety centered at $F$ mapping $E$ to $A$ maps $\triangle FEA'$ to $\triangle FAD$. Hence it maps the circumcenter $T$ of $\triangle FEA'$ to the circumcenter $N$ of $\triangle FAD$ (as $F, A, D \in \Gamma$), so $F, T, N$ are collinear. Similarly, the homothety centered at $E$ mapping $\triangle EFA'$ to $\triangle EAC$ maps $T$ to $M$, so $E, T, M$ are collinear.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 4.} We have $MH \parallel AD$ and $NH \parallel AC$.
+
+\begin{proof}
+Since $H$ is the orthocenter of $\triangle PMN$, we have $MH \perp PN$. However, $P$ and $N$ are the circumcenters of $\triangle ACD$ and $\triangle ABD$ (or rather, $P$ and $N$ are equidistant from $A$ and $D$), so $PN$ is the perpendicular bisector of $AD$. Thus $MH \parallel AD$. Similarly, $PM$ is the perpendicular bisector of $AC$, so $NH \perp PM$ gives $NH \parallel AC$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 5.} Point $H$ is the incenter of $\triangle TMN$, and $\measuredangle NTH = 90^\circ - (\alpha + \beta)$.
+
+\begin{proof}
+By Claim 4,
+\[
+  \measuredangle HMN = \measuredangle(MH, MN) = \measuredangle(AD, CD) = \measuredangle ADC = \beta.
+\]
+By Claim 3, $T$ lies on $ME$, and since $M$ is the center of $\Omega$,
+\[
+  \measuredangle TMN = \measuredangle EMC = 2\measuredangle EAC = 2(\beta - 90^\circ) = 2\beta.
+\]
+Thus $MH$ bisects $\angle NMT$. Similarly, $NH$ bisects $\angle MNT$.
+
+To verify that $H$ is the incenter (rather than an excenter) of $\triangle TMN$, we switch momentarily to undirected angles. Let $C'$ be the second intersection of line $MN$ with $\Omega$. Because $C, M, N, D$ lie on $MN$ in that order and the radius of $\Omega$ is less than the radius of $\Gamma$, we have $MD = MN + ND > ND > MC = MC'$, so $D$ lies on ray $MC'$ beyond $C'$. Since $CC'$ is a diameter of $\Omega$, $\angle CAC' = 90^\circ$, and therefore $\angle CAD > 90^\circ$.
+
+Because $MH \parallel AD$ and $NH \parallel AC$, we have $\angle MHN = \angle CAD > 90^\circ$ (or $180^\circ - \angle CAD$, wait: since $C, M, N, D$ lie in that order and $H$ lies on the opposite side of $CD$ from $A$—as $\overrightarrow{MH}$ has the direction of $\overrightarrow{AD}$ and $\overrightarrow{NH}$ has the direction of $\overrightarrow{AC}$—the triangle $HMN$ is similar to $\triangle ADC$ with $\angle MHN = \angle CAD > 90^\circ$). In particular, $\angle HMN$ and $\angle HNM$ are acute and sum to less than $90^\circ$. Reflecting line $MN$ across $MH$ and $NH$ yields lines $MT$ and $NT$, which meet at $T$ on the same side of $MN$ as $H$ with $\angle TMN = 2\angle HMN$ and $\angle TNM = 2\angle HNM$. Thus $H$ is indeed the incenter of $\triangle TMN$.
+
+Switching back to directed angles, since $TH$ bisects $\angle NTM$ and $\measuredangle NTM = 180^\circ - 2(\alpha + \beta)$ (with the same orientation as $\triangle ACD$), we obtain
+\[
+  \measuredangle NTH = 90^\circ - (\alpha + \beta). \qedhere
+\]
+\end{proof}
+
+Finally, since $N$ is the center of $\Gamma$ and $A, F, D \in \Gamma$, we have
+\[
+  \measuredangle NFA = 90^\circ - \measuredangle ADF = 90^\circ - (\alpha + \beta) = \measuredangle NTH.
+\]
+Since $F, T, N$ are collinear by Claim 3, it follows that $HT \parallel FA = AP$. Because $T$ lies on $(BEF)$ with $TE = TF$ by Claim 2, the tangent to $(BEF)$ at $T$ is parallel to $EF = AP$, and hence coincides with line $HT$. Thus the line through $H$ parallel to $AP$ is tangent to $(BEF)$.

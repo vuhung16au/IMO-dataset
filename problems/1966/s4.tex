@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+
+The condition $x \neq \frac{k\pi}{2^t}$ for all $t = 0, 1, \ldots, n$ and $k \in \mathbb{Z}$ ensures that $\sin(2^t x) \neq 0$ for $0 \le t \le n$, and also $\cos(2^t x) \neq 0$ for $0 \le t \le n-1$ (since $\cos(2^t x) = 0$ would imply $\sin(2^{t+1} x) = 0$). Thus every term in the given identity is well-defined.
+
+We first establish the trigonometric identity
+\begin{equation*}
+\cot y - \cot 2y = \frac{1}{\sin 2y}
+\end{equation*}
+whenever $\sin 2y \neq 0$. Indeed, using $\sin 2y = 2\sin y \cos y$ and $\cos 2y = \cos^2 y - \sin^2 y$, we have
+\begin{align*}
+\cot y - \cot 2y &= \frac{\cos y}{\sin y} - \frac{\cos^2 y - \sin^2 y}{2\sin y \cos y} \\
+&= \frac{2\cos^2 y - (\cos^2 y - \sin^2 y)}{2\sin y \cos y} \\
+&= \frac{\cos^2 y + \sin^2 y}{2\sin y \cos y} \\
+&= \frac{1}{\sin 2y}.
+\end{align*}
+
+Now we proceed by induction on $n \ge 1$. For $n = 1$, setting $y = x$ in the identity above gives
+\begin{equation*}
+\frac{1}{\sin 2x} = \cot x - \cot 2x,
+\end{equation*}
+so the base case holds.
+
+Suppose the statement holds for some $n \ge 1$, and consider $n + 1$ with $x \neq \frac{k\pi}{2^t}$ for $t = 0, 1, \ldots, n+1$. By the induction hypothesis and the identity applied to $y = 2^n x$, we obtain
+\begin{align*}
+\frac{1}{\sin 2x} + \frac{1}{\sin 4x} + \cdots + \frac{1}{\sin 2^n x} + \frac{1}{\sin 2^{n+1}x} &= (\cot x - \cot 2^n x) + (\cot 2^n x - \cot 2^{n+1}x) \\
+&= \cot x - \cot 2^{n+1}x.
+\end{align*}
+This completes the induction.

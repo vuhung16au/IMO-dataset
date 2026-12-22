@@ -1,0 +1,45 @@
+\subsection*{Solution 1}
+
+We count in two ways the number of ordered pairs $(i, f)$ where $f$ is a permutation of $\{1, 2, \ldots, n\}$ and $i \in \{1, 2, \ldots, n\}$ is a fixed point of $f$ (that is, $f(i) = i$).
+
+First, group the pairs by the element $i$. For each of the $n$ choices of $i \in \{1, 2, \ldots, n\}$, a permutation $f$ fixes $i$ if and only if $f$ maps $\{1, 2, \ldots, n\} \setminus \{i\}$ bijectively onto itself. There are $(n - 1)!$ such permutations, so the total number of pairs is
+\[
+n \cdot (n - 1)! = n!.
+\]
+
+Second, group the pairs by the permutation $f$. A permutation $f$ with exactly $k$ fixed points appears in $k$ such pairs. Since there are $p_n(k)$ permutations with exactly $k$ fixed points, the total number of pairs is
+\[
+\sum_{k=0}^{n} k \cdot p_n(k).
+\]
+
+Equating the two counts gives $\sum_{k=0}^{n} k \cdot p_n(k) = n!$.
+
+\subsection*{Solution 2}
+
+Let $D_m = p_m(0)$ denote the number of permutations of an $m$-element set with no fixed points (derangements), with $D_0 = 1$. By the Principle of Inclusion--Exclusion, for $m \geq 1$,
+\[
+D_m = \sum_{j=0}^{m} (-1)^j \binom{m}{j} (m - j)! = m! \sum_{j=0}^{m} \frac{(-1)^j}{j!},
+\]
+since for each $j$-element subset of $\{1, 2, \ldots, m\}$, there are $(m - j)!$ permutations fixing all $j$ elements in that subset. Notice that this formula also holds for $m = 0$.
+
+A permutation of $\{1, 2, \ldots, n\}$ with exactly $k$ fixed points is uniquely determined by choosing the $k$ fixed points in $\binom{n}{k}$ ways and choosing a derangement of the remaining $n - k$ elements in $D_{n-k}$ ways. Thus,
+\[
+p_n(k) = \binom{n}{k} D_{n-k} = \frac{n!}{k!(n-k)!} \cdot (n-k)! \sum_{j=0}^{n-k} \frac{(-1)^j}{j!} = \frac{n!}{k!} \sum_{j=0}^{n-k} \frac{(-1)^j}{j!}.
+\]
+Multiplying by $k$ and summing from $k = 0$ to $n$ (the $k = 0$ term vanishes), we obtain
+\[
+\sum_{k=0}^{n} k \cdot p_n(k) = n! \sum_{k=1}^{n} \frac{1}{(k-1)!} \sum_{j=0}^{n-k} \frac{(-1)^j}{j!}.
+\]
+It remains to show that
+\[
+S_n = \sum_{k=1}^{n} \frac{1}{(k-1)!} \sum_{j=0}^{n-k} \frac{(-1)^j}{j!} = 1
+\]
+for all integers $n \geq 1$. We proceed by induction on $n$. For $n = 1$, we have $S_1 = \frac{1}{0!} \cdot \frac{(-1)^0}{0!} = 1$. Suppose $S_n = 1$ for some $n \geq 1$. Then
+\[
+S_{n+1} - S_n = \sum_{k=1}^{n} \frac{1}{(k-1)!} \cdot \frac{(-1)^{n+1-k}}{(n+1-k)!} + \frac{1}{n!} \cdot \frac{(-1)^0}{0!} = \sum_{k=1}^{n+1} \frac{(-1)^{n+1-k}}{(k-1)!(n+1-k)!}.
+\]
+Setting $m = k - 1$, this becomes
+\[
+S_{n+1} - S_n = \frac{1}{n!} \sum_{m=0}^{n} \binom{n}{m} (-1)^{n-m} = \frac{1}{n!}(1 - 1)^n = 0,
+\]
+since $n \geq 1$. Thus $S_{n+1} = S_n = 1$, completing the induction and proving $\sum_{k=0}^{n} k \cdot p_n(k) = n!$.

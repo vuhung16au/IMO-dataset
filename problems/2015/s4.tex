@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+Because $AF = AG$ (radii of $\Gamma$) and $OF = OG$ (radii of $\Omega$), line $AO$ is the perpendicular bisector of segment $FG$. To show that $X$ lies on $AO$, it suffices to show that $XF = XG$, which in turn follows if we prove the directed angle equality $\measuredangle GFK = \measuredangle LGF$ (as $FK$ and $GL$ are distinct lines, $X, F, G$ cannot be collinear, so $\measuredangle GFX = \measuredangle XGF$ implies $XF = XG$).
+
+Let line $FG$ intersect $(BDF)$ and $(CGE)$ again at $F_2$ and $G_2$, respectively (taking $F_2 = F$ or $G_2 = G$ if $FG$ is tangent to the corresponding circle). Suppose first that $F_2 \neq F$ and $G_2 \neq G$. Using directed angles modulo $180^\circ$, we establish four pairs of parallel lines:
+\begin{itemize}
+  \item Since $F, D, E, G$ lie on $\Gamma$ and $B, D, E, C$ are collinear,
+  \[
+  \measuredangle(FD, FG) = \measuredangle(ED, EG) = \measuredangle(EC, EG) = \measuredangle(G_2C, G_2G) = \measuredangle(G_2C, FG),
+  \]
+  where the second-to-last equality uses $C, G, E, G_2 \in (CGE)$. Hence $FD \parallel G_2C$.
+  \item Similarly, using $F_2, B, D, F \in (BDF)$ and $F, D, E, G \in \Gamma$,
+  \[
+  \measuredangle(F_2B, FG) = \measuredangle(F_2B, F_2F) = \measuredangle(DB, DF) = \measuredangle(ED, FD) = \measuredangle(EG, FG) = \measuredangle(GE, FG),
+  \]
+  so $F_2B \parallel GE$.
+  \item Using $A, F, B, C, G \in \Omega$ and $C, G, E, G_2 \in (CGE)$,
+  \[
+  \measuredangle(FB, FG) = \measuredangle(CB, CG) = \measuredangle(EC, GC) = \measuredangle(EG_2, GG_2) = \measuredangle(G_2E, FG),
+  \]
+  so $FB \parallel G_2E$.
+  \item Finally, using $F_2, B, D, F \in (BDF)$ and $F, B, C, G \in \Omega$,
+  \[
+  \measuredangle(F_2D, FG) = \measuredangle(F_2D, F_2F) = \measuredangle(BD, BF) = \measuredangle(BC, FB) = \measuredangle(GC, GF) = \measuredangle(GC, FG),
+  \]
+  so $F_2D \parallel GC$.
+\end{itemize}
+
+Because $A, F, B, C, G$ lie on $\Omega$ in this order and $AF = AG$, we have $\measuredangle ABF = \measuredangle GCA$. Using $F_2D \parallel GC$ and $FD \parallel G_2C$, we also have $\measuredangle F_2DF = \measuredangle GCG_2$. Now we compute:
+\begin{align*}
+  \measuredangle GFK
+  &= \measuredangle F_2FK = \measuredangle F_2BK \\
+  &= \measuredangle F_2BA = \measuredangle F_2BF - \measuredangle ABF \\
+  &= \measuredangle F_2DF - \measuredangle ABF \\
+  &= \measuredangle GCG_2 - \measuredangle GCA \\
+  &= \measuredangle LCG_2 = \measuredangle LGF.
+\end{align*}
+(If $F_2 = F$, then $\measuredangle(FB, FG) = \measuredangle(G_2E, FG)$ and $\measuredangle(FB, FG) = \measuredangle(F_2B, FG) = \measuredangle(GE, FG)$ force $G_2 = G$ as well; in this case $FG$ is tangent to $(BDF)$ at $F$ and to $(CGE)$ at $G$, giving $\measuredangle GFK = -\measuredangle ABF = -\measuredangle GCA = \measuredangle LGF$.)
+
+Therefore $\measuredangle GFX = \measuredangle XGF$, so $XF = XG$, and $X$ lies on the perpendicular bisector $AO$ of $FG$.

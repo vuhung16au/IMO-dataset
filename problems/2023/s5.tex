@@ -1,0 +1,62 @@
+\subsection*{Solution 1}
+
+The greatest such $k$ is $\lfloor \log_2 n \rfloor + 1$.
+
+\paragraph{Construction.}
+Let $e = \lfloor \log_2 n \rfloor + 1$, so that $2^{e-1} \le n < 2^e$, and set $N = 2^e - 1 \ge n$. We construct a Japanese triangle with $N$ rows in which every ninja path contains at most $e$ red circles; taking the top $n$ rows then gives the desired Japanese triangle for $n$.
+
+Label the $j$-th circle from the left in row $i$ by $(i, j)$ ($1 \le j \le i \le N$). Partition the rows $\{1, 2, \dots, N\}$ into $e$ blocks $B_1, B_2, \dots, B_e$, where
+\[
+  B_m = \{2^{m-1}, 2^{m-1} + 1, \dots, 2^m - 1\} \qquad (1 \le m \le e).
+\]
+In row $2^{m-1} + t \in B_m$ ($0 \le t \le 2^{m-1} - 1$), color the circle $(2^{m-1} + t, 2t + 1)$ red, and color all other circles white. Note that $2t + 1 \le 2^{m-1} + t$ holds for all $0 \le t \le 2^{m-1} - 1$.
+
+Suppose a ninja path visits the red circle $(2^{m-1} + t, 2t + 1)$ in block $B_m$. Since each step down increases the column index by $0$ or $1$, after $s \ge 1$ steps down (to row $2^{m-1} + t + s$), the path's column index $c$ satisfies $c \le 2t + 1 + s$. However, if row $2^{m-1} + t + s$ still lies in $B_m$, its red circle is at column $2(t + s) + 1 = 2t + 1 + 2s > 2t + 1 + s \ge c$. Hence any ninja path contains at most one red circle from each block $B_m$, and therefore at most $e$ red circles in total.
+
+\paragraph{Lower bound.}
+We now prove that every Japanese triangle with $n$ rows contains a ninja path with at least $\lfloor \log_2 n \rfloor + 1$ red circles.
+
+Construct a rooted tree $T_1$ on the set of all circles as follows, with root $(1, 1)$: for each row $i \in \{1, \dots, n - 1\}$, let $(i, r_i)$ be the unique red circle in row $i$.
+\begin{itemize}
+  \item Connect $(i, r_i)$ to both circles below it: $(i + 1, r_i)$ and $(i + 1, r_i + 1)$.
+  \item For each white circle $(i, j)$ with $j < r_i$, connect $(i, j)$ to $(i + 1, j)$.
+  \item For each white circle $(i, j)$ with $j > r_i$, connect $(i, j)$ to $(i + 1, j + 1)$.
+\end{itemize}
+Every circle in row $i + 1$ has a unique parent in row $i$: $(i + 1, 1), \dots, (i + 1, r_i - 1)$ have parents $(i, 1), \dots, (i, r_i - 1)$; $(i + 1, r_i)$ and $(i + 1, r_i + 1)$ both have parent $(i, r_i)$; and $(i + 1, r_i + 2), \dots, (i + 1, i + 1)$ have parents $(i, r_i + 1), \dots, (i, i)$. Thus $T_1$ is a rooted tree whose leaves are the $n$ circles in row $n$, and every root-to-leaf path in $T_1$ is a valid ninja path.
+
+Now form a rooted tree $T_2$ whose vertices are the $n$ red circles (with root $(1, 1)$): make a red circle $u$ the parent of a red circle $v$ in $T_2$ if $v$ is a descendant of $u$ in $T_1$ with no other red circles on the path between $u$ and $v$ in $T_1$. Because each red circle has at most $2$ children in $T_1$ and each white circle has at most $1$ child in $T_1$, every vertex of $T_2$ has at most $2$ children in $T_2$.
+
+Let $h$ be the maximum number of vertices on a root-to-leaf path in $T_2$. Since $T_2$ is a binary tree, it can have at most $1 + 2 + \dots + 2^{h-1} = 2^h - 1$ vertices, so
+\[
+  n \le 2^h - 1 < 2^h,
+\]
+which implies $h \ge \lfloor \log_2 n \rfloor + 1$. Taking a path of $h$ red circles from the root in $T_2$, expanding it to the corresponding path in $T_1$, and extending it down to row $n$ in $T_1$ yields a ninja path containing at least $\lfloor \log_2 n \rfloor + 1$ red circles.
+
+\subsection*{Solution 2}
+
+We give an alternative proof of the lower bound $\lfloor \log_2 n \rfloor + 1$ (with the same construction as in Solution 1).
+
+Label the $i$-th circle from the left in row $j$ by $(i, j)$ ($1 \le i \le j \le n$). Let $f(i, j)$ denote the maximum number of red circles in a valid path from $(1, 1)$ to $(i, j)$, and set $f(i, j) = 0$ whenever $(i, j)$ is not a valid circle in the triangle (in particular, $f(0, j) = f(j + 1, j) = 0$). Then for $1 \le i \le j + 1$,
+\[
+  f(i, j + 1) = \max\{f(i - 1, j), f(i, j)\} + \begin{cases} 1 & \text{if } (i, j + 1) \text{ is red}, \\ 0 & \text{otherwise}. \end{cases}
+\]
+Let $S_j = \sum_{i=1}^j f(i, j)$. For any $j \ge 1$, let $m \in \{1, \dots, j\}$ be an index maximizing $f(m, j)$. Then
+\begin{align*}
+  S_{j+1} &= 1 + \sum_{i=1}^m \max\{f(i - 1, j), f(i, j)\} + \sum_{i=m+1}^{j+1} \max\{f(i - 1, j), f(i, j)\} \\
+  &\ge 1 + \sum_{i=1}^m f(i, j) + \sum_{i=m+1}^{j+1} f(i - 1, j) \\
+  &= 1 + S_j + f(m, j) \ge S_j + \left\lceil \frac{S_j}{j} \right\rceil + 1.
+\end{align*}
+
+Write $n = 2^c + r$ with $c = \lfloor \log_2 n \rfloor$ and $0 \le r \le 2^c - 1$. We prove by induction on $n \ge 1$ that $S_n \ge cn + 2r + 1$. For $n = 1$, we have $c = r = 0$ and $S_1 = 1 = 0 \cdot 1 + 0 + 1$.
+
+Assuming $S_j \ge cj + 2r + 1$ for $j = 2^c + r$ ($0 \le r \le 2^c - 1$), we have
+\[
+  \left\lceil \frac{S_j}{j} \right\rceil \ge \left\lceil \frac{cj + 2r + 1}{j} \right\rceil = c + \left\lceil \frac{2r + 1}{j} \right\rceil \ge c + 1,
+\]
+since $2r + 1 \ge 1 > 0$. Thus
+\[
+  S_{j+1} \ge S_j + \left\lceil \frac{S_j}{j} \right\rceil + 1 \ge (cj + 2r + 1) + (c + 1) + 1 = c(j + 1) + 2(r + 1) + 1.
+\]
+If $r + 1 < 2^c$, this gives the desired bound for $j + 1$. If $r + 1 = 2^c$, then $j + 1 = 2^{c+1}$, and $c(j + 1) + 2(r + 1) + 1 = c(j + 1) + (j + 1) + 1 = (c + 1)(j + 1) + 1$, which again matches the bound for $j + 1 = 2^{c+1} + 0$.
+
+Finally, $\max_{1 \le i \le n} f(i, n) \ge \left\lceil \frac{S_n}{n} \right\rceil \ge c + 1 = \lfloor \log_2 n \rfloor + 1$, so there exists a ninja path with at least $\lfloor \log_2 n \rfloor + 1$ red circles.

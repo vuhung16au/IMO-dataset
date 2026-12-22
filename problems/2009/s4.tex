@@ -1,0 +1,46 @@
+\subsection*{Solution 1}
+Let $\angle CAB = 4x$, where $0^\circ < x < 45^\circ$. Since $AB = AC$ and $AD$ bisects $\angle CAB$, we have $\angle BAD = \angle DAC = 2x$, $\overline{AD} \perp \overline{BC}$, and $\angle ABC = \angle ACB = 90^\circ - 2x$. Let $I$ be the incenter of $\triangle ABC$; then $I$ lies on $\overline{AD}$ and $\overline{BE}$, and $\angle ABI = \angle CBI = \angle ACI = \angle BCI = 45^\circ - x$.
+
+Because $K$ is the incenter of $\triangle ADC$, $K$ lies on the bisector of $\angle ACD$, which is the line $CI$; moreover, $K$ lies strictly between $I$ and $C$. Since $\angle BIC = 90^\circ + \frac{1}{2}\angle CAB = 90^\circ + 2x$, we have
+\[
+\angle KIE = \angle CIE = 180^\circ - \angle BIC = 90^\circ - 2x.
+\]
+In $\triangle IEC$, we know $\angle ECI = 45^\circ - x$ and $\angle KIE = 90^\circ - 2x$, so
+\[
+\angle IEC = 180^\circ - (90^\circ - 2x) - (45^\circ - x) = 45^\circ + 3x.
+\]
+Since $K$ lies on segment $\overline{IC}$ and $\angle BEK = 45^\circ$, ray $EK$ lies inside $\angle IEC$, giving
+\[
+\angle IEK = 45^\circ \qquad \text{and} \qquad \angle KEC = \angle IEC - \angle IEK = 3x.
+\]
+
+Applying the Law of Sines to $\triangle KIE$ and $\triangle KEC$, we obtain
+\[
+\frac{IK}{\sin 45^\circ} = \frac{EK}{\sin(90^\circ - 2x)} \qquad \text{and} \qquad \frac{KC}{\sin 3x} = \frac{EK}{\sin(45^\circ - x)},
+\]
+so dividing these two equations gives
+\[
+\frac{IK}{KC} = \frac{\sin 45^\circ \sin(45^\circ - x)}{\sin 3x \sin(90^\circ - 2x)}.
+\]
+On the other hand, in $\triangle IDC$, $DK$ bisects $\angle IDC = 90^\circ$, so by the angle bisector theorem and right triangle $\triangle IDC$ (with $\angle ICD = 45^\circ - x$),
+\[
+\frac{IK}{KC} = \frac{ID}{DC} = \tan(45^\circ - x) = \frac{\sin(45^\circ - x)}{\cos(45^\circ - x)} = \frac{\sin(45^\circ - x)}{\sin(45^\circ + x)}.
+\]
+Equating the two expressions for $\frac{IK}{KC}$ and cancelling $\sin(45^\circ - x) > 0$ (as $0^\circ < x < 45^\circ$) yields
+\[
+\sin 45^\circ \sin(45^\circ + x) = \sin 3x \sin(90^\circ - 2x).
+\]
+
+Applying the product-to-sum identity $2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$ to both sides gives
+\[
+\cos x - \cos(90^\circ + x) = \cos(5x - 90^\circ) - \cos(90^\circ + x),
+\]
+which simplifies to $\cos(5x - 90^\circ) = \cos x$. Using the sum-to-product identity,
+\[
+0 = \cos(5x - 90^\circ) - \cos x = -2\sin(3x - 45^\circ)\sin(2x - 45^\circ).
+\]
+Thus either $\sin(3x - 45^\circ) = 0$ or $\sin(2x - 45^\circ) = 0$. Since $0^\circ < x < 45^\circ$, we have $-45^\circ < 3x - 45^\circ < 90^\circ$ and $-45^\circ < 2x - 45^\circ < 45^\circ$, so the only solutions are $3x - 45^\circ = 0^\circ$ (i.e., $x = 15^\circ$) and $2x - 45^\circ = 0^\circ$ (i.e., $x = 22.5^\circ$).
+
+Conversely, for both $x = 15^\circ$ and $x = 22.5^\circ$, the point $K'$ on segment $\overline{IC}$ with $\angle IEK' = 45^\circ$ exists (since $45^\circ < 45^\circ + 3x = \angle IEC$) and satisfies $\frac{IK'}{K'C} = \frac{ID}{DC} = \frac{IK}{KC}$, forcing $K' = K$ and hence $\angle BEK = 45^\circ$.
+
+Therefore, the possible values of $\angle CAB = 4x$ are $60^\circ$ and $90^\circ$.

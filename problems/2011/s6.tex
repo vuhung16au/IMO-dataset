@@ -1,0 +1,53 @@
+\subsection*{Solution 1}
+
+We use complex numbers with $\Gamma$ as the unit circle in $\mathbb{C}$. Let $P$ be the point of tangency of $\ell$ with $\Gamma$; by rotating the plane if necessary, we may assume $p = 1$, so that $\ell$ is the line $\operatorname{Re}(z) = 1$, passing through $1 + i$ and $1 - i$. Let $a, b, c$ be the complex coordinates of $A, B, C$ on the unit circle. Since $\triangle ABC$ is acute, its orthocenter $a + b + c$ lies strictly inside $\Gamma$, so $a + b + c \neq 1$, and no side of $\triangle ABC$ is a diameter, so $a + b, b + c, c + a \neq 0$. Also $a, b, c$ are distinct.
+
+Let $A_1 = \ell_b \cap \ell_c$, $B_1 = \ell_c \cap \ell_a$, and $C_1 = \ell_a \cap \ell_b$ be the vertices of the triangle formed by $\ell_a, \ell_b, \ell_c$. Define points $A_2, B_2, C_2$ on $\Gamma$ by $a_2 = a^2$, $b_2 = b^2$, and $c_2 = c^2$ (geometrically, $A_2$ is the reflection of $P$ across the diameter of $\Gamma$ through $A$, and similarly for $B_2, C_2$). Note that $a^2, b^2, c^2$ are distinct because $a, b, c$ are distinct and $a + b, b + c, c + a \neq 0$.
+
+First, we compute $a_1$. Reflecting $1 + i$ and $1 - i$ across $\overline{AB}$ (using the formula $z \mapsto a + b - ab\overline{z}$) gives two points $Z_1, Z_2$ on $\ell_c$ with
+\begin{align*}
+  z_1 &= a + b - ab(1 - i) = (a + b - ab) + abi, \\
+  z_2 &= a + b - ab(1 + i) = (a + b - ab) - abi.
+\end{align*}
+Hence $z_1 - z_2 = 2abi$ and $\overline{z_1} - \overline{z_2} = -\frac{2i}{ab}$. Writing $u = a + b - ab$, we also have
+\[
+  \overline{z_1}z_2 - \overline{z_2}z_1
+  = \left(\overline{u} - \frac{i}{ab}\right)(u - abi) - \left(\overline{u} + \frac{i}{ab}\right)(u + abi)
+  = -2i\left(ab\overline{u} + \frac{u}{ab}\right)
+  = -2i\left(a + b + \frac{1}{a} + \frac{1}{b} - 2\right).
+\]
+Using the analogous expressions for $\ell_b$ (replacing $b$ by $c$), the intersection $a_1$ of $\ell_c$ and $\ell_b$ is
+\begin{align*}
+  a_1
+  &= \frac{-2i\left(a + b + \frac{1}{a} + \frac{1}{b} - 2\right)(2aci) + 2i\left(a + c + \frac{1}{a} + \frac{1}{c} - 2\right)(2abi)}
+    {\left(-\frac{2i}{ab}\right)(2aci) - \left(-\frac{2i}{ac}\right)(2abi)} \\
+  &= \frac{a\left[(c - b)a + \frac{c - b}{a} + \left(\frac{c}{b} - \frac{b}{c}\right) - 2(c - b)\right]}{\frac{c}{b} - \frac{b}{c}} \\
+  &= a + \frac{bc(c - b)\left(a^2 - 2a + 1\right)}{c^2 - b^2} \\
+  &= a + \frac{bc}{b + c}(a - 1)^2.
+\end{align*}
+Notice that $\ell_a, \ell_b, \ell_c$ are not parallel (for instance, $\frac{c}{b} - \frac{b}{c} \neq 0$), so $\triangle A_1B_1C_1$ is non-degenerate.
+
+Let $q = \frac{ab + bc + ca - abc}{a + b + c - 1}$. Note that $q$ is symmetric in $a, b, c$, and $|q| = 1$ since $\overline{q} = \frac{1/(ab) + 1/(bc) + 1/(ca) - 1/(abc)}{1/a + 1/b + 1/c - 1} = \frac{a + b + c - 1}{ab + bc + ca - abc} = \frac{1}{q}$, so $Q$ lies on $\Gamma$. We claim that $A_1, A_2, Q$ are collinear (and by symmetry, $B_1, B_2, Q$ and $C_1, C_2, Q$ are collinear).
+
+If $a = 1$, then $a_1 = 1 = a_2$ and $q = 1$, so $A_1 = A_2 = Q$ and collinearity holds trivially. If $a \neq 1$, we check the second intersection of $\overline{A_1A_2}$ with $\Gamma$, which is given by $\frac{a_1 - a_2}{1 - a_2\overline{a_1}}$:
+\begin{align*}
+  \frac{a_1 - a_2}{1 - a_2\overline{a_1}}
+  &= \frac{a(1 - a) + \frac{bc}{b + c}(1 - a)^2}{1 - a^2\left(\frac{1}{a} + \frac{1}{b + c}\left(\frac{1}{a} - 1\right)^2\right)} \\
+  &= \frac{(1 - a)\left(a + \frac{bc}{b + c}(1 - a)\right)}{(1 - a)\left(1 - \frac{1 - a}{b + c}\right)} \\
+  &= \frac{a(b + c) + bc(1 - a)}{b + c - 1 + a} = q.
+\end{align*}
+(Note that the denominator $1 - a_2\overline{a_1} \neq 0$, as $a \neq 1$ and $a + b + c \neq 1$.) Thus $A_1, A_2, Q$ are collinear, and by symmetry $B_1, B_2, Q$ and $C_1, C_2, Q$ are collinear as well.
+
+Finally, we show that $\overline{A_1B_1} \parallel \overline{A_2B_2}$ (and similarly $\overline{B_1C_1} \parallel \overline{B_2C_2}$ and $\overline{C_1A_1} \parallel \overline{C_2A_2}$). The line $\overline{A_1B_1}$ is $\ell_c$, which is the reflection of $\ell$ (of direction $i$) across $\overline{AB}$ (of direction $a - b$). Hence $\overline{A_1B_1}$ has direction $\frac{(a - b)^2}{i}$. Meanwhile, $\overline{A_2B_2}$ has direction $a^2 - b^2$. The ratio of these directions is
+\[
+  \frac{(a - b)^2}{i(a^2 - b^2)},
+\]
+whose complex conjugate is
+\[
+  \frac{\left(\frac{1}{a} - \frac{1}{b}\right)^2}{-i\left(\frac{1}{a^2} - \frac{1}{b^2}\right)}
+  = \frac{\frac{(b - a)^2}{a^2b^2}}{-i\frac{b^2 - a^2}{a^2b^2}}
+  = \frac{(a - b)^2}{i(a^2 - b^2)}.
+\]
+Thus the ratio is real and nonzero, proving $\overline{A_1B_1} \parallel \overline{A_2B_2}$.
+
+Therefore, $\triangle A_1B_1C_1$ and $\triangle A_2B_2C_2$ have corresponding sides parallel and corresponding vertices collinear with $Q \in \Gamma$. Consequently, there is a homothety centered at $Q$ mapping $\triangle A_2B_2C_2$ to $\triangle A_1B_1C_1$. This homothety maps the circumcircle $\Gamma$ of $\triangle A_2B_2C_2$ to the circumcircle of $\triangle A_1B_1C_1$, so the two circumcircles are tangent at $Q$.

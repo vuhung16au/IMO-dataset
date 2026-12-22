@@ -1,0 +1,59 @@
+\subsection*{Solution 1}
+
+The game can end with a single piece remaining if and only if $n$ is not divisible by $3$.
+
+\medskip
+\noindent\textbf{Part 1: Impossibility when $3 \mid n$.}
+
+Identify the squares of the infinite chessboard with $\mathbb{Z}^2$, and color each square $(x, y)$ with one of three colors according to $(x + y) \bmod 3$. Under any legal move, a piece at $(x, y)$ jumps over an adjacent square $(x', y')$ to $(2x' - x, 2y' - y)$. Since $|x - x'| + |y - y'| = 1$, the three squares involved have coordinates whose sums modulo $3$ are three consecutive residues, so they have all three distinct colors.
+
+Let $N_0, N_1, N_2$ be the numbers of pieces currently on squares of colors $0, 1, 2$, respectively. Each move removes one piece from each of two colors and adds one piece to the third color. Thus, in each move, two of $N_0, N_1, N_2$ decrease by $1$ and the other increases by $1$. Consequently, the parity of each difference $N_0 - N_1$, $N_1 - N_2$, and $N_2 - N_0$ is invariant; that is, whether $N_0, N_1, N_2$ all have the same parity never changes.
+
+Suppose $n = 3m$ for a positive integer $m$. Initially, the $n \times n$ block consists of $3m$ rows of length $3m$, each containing $m$ squares of each color, so $N_0 = N_1 = N_2 = 3m^2$. In particular, $N_0, N_1, N_2$ all have the same parity at the start, and hence after every move. If only one piece remained at the end, then two of $N_0, N_1, N_2$ would be $0$ (even) and the third would be $1$ (odd), which is impossible. Therefore, no such sequence of moves exists when $3 \mid n$.
+
+\medskip
+\noindent\textbf{Part 2: Construction when $3 \nmid n$.}
+
+Place the initial $n \times n$ block at $\{1, \dots, n\} \times \{1, \dots, n\}$. We denote a jump from $(x_1, y_1)$ over the midpoint to $(x_2, y_2)$ by $(x_1, y_1) \to (x_2, y_2)$.
+
+\begin{itemize}
+    \item \emph{Case $n = 1$:} There is already only $1$ piece, so $0$ moves are needed.
+    \item \emph{Case $n = 2$:} Starting from $\{1,2\} \times \{1,2\}$, the three moves $(1,2) \to (3,2)$, $(1,1) \to (3,1)$, and $(3,2) \to (3,0)$ leave a single piece at $(3,0)$.
+    \item \emph{Case $n = 4$:} Starting from $\{1,2,3,4\} \times \{1,2,3,4\}$, the following $15$ moves leave a single piece at $(4,4)$:
+    \begin{align*}
+    &(3,3) \to (3,5),\quad (1,3) \to (3,3),\quad (1,4) \to (3,4),\quad (1,1) \to (1,3),\quad (4,4) \to (2,4), \\
+    &(4,3) \to (2,3),\quad (1,3) \to (3,3),\quad (2,1) \to (2,3),\quad (2,4) \to (2,2),\quad (3,2) \to (3,4), \\
+    &(3,5) \to (3,3),\quad (4,1) \to (2,1),\quad (2,1) \to (2,3),\quad (2,3) \to (4,3),\quad (4,2) \to (4,4).
+    \end{align*}
+\end{itemize}
+
+Next, we establish a general reduction lemma: \emph{any $(r + 3) \times s$ rectangle of pieces with $r \ge 1$ and $s \ge 3$ can be reduced to an $r \times s$ rectangle} (with all other squares empty). Without loss of generality, place the rectangle at $\{1, \dots, r+3\} \times \{1, \dots, s\}$. We clear columns $1, 2, 3$ as follows:
+\begin{enumerate}
+    \item For $y = s, s-1, \dots, 3$ in order, perform the three moves
+    \[
+    (3, y-1) \to (3, y+1), \qquad (1, y) \to (3, y), \qquad (3, y+1) \to (3, y-1).
+    \]
+    Since $(3, y+1)$ is empty at the start of each step, this clears row $y$ of columns $1, 2, 3$ while restoring $(3, y-1)$ and leaving all other occupied squares untouched.
+    \item Now only rows $1$ and $2$ of columns $1, 2, 3$ remain occupied, while column $4$ has pieces at $(4,1), (4,2), (4,3)$ (as $s \ge 3$). Perform the six moves
+    \begin{align*}
+    &(3,1) \to (3,3),\quad (1,1) \to (3,1),\quad (1,2) \to (3,2), \\
+    &(4,3) \to (2,3),\quad (3,1) \to (3,3),\quad (2,3) \to (4,3).
+    \end{align*}
+    This clears columns $1, 2, 3$ completely and leaves $\{4, \dots, r+3\} \times \{1, \dots, s\}$ full.
+\end{enumerate}
+
+Now consider the two remaining residue classes modulo $3$:
+\begin{itemize}
+    \item \emph{Case $n = 3k + 1$ ($k \ge 2$):} Applying the reduction lemma $k - 1$ times to the columns reduces the $n \times n$ square to a $4 \times n$ rectangle. Rotating the board by $90^\circ$ and applying the reduction lemma $k - 1$ times to the remaining $n = 3k+1$ rows (noting the width is $4 \ge 3$) reduces it to a $4 \times 4$ square, which we have already solved.
+    \item \emph{Case $n = 3k + 2$ ($k \ge 1$):} Applying the reduction lemma $k$ times to the columns reduces the $n \times n$ square to a $2 \times (3k+2)$ rectangle. Rotate the board by $90^\circ$ so that the rectangle occupies $\{1, \dots, 3k+2\} \times \{1, 2\}$. First, reduce the leftmost $2 \times 2$ block $\{1,2\} \times \{1,2\}$ to a single piece at $(3,0)$ via
+    \[
+    (1,2) \to (1,0), \qquad (2,2) \to (2,0), \qquad (1,0) \to (3,0).
+    \]
+    Now we have a $2 \times 3k$ block $\{3, \dots, 3k+2\} \times \{1,2\}$ together with a piece at $(3,0)$. For each $j = 0, 1, \dots, k-1$ in order, let $c = 3j + 3$; we have pieces at $\{c, c+1, c+2\} \times \{1,2\}$ and $(c, 0)$, with all squares in columns $< c$ and in row $0$ to the right of $(c, 0)$ empty. Perform the six moves
+    \begin{align*}
+    &(c+1, 2) \to (c+1, 0),\quad (c+1, 0) \to (c-1, 0),\quad (c, 2) \to (c, 0), \\
+    &(c+2, 2) \to (c+2, 0),\quad (c-1, 0) \to (c+1, 0),\quad (c+1, 0) \to (c+3, 0).
+    \end{align*}
+    This clears columns $c, c+1, c+2$ and moves the auxiliary piece to $(c+3, 0)$. After $k$ iterations, only a single piece remains at $(3k+3, 0)$.
+\end{itemize}
+Thus, the game can end with one piece remaining if and only if $3 \nmid n$.

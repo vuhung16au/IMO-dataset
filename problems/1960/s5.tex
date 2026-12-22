@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Let $s > 0$ be the side length of the cube, and introduce Cartesian coordinates with $A' = (0,0,0)$, $B' = (s,0,0)$, $C' = (s,s,0)$, $D' = (0,s,0)$, and $A = (0,0,s)$, $B = (s,0,s)$, $C = (s,s,s)$, $D = (0,s,s)$.
+
+Any point $X$ on the segment $AC$ can be written as
+$$X = (us, us, s), \qquad u \in [0, 1],$$
+and any point $Y$ on the segment $B'D'$ can be written as
+$$Y = ((1 - v)s, vs, 0), \qquad v \in [0, 1].$$
+
+\textbf{(a)} The midpoint $M$ of $XY$ is
+$$M = \frac{X + Y}{2} = \left(\frac{u + 1 - v}{2}s, \, \frac{u + v}{2}s, \, \frac{s}{2}\right).$$
+All such points lie in the horizontal plane $z = \frac{s}{2}$ halfway between the faces $ABCD$ and $A'B'C'D'$. Setting $x = \frac{u + 1 - v}{2}s$ and $y = \frac{u + v}{2}s$, we can solve uniquely for $u$ and $v$:
+$$u = \frac{x + y}{s} - \frac{1}{2}, \qquad v = \frac{y - x}{s} + \frac{1}{2}.$$
+The constraints $0 \le u \le 1$ and $0 \le v \le 1$ are therefore equivalent to
+$$\frac{s}{2} \le x + y \le \frac{3s}{2} \qquad \text{and} \qquad -\frac{s}{2} \le y - x \le \frac{s}{2}.$$
+Since the lines $x + y = \text{const}$ and $y - x = \text{const}$ are perpendicular, these inequalities describe a square (interior and boundary) in the plane $z = \frac{s}{2}$. Its four vertices, corresponding to $(u, v) \in \{0, 1\}^2$, are
+$$\left(\frac{s}{2}, 0, \frac{s}{2}\right), \quad \left(s, \frac{s}{2}, \frac{s}{2}\right), \quad \left(\frac{s}{2}, s, \frac{s}{2}\right), \quad \left(0, \frac{s}{2}, \frac{s}{2}\right),$$
+which are the centers of the four vertical faces $AA'B'B$, $BB'C'C$, $CC'D'D$, and $DD'A'A$. Thus the locus is the square whose vertices are the centers of the four vertical faces of the cube.
+
+\textbf{(b)} A point $Z$ on segment $XY$ with $ZY = 2XZ$ satisfies $Z = \frac{2X + Y}{3}$, so
+$$Z = \left(\frac{2u + 1 - v}{3}s, \, \frac{2u + v}{3}s, \, \frac{2s}{3}\right).$$
+All such points lie in the horizontal plane $z = \frac{2s}{3}$. Setting $x = \frac{2u + 1 - v}{3}s$ and $y = \frac{2u + v}{3}s$, we obtain
+$$u = \frac{3(x + y)}{4s} - \frac{1}{4}, \qquad v = \frac{3(y - x)}{2s} + \frac{1}{2}.$$
+The constraints $0 \le u \le 1$ and $0 \le v \le 1$ are equivalent to
+$$\frac{s}{3} \le x + y \le \frac{5s}{3} \qquad \text{and} \qquad -\frac{s}{3} \le y - x \le \frac{s}{3}.$$
+These inequalities define a rectangle (interior and boundary) in the plane $z = \frac{2s}{3}$ with vertices (for $(u, v) \in \{0, 1\}^2$) at
+$$\left(\frac{s}{3}, 0, \frac{2s}{3}\right), \quad \left(s, \frac{2s}{3}, \frac{2s}{3}\right), \quad \left(\frac{2s}{3}, s, \frac{2s}{3}\right), \quad \left(0, \frac{s}{3}, \frac{2s}{3}\right),$$
+having side lengths $\frac{\sqrt{2}}{3}s$ and $\frac{2\sqrt{2}}{3}s$.

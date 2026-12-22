@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+
+By symmetry, restricting the sums to $1 \le i < j \le n$ halves both $\sum_{i,j} \lvert x_i - x_j \rvert$ and $\sum_{i,j} (x_i - x_j)^2$. Thus the desired inequality is equivalent to
+\[
+\left( \sum_{1 \le i < j \le n} (x_j - x_i) \right)^2 \le \frac{n^2 - 1}{3} \sum_{1 \le i < j \le n} (x_j - x_i)^2.
+\]
+Adding the same constant to every $x_i$ leaves all differences $x_j - x_i$ unchanged, so we may assume without loss of generality that $\sum_{i=1}^n x_i = 0$.
+
+In the sum $\sum_{1 \le i < j \le n} (x_j - x_i)$, each $x_i$ appears with coefficient $+1$ in the $i - 1$ terms with $j < i$ (as $x_i - x_j$) and with coefficient $-1$ in the $n - i$ terms with $j > i$ (as $x_j - x_i$). Hence
+\[
+\sum_{1 \le i < j \le n} (x_j - x_i) = \sum_{i=1}^n \bigl((i - 1) - (n - i)\bigr) x_i = \sum_{i=1}^n (2i - n - 1) x_i.
+\]
+Meanwhile, using $\sum_{i=1}^n x_i = 0$, the sum of squares becomes
+\[
+\sum_{1 \le i < j \le n} (x_j - x_i)^2 = \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n (x_i^2 - 2x_i x_j + x_j^2) = n \sum_{i=1}^n x_i^2 - \left( \sum_{i=1}^n x_i \right)^2 = n \sum_{i=1}^n x_i^2.
+\]
+
+By the Cauchy--Schwarz inequality,
+\[
+\left( \sum_{i=1}^n (2i - n - 1) x_i \right)^2 \le \left( \sum_{i=1}^n (2i - n - 1)^2 \right) \left( \sum_{i=1}^n x_i^2 \right).
+\]
+We evaluate the first factor on the right-hand side:
+\begin{align*}
+\sum_{i=1}^n (2i - n - 1)^2
+&= 4 \sum_{i=1}^n i^2 - 4(n + 1) \sum_{i=1}^n i + n(n + 1)^2 \\
+&= \frac{2}{3}n(n + 1)(2n + 1) - 2n(n + 1)^2 + n(n + 1)^2 \\
+&= \frac{n(n + 1)}{3}\bigl(2(2n + 1) - 3(n + 1)\bigr) \\
+&= \frac{n(n^2 - 1)}{3}.
+\end{align*}
+Substituting this back gives
+\[
+\left( \sum_{1 \le i < j \le n} (x_j - x_i) \right)^2 \le \frac{n(n^2 - 1)}{3} \sum_{i=1}^n x_i^2 = \frac{n^2 - 1}{3} \sum_{1 \le i < j \le n} (x_j - x_i)^2,
+\]
+proving the inequality.
+
+Equality holds if and only if equality holds in the Cauchy--Schwarz step, which (since $2i - n - 1$ is not identically zero for $n > 2$) occurs if and only if there is a real constant $c$ such that $x_i = c(2i - n - 1)$ for all $1 \le i \le n$ (after the shift making $\sum_{i=1}^n x_i = 0$). This is equivalent to $x_{i+1} - x_i = 2c$ being constant for all $1 \le i \le n - 1$, i.e., $(x_1, x_2, \ldots, x_n)$ is an arithmetic progression.

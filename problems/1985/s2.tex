@@ -1,0 +1,9 @@
+\subsection*{Solution 1}
+Because $\gcd(n, k) = 1$, the integers $k, 2k, \dots, (n - 1)k$ are pairwise incongruent modulo $n$ and none is divisible by $n$. For each $i \in \{1, 2, \dots, n - 1\}$, let $r_i \in M = \{1, 2, \dots, n - 1\}$ be the unique element such that $r_i \equiv ik \pmod{n}$. Then $r_1, r_2, \dots, r_{n-1}$ is a permutation of $M$.
+
+We claim that for every $i \in \{1, 2, \dots, n - 2\}$, the numbers $r_i$ and $r_{i+1}$ have the same color. Since $r_{i+1} \equiv r_i + k \pmod{n}$ and $1 \leq r_i, k, r_{i+1} \leq n - 1$, there are two possibilities:
+\begin{itemize}
+\item If $r_i + k < n$, then $r_{i+1} = r_i + k$. Since $r_i \geq 1$, we have $r_{i+1} \neq k$, so condition (ii) implies that $r_{i+1}$ has the same color as $|r_{i+1} - k| = r_i$.
+\item If $r_i + k > n$ (note that $r_i + k = n$ is impossible since $r_{i+1} \in M$), then $r_{i+1} = r_i + k - n$, so $r_i = n - (k - r_{i+1})$. Since $r_i < n$, we have $0 < k - r_{i+1} < n$, so $k - r_{i+1} \in M$ and $r_{i+1} < k$. By condition (i), $r_i$ has the same color as $n - r_i = k - r_{i+1}$. By condition (ii) applied to $r_{i+1} \neq k$, $r_{i+1}$ has the same color as $|r_{i+1} - k| = k - r_{i+1}$. Hence $r_i$ and $r_{i+1}$ have the same color.
+\end{itemize}
+By induction on $i$ from $1$ to $n - 2$, all of $r_1, r_2, \dots, r_{n-1}$ have the same color. Since $\{r_1, \dots, r_{n-1}\} = M$, every number in $M$ has the same color.

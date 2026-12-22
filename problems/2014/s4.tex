@@ -1,0 +1,44 @@
+\subsection*{Solution 1}
+
+Let $\ell_B$ and $\ell_C$ be the tangents to the circumcircle $(ABC)$ at $B$ and $C$, respectively. Using directed angles modulo $180^\circ$, we have $\measuredangle(\ell_B, AB) = \measuredangle ACB = -\measuredangle BCA$. Since $P$ lies on segment $BC$ and $\angle PAB = \angle BCA$, the rays $AP$ and $AC$ lie on the same side of $AB$, so $\measuredangle(AP, AB) = \measuredangle PAB = -\measuredangle BCA = \measuredangle(\ell_B, AB)$. Hence $\ell_B \parallel AP$. Similarly, $\ell_C \parallel AQ$.
+
+Let $BM$ intersect $(ABC)$ again at $X$ (note that $M \neq B$ since $M$ lies on ray $AP$ beyond $P$, which is on the opposite side of $BC$ from $A$). Let $\infty_1$ be the point at infinity along line $AP$, so $\ell_B = B\infty_1$. Because $P$ is the midpoint of $AM$, the quadruple $(A, M; P, \infty_1)$ is harmonic, i.e., $(A, M; P, \infty_1) = -1$. Projecting from $B$ onto $(ABC)$ sends $A \mapsto A$, $M \mapsto X$, $P \mapsto C$ (as $P \in BC$), and $\infty_1 \mapsto B$ (as $B\infty_1 = \ell_B$ is tangent to $(ABC)$ at $B$). Therefore,
+\[
+(A, X; C, B) = -1
+\]
+on $(ABC)$.
+
+Symmetrically, if $CN$ meets $(ABC)$ again at $Y$, projecting $(A, N; Q, \infty_2) = -1$ (where $\infty_2$ is the point at infinity along $AQ$) from $C$ onto $(ABC)$ yields $(A, Y; B, C) = -1$, which is equivalent to $(A, Y; C, B) = -1$. Since a harmonic conjugate is unique, $X = Y$, so $BM$ and $CN$ intersect on $(ABC)$.
+
+\subsection*{Solution 2}
+
+Since $\angle CAQ = \angle ABC$ and $\angle ACQ = \angle BCA$, we have $\triangle CAQ \sim \triangle CBA$, so $\frac{CA}{CB} = \frac{AQ}{BA}$. Let $D$ be the reflection of $B$ across $A$, so $B, A, D$ are collinear in that order with $BD = 2BA$. Since $AN = 2AQ$, we obtain $\frac{CA}{CB} = \frac{AN}{BD}$ and $\angle CAN = \angle CAQ = \angle CBA = \angle CBD$. Thus $\triangle CAN \sim \triangle CBD$ by SAS, which gives $\angle ACN = \angle BCD$.
+
+Similarly, let $E$ be the reflection of $C$ across $A$. From $\triangle BAP \sim \triangle BCA$ we have $\frac{BA}{BC} = \frac{AP}{CA} = \frac{AM}{CE}$ and $\angle BAM = \angle BAP = \angle BCA = \angle BCE$, so $\triangle BAM \sim \triangle BCE$ by SAS, giving $\angle ABM = \angle CBE$.
+
+Since $P$ and $Q$ lie on segment $BC$, both $M$ and $N$ lie on the opposite side of $BC$ from $A$, whereas $D$ and $E$ lie on the same side of $BC$ as $A$. Moreover, ray $BC$ lies inside $\angle ABM$ and $\angle ACN$, while ray $BA$ lies inside $\angle CBE$ and ray $CA$ lies inside $\angle BCD$. Therefore,
+\[
+\angle CBM + \angle BCN = (\angle ABM - \angle ABC) + (\angle ACN - \angle ACB) = (\angle CBE + \angle BCD) - (\angle ABC + \angle ACB).
+\]
+Because $A$ is the midpoint of both $BD$ and $CE$, the quadrilateral $BCDE$ is a parallelogram, so $BE \parallel CD$ and $\angle CBE + \angle BCD = 180^\circ$. Hence
+\[
+\angle CBM + \angle BCN = 180^\circ - (\angle ABC + \angle ACB) = \angle BAC < 180^\circ.
+\]
+Thus rays $BM$ and $CN$ intersect at a point $X$ on the opposite side of $BC$ from $A$ with $\angle BXC = 180^\circ - (\angle CBM + \angle BCN) = 180^\circ - \angle BAC$, which implies that $X$ lies on $(ABC)$.
+
+\subsection*{Solution 3}
+
+We use barycentric coordinates with respect to $\triangle ABC$, where $a = BC$, $b = CA$, and $c = AB$. From $\triangle BAP \sim \triangle BCA$ we have $BP = \frac{c^2}{a}$ and $PC = a - \frac{c^2}{a} = \frac{a^2 - c^2}{a}$, so $P$ has unnormalized barycentric coordinates $P = (0 : a^2 - c^2 : c^2)$ (with coordinate sum $a^2$). Since $P$ is the midpoint of $AM$ and $A = (a^2 : 0 : 0)$, we have
+\[
+M = 2P - A = (-a^2 : 2(a^2 - c^2) : 2c^2).
+\]
+Similarly, $\triangle CAQ \sim \triangle CBA$ gives $CQ = \frac{b^2}{a}$ and $QB = \frac{a^2 - b^2}{a}$, so $Q = (0 : b^2 : a^2 - b^2)$ and
+\[
+N = 2Q - A = (-a^2 : 2b^2 : 2(a^2 - b^2)).
+\]
+
+Consider the point $X = (-a^2 : 2b^2 : 2c^2)$. Since $X = M + (2b^2 + 2c^2 - 2a^2)B$ (viewing $B = (0 : 1 : 0)$), $X$ lies on line $BM$. Similarly, $X = N + (2b^2 + 2c^2 - 2a^2)C$, so $X$ lies on line $CN$. Finally, $X$ satisfies the equation $a^2 yz + b^2 zx + c^2 xy = 0$ of the circumcircle $(ABC)$, since
+\[
+a^2(2b^2)(2c^2) + b^2(2c^2)(-a^2) + c^2(-a^2)(2b^2) = 4a^2 b^2 c^2 - 2a^2 b^2 c^2 - 2a^2 b^2 c^2 = 0.
+\]
+Hence $X = BM \cap CN$ lies on $(ABC)$.

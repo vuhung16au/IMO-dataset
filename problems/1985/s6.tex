@@ -1,0 +1,45 @@
+\subsection*{Solution 1}
+Define polynomials $S_0, S_1, S_2, \dots$ recursively by $S_0(x) = x$ and
+\[
+S_n(x) = S_{n-1}(x)\left(S_{n-1}(x) + \frac{1}{n}\right) \qquad (n \geq 1),
+\]
+so that $x_{n+1} = S_n(x_1)$ for all $n \geq 0$. By induction, each $S_n(x)$ is a polynomial with non-negative coefficients and $S_n(0) = 0$. In particular, $S_n$ is strictly increasing and convex on $[0, \infty)$. Moreover, $S_0(1) = 1$ and $S_n(1) > 1$ for all $n \geq 1$.
+
+For each $n \geq 0$, since $S_n$ is continuous and strictly increasing on $[0, 1]$ with $S_n(0) = 0 \leq 1 - \frac{1}{n+1} < 1 \leq S_n(1)$, there exist unique real numbers $a_n, b_n \in [0, 1]$ such that
+\[
+S_n(a_n) = 1 - \frac{1}{n+1} \qquad \text{and} \qquad S_n(b_n) = 1.
+\]
+Notice that $a_0 = 0$, $b_0 = 1$, and $a_n < b_n$ for all $n \geq 0$. Furthermore, for every $n \geq 0$,
+\[
+S_{n+1}(a_n) = S_n(a_n)\left(S_n(a_n) + \frac{1}{n+1}\right) = \left(1 - \frac{1}{n+1}\right) \cdot 1 = 1 - \frac{1}{n+1} < 1 - \frac{1}{n+2} = S_{n+1}(a_{n+1}),
+\]
+so $a_n < a_{n+1}$ because $S_{n+1}$ is strictly increasing on $[0, 1]$. Similarly,
+\[
+S_{n+1}(b_n) = S_n(b_n)\left(S_n(b_n) + \frac{1}{n+1}\right) = 1 + \frac{1}{n+1} > 1 = S_{n+1}(b_{n+1}),
+\]
+so $b_n > b_{n+1}$. Thus
+\[
+0 = a_0 < a_1 < a_2 < \cdots < b_2 < b_1 < b_0 = 1.
+\]
+
+We first show existence. Let $x_1 = \lim_{n \to \infty} a_n$. Since $(a_n)$ is strictly increasing and $a_m < b_n$ for all $m, n$, we have $a_n < x_1 \leq b_{n+1} < b_n$ for every $n \geq 0$. Since $S_n$ is strictly increasing on $[0, 1]$, this implies
+\[
+1 - \frac{1}{n+1} = S_n(a_n) < S_n(x_1) < S_n(b_n) = 1,
+\]
+so $1 - \frac{1}{n+1} < x_{n+1} < 1$ for all $n \geq 0$. In particular, $x_n > 0$ for all $n \geq 1$, and since $x_n > 1 - \frac{1}{n}$, we have $x_n + \frac{1}{n} > 1$, so $x_{n+1} = x_n\left(x_n + \frac{1}{n}\right) > x_n$. Thus $0 < x_n < x_{n+1} < 1$ for all $n \geq 1$.
+
+We now show uniqueness. Suppose $x_1$ is any real number such that $0 < x_n < x_{n+1} < 1$ for all $n \geq 1$. Dividing $x_{n+1} = x_n\left(x_n + \frac{1}{n}\right) > x_n$ by $x_n > 0$ gives $x_n + \frac{1}{n} > 1$, so
+\[
+1 - \frac{1}{n} < x_n = S_{n-1}(x_1) < 1
+\]
+for all $n \geq 1$. Since $S_{n-1}$ is strictly increasing on $[0, \infty)$ and $x_1 > 0$, it follows that $a_m < x_1 < b_m$ for all $m \geq 0$.
+
+Because $S_n$ is convex on $[0, b_n]$ with $S_n(0) = 0$ and $S_n(b_n) = 1$, we have $S_n(x) \leq \frac{x}{b_n}$ for all $x \in [0, b_n]$. Setting $x = a_n$ gives
+\[
+1 - \frac{1}{n+1} = S_n(a_n) \leq \frac{a_n}{b_n},
+\]
+and hence
+\[
+0 < b_n - a_n \leq \frac{b_n}{n+1} \leq \frac{1}{n+1}.
+\]
+Thus $\lim_{n \to \infty} (b_n - a_n) = 0$, so $\bigcap_{n \geq 0} (a_n, b_n)$ contains at most one point. Therefore $x_1$ is unique.

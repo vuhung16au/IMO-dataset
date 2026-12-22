@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+Player $C$ (the player with $9$ counters) received $q$ counters on the first round.
+
+In each round, the total number of counters distributed among the three players is $p + q + r$. Let $k \ge 2$ be the number of rounds played. Since the total number of counters at the end is $20 + 10 + 9 = 39$, we have
+\[
+k(p + q + r) = 39.
+\]
+Because $0 < p < q < r$ are integers, we have $p \ge 1$, $q \ge 2$, and $r \ge 3$, so $p + q + r \ge 6$. The only divisors of $39$ are $1, 3, 13, 39$, and since $k \ge 2$ and $p + q + r \ge 6$, it follows that $k = 3$ and $p + q + r = 13$.
+
+Since $A$ has $20$ counters after $3$ rounds, we must have $3r \ge 20$, so $r \ge 7$. On the other hand, $B$ received $r$ counters in the third round and $10$ counters in total, so $B$ received $10 - r$ counters in the first two rounds. Each round gives at least $p \ge 1$ counters, so $10 - r \ge 2p \ge 2$, whence $r \le 8$. Thus $r \in \{7, 8\}$.
+
+This leaves four possible triples $(p, q, r)$ satisfying $1 \le p < q < r$ and $p + q + r = 13$:
+\[
+(1, 5, 7), \qquad (2, 4, 7), \qquad (2, 3, 8), \qquad (1, 4, 8).
+\]
+However, $A$ obtained $20$ as a sum of three elements from $\{p, q, r\}$. Checking each triple:
+\begin{itemize}
+    \item For $(1, 5, 7)$, the possible sums of three cards at least $5$ or with two $7$s are $7+7+7 = 21$, $7+7+5 = 19$, and $7+7+1 = 15$, none of which is $20$.
+    \item For $(2, 4, 7)$, $7+7+7 = 21$ and $7+7+4 = 18$, so $20$ is impossible.
+    \item For $(2, 3, 8)$, $8+8+8 = 24$ and $8+8+3 = 19$, so $20$ is impossible.
+    \item For $(1, 4, 8)$, $8 + 8 + 4 = 20$ is possible (and is the unique way to form $20$).
+\end{itemize}
+Therefore, $(p, q, r) = (1, 4, 8)$.
+
+We can now determine the cards received by each player in each round:
+\begin{itemize}
+    \item $A$ received $8, 8, 4$ in some order.
+    \item $B$ received $8$ in the third round, and since $10 - 8 = 2 = 1 + 1$, $B$ received $1$ in each of the first two rounds.
+    \item $C$ received $9$, which as a sum of three elements of $\{1, 4, 8\}$ can only be $4 + 4 + 1$ (since if $C$ received $8$, the remaining $1$ cannot be formed in two rounds).
+\end{itemize}
+In the third round, $B$ received $8$. Since $A$ could not also receive $8$ in the third round, $A$ must have received $4$ in the third round, leaving $1$ for $C$ in the third round. Consequently, in both the first and second rounds, $A$ received $8$, $B$ received $1$, and $C$ received $4$. In particular, $C$ received $q = 4$ counters on the first round.

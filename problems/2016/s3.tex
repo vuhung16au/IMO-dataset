@@ -1,0 +1,49 @@
+\subsection*{Solution 1}
+Since the vertices $A_1, A_2, \dots, A_k$ have integer coordinates, the shoelace formula implies that $2S$ is an integer. To prove that $n \mid 2S$, it suffices to show that for every odd prime $p$ and integer $e \ge 1$ such that $p^e \mid n$, we have $p^e \mid 2S$. Fix such a prime power $p^e$; we proceed by induction on $k \ge 3$.
+
+For the base case $k = 3$, let $a, b, c$ be the side lengths of triangle $A_1 A_2 A_3$. By Heron's formula,
+\[
+16S^2 = 2(a^2 b^2 + b^2 c^2 + c^2 a^2) - (a^4 + b^4 + c^4).
+\]
+Since $p^e$ divides $a^2, b^2, c^2$, it follows that $p^{2e}$ divides $16S^2 = 4(2S)^2$. Because $p$ is odd, $\gcd(p, 4) = 1$, so $p^{2e} \mid (2S)^2$, and hence $p^e \mid 2S$.
+
+Now let $k \ge 4$ and assume the claim holds for all cyclic lattice polygons with fewer than $k$ vertices. If there is any diagonal $A_i A_j$ whose squared length $A_i A_j^2$ is divisible by $p^e$, then this diagonal partitions $P$ into two cyclic lattice polygons $P_1$ and $P_2$, each with fewer than $k$ vertices and with all squared side lengths divisible by $p^e$. By the induction hypothesis, $p^e \mid 2S(P_1)$ and $p^e \mid 2S(P_2)$, so $p^e \mid 2S = 2S(P_1) + 2S(P_2)$.
+
+Suppose for the sake of contradiction that no diagonal of $P$ has squared length divisible by $p^e$. Set $O = A_k$, and apply inversion centered at $O$ with radius $1$. Because $A_1, A_2, \dots, A_{k-1}$ lie on a circle passing through $O$ in that order, their images $A_1', A_2', \dots, A_{k-1}'$ lie on a straight line in that order. Hence
+\[
+A_1' A_2' + A_2' A_3' + \dots + A_{k-2}' A_{k-1}' = A_1' A_{k-1}'.
+\]
+Using the inversion distance formula $A_i' A_j' = \frac{A_i A_j}{O A_i \cdot O A_j}$, this becomes
+\[
+\frac{A_1 A_2}{O A_1 \cdot O A_2} + \frac{A_2 A_3}{O A_2 \cdot O A_3} + \dots + \frac{A_{k-2} A_{k-1}}{O A_{k-2} \cdot O A_{k-1}} = \frac{A_1 A_{k-1}}{O A_1 \cdot O A_{k-1}}.
+\]
+Letting $q_i = \frac{A_i A_{i+1}^2}{O A_i^2 \cdot O A_{i+1}^2} \in \mathbb{Q}_{>0}$ for $1 \le i \le k-2$ and $q = \frac{A_1 A_{k-1}^2}{O A_1^2 \cdot O A_{k-1}^2} \in \mathbb{Q}_{>0}$, we can write this equation as
+\[
+\sqrt{q_1} + \sqrt{q_2} + \dots + \sqrt{q_{k-2}} = \sqrt{q}.
+\]
+Let $\nu_p$ denote the $p$-adic valuation. Since the squared length of every side is divisible by $p^e$ ($\nu_p \ge e$) and the squared length of every diagonal is not ($\nu_p \le e - 1$), we compare $\nu_p(q_i)$ and $\nu_p(q)$:
+\begin{itemize}
+  \item First, $A_1 A_{k-1}$ is a diagonal while $O A_1 = A_k A_1$ and $O A_{k-1} = A_k A_{k-1}$ are sides, so
+  \[
+  \nu_p(q) = \nu_p(A_1 A_{k-1}^2) - \nu_p(O A_1^2) - \nu_p(O A_{k-1}^2) \le (e - 1) - \nu_p(O A_1^2) - e = -1 - \nu_p(O A_1^2),
+  \]
+  and symmetrically $\nu_p(q) \le -1 - \nu_p(O A_{k-1}^2)$, as well as $\nu_p(q) \le (e - 1) - e - e = -1 - e$.
+  \item For $i = 1$, $A_1 A_2$ is a side and $O A_2$ is a diagonal, so
+  \[
+  \nu_p(q_1) = \nu_p(A_1 A_2^2) - \nu_p(O A_1^2) - \nu_p(O A_2^2) \ge e - \nu_p(O A_1^2) - (e - 1) = 1 - \nu_p(O A_1^2) > \nu_p(q).
+  \]
+  \item Symmetrically, for $i = k - 2$, $\nu_p(q_{k-2}) \ge 1 - \nu_p(O A_{k-1}^2) > \nu_p(q)$.
+  \item For $2 \le i \le k - 3$, $A_i A_{i+1}$ is a side while $O A_i$ and $O A_{i+1}$ are diagonals, so
+  \[
+  \nu_p(q_i) = \nu_p(A_i A_{i+1}^2) - \nu_p(O A_i^2) - \nu_p(O A_{i+1}^2) \ge e - (e - 1) - (e - 1) = 2 - e > -1 - e \ge \nu_p(q).
+  \]
+\end{itemize}
+Thus $\nu_p(q_i) > \nu_p(q)$ for all $1 \le i \le k-2$.
+
+Let $m = \nu_p(q)$, and replace $q_i$ and $q$ by $q_i' = p^{-m} q_i$ and $q' = p^{-m} q$; then $\sum_{i=1}^{k-2} \sqrt{q_i'} = \sqrt{q'}$ with $\nu_p(q') = 0$ and $\nu_p(q_i') \ge 1$ for all $i$. Clearing denominators by multiplying the equation by a common denominator $D \in \mathbb{Z}_{>0}$ with $p \nmid D$, we obtain
+\[
+\sqrt{a_1} + \sqrt{a_2} + \dots + \sqrt{a_{k-2}} = \sqrt{a},
+\]
+where $a_1, \dots, a_{k-2}, a$ are positive integers such that $p \mid a_i$ for all $i$, whereas $p \nmid a$. Let $\mathcal{O}_K$ be the ring of integers of the number field $K = \mathbb{Q}(\sqrt{a_1}, \dots, \sqrt{a_{k-2}}, \sqrt{a})$, and let $\mathfrak{p}$ be a prime ideal of $\mathcal{O}_K$ lying above $p\mathbb{Z}$. For each $i$, $(\sqrt{a_i})^2 = a_i \in p\mathbb{Z} \subseteq \mathfrak{p}$, so $\sqrt{a_i} \in \mathfrak{p}$. Consequently, $\sqrt{a} = \sum_{i=1}^{k-2} \sqrt{a_i} \in \mathfrak{p}$, which yields $a = (\sqrt{a})^2 \in \mathfrak{p} \cap \mathbb{Z} = p\mathbb{Z}$, contradicting $p \nmid a$.
+
+Therefore, some diagonal has squared length divisible by $p^e$, completing the induction.

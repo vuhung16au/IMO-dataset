@@ -1,0 +1,8 @@
+\subsection*{Solution 1}
+Fix $p \ge 1$. Consider the infinite sequence of terms $a_{p+1}, a_{p+2}, \ldots$. Since there are only $a_p$ possible remainders upon division by $a_p$, by the Pigeonhole Principle there exists a remainder $r \in \{0, 1, \ldots, a_p - 1\}$ such that infinitely many terms $a_k$ with $k > p$ satisfy $a_k \equiv r \pmod{a_p}$.
+
+Let $q > p$ be the smallest index in this infinite subsequence, so that $a_q \equiv r \pmod{a_p}$. For every term $a_m$ in this subsequence with $m > q$, we have $a_m > a_q$ (since the sequence is strictly increasing) and $a_m \equiv a_q \pmod{a_p}$. Therefore, $a_m - a_q$ is a positive multiple of $a_p$, so there exists a positive integer $x$ such that $a_m - a_q = x a_p$, or
+\[
+a_m = x a_p + 1 \cdot a_q.
+\]
+Since there are infinitely many such indices $m > q$, this gives infinitely many terms $a_m$ of the required form (with $y = 1$ and $q > p$).

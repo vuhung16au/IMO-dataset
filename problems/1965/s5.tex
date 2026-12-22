@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+
+Let $X$ be the foot of the perpendicular from $B$ to line $OA$, and let $Y$ be the foot of the perpendicular from $A$ to line $OB$. Since $\angle AOB$ is acute, $X$ lies on the open ray $OA$ and $Y$ lies on the open ray $OB$, so $\triangle OXY$ is non-degenerate.
+
+Take $O$ as the origin, and let $\mathbf{a} = \overrightarrow{OA}$, $\mathbf{b} = \overrightarrow{OB}$, $\mathbf{x} = \overrightarrow{OX}$, and $\mathbf{y} = \overrightarrow{OY}$. By definition of $X$ and $Y$, we have $(\mathbf{x} - \mathbf{b}) \cdot \mathbf{a} = 0$ and $(\mathbf{y} - \mathbf{a}) \cdot \mathbf{b} = 0$.
+
+Any point $M$ in the plane of $\triangle OAB$ can be written as $\overrightarrow{OM} = u\mathbf{a} + v\mathbf{b}$ for unique $u, v \in \mathbb{R}$. Because orthogonal projection onto a line is linear, the projections $P$ of $M$ onto $OA$ and $Q$ of $M$ onto $OB$ satisfy
+\[
+\overrightarrow{OP} = u\mathbf{a} + v\mathbf{x} \qquad \text{and} \qquad \overrightarrow{OQ} = u\mathbf{y} + v\mathbf{b}.
+\]
+Note that when $M$ lies on segment $AB$ or in the interior of $\triangle OAB$, we have $u, v \ge 0$ with $u + v > 0$, so $P$ and $Q$ lie on the open rays $OA$ and $OB$ (since $\mathbf{x}$ is a positive multiple of $\mathbf{a}$ and $\mathbf{y}$ is a positive multiple of $\mathbf{b}$), and hence $\triangle OPQ$ is non-degenerate.
+
+We claim that the orthocenter $H$ of $\triangle OPQ$ is given by
+\[
+\overrightarrow{OH} = u\mathbf{y} + v\mathbf{x}.
+\]
+Indeed, setting $\mathbf{h} = u\mathbf{y} + v\mathbf{x}$, we compute
+\[
+(\mathbf{h} - \overrightarrow{OP}) \cdot \overrightarrow{OQ} = u(\mathbf{y} - \mathbf{a}) \cdot (u\mathbf{y} + v\mathbf{b}) = 0,
+\]
+because $\mathbf{y} - \mathbf{a} \perp OB$ and $\overrightarrow{OQ}$ lies on $OB$. Similarly,
+\[
+(\mathbf{h} - \overrightarrow{OQ}) \cdot \overrightarrow{OP} = v(\mathbf{x} - \mathbf{b}) \cdot (u\mathbf{a} + v\mathbf{x}) = 0,
+\]
+because $\mathbf{x} - \mathbf{b} \perp OA$ and $\overrightarrow{OP}$ lies on $OA$. Thus $PH \perp OQ$ and $QH \perp OP$, so $H$ is indeed the orthocenter of $\triangle OPQ$.
+
+We can now read off the locus in both parts:
+\begin{enumerate}
+\item[(a)] As $M$ ranges over the side $AB$, we have $u, v \ge 0$ with $u + v = 1$. Thus $\overrightarrow{OH} = (1-v)\mathbf{y} + v\mathbf{x}$ for $v \in [0, 1]$, so the locus of $H$ is the closed segment $XY$.
+\item[(b)] As $M$ ranges over the interior of $\triangle OAB$, we have $u > 0$, $v > 0$, and $u + v < 1$. Thus $\overrightarrow{OH} = u\mathbf{y} + v\mathbf{x}$ ranges over all points in the interior of $\triangle OXY$.
+\end{enumerate}

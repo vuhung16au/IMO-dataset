@@ -1,0 +1,57 @@
+\subsection*{Solution 1}
+
+Let $O_1, O_2, O_3$ be the centers of $\gamma_1, \gamma_2, \gamma_3$, and let $r_1, r_2, r_3$ be their respective radii. We will prove that $O_1$ is the midpoint of $O_2 O_3$. Once this is established, the points $O_1, O_2, O_3$ are collinear, so reflecting the common tangent line $AB$ across the line $O_2 O_3$ produces a second line (distinct from $AB$ because $r_1 > 0$) that is tangent to all three circles $\gamma_1, \gamma_2, \gamma_3$.
+
+Set $AB = c$, $BC = a$, and $CA = b$. Because $C$ lies on the semicircle $\gamma$ with diameter $AB$, we have $\angle ACB = 90^\circ$ and hence $a^2 + b^2 = c^2$. For the incircle $\gamma_1$ of the right triangle $ABC$, its radius is
+\[
+r_1 = \frac{a + b - c}{2}.
+\]
+If $\gamma_1$ touches $AB$ at $P$, then
+\[
+AP = \frac{b + c - a}{2}.
+\]
+
+Without loss of generality, assume that $\gamma_2$ lies on the $A$-side of $CD$ and $\gamma_3$ lies on the $B$-side of $CD$. Let $O$ be the midpoint of $AB$ (the center of $\gamma$, which has radius $c/2$), and let $\gamma_2$ and $\gamma_3$ touch $AB$ at $X$ and $Y$, respectively. Introduce coordinates along the line $AB$ with $A$ at $0$ and $B$ at $c$, so that $O$ is at $c/2$ and $P$ is at $\frac{b+c-a}{2}$. Since $\triangle ADC \sim \triangle ACB$, we have $AD = \frac{b^2}{c}$, so $D$ is at $\frac{b^2}{c}$.
+
+Because $\gamma_2$ is tangent to both $AB$ and $CD$ (which are perpendicular) on the $A$-side of $CD$, we have $XD = r_2$, so $X$ is at $\frac{b^2}{c} - r_2$. Since $\gamma_2$ is internally tangent to $\gamma$, we have $OO_2 = \frac{c}{2} - r_2$. Applying the Pythagorean theorem to the right triangle with vertices $O$, $X$, and $O_2$ gives
+\[
+\left(\frac{c}{2} - r_2\right)^2 = r_2^2 + \left(\frac{c}{2} - \frac{b^2}{c} + r_2\right)^2.
+\]
+Expanding and simplifying yields
+\[
+r_2^2 + 2r_2\left(c - \frac{b^2}{c}\right) - \left(b^2 - \frac{b^4}{c^2}\right) = 0.
+\]
+Using $c^2 - b^2 = a^2$, we have $c - \frac{b^2}{c} = \frac{a^2}{c}$ and $b^2 - \frac{b^4}{c^2} = \frac{a^2 b^2}{c^2}$, so the equation becomes
+\[
+r_2^2 + \frac{2a^2}{c}r_2 - \frac{a^2 b^2}{c^2} = 0,
+\]
+or equivalently
+\[
+\left(r_2 + \frac{a^2}{c}\right)^2 = \frac{a^2(a^2 + b^2)}{c^2} = a^2.
+\]
+Since $r_2 > 0$, we obtain
+\[
+r_2 = a - \frac{a^2}{c}.
+\]
+By symmetry (interchanging $A$ and $B$, and $a$ and $b$), we also have
+\[
+r_3 = b - \frac{b^2}{c}.
+\]
+
+We can now compute the coordinates of $X$ and $Y$ along $AB$:
+\[
+X = \frac{b^2}{c} - r_2 = \frac{b^2}{c} - a + \frac{a^2}{c} = \frac{a^2 + b^2}{c} - a = c - a,
+\]
+and
+\[
+Y = \frac{b^2}{c} + r_3 = \frac{b^2}{c} + b - \frac{b^2}{c} = b.
+\]
+Therefore, the midpoint of $XY$ has coordinate
+\[
+\frac{X + Y}{2} = \frac{b + c - a}{2} = P,
+\]
+and the average of the radii $r_2$ and $r_3$ is
+\[
+\frac{r_2 + r_3}{2} = \frac{a + b - \frac{a^2 + b^2}{c}}{2} = \frac{a + b - c}{2} = r_1.
+\]
+It follows that $O_1$ is the midpoint of $O_2 O_3$, completing the proof.

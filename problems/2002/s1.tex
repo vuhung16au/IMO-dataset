@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+For each $0 \le h < n$, let $a_h$ be the number of blue elements $(h, k) \in S$ with first coordinate $h$. Similarly, for each $0 \le k < n$, let $b_k$ be the number of blue elements $(h, k) \in S$ with second coordinate $k$.
+
+A type 1 subset is formed by choosing one blue element with first coordinate $h$ for each $h \in \{0, 1, \dots, n-1\}$, so the number of type 1 subsets is $\prod_{h=0}^{n-1} a_h$. Likewise, the number of type 2 subsets is $\prod_{k=0}^{n-1} b_k$. It therefore suffices to prove that the multisets $\mathcal{A} = \{a_0, a_1, \dots, a_{n-1}\}$ and $\mathcal{B} = \{b_0, b_1, \dots, b_{n-1}\}$ are equal.
+
+We prove this by induction on the number of red elements in $S$.
+
+In the base case, $S$ has no red elements. Then for each $0 \le h < n$, all $n - h$ pairs $(h, 0), (h, 1), \dots, (h, n-1-h)$ are blue, so $a_h = n - h$. Similarly, $b_k = n - k$ for each $0 \le k < n$. Thus $\mathcal{A} = \mathcal{B} = \{1, 2, \dots, n\}$.
+
+For the inductive step, suppose $S$ has at least one red element. Choose a red element $(h_0, k_0) \in S$ that maximizes $h_0 + k_0$. If we recolor $(h_0, k_0)$ blue, the resulting coloring still satisfies the problem's condition: any $(h, k) \in S$ with $h \ge h_0$, $k \ge k_0$, and $(h, k) \neq (h_0, k_0)$ satisfies $h + k > h_0 + k_0$, so it is already blue by the maximality of $h_0 + k_0$.
+
+By the induction hypothesis, the multisets $\mathcal{A}'$ and $\mathcal{B}'$ for this modified coloring (with $(h_0, k_0)$ colored blue) are equal. Moreover, in this modified coloring:
+\begin{itemize}
+  \item Every $(h_0, k) \in S$ with $k < k_0$ is red (since $(h_0, k_0)$ was red in the original coloring), while every $(h_0, k) \in S$ with $k \ge k_0$ is blue (by the maximality of $h_0 + k_0$). Thus there are $n - h_0 - k_0$ blue elements with first coordinate $h_0$.
+  \item Symmetrically, every $(h, k_0) \in S$ with $h < h_0$ is red and every $(h, k_0) \in S$ with $h \ge h_0$ is blue, so there are $n - h_0 - k_0$ blue elements with second coordinate $k_0$.
+\end{itemize}
+When we restore $(h_0, k_0)$ from blue to red, both $a_{h_0}$ and $b_{k_0}$ decrease by $1$ (from $n - h_0 - k_0$ to $n - h_0 - k_0 - 1$), while all other values $a_h$ ($h \neq h_0$) and $b_k$ ($k \neq k_0$) remain unchanged. Since $\mathcal{A}' = \mathcal{B}'$, it follows that $\mathcal{A} = \mathcal{B}$, completing the induction.
+
+Hence $\prod_{h=0}^{n-1} a_h = \prod_{k=0}^{n-1} b_k$, so the number of type 1 subsets equals the number of type 2 subsets.

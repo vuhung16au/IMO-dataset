@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+\textbf{(a)} We show that such a set exists if and only if $n \ge 4$.
+
+First, suppose $n = 3$ and $\{x-2, x-1, x\}$ is a valid set with $x \ge 3$. No odd prime $p$ can divide $x$, because then $p$ divides neither $x-1$ nor $x-2$, so $p \nmid \mathrm{lcm}(x-2, x-1)$. Thus $x = 2^m$ for some integer $m \ge 2$. However, $x-1 = 2^m - 1$ is odd, and $x-2 = 2(2^{m-1}-1)$ is divisible by $2$ but not by $4$ (since $m \ge 2$). Hence $\mathrm{lcm}(x-2, x-1)$ is not divisible by $4$, whereas $4 \mid x$, a contradiction. Thus $n = 3$ is impossible.
+
+For $n \ge 4$, we exhibit explicit sets:
+\begin{itemize}
+\item If $n = 2k$ ($k \ge 2$), take $\{2k-1, 2k, \ldots, 4k-2\}$. Its largest element is $4k-2 = 2(2k-1)$. Since $2k-1$ and $2k$ are both among the remaining $n-1$ elements and $\gcd(2, 2k-1) = 1$, their least common multiple is divisible by $2(2k-1) = 4k-2$.
+\item If $n = 2k+1$ ($k \ge 2$), take $\{2k-2, 2k-1, \ldots, 4k-2\}$. Again, $2k-1$ and $2k$ belong to the remaining $n-1$ elements (as $2k-2 \ge 2$), so $4k-2 = 2(2k-1)$ divides their least common multiple.
+\end{itemize}
+Thus a valid set exists for all $n \ge 4$.
+
+\textbf{(b)} The unique value of $n > 2$ with exactly one such set is $n = 4$.
+
+For $n = 4$, let $\{x-3, x-2, x-1, x\}$ be a valid set with $x \ge 4$. No prime $p \ge 5$ can divide $x$, since $p$ cannot divide any of $x-1, x-2, x-3$. Moreover, $4 \nmid x$, because if $4 \mid x$ then $x-1$ and $x-3$ are odd while $x-2 \equiv 2 \pmod{4}$, so $4 \nmid \mathrm{lcm}(x-3, x-2, x-1)$. Similarly, $9 \nmid x$, because if $9 \mid x$ then $3 \nmid x-1, x-2$ and $x-3 \equiv 6 \pmod{9}$, so $9 \nmid \mathrm{lcm}(x-3, x-2, x-1)$. Thus $x \mid 6$. Since $x \ge 4$, we must have $x = 6$, yielding the unique set $\{3, 4, 5, 6\}$ (and indeed $6 \mid \mathrm{lcm}(3,4,5) = 60$).
+
+For every $n \ge 5$, there are at least two distinct valid sets:
+\begin{itemize}
+\item For $n = 5$, we have $\{2,3,4,5,6\}$ and $\{8,9,10,11,12\}$ (since $12 = 3 \cdot 4$ divides $\mathrm{lcm}(8,9,10,11)$).
+\item For $n = 7$, we have $\{4,5,6,7,8,9,10\}$ and $\{6,7,8,9,10,11,12\}$ (since $12 = 3 \cdot 4$ divides $\mathrm{lcm}(6,7,8,9,10,11)$).
+\item For $n = 2k$ with $k \ge 3$, in addition to $\{2k-1, \ldots, 4k-2\}$, we have $\{2k-5, 2k-4, \ldots, 4k-6\}$, since $2k-5 \ge 1$ and the largest element $4k-6 = 2(2k-3)$ divides $\mathrm{lcm}(2k-4, 2k-3)$.
+\item For $n = 2k+1$ with $k \ge 4$, in addition to $\{2k-2, \ldots, 4k-2\}$, we have $\{2k-6, 2k-5, \ldots, 4k-6\}$, since $2k-6 \ge 2$ and $4k-6 = 2(2k-3)$ divides $\mathrm{lcm}(2k-4, 2k-3)$.
+\end{itemize}
+Hence $n = 4$ is the only value of $n > 2$ for which the set is unique.

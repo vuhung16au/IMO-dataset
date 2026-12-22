@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Since $a, b, c$ are the side lengths of a triangle, the quantities $b+c-a$, $c+a-b$, and $a+b-c$ are all strictly positive. Applying the AM-GM inequality to $b+c-a$ and $c+a-b$ gives
+\[
+c = \frac{(b+c-a) + (c+a-b)}{2} \ge \sqrt{(b+c-a)(c+a-b)},
+\]
+so
+\[
+c^2 \ge (b+c-a)(c+a-b).
+\]
+Analogously,
+\[
+a^2 \ge (c+a-b)(a+b-c) \qquad \text{and} \qquad b^2 \ge (a+b-c)(b+c-a).
+\]
+Multiplying these three inequalities (all sides of which are positive) and taking the positive square root yields
+\[
+abc \ge (b+c-a)(c+a-b)(a+b-c).
+\]
+Expanding the right-hand side, we have
+\begin{align*}
+(b+c-a)(c+a-b)(a+b-c)
+&= \bigl(c^2 - (a-b)^2\bigr)(a+b-c) \\
+&= -a^3 - b^3 - c^3 + a^2b + a^2c + b^2a + b^2c + c^2a + c^2b - 2abc \\
+&= a^2(b+c-a) + b^2(c+a-b) + c^2(a+b-c) - 2abc.
+\end{align*}
+Substituting this identity into the inequality above gives
+\[
+abc \ge a^2(b+c-a) + b^2(c+a-b) + c^2(a+b-c) - 2abc,
+\]
+and adding $2abc$ to both sides yields the desired inequality:
+\[
+a^2(b+c-a) + b^2(c+a-b) + c^2(a+b-c) \le 3abc.
+\]

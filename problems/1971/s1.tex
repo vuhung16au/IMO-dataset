@@ -1,0 +1,49 @@
+\subsection*{Solution 1}
+
+For each $n > 2$ and real numbers $a_1, a_2, \ldots, a_n$, denote the left-hand side by
+\[
+E_n(a_1, \ldots, a_n) = \sum_{i=1}^{n} \prod_{j \ne i} (a_i - a_j).
+\]
+
+\paragraph{Disproof for even $n \ge 4$.}
+Set $a_1 = -1$ and $a_2 = a_3 = \cdots = a_n = 0$. For $i \ge 2$, the $i$-th term contains at least one factor $a_i - a_j = 0 - 0 = 0$ (since $n \ge 3$), so it vanishes. Thus
+\[
+E_n(-1, 0, \ldots, 0) = (-1)^{n-1} = -1 < 0,
+\]
+as $n - 1$ is odd.
+
+\paragraph{Disproof for odd $n \ge 7$.}
+Set $a_1 = 0$, $a_2 = a_3 = a_4 = -1$, and $a_5 = a_6 = \cdots = a_n = 1$ (there are $n - 4 \ge 3$ variables equal to $1$, and $n - 4$ is odd). For every $i \ge 2$, the $i$-th term contains a factor $a_i - a_j = 0$ from the repeated values, so it vanishes. Hence
+\[
+E_n = (0 - (-1))^3 (0 - 1)^{n-4} = 1^3 (-1)^{n-4} = -1 < 0.
+\]
+
+\paragraph{Proof for $n = 3$.}
+Since $E_3$ is symmetric in $a_1, a_2, a_3$, we may assume without loss of generality that $a_1 \ge a_2 \ge a_3$. Grouping the first two terms gives
+\[
+E_3 = (a_1 - a_2)\bigl((a_1 - a_3) - (a_2 - a_3)\bigr) + (a_3 - a_1)(a_3 - a_2) = (a_1 - a_2)^2 + (a_1 - a_3)(a_2 - a_3).
+\]
+Since $(a_1 - a_2)^2 \ge 0$, $a_1 - a_3 \ge 0$, and $a_2 - a_3 \ge 0$, we have $E_3 \ge 0$.
+
+\paragraph{Proof for $n = 5$.}
+By symmetry, we may assume $a_1 \ge a_2 \ge a_3 \ge a_4 \ge a_5$. We group the five terms of $E_5$ into three parts:
+\begin{enumerate}
+\item The sum of the first two terms is
+\[
+(a_1 - a_2)\bigl[(a_1 - a_3)(a_1 - a_4)(a_1 - a_5) - (a_2 - a_3)(a_2 - a_4)(a_2 - a_5)\bigr].
+\]
+Since $a_1 - a_2 \ge 0$ and $a_1 - a_k \ge a_2 - a_k \ge 0$ for $k \in \{3, 4, 5\}$, this expression is non-negative.
+
+\item The third term is
+\[
+(a_3 - a_1)(a_3 - a_2)(a_3 - a_4)(a_3 - a_5).
+\]
+Here $a_3 - a_1 \le 0$, $a_3 - a_2 \le 0$, $a_3 - a_4 \ge 0$, and $a_3 - a_5 \ge 0$, so the product is non-negative.
+
+\item The sum of the last two terms is
+\[
+(a_4 - a_5)\bigl[(a_1 - a_5)(a_2 - a_5)(a_3 - a_5) - (a_1 - a_4)(a_2 - a_4)(a_3 - a_4)\bigr].
+\]
+Since $a_4 - a_5 \ge 0$ and $a_k - a_5 \ge a_k - a_4 \ge 0$ for $k \in \{1, 2, 3\}$, this expression is also non-negative.
+\end{enumerate}
+Summing the three parts yields $E_5 \ge 0$.

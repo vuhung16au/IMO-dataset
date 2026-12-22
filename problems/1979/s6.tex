@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+Label the vertices of the regular octagon in cyclic order as $A, B, C, D, E, F, G, H$, and color them alternately black and white so that $A, C, E, G$ are black and $B, D, F, H$ are white. Every jump moves the frog between a black vertex and a white vertex. Since $A$ and $E$ have the same color, any path from $A$ to $E$ must consist of an even number of jumps. Hence $a_{2n-1} = 0$ for all $n \ge 1$.
+
+To determine $a_{2n}$ for $n \ge 1$, let $b_m$ denote the number of valid paths of $m$ jumps starting at $C$ and ending at $E$ (without visiting $E$ prior to step $m$). By symmetry of the octagon across the diagonal $AE$, the number of such paths starting at $G$ is also $b_m$. Note that $a_2 = 0$ (since $E$ is at distance $4$ from $A$) and $b_2 = 1$ (the unique $2$-jump path from $C$ to $E$ is $C \to D \to E$).
+
+Now consider any $n \ge 2$ (so $2n \ge 4$).
+\begin{itemize}
+    \item From $A$, in $2$ jumps the frog cannot reach $E$; it returns to $A$ in $2$ ways ($A \to B \to A$ and $A \to H \to A$), reaches $C$ in $1$ way ($A \to B \to C$), and reaches $G$ in $1$ way ($A \to H \to G$). Thus
+    \[
+    a_{2n} = 2a_{2n-2} + 2b_{2n-2}.
+    \]
+    \item From $C$, in $2$ jumps without visiting $E$ (note that $C \to D \to E$ terminates at $E$ after $2$ jumps and cannot be extended), the frog returns to $C$ in $2$ ways ($C \to B \to C$ and $C \to D \to C$) and reaches $A$ in $1$ way ($C \to B \to A$). Thus
+    \[
+    b_{2n} = 2b_{2n-2} + a_{2n-2}.
+    \]
+\end{itemize}
+For $n \ge 3$, substituting $2b_{2n-2} = 4b_{2n-4} + 2a_{2n-4}$ and $2b_{2n-4} = a_{2n-2} - 2a_{2n-4}$ into the first recurrence gives
+\[
+a_{2n} = 2a_{2n-2} + 2(a_{2n-2} - 2a_{2n-4}) + 2a_{2n-4} = 4a_{2n-2} - 2a_{2n-4}.
+\]
+In particular, $a_4 = 2a_2 + 2b_2 = 2$.
+
+We now prove by strong induction on $n \ge 1$ that
+\[
+a_{2n} = \frac{1}{\sqrt{2}}\left(x^{n-1} - y^{n-1}\right),
+\]
+where $x = 2 + \sqrt{2}$ and $y = 2 - \sqrt{2}$.
+\begin{itemize}
+    \item For $n = 1$, $\frac{1}{\sqrt{2}}(x^0 - y^0) = 0 = a_2$.
+    \item For $n = 2$, $\frac{1}{\sqrt{2}}(x - y) = \frac{2\sqrt{2}}{\sqrt{2}} = 2 = a_4$.
+    \item Suppose the formula holds for $n-1$ and $n-2$, where $n \ge 3$. Since $x$ and $y$ are the roots of $t^2 - 4t + 2 = 0$, we have $4x - 2 = x^2$ and $4y - 2 = y^2$. Therefore,
+    \[
+    a_{2n} = 4a_{2n-2} - 2a_{2n-4} = \frac{1}{\sqrt{2}}\bigl((4x - 2)x^{n-3} - (4y - 2)y^{n-3}\bigr) = \frac{1}{\sqrt{2}}\left(x^{n-1} - y^{n-1}\right),
+    \]
+    completing the induction.
+\end{itemize}

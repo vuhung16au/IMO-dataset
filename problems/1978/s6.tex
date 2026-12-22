@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+Identify each member with his or her number in $\{1, 2, \dots, 1978\}$, and partition $\{1, 2, \dots, 1978\}$ into six sets corresponding to the six countries. Call a triple $(x, y, z)$ \emph{valid} if $x, y, z$ belong to the same country and $x + y = z$ (where $x$ and $y$ may be equal, in which case $z = 2x$). Suppose for contradiction that no valid triple exists; equivalently, no country contains the difference of two distinct elements of that same country.
+
+Since $1978 = 6 \cdot 329 + 4 > 6 \cdot 329$, by the Pigeonhole Principle some country, say $C_1$, contains at least $330$ members. Let $a_1 < a_2 < \cdots < a_{330}$ be $330$ elements of $C_1$, and consider the $329$ differences
+\[
+b'_i = a_{i+1} - a_1 \qquad (1 \le i \le 329).
+\]
+Each $b'_i$ lies in $\{1, 2, \dots, 1977\}$, and they are pairwise distinct. None of them can lie in $C_1$, or else $(a_1, b'_i, a_{i+1})$ would be a valid triple. Thus all $329$ numbers belong to the remaining five countries.
+
+Since $329 = 5 \cdot 65 + 4 > 5 \cdot 65$, some country, say $C_2$, contains at least $66$ of these differences, say $b_1 < b_2 < \cdots < b_{66}$. Consider the $65$ differences
+\[
+c'_i = b_{i+1} - b_1 \qquad (1 \le i \le 65).
+\]
+Each $c'_i$ is a difference of two elements of $C_2$. Moreover, writing $b_{i+1} = a_{j+1} - a_1$ and $b_1 = a_{k+1} - a_1$ with $j > k$, we have $c'_i = a_{j+1} - a_{k+1}$, so $c'_i$ is also a difference of two elements of $C_1$. Hence $c'_i \notin C_1 \cup C_2$, so all $65$ numbers lie in the remaining four countries.
+
+Continuing in this manner:
+\begin{itemize}
+    \item Since $65 = 4 \cdot 16 + 1 > 4 \cdot 16$, some country $C_3$ contains at least $17$ of these numbers, say $c_1 < \cdots < c_{17}$. Their $16$ differences $c_{i+1} - c_1$ ($1 \le i \le 16$) are differences of two elements of $C_3$, of $C_2$, and of $C_1$, so they must lie in the remaining three countries.
+    \item Since $16 = 3 \cdot 5 + 1 > 3 \cdot 5$, some country $C_4$ contains at least $6$ of these numbers, say $d_1 < \cdots < d_6$. Their $5$ differences $d_{i+1} - d_1$ ($1 \le i \le 5$) are differences of two elements of each of $C_1, C_2, C_3, C_4$, so they must lie in the remaining two countries.
+    \item Since $5 = 2 \cdot 2 + 1 > 2 \cdot 2$, some country $C_5$ contains at least $3$ of these numbers, say $e_1 < e_2 < e_3$. Their $2$ differences $f_1 = e_2 - e_1$ and $f_2 = e_3 - e_1$ are differences of two elements of each of $C_1, C_2, C_3, C_4, C_5$, so both $f_1$ and $f_2$ must lie in the sixth country $C_6$.
+\end{itemize}
+
+Finally, consider $g = f_2 - f_1 \in \{1, 2, \dots, 1978\}$. By telescoping, $g$ is a difference of two elements from $C_6$, and also a difference of two elements from each of $C_1, C_2, C_3, C_4, C_5$. Yet $g$ must belong to one of the six countries $C_m$, yielding a valid triple in $C_m$, a contradiction. Thus at least one valid triple exists.

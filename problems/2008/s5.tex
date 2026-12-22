@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+The ratio is $\frac{N}{M} = 2^{k-n}$.
+
+Let $\mathcal{A}$ be the set of $k$-step sequences counted by $N$, and let $\mathcal{B}$ be the set of $k$-step sequences counted by $M$. Note that $\mathcal{B}$ is nonempty since $k \ge n$ and $k - n$ is even (for instance, switching lamps $1, 2, \dots, n$ once each and lamp $1$ an additional $k-n$ times gives a valid sequence in $\mathcal{B}$).
+
+Define a map $\Psi : \mathcal{A} \to \mathcal{B}$ by replacing every occurrence of $n + i$ with $i$ for each $i \in \{1, 2, \dots, n\}$. We check that $\Psi$ is well-defined: in any sequence in $\mathcal{A}$, lamp $i$ ends up on (so $i$ appears an odd number of times) and lamp $n+i$ ends up off (so $n+i$ appears an even number of times). Consequently, in the resulting sequence under $\Psi$, each $i \in \{1, 2, \dots, n\}$ appears an odd number of times (the sum of an odd and an even integer), while none of $n+1, \dots, 2n$ appears at all. Thus $\Psi$ maps $\mathcal{A}$ into $\mathcal{B}$.
+
+Now fix any sequence $S \in \mathcal{B}$, and for each $i \in \{1, 2, \dots, n\}$, let $c_i$ be the number of occurrences of $i$ in $S$. Since lamp $i$ ends up on, $c_i$ is odd (and in particular $c_i \ge 1$), and $\sum_{i=1}^n c_i = k$.
+
+To construct a pre-image of $S$ under $\Psi$ in $\mathcal{A}$, we must choose, independently for each $i \in \{1, 2, \dots, n\}$, which occurrences of $i$ in $S$ were originally $n + i$. A sequence obtained in this way belongs to $\mathcal{A}$ if and only if each $n+i$ is chosen an even number of times (so that lamp $n+i$ ends up off, and lamp $i$ is then switched $c_i - (\text{even}) \equiv 1 \pmod 2$ times, ending up on). Since $c_i \ge 1$, the number of even-sized subsets of a set of size $c_i$ is $2^{c_i - 1}$.
+
+Therefore, every sequence $S \in \mathcal{B}$ has exactly
+\[
+\prod_{i=1}^n 2^{c_i - 1} = 2^{\left(\sum_{i=1}^n c_i\right) - n} = 2^{k-n}
+\]
+pre-images in $\mathcal{A}$. It follows that $N = 2^{k-n} M$, so $\frac{N}{M} = 2^{k-n}$.

@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Let $r$ be the number of indices $i \in \{1, \ldots, n\}$ with $x_i - x_{i-1} = p$, and let $s$ be the number with $x_i - x_{i-1} = -q$. Then $r + s = n$ and
+\[
+0 = x_n - x_0 = pr - qs,
+\]
+so $pr = qs$.
+
+Let $d = \gcd(p, q)$. Dividing $p$, $q$, and every $x_i$ by $d$ preserves all hypotheses (since $\frac{p+q}{d} \leq p + q < n$) as well as any equality $x_i = x_j$. Thus we may assume without loss of generality that $\gcd(p, q) = 1$.
+
+Since $pr = qs$ and $\gcd(p, q) = 1$, we have $p \mid s$ and $q \mid r$, so $s = kp$ and $r = kq$ for some positive integer $k$. Then $n = r + s = k(p + q)$. Since $p + q < n$, we must have $k \geq 2$.
+
+Set $h = p + q = \frac{n}{k}$, so $1 \leq h < n$. For each $i \in \{0, 1, \ldots, n - h\}$, define
+\[
+d_i = x_{i+h} - x_i.
+\]
+Between $x_i$ and $x_{i+h}$ there are $h$ steps; if $e$ of them are $+p$ and $h - e$ are $-q$, then
+\[
+d_i = ep - (h - e)q = ep - (p + q - e)q = (e - q)(p + q) = (e - q)h,
+\]
+so $h \mid d_i$ for every $0 \leq i \leq n - h$.
+
+Furthermore, for each $0 \leq i < n - h$,
+\[
+d_{i+1} - d_i = (x_{i+h+1} - x_{i+h}) - (x_{i+1} - x_i) \in \{p - p,\ p - (-q),\ (-q) - p,\ (-q) - (-q)\} = \{0, h, -h\}.
+\]
+Suppose for contradiction that $d_i \neq 0$ for all $0 \leq i \leq n - h$. Because every $d_i$ is a nonzero multiple of $h$ and $|d_{i+1} - d_i| \leq h$, consecutive terms $d_i$ and $d_{i+1}$ cannot have opposite signs (otherwise $|d_{i+1} - d_i| \geq 2h$). By induction, all $d_i$ ($0 \leq i \leq n - h$) have the same strict sign: either all $d_i > 0$ or all $d_i < 0$. However,
+\[
+\sum_{m=0}^{k-1} d_{mh} = \sum_{m=0}^{k-1} (x_{(m+1)h} - x_{mh}) = x_{kh} - x_0 = x_n - x_0 = 0,
+\]
+which is impossible if every $d_{mh}$ has the same strict sign.
+
+Hence $d_i = 0$ for some $i \in \{0, 1, \ldots, n - h\}$, giving $x_i = x_{i+h}$. Since $1 \leq h < n$, we have $i < i + h$ and $(i, i + h) \neq (0, n)$, as desired.

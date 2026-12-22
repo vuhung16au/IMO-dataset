@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+
+Represent each configuration of $n$ coins as a binary string $s \in \{0, 1\}^n$, where $1$ denotes H and $0$ denotes T. Define a directed graph $G_n$ on $\{0, 1\}^n$ in which each string $s \neq 0^n$ has a directed edge to the configuration obtained after one operation, and $0^n$ has no outgoing edge. For $b \in \{0, 1\}$, let $\overline{b} = 1 - b$.
+
+We claim that for $n \geq 2$, $G_n$ can be constructed from two disjoint copies $X$ and $Y$ of $G_{n-1}$ as follows:
+\begin{itemize}
+  \item $X$ consists of all strings of the form $s_1 s_2 \dots s_{n-1} 0$, with the bijection $s_1 \dots s_{n-1} \mapsto s_1 \dots s_{n-1} 0$ from $G_{n-1}$ to $X$ preserving all edges.
+  \item $Y$ consists of all strings of the form $\overline{s_{n-1}} \dots \overline{s_1} 1$, with the bijection $s_1 \dots s_{n-1} \mapsto \overline{s_{n-1}} \dots \overline{s_1} 1$ from $G_{n-1}$ to $Y$ preserving all edges.
+  \item There is one additional edge from $Y$ to $X$, namely $1^n \to 1^{n-1}0$ (where $1^n$ is the image of $0^{n-1}$ in $Y$).
+\end{itemize}
+
+To verify this claim, first consider a string $s0 \in X$, where $s \in \{0, 1\}^{n-1}$. If $s = 0^{n-1}$, then $s0 = 0^n$ has no outgoing edge. If $s$ has $k \geq 1$ ones, then $s0$ also has $k$ ones (with $k \leq n-1$), so flipping the $k$th bit from the left in $s0$ flips the $k$th bit of $s$, matching the edge from $s$ in $G_{n-1}$.
+
+Next, consider a string $t = \overline{s_{n-1}} \dots \overline{s_1} 1 \in Y$. If $s = 0^{n-1}$, then $t = 1^n$ has $n$ ones, so its $n$th bit is flipped, giving $1^{n-1}0 \in X$. Otherwise, $s$ has $k \geq 1$ ones (with $k \leq n-1$), so $t$ has $(n - 1 - k) + 1 = n - k$ ones. The $(n-k)$th bit of $t$ from the left is $\overline{s_{n - (n-k)}} = \overline{s_k}$. Flipping this bit replaces $\overline{s_k}$ with $s_k = \overline{\overline{s_k}}$, which corresponds to flipping $s_k$ in $s$. Thus the outgoing edge from $t$ in $G_n$ matches the outgoing edge from $s$ in $G_{n-1}$.
+
+\medskip
+\noindent (a) We prove by induction on $n$ that every configuration in $G_n$ reaches $0^n$ in finitely many steps. For $n = 1$, $G_1$ has the single edge $1 \to 0$, so every configuration terminates. For $n \geq 2$, by the inductive hypothesis, every vertex in $X$ reaches $0^n$, and every vertex in $Y$ reaches $1^n$, then steps to $1^{n-1}0 \in X$, and from there reaches $0^n$. Thus Harry always stops after finitely many operations.
+
+\medskip
+\noindent (b) Let $E_n$ be the average value of $L(C)$ over all $2^n$ configurations $C \in \{0, 1\}^n$. For $n = 1$, $L(0) = 0$ and $L(1) = 1$, so $E_1 = \frac{1}{2}$.
+
+For $n \geq 2$, observe that $1^{n-1}0$ has $n-1$ ones, so it transitions to $1^{n-2}00$, then $1^{n-3}000$, and so on, reaching $0^n$ in $n-1$ steps; hence $L(1^n) = 1 + (n-1) = n$. Using the decomposition of $G_n$ into $X$ and $Y$:
+\begin{itemize}
+  \item For $s \in \{0, 1\}^{n-1}$, the corresponding string $s0 \in X$ satisfies $L(s0) = L(s)$.
+  \item For $s \in \{0, 1\}^{n-1}$, the corresponding string $\overline{s_{n-1}} \dots \overline{s_1} 1 \in Y$ takes $L(s)$ steps to reach $1^n$ and then $n$ more steps to reach $0^n$, so its total number of steps is $L(s) + n$.
+\end{itemize}
+Averaging over the $2^{n-1}$ strings in $X$ and the $2^{n-1}$ strings in $Y$ gives
+\[
+E_n = \frac{1}{2} E_{n-1} + \frac{1}{2} (E_{n-1} + n) = E_{n-1} + \frac{n}{2}.
+\]
+By induction, we conclude that
+\[
+E_n = \frac{1}{2}(1 + 2 + \dots + n) = \frac{n(n+1)}{4}.
+\]

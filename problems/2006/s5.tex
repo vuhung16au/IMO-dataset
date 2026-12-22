@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+Let $t$ be an integer such that $Q(t) = t$. Define the sequence $x_0, x_1, x_2, \dots$ by $x_0 = t$ and $x_{i+1} = P(x_i)$ for $i \ge 0$. Since $x_k = Q(t) = t = x_0$, the sequence is periodic; let $m \ge 1$ be its minimal period, so $x_0, x_1, \dots, x_{m-1}$ are pairwise distinct and $x_m = x_0$.
+
+\paragraph{Claim.} Every integer $t$ with $Q(t) = t$ satisfies $P(P(t)) = t$ (that is, $m \in \{1, 2\}$).
+
+\begin{proof}
+Suppose for contradiction that $m \ge 3$. Taking indices modulo $m$, since $P$ has integer coefficients, we have
+\[
+x_i - x_{i+1} \mid P(x_i) - P(x_{i+1}) = x_{i+1} - x_{i+2}
+\]
+for every $i$. Because $m$ is the minimal period, $x_i - x_{i+1} \neq 0$ for all $i$. Thus
+\[
+\lvert x_0 - x_1 \rvert \le \lvert x_1 - x_2 \rvert \le \dots \le \lvert x_{m-1} - x_m \rvert = \lvert x_0 - x_1 \rvert,
+\]
+so $\lvert x_i - x_{i+1} \rvert = d$ is a positive constant for all $i$. Hence $x_{i+1} - x_{i+2} = \pm(x_i - x_{i+1})$ for each $i$. If the minus sign occurred for some $i$, then $x_{i+2} = x_i$, contradicting the minimality of $m \ge 3$. Therefore $x_{i+1} - x_{i+2} = x_i - x_{i+1}$ for all $i$, so $x_0, x_1, \dots, x_m$ is a strictly monotone arithmetic progression with common difference $\pm d \neq 0$, contradicting $x_m = x_0$.
+\end{proof}
+
+By the claim, every integer $t$ with $Q(t) = t$ satisfies $P(P(t)) = t$. If there is no pair of distinct integers $u \neq v$ with $P(u) = v$ and $P(v) = u$, then every such $t$ satisfies $P(t) = t$; since $\deg(P(x) - x) = n > 1$, there are at most $n$ such integers.
+
+Now suppose there exists a pair of distinct integers $u \neq v$ with $P(u) = v$ and $P(v) = u$, and set $c = u + v$. Let $a$ be any integer satisfying $P(P(a)) = a$, and let $b = P(a)$, so $P(b) = a$. If $a \in \{u, v\}$, then $\{a, b\} = \{u, v\}$ and $a + b = c$. Otherwise, $\{a, b\} \cap \{u, v\} = \emptyset$, and we have
+\[
+u - a \mid P(u) - P(a) = v - b \mid P(v) - P(b) = u - a,
+\]
+so $u - a = \pm(v - b)$. Similarly, $u - b \mid v - a \mid u - b$, so $u - b = \pm(v - a)$.
+
+We check the four sign combinations:
+\begin{itemize}
+\item If $u - a = v - b$ and $u - b = v - a$, subtracting gives $b - a = a - b$, so $a = b$, and then $u - a = v - a$ implies $u = v$, a contradiction.
+\item In the remaining three cases, at least one of $u - a = -(v - b)$ or $u - b = -(v - a)$ holds, and either equation yields $a + b = u + v = c$.
+\end{itemize}
+Thus every integer $t$ with $Q(t) = t$ satisfies $P(t) + t = c$. Since $\deg(P(x) + x - c) = n > 1$, this polynomial equation has at most $n$ roots, so there are at most $n$ integers $t$ with $Q(t) = t$.

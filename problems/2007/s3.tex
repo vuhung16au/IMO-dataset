@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+Represent the competitors as the vertices of a graph $G$, with an edge between two vertices if and only if they are friends. For any subset $S \subseteq V(G)$, let $\alpha(S)$ denote the maximum size of a clique contained in $S$.
+
+Let $K$ be a clique of maximum size $2r$ in $G$. Color the vertices of $K$ red and all other vertices green. Initially, place $A = K$ in the first room and $B = V(G) \setminus K$ in the second room, so $\alpha(A) = 2r$ and $\alpha(B) \le 2r$. If $\alpha(B) = 2r$, we are done; assume $\alpha(B) < 2r$.
+
+Move vertices from $A$ to $B$ one at a time until $\alpha(B) \ge \alpha(A)$. Each move decreases $\alpha(A)$ by $1$ and increases $\alpha(B)$ by $0$ or $1$. If $r$ vertices are moved from $A$ to $B$, then $\alpha(A) = r$ while $B$ contains an $r$-clique of red vertices, so $\alpha(B) \ge r = \alpha(A)$. Thus the process terminates after at most $r$ moves, at which point
+\[
+\alpha(A) = k \ge r \qquad \text{and} \qquad \alpha(B) \in \{k, k + 1\}.
+\]
+If $\alpha(B) = k$, we are done. Assume therefore that $\alpha(A) = k \ge r$ and $\alpha(B) = k + 1$ (so in particular $k + 1 \le 2r$, i.e., $2r - k \ge 1$). At this stage, $A$ consists of $k$ red vertices, while $B$ consists of the remaining $2r - k$ red vertices and all green vertices.
+
+If there exists a red vertex $v \in B$ such that removing $v$ from $B$ leaves $\alpha(B \setminus \{v\}) = k + 1$, then moving $v$ from $B$ to $A$ gives $\alpha(A \cup \{v\}) = k + 1$ (since $A \cup \{v\} \subseteq K$) and $\alpha(B \setminus \{v\}) = k + 1$, and we are done.
+
+Otherwise, removing any red vertex from $B$ reduces the clique number of $B$ below $k + 1$; that is, every $(k + 1)$-clique in $B$ contains all $2r - k$ red vertices in $B$. Iterate through all $(k + 1)$-cliques in $B$: whenever a $(k + 1)$-clique currently has no blue vertices, it has $k + 1 > r \ge 2r - k$ vertices, so it contains at least one green vertex; recolor one such green vertex blue.
+
+Now move the blue vertices from $B$ to $A$ one by one. Before any blue vertex is moved, $\alpha(B) = k + 1$. After all blue vertices have been moved, every original $(k + 1)$-clique in $B$ has lost at least one vertex, so $\alpha(B) \le k$. Since each single move decreases $\alpha(B)$ by at most $1$, there is a step at which $\alpha(B) = k$; stop moving blue vertices at that moment.
+
+Finally, we claim that $\alpha(A) = k$ still holds. Clearly $\alpha(A) \ge k$ since $A$ still contains $k$ red vertices. Suppose for contradiction that $A$ contains a $(k + 1)$-clique $Q$. Every vertex in $Q$ is either a red vertex in $A$ or a blue vertex. Every red vertex in $A$ is adjacent to all $2r - k$ red vertices in $B$ (since $K$ is a clique), and every blue vertex belonged to a $(k + 1)$-clique in $B$ and is therefore also adjacent to all $2r - k$ red vertices in $B$. Hence $Q$ together with the $2r - k$ red vertices in $B$ forms a clique in $G$ of size
+\[
+(k + 1) + (2r - k) = 2r + 1,
+\]
+contradicting the fact that the largest clique in $G$ has size $2r$. Thus $\alpha(A) = \alpha(B) = k$.

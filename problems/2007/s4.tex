@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+If $CA = CB$, then the configuration is symmetric with respect to the angle bisector $CR$, so $\triangle RPK \cong \triangle RQL$ and $[RPK] = [RQL]$. Assume henceforth that $CA \neq CB$.
+
+Let $O = KP \cap LQ$ be the circumcenter of $\triangle ABC$. We use directed angles modulo $180^\circ$. Since $KP \perp BC$, $LQ \perp AC$, and $CR$ bisects $\angle BCA$, we have
+\[
+\measuredangle(OP, PQ) = \measuredangle(KP, CR) = \measuredangle(KP, BC) + \measuredangle(BC, CR) = 90^\circ + \measuredangle(BC, CR)
+\]
+and
+\[
+\measuredangle(PQ, QO) = \measuredangle(CR, LQ) = \measuredangle(CR, AC) + \measuredangle(AC, LQ) = \measuredangle(CR, AC) + 90^\circ.
+\]
+Since $\measuredangle(BC, CR) = \measuredangle(CR, AC)$, it follows that $\measuredangle(OP, PQ) = \measuredangle(PQ, QO)$, so $\triangle OPQ$ is isosceles with $OP = OQ$. Because $OC = OR$ as well, the triangles $\triangle OCR$ and $\triangle OPQ$ share the same perpendicular bisector from $O$ to line $CR$. Hence $CR$ and $PQ$ have the same midpoint, which implies $CQ = PR$ and $CP = QR$.
+
+Let $X$ and $Y$ be the feet of the perpendiculars from $R$ to lines $CA$ and $CB$, respectively. Since $CR$ bisects $\angle BCA$, we have $\triangle CXR \cong \triangle CYR$, so $[XRC] = [YCR]$. Moreover, since $\angle QCL = \angle PCK = \frac{1}{2}\angle BCA < 90^\circ$, both $Q$ and $P$ lie on ray $CR$, so $CQ + CP = CR$.
+
+Let $t = \frac{CQ}{CR}$, so that $\frac{CP}{CR} = 1 - t$. Because $LQ \perp AC$ and $RX \perp AC$, we have $LQ \parallel RX$. Thus $\triangle RQL$ and $\triangle XQL$ share base $QL$ and have equal altitudes, giving $[RQL] = [XQL]$. Furthermore, $LQ \parallel RX$ implies $\frac{CL}{CX} = \frac{CQ}{CR} = t$, so $\frac{XL}{XC} = \lvert 1 - t \rvert$ and the altitude from $Q$ to $AC$ is $t$ times the altitude from $R$ to $AC$. Hence
+\[
+[RQL] = [XQL] = t \lvert 1 - t \rvert \cdot [XRC].
+\]
+By the exact same reasoning with $KP \parallel RY$ and $\frac{CP}{CR} = 1 - t$, we obtain
+\[
+[RPK] = [YKP] = (1 - t)\lvert t \rvert \cdot [YCR].
+\]
+Since $t > 0$ and $1 - t = \frac{CP}{CR} > 0$, we conclude that $[RPK] = t(1 - t)[YCR] = t(1 - t)[XRC] = [RQL]$.

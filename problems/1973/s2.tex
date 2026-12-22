@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+Yes, such a finite set $M$ exists.
+
+Construct two regular hexagons $H_1$ and $H_2$ in space lying in two perpendicular planes, sharing a common center $O$ and a common long diagonal $XY$. Let $M$ be the set of the $10$ vertices of $H_1$ and $H_2$ (counting the shared vertices $X$ and $Y$ once). Since $H_1$ and $H_2$ lie in perpendicular planes, the points of $M$ do not all lie in the same plane.
+
+Note that each hexagon is centrally symmetric with respect to $O$: for every point $P \in M$, its reflection $-P$ across $O$ (defined by $\overrightarrow{O(-P)} = -\overrightarrow{OP}$) also belongs to $M$ (and to the same hexagon as $P$). Now let $A$ and $B$ be any two distinct points in $M$. We consider two cases:
+\begin{itemize}
+    \item \textbf{Case 1: $A$ and $B$ belong to the same hexagon, say $H_1$.}
+    If $B \neq -A$, let $C = -A$ and $D = -B$. Then $C, D \in H_1$ are distinct from $A$ and $B$ (since $O \notin M$ and $B \neq -A$). Moreover, $\overrightarrow{CD} = -\overrightarrow{AB}$, so $CD \parallel AB$; and because $O \notin AB$ (as $B \neq -A$), the line $CD$ is the reflection of $AB$ across $O$ and is not coincident with $AB$.
+
+    If $B = -A$, then $AB$ is one of the three long diagonals of $H_1$. Taking $C$ and $D$ to be the endpoints of either side of $H_1$ parallel to $AB$, we obtain two other points of $M$ such that $CD$ is parallel to $AB$ and not coincident with it.
+
+    \item \textbf{Case 2: One point lies in $H_1 \setminus H_2$ and the other in $H_2 \setminus H_1$.}
+    Without loss of generality, let $A \in H_1 \setminus H_2$ and $B \in H_2 \setminus H_1$. Take $C = -A \in H_1 \setminus H_2$ and $D = -B \in H_2 \setminus H_1$. Clearly $C, D \notin \{A, B\}$, and $\overrightarrow{CD} = -\overrightarrow{AB}$, so $CD \parallel AB$. Furthermore, $O$ cannot lie on line $AB$: since $O \in H_1 \cap H_2$, if $A, O, B$ were collinear, then $B$ would lie on line $AO \subset H_1$, contradicting $B \notin H_1$. Thus $CD$ is not coincident with $AB$.
+\end{itemize}
+Hence $M$ satisfies the required condition.

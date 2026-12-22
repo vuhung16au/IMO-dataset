@@ -1,0 +1,38 @@
+\subsection*{Solution 1}
+
+Substituting $y = z - x$ into the given inequality, we obtain the equivalent form
+\begin{equation}\label{eq:2011p3-main}
+  f(z) \le (z - x)f(x) + f(f(x)) \qquad \text{for all } x, z \in \mathbb{R}.
+\end{equation}
+Setting $z = f(w)$ in \eqref{eq:2011p3-main} gives
+\[
+  f(f(w)) \le (f(w) - x)f(x) + f(f(x)).
+\]
+Swapping $x$ and $w$ gives
+\[
+  f(f(x)) \le (f(x) - w)f(w) + f(f(w)).
+\]
+Adding these two inequalities and canceling $f(f(x)) + f(f(w))$ from both sides, we get
+\[
+  0 \le 2f(x)f(w) - xf(x) - wf(w),
+\]
+or equivalently,
+\[
+  xf(x) + wf(w) \le 2f(x)f(w) \qquad \text{for all } x, w \in \mathbb{R}.
+\]
+Setting $w = 2f(x)$ in this inequality cancels $2f(x)f(2f(x))$ from both sides, yielding
+\begin{equation}\label{eq:2011p3-neg}
+  xf(x) \le 0 \qquad \text{for all } x \in \mathbb{R}.
+\end{equation}
+
+Next, we claim that $f(p) \le 0$ for every $p \in \mathbb{R}$. Suppose for contradiction that $f(p) > 0$ for some $p \in \mathbb{R}$. For any $z < 0$, \eqref{eq:2011p3-neg} gives $f(z) \ge 0$, whereas \eqref{eq:2011p3-main} with $x = p$ gives
+\[
+  0 \le f(z) \le (z - p)f(p) + f(f(p)).
+\]
+Since $f(p) > 0$, letting $z \to -\infty$ drives the right-hand side to $-\infty$, a contradiction. Thus $f(p) \le 0$ for all $p \in \mathbb{R}$.
+
+For any $x < 0$, \eqref{eq:2011p3-neg} implies $f(x) \ge 0$, and combining this with $f(x) \le 0$ gives $f(x) = 0$ for all $x < 0$. Finally, taking any $x < 0$ and $z < 0$ in \eqref{eq:2011p3-main}, we have $f(x) = f(z) = 0$, so
+\[
+  0 \le (z - x)\cdot 0 + f(0) = f(0).
+\]
+Since $f(0) \le 0$ as well, we conclude that $f(0) = 0$. Therefore, $f(x) = 0$ for all $x \le 0$.

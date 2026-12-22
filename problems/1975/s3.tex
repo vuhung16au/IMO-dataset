@@ -1,0 +1,53 @@
+\subsection*{Solution 1}
+Construct an equilateral triangle $ABS$ externally on side $AB$ of $\triangle ABC$. Without loss of generality, assume that $A, B, C$ are oriented counterclockwise; then $S, R, P, Q$ all lie on the exterior of $\triangle ABC$.
+
+In $\triangle CAQ$, we have $\angle CAQ = 45^\circ$ and $\angle ACQ = 30^\circ$, so $\angle AQC = 105^\circ$. By the Law of Sines,
+\[
+\frac{AQ}{AC} = \frac{\sin 30^\circ}{\sin 105^\circ} = \frac{1}{2\cos 15^\circ}.
+\]
+Similarly, in $\triangle ABR$, we have $AR = BR$ and $\angle BAR = \angle ABR = 15^\circ$, so $AB = 2AR \cos 15^\circ$. Since $AS = AB$, this gives
+\[
+\frac{AR}{AS} = \frac{1}{2\cos 15^\circ} = \frac{AQ}{AC}.
+\]
+Moreover, in terms of directed angles around $A$, ray $\overrightarrow{AC}$ is rotated counterclockwise by $45^\circ$ to $\overrightarrow{AQ}$, while ray $\overrightarrow{AS}$ (at $60^\circ$ clockwise from $\overrightarrow{AB}$) is rotated counterclockwise by $45^\circ$ to $\overrightarrow{AR}$ (at $15^\circ$ clockwise from $\overrightarrow{AB}$). Hence $\angle CAS = \angle QAR$ with the same orientation, so $\triangle QAR \sim \triangle CAS$ by SAS similarity. In particular, $\triangle QAR$ is obtained from $\triangle CAS$ by a spiral similarity centered at $A$ with scaling factor $\frac{1}{2\cos 15^\circ}$ and rotation $45^\circ$ counterclockwise. Therefore,
+\[
+QR = \frac{CS}{2\cos 15^\circ},
+\]
+and the vector $\overrightarrow{QR}$ is obtained from $\overrightarrow{CS}$ by scaling by $\frac{1}{2\cos 15^\circ}$ and rotating $45^\circ$ counterclockwise.
+
+By the exact same reasoning at $B$ (noting that $\triangle CPB \sim \triangle CQA$ gives $\frac{BP}{BC} = \frac{1}{2\cos 15^\circ} = \frac{BR}{BS}$), $\triangle PBR$ is obtained from $\triangle CBS$ by a spiral similarity centered at $B$ with scaling factor $\frac{1}{2\cos 15^\circ}$ and rotation $45^\circ$ clockwise. Therefore,
+\[
+PR = \frac{CS}{2\cos 15^\circ},
+\]
+and the vector $\overrightarrow{PR}$ is obtained from $\overrightarrow{CS}$ by scaling by $\frac{1}{2\cos 15^\circ}$ and rotating $45^\circ$ clockwise.
+
+It follows that $QR = RP$, and the angle between $\overrightarrow{QR}$ and $\overrightarrow{PR}$ is $45^\circ + 45^\circ = 90^\circ$, so $\angle QRP = 90^\circ$.
+
+\subsection*{Solution 2}
+Let $a = BC$, $b = CA$, and $c = AB$. Applying the Law of Sines to $\triangle CAQ$, $\triangle BCP$, and $\triangle ABR$ gives
+\[
+AQ = \frac{b}{2\cos 15^\circ}, \qquad BP = \frac{a}{2\cos 15^\circ}, \qquad AR = BR = \frac{c}{2\cos 15^\circ},
+\]
+and also
+\[
+CQ = \frac{b\sin 45^\circ}{\sin 105^\circ} = \frac{b}{\sqrt{2}\cos 15^\circ}, \qquad CP = \frac{a}{\sqrt{2}\cos 15^\circ}.
+\]
+Applying the Law of Cosines to $\triangle BPR$, $\triangle AQR$, and $\triangle CPQ$ (with $\angle PBR = B + 60^\circ$, $\angle QAR = A + 60^\circ$, and $\angle PCQ = C + 60^\circ$, where $\cos(360^\circ - \theta) = \cos\theta$ if an angle exceeds $180^\circ$) yields
+\begin{align*}
+RP^2 &= \frac{a^2 + c^2 - 2ac\cos(B + 60^\circ)}{4\cos^2 15^\circ}, \\
+RQ^2 &= \frac{b^2 + c^2 - 2bc\cos(A + 60^\circ)}{4\cos^2 15^\circ}, \\
+PQ^2 &= \frac{a^2 + b^2 - 2ab\cos(C + 60^\circ)}{2\cos^2 15^\circ}.
+\end{align*}
+Using $\cos(\theta + 60^\circ) = \frac{1}{2}\cos\theta - \frac{\sqrt{3}}{2}\sin\theta$, the numerators of $4\cos^2 15^\circ \cdot RP^2$, $4\cos^2 15^\circ \cdot RQ^2$, and $2\cos^2 15^\circ \cdot PQ^2$ are respectively:
+\begin{align*}
+a^2 + c^2 - ac\cos B + \sqrt{3}\,ac\sin B &= b^2 + 2ac\cos B - ac\cos B + 2\sqrt{3}\,[\triangle ABC] = b^2 + ac\cos B + 2\sqrt{3}\,[\triangle ABC], \\
+b^2 + c^2 - bc\cos A + \sqrt{3}\,bc\sin A &= a^2 + 2bc\cos A - bc\cos A + 2\sqrt{3}\,[\triangle ABC] = a^2 + bc\cos A + 2\sqrt{3}\,[\triangle ABC], \\
+a^2 + b^2 - ab\cos C + \sqrt{3}\,ab\sin C &= c^2 + 2ab\cos C - ab\cos C + 2\sqrt{3}\,[\triangle ABC] = c^2 + ab\cos C + 2\sqrt{3}\,[\triangle ABC],
+\end{align*}
+where $[\triangle ABC]$ denotes the area of $\triangle ABC$. Moreover, by the Law of Cosines in $\triangle ABC$,
+\[
+b^2 + ac\cos B = b^2 + \frac{a^2 + c^2 - b^2}{2} = \frac{a^2 + b^2 + c^2}{2},
+\]
+and by symmetry $a^2 + bc\cos A$ and $c^2 + ab\cos C$ both equal $\frac{a^2 + b^2 + c^2}{2}$ as well.
+
+Therefore, $RP^2 = RQ^2$ and $PQ^2 = 2RP^2 = RP^2 + RQ^2$. It follows that $QR = RP$ and, by the converse of the Pythagorean Theorem, $\angle QRP = 90^\circ$.

@@ -1,0 +1,31 @@
+\begin{asy}
+size(10cm);
+pen xfqqff = rgb(0.49803,0.,1.); pen qqffff = rgb(0.,1.,1.); pen cqcqcq = rgb(0.75294,0.75294,0.75294);
+pair O = (0.,0.), M = (-0.54799,0.83648), P = (-0.16957,0.25884), Q = (-0.16861,-0.43170), A = (-0.97449,-0.22439), B = (0.97512,-0.22166), C = (-0.84251,0.10388), D = (0.50379,0.10577), T = (-0.16936,0.10483), L = (-0.00139,0.99999);
+draw(circle(O, 1.), linewidth(0.6));
+draw(circle(P, 0.69055), linewidth(0.6) + xfqqff);
+draw(circle(Q, 0.53653), linewidth(0.6) + xfqqff);
+draw(O--M, linewidth(0.6) + red);
+draw(M--A, linewidth(0.6) + qqffff);
+draw(M--B, linewidth(0.6) + qqffff);
+draw(O--(-0.36380,-0.93147), linewidth(0.6) + red);
+draw(P--Q, linewidth(0.6));
+draw(M--(0.00139,-0.99999), linewidth(0.6) + green);
+draw((0.00139,-0.99999)--L, linewidth(0.6));
+draw(L--(-0.36380,-0.93147), linewidth(0.6) + green);
+draw(M--(-0.36380,-0.93147), linewidth(0.6));
+draw(A--B, linewidth(0.6));
+dot("$O$", O, dir((1.868, -2.897)));
+dot("$N$", (-0.36380,-0.93147), dir((-5.700, -12.058)));
+dot("$M$", M, dir((-8.656, 10.478)));
+dot("$P$", P, dir((-2.789, 6.521)));
+dot("$Q$", Q, dir((3.600, -6.558)));
+dot("$A$", A, dir((-15.478, -5.915)));
+dot("$B$", B, dir((4.982, -4.507)));
+dot("$C$", C, dir((-8.023, -3.199)));
+dot("$D$", D, dir((1.442, 0.454)));
+dot("$T$", T, dir((-7.133, 1.989)));
+dot("$W$", (0.00139,-0.99999), dir((-2.113, -15.052)));
+dot("$L$", L, dir((1.046, 1.812)));
+dot("$E$", midpoint(A--B), dir(-45));
+\end{asy}

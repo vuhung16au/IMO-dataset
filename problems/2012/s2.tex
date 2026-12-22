@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+For each integer $k \in \{2, 3, \dots, n\}$, apply the AM-GM inequality to the $k$ positive numbers $\underbrace{\frac{1}{k-1}, \dots, \frac{1}{k-1}}_{k-1 \text{ times}}$ and $a_k$:
+\[
+  \frac{1 + a_k}{k} = \frac{\frac{1}{k-1} + \dots + \frac{1}{k-1} + a_k}{k} \ge \left(\frac{a_k}{(k-1)^{k-1}}\right)^{1/k}.
+\]
+Raising both sides to the $k$-th power gives
+\[
+  (1 + a_k)^k \ge \frac{k^k}{(k-1)^{k-1}} a_k.
+\]
+Multiplying these inequalities for $k = 2, 3, \dots, n$, the product telescopes to yield
+\[
+  \prod_{k=2}^n (1 + a_k)^k \ge \left(\prod_{k=2}^n \frac{k^k}{(k-1)^{k-1}}\right)\left(\prod_{k=2}^n a_k\right) = \frac{n^n}{1^1} \cdot 1 = n^n.
+\]
+
+For equality to hold, we must have equality in AM-GM for every $k \in \{2, 3, \dots, n\}$, which requires $a_k = \frac{1}{k-1}$ for all $k = 2, 3, \dots, n$. However, since $n \ge 3$, this would imply
+\[
+  a_2 a_3 \cdots a_n = \frac{1}{1} \cdot \frac{1}{2} \cdots \frac{1}{n-1} = \frac{1}{(n-1)!} < 1,
+\]
+contradicting $a_2 a_3 \cdots a_n = 1$. Therefore, the inequality is strict:
+\[
+  (1 + a_2)^2 (1 + a_3)^3 \cdots (1 + a_n)^n > n^n.
+\]

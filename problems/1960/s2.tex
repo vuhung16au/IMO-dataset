@@ -1,0 +1,11 @@
+\subsection*{Solution 1}
+For the expression $\sqrt{1 + 2x}$ to be a real number, we require $1 + 2x \ge 0$, i.e., $x \ge -\frac{1}{2}$. In addition, the denominator $(1 - \sqrt{1 + 2x})^2$ must be nonzero, which requires $\sqrt{1 + 2x} \neq 1$, i.e., $x \neq 0$.
+
+Set $t = \sqrt{1 + 2x}$. Then $t \ge 0$, $t \neq 1$, and $2x = t^2 - 1$, so $x = \frac{t^2 - 1}{2}$. Substituting into the given inequality yields
+$$\frac{4 \cdot \frac{(t^2 - 1)^2}{4}}{(1 - t)^2} < t^2 - 1 + 9.$$
+Since $t \neq 1$, we have $\frac{(t^2 - 1)^2}{(1 - t)^2} = (t + 1)^2$, so the inequality simplifies to
+$$(t + 1)^2 < t^2 + 8 \iff t^2 + 2t + 1 < t^2 + 8 \iff 2t < 7 \iff t < \frac{7}{2}.$$
+Combined with $t \ge 0$ and $t \neq 1$, this is equivalent to $0 \le \sqrt{1 + 2x} < \frac{7}{2}$ with $x \neq 0$. Squaring gives
+$$0 \le 1 + 2x < \frac{49}{4} \iff -\frac{1}{2} \le x < \frac{45}{8}.$$
+Hence the inequality holds if and only if
+$$-\frac{1}{2} \le x < \frac{45}{8} \quad \text{and} \quad x \neq 0.$$

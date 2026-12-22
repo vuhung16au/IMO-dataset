@@ -1,0 +1,67 @@
+\subsection*{Solution 1}
+
+Yes, such a function exists. Let $\varphi = \frac{1 + \sqrt{5}}{2}$ be the golden ratio, so that $\varphi^2 = \varphi + 1$ and $1 < \varphi < 2$. Define $f : \mathbb{N} \to \mathbb{N}$ by
+\[
+f(n) = \left\lfloor \varphi n + \frac{1}{2} \right\rfloor.
+\]
+We verify all three conditions:
+\begin{enumerate}
+    \item Since $2 < \sqrt{5} < 3$, we have $2 < \frac{2 + \sqrt{5}}{2} < 2.5$, so $f(1) = \lfloor \varphi + \frac{1}{2} \rfloor = 2$.
+    \item For every $n \in \mathbb{N}$,
+    \[
+    \left(\varphi(n + 1) + \frac{1}{2}\right) - \left(\varphi n + \frac{1}{2}\right) = \varphi > 1.
+    \]
+    Since the argument of the floor increases by more than $1$, we have $f(n + 1) \ge f(n) + 1 > f(n)$. In particular, $f(n) \ge f(1) = 2 \in \mathbb{N}$ for all $n \in \mathbb{N}$.
+    \item For any $n \in \mathbb{N}$, because $\varphi$ is irrational, $\varphi n + \frac{1}{2}$ is not an integer, so
+    \[
+    \varphi n - \frac{1}{2} < f(n) < \varphi n + \frac{1}{2}.
+    \]
+    Multiplying by $\varphi - 1 > 0$ and using $(\varphi - 1)\varphi = \varphi^2 - \varphi = 1$, we obtain
+    \[
+    n - \frac{\varphi - 1}{2} < (\varphi - 1)f(n) < n + \frac{\varphi - 1}{2}.
+    \]
+    Adding $f(n) + \frac{1}{2}$ to all parts gives
+    \[
+    f(n) + n + 1 - \frac{\varphi}{2} < \varphi f(n) + \frac{1}{2} < f(n) + n + \frac{\varphi}{2}.
+    \]
+    Since $1 < \varphi < 2$, we have $1 - \frac{\varphi}{2} > 0$ and $\frac{\varphi}{2} < 1$, so
+    \[
+    f(n) + n < \varphi f(n) + \frac{1}{2} < f(n) + n + 1.
+    \]
+    Because $f(n) + n$ is an integer, taking the floor yields $f(f(n)) = \lfloor \varphi f(n) + \frac{1}{2} \rfloor = f(n) + n$.
+\end{enumerate}
+
+\subsection*{Solution 2}
+
+We give an explicit construction using the Zeckendorf (Fibonacci) representation. Define the Fibonacci sequence $(u_k)_{k \ge 0}$ by $u_0 = 1$, $u_1 = 2$, and $u_k = u_{k-1} + u_{k-2}$ for $k \ge 2$.
+
+First, we show that every positive integer $n$ has a unique representation of the form
+\[
+n = \sum_{i=1}^{m} u_{a_i}, \qquad a_1 > a_2 > \cdots > a_m \ge 0, \quad a_i - a_{i+1} \ge 2 \text{ for } 1 \le i < m.
+\]
+\emph{Existence:} We proceed by strong induction on $n$. For $n = 1 = u_0$, this holds. For $n > 1$, let $u_r$ be the largest Fibonacci number with $u_r \le n$. If $n = u_r$, we are done. Otherwise, $1 \le n - u_r < u_{r+1} - u_r = u_{r-1}$, so by the inductive hypothesis $n - u_r$ has such a representation whose largest index is at most $r - 2$. Adding $u_r$ gives a valid representation of $n$.
+
+\emph{Uniqueness:} Observe first by induction on $r \ge 0$ that
+\[
+u_r + u_{r-2} + u_{r-4} + \cdots = u_{r+1} - 1,
+\]
+where the sum ends at $u_0$ or $u_1$. Indeed, for $r = 0$, $u_0 = 1 = u_1 - 1$; for $r = 1$, $u_1 = 2 = u_2 - 1$; and for $r \ge 2$,
+\[
+u_r + (u_{r-2} + u_{r-4} + \cdots) = u_r + (u_{r-1} - 1) = u_{r+1} - 1.
+\]
+Consequently, any valid representation with largest index $s$ has sum at most $u_s + u_{s-2} + \cdots = u_{s+1} - 1 < u_{s+1}$. Now suppose $n$ had two distinct representations; removing any common largest terms, we may assume their largest indices $r$ and $s$ satisfy $r > s$. Then the second representation has sum at most $u_{s+1} - 1 < u_r$, contradicting that both sum to $n$.
+
+Now define $f(n)$ by shifting each index up by $1$: if $n = \sum_{i=1}^m u_{a_i}$ is the unique representation of $n$, set
+\[
+f(n) = \sum_{i=1}^{m} u_{a_i + 1}.
+\]
+We verify the three required properties:
+\begin{enumerate}
+    \item For $n = 1 = u_0$, we have $f(1) = u_1 = 2$.
+    \item Since $a_1 + 1 > a_2 + 1 > \cdots > a_m + 1 \ge 1$ with consecutive differences at least $2$, the sum $\sum_{i=1}^m u_{a_i + 1}$ is already the valid representation of $f(n)$. Hence
+    \[
+    f(f(n)) = \sum_{i=1}^{m} u_{a_i + 2} = \sum_{i=1}^{m} (u_{a_i + 1} + u_{a_i}) = f(n) + n.
+    \]
+    \item For any $n \in \mathbb{N}$, consider the representations of $n$ and $n + 1$. Let $k$ be the largest index in which they differ. By the bound above, all terms with index $< k$ sum to at most $u_k - 1 < u_k$, so $u_k$ must appear in the representation of $n + 1$ and not in that of $n$. After shifting all indices by $1$, $k + 1$ is the largest index in which the representations of $f(n)$ and $f(n + 1)$ differ, with $u_{k+1}$ appearing in $f(n+1)$ and not in $f(n)$. Again, the remaining terms of $f(n)$ with index $< k + 1$ sum to at most $u_{k+1} - 1 < u_{k+1}$, so $f(n) < f(n + 1)$.
+\end{enumerate}
+Thus $f$ satisfies all the given conditions.

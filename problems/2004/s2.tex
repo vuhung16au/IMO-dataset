@@ -1,0 +1,41 @@
+\subsection*{Solution 1}
+
+The polynomials satisfying the condition are precisely
+\[
+f(x) = \alpha x^4 + \beta x^2
+\]
+for arbitrary real numbers $\alpha$ and $\beta$.
+
+We first verify that every such polynomial works. Suppose $ab + bc + ca = 0$, and set $x = a - b$, $y = b - c$, $z = c - a$. Then $x + y + z = 0$, and
+\[
+x^2 + y^2 + z^2 = 2(a^2 + b^2 + c^2 - ab - bc - ca) = 2(a^2 + b^2 + c^2) = 2(a + b + c)^2,
+\]
+which shows that $f(t) = t^2$ satisfies the equation. Moreover, since $x + y + z = 0$, we have $x^2 + y^2 + z^2 = -2(xy + yz + zx)$ and
+\[
+(xy + yz + zx)^2 = x^2 y^2 + y^2 z^2 + z^2 x^2 + 2xyz(x + y + z) = x^2 y^2 + y^2 z^2 + z^2 x^2.
+\]
+Hence
+\[
+(x^2 + y^2 + z^2)^2 = x^4 + y^4 + z^4 + 2(x^2 y^2 + y^2 z^2 + z^2 x^2) = x^4 + y^4 + z^4 + \frac{1}{2}(x^2 + y^2 + z^2)^2,
+\]
+so $x^4 + y^4 + z^4 = \frac{1}{2}(x^2 + y^2 + z^2)^2 = 2(a + b + c)^4$. Thus $f(t) = t^4$ also satisfies the equation, and by linearity so does $\alpha t^4 + \beta t^2$.
+
+Conversely, suppose $f$ satisfies the given condition. Setting $(a, b, c) = (0, 0, 0)$ yields $3f(0) = 2f(0)$, so $f(0) = 0$. Setting $(a, b, c) = (t, 0, 0)$ gives $f(t) + f(0) + f(-t) = 2f(t)$, so $f(-t) = f(t)$ for all $t \in \mathbb{R}$. Thus $f$ is an even polynomial.
+
+If $f$ is the zero polynomial, it has the desired form with $\alpha = \beta = 0$. Otherwise, let $n = \deg f$; since $f$ is even and $f(0) = 0$, $n$ is a positive even integer. Choose $(a, b, c) = (6x, 3x, -2x)$, which satisfies
+\[
+ab + bc + ca = 18x^2 - 6x^2 - 12x^2 = 0.
+\]
+Substituting into the functional equation and using $f(-8x) = f(8x)$ gives
+\[
+f(3x) + f(5x) + f(8x) = 2f(7x)
+\]
+for all $x \in \mathbb{R}$. Comparing the coefficients of $x^n$ on both sides yields
+\[
+3^n + 5^n + 8^n = 2 \cdot 7^n.
+\]
+For every $n \ge 6$, we have
+\[
+\left(\frac{8}{7}\right)^n \ge \left(\frac{8}{7}\right)^6 = \frac{262144}{117649} > 2,
+\]
+so $3^n + 5^n + 8^n > 8^n > 2 \cdot 7^n$, a contradiction. Since $n$ is a positive even integer, we must have $n \in \{2, 4\}$. As $f$ is even with $f(0) = 0$, it follows that $f(x) = \alpha x^4 + \beta x^2$ for some $\alpha, \beta \in \mathbb{R}$.

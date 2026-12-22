@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+
+For $m = 0$, any one-point set satisfies the condition. Assume $m \ge 1$. We construct vectors $v_1, v_2, \ldots, v_m$ in the plane, each of length $\frac{1}{2}$, such that the set of $2^m$ points
+\[
+S = \left\{\sum_{i=1}^{m} \varepsilon_i v_i : \varepsilon_1, \ldots, \varepsilon_m \in \{-1, 1\}\right\}
+\]
+has the desired property.
+
+We choose $v_1, v_2, \ldots, v_m$ inductively on the circle $C$ of radius $\frac{1}{2}$ centered at the origin $O$ so that for every $k \in \{1, \ldots, m\}$ and every tuple $(c_1, \ldots, c_k) \in \{-2, 0, 2\}^k$ not all zero:
+\begin{enumerate}
+\item $\sum_{i=1}^{k} c_i v_i \ne 0$, and
+\item $\left|\sum_{i=1}^{k} c_i v_i\right| = 1$ if and only if exactly one $c_i$ is $\pm 2$ and all others are $0$.
+\end{enumerate}
+
+For $k = 1$, any vector $v_1 \in C$ satisfies both conditions since $|\pm 2v_1| = 2 \cdot \frac{1}{2} = 1 \ne 0$. Now suppose $v_1, \ldots, v_{k-1} \in C$ have been chosen satisfying both conditions. For each nonzero tuple $(c_1, \ldots, c_{k-1}) \in \{-2, 0, 2\}^{k-1}$, let $w = \sum_{i=1}^{k-1} c_i v_i \ne 0$. To preserve conditions (1) and (2) when $c_k \in \{-2, 2\}$, we must choose $v_k \in C$ so that:
+\begin{itemize}
+\item $w \pm 2v_k \ne 0$, which excludes at most the two points $v_k = \mp \frac{1}{2}w$ on $C$; and
+\item $|w \pm 2v_k| \ne 1$, i.e., $\left|v_k \pm \frac{1}{2}w\right| \ne \frac{1}{2}$. Since $w \ne 0$, each circle of radius $\frac{1}{2}$ centered at $\mp \frac{1}{2}w$ is distinct from $C$ and hence intersects $C$ in at most $2$ points.
+\end{itemize}
+Because there are only finitely many ($3^{k-1} - 1$) nonzero tuples $(c_1, \ldots, c_{k-1})$, only finitely many points on $C$ are excluded. Since $C$ is infinite, we can choose $v_k \in C$ avoiding all excluded points. Note that when $(c_1, \ldots, c_{k-1}) = (0, \ldots, 0)$ and $c_k = \pm 2$, we have $|\pm 2v_k| = 1$, as required.
+
+Finally, consider any two points $P = \sum_{i=1}^{m} \varepsilon_i v_i$ and $Q = \sum_{i=1}^{m} \varepsilon'_i v_i$ in $S$. Their difference is $P - Q = \sum_{i=1}^{m} c_i v_i$, where $c_i = \varepsilon_i - \varepsilon'_i \in \{-2, 0, 2\}$. By condition (1), $P = Q$ if and only if $c_i = 0$ for all $i$, so all $2^m$ points in $S$ are distinct. By condition (2), $|P - Q| = 1$ if and only if $c_i = \pm 2$ for exactly one index $i$ and $c_j = 0$ for all $j \ne i$; that is, $Q$ is obtained from $P$ by negating a single $\varepsilon_i$. Thus, every point in $S$ has exactly $m$ points in $S$ at unit distance from it.

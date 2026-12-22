@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+First, we show that $f$ is not identically zero. Evaluating at $x = -a_1$ gives
+\[
+f(-a_1) = \cos(0) + \sum_{k=2}^{n} \frac{1}{2^{k-1}} \cos(a_k - a_1) \ge 1 - \sum_{k=2}^{n} \frac{1}{2^{k-1}} = 1 - \left(1 - \frac{1}{2^{n-1}}\right) = \frac{1}{2^{n-1}} > 0.
+\]
+(When $n = 1$, the sum is empty and $f(-a_1) = 1 > 0$.)
+
+Next, using the angle-addition identity $\cos(a_k + x) = \cos a_k \cos x - \sin a_k \sin x$, we can write
+\[
+f(x) = A \cos x - B \sin x,
+\]
+where
+\[
+A = \sum_{k=1}^{n} \frac{\cos a_k}{2^{k-1}} \qquad \text{and} \qquad B = \sum_{k=1}^{n} \frac{\sin a_k}{2^{k-1}}.
+\]
+Since $f$ is not identically zero, $A$ and $B$ cannot both be $0$, so $R = \sqrt{A^2 + B^2} > 0$. Choosing $\theta \in \mathbb{R}$ such that $\cos\theta = A/R$ and $\sin\theta = B/R$, we obtain
+\[
+f(x) = R(\cos\theta \cos x - \sin\theta \sin x) = R\cos(x + \theta).
+\]
+Because $R > 0$, the equation $f(x) = 0$ is equivalent to $\cos(x + \theta) = 0$, which holds if and only if $x + \theta = \frac{\pi}{2} + k\pi$ for some integer $k$.
+
+In particular, since $f(x_1) = f(x_2) = 0$, there exist integers $k_1$ and $k_2$ such that
+\[
+x_1 + \theta = \frac{\pi}{2} + k_1\pi \qquad \text{and} \qquad x_2 + \theta = \frac{\pi}{2} + k_2\pi.
+\]
+Subtracting the first equation from the second yields $x_2 - x_1 = (k_2 - k_1)\pi = m\pi$, where $m = k_2 - k_1$ is an integer.

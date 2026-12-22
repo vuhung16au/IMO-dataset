@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+Since $E$ is the intersection of the chords $AB$ and $CD$ inside the circle, $C$ and $D$ lie on opposite sides of $AB$, and $A$ and $B$ lie on opposite sides of $CD$. Because $M$ is an interior point of the segment $EB$, $M$ does not lie on the line $CD$, so the points $D, E, M$ are non-collinear and determine a unique circle $\omega$.
+
+We use directed angles modulo $180^\circ$, denoted $\measuredangle$. Note that $F$ lies on $BC$ and $G$ lies on $AC$, while $E$ lies on both $AB$ and $CD$, and $M$ lies on $AB$ (so the lines $EM$, $AM$, and $BM$ all coincide with $AB$).
+
+First, we show that $\triangle CEF$ and $\triangle AMD$ are oppositely oriented similar triangles:
+\begin{itemize}
+\item Since $A, C, B, D$ lie on a circle, we have
+$$\measuredangle(CE, CF) = \measuredangle(CD, CB) = \measuredangle(AD, AB) = \measuredangle(AD, AM) = -\measuredangle(AM, AD).$$
+\item Since $EF$ is tangent to $\omega$ at $E$, the tangent-chord theorem on $\omega$ gives
+$$\measuredangle(EC, EF) = \measuredangle(ED, EF) = \measuredangle(MD, ME) = \measuredangle(MD, MA) = -\measuredangle(MA, MD).$$
+\end{itemize}
+Therefore, $\triangle CEF \sim \triangle AMD$ (with opposite orientation), which yields
+$$\frac{EF}{CE} = \frac{MD}{AM}.$$
+
+Next, we show that $\triangle CEG$ and $\triangle BMD$ are oppositely oriented similar triangles:
+\begin{itemize}
+\item Since $A, C, B, D$ lie on a circle,
+$$\measuredangle(CE, CG) = \measuredangle(CD, CA) = \measuredangle(BD, BA) = \measuredangle(BD, BM) = -\measuredangle(BM, BD).$$
+\item Since $E, F, G$ are collinear along the tangent to $\omega$ at $E$,
+$$\measuredangle(EC, EG) = \measuredangle(EC, EF) = \measuredangle(ED, EF) = \measuredangle(MD, ME) = \measuredangle(MD, MB) = -\measuredangle(MB, MD).$$
+\end{itemize}
+Therefore, $\triangle CEG \sim \triangle BMD$ (with opposite orientation), which yields
+$$\frac{EG}{CE} = \frac{MD}{BM}.$$
+
+Dividing the second ratio by the first, we obtain
+$$\frac{EG}{EF} = \frac{MD / BM}{MD / AM} = \frac{AM}{BM}.$$
+Since $M$ is an interior point of the segment $EB$, it lies on the segment $AB$, so $BM = AB - AM$. Given $\frac{AM}{AB} = t$, we have $t \in (0, 1)$ and $\frac{BM}{AB} = 1 - t$, whence
+$$\frac{EG}{EF} = \frac{AM / AB}{BM / AB} = \frac{t}{1 - t}.$$

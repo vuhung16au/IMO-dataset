@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Since $A, B, C, D$ lie on a line in that order, the two circles with diameters $AC$ and $BD$ intersect at $X$ and $Y$, and their radical axis $XY$ is perpendicular to the line $AD$. Moreover, the intersection of the open segments $AC$ and $BD$ is the open segment $BC$, and since $Z$ lies inside both circles (as the midpoint of chord $XY$), $Z$ lies strictly between $B$ and $C$ (and hence strictly between $A$ and $D$ as well).
+
+Because $P \in XY$ with $P \neq Z$, the line $BP$ is neither perpendicular to $AD$ (as $Z \neq B$) nor equal to $AD$ (as $P \neq Z$). Thus $BP$ intersects the circle with diameter $BD$ at a second point $N$ distinct from $B$ and $D$. By Thales' theorem, $\angle BND = 90^\circ$, so $DN \perp BP$. Since $BP$ is not perpendicular to $AD$, $DN$ is not parallel to $XY$, and therefore $DN$ meets $XY$ at a unique point $Q$.
+
+In $\triangle BQD$, the line $QZ$ (which is $XY$) is the altitude from $Q$ to $BD$, and the line $BN$ (which is $BP$) is perpendicular to $DQ$ (which is $DN$). Since $P$ lies on both $QZ$ and $BN$, $P$ is the orthocenter of $\triangle BQD$.
+
+Introduce coordinates on the plane with origin $Z$, such that $AD$ is the $x$-axis and $XY$ is the $y$-axis. Since $Z$ lies strictly between $B$ and $D$, we may write $B = (-b, 0)$ and $D = (d, 0)$ with $b, d > 0$. Write $P = (0, p)$ with $p \neq 0$, and $Q = (0, q)$. The slopes of $BP$ and $DQ$ are $\frac{p}{b}$ and $-\frac{q}{d}$, respectively. Since $BP \perp DQ$, their product is $-1$:
+\[
+\frac{p}{b} \cdot \left(-\frac{q}{d}\right) = -1 \implies pq = bd > 0.
+\]
+Thus $p$ and $q$ have the same sign, so $Q$ lies on the ray $ZP$, and
+\[
+ZQ \cdot ZP = |q| \cdot |p| = bd = ZB \cdot ZD.
+\]
+
+Similarly, $CP$ meets the circle with diameter $AC$ at a second point $M \neq A, C$, and $AM$ meets $XY$ at a unique point $Q'$. Since $Z$ lies strictly between $A$ and $C$ and $P$ is the orthocenter of $\triangle AQ'C$, the exact same argument shows that $Q'$ lies on the ray $ZP$ and satisfies
+\[
+ZQ' \cdot ZP = ZA \cdot ZC.
+\]
+
+Finally, since $Z$ lies on the radical axis $XY$ of the two circles, $Z$ has equal power with respect to both circles:
+\[
+ZA \cdot ZC = ZX \cdot ZY = ZB \cdot ZD.
+\]
+Hence $ZQ \cdot ZP = ZQ' \cdot ZP$. Dividing by $ZP > 0$ gives $ZQ = ZQ'$. Since both $Q$ and $Q'$ lie on the ray $ZP$, they must coincide. Therefore, the lines $AM$, $DN$, and $XY$ are concurrent at $Q$.

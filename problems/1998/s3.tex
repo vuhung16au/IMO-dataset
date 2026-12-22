@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+
+The possible values of $k$ are all odd positive integers.
+
+First, suppose $\frac{d(n^2)}{d(n)} = k$ for some positive integer $n$. Write the prime factorization of $n$ as $n = p_1^{a_1} p_2^{a_2} \cdots p_r^{a_r}$. Then
+\[
+  \frac{d(n^2)}{d(n)} = \prod_{i=1}^r \frac{2a_i + 1}{a_i + 1} = k,
+\]
+so $\prod_{i=1}^r (2a_i + 1) = k \prod_{i=1}^r (a_i + 1)$. Since every factor $2a_i + 1$ is odd, $k$ must be odd.
+
+Conversely, we prove by strong induction on odd $k \ge 1$ that there exists a positive integer $n$ with $\frac{d(n^2)}{d(n)} = k$. For the base case $k = 1$, we take $n = 1$.
+
+Now let $k > 1$ be an odd integer, and assume the claim holds for all odd positive integers smaller than $k$. Write $k + 1 = 2^m r$, where $m \ge 1$ and $r$ is odd. Since $k > 1$ and $2^m \ge 2$, we have $r = \frac{k+1}{2^m} \le \frac{k+1}{2} < k$. By the inductive hypothesis, there exists a positive integer $n_0$ such that $\frac{d(n_0^2)}{d(n_0)} = r$.
+
+For $i = 0, 1, \dots, m-1$, define
+\[
+  a_i = 2^i \bigl((2^m - 1)r - 1\bigr).
+\]
+Note that $(2^m - 1)r - 1 > 0$ (if $m = 1$, then $r = \frac{k+1}{2} \ge 2$, so $(2^1 - 1)r - 1 \ge 1$; if $m \ge 2$, then $(2^m - 1)r - 1 \ge 3 \cdot 1 - 1 = 2$). Choose $m$ distinct primes $q_0, q_1, \dots, q_{m-1}$ not dividing $n_0$, and set $n = n_0 \prod_{i=0}^{m-1} q_i^{a_i}$. For each $0 \le i \le m-1$, we have
+\[
+  a_i + 1 = 2^i(2^m - 1)r - (2^i - 1) \quad \text{and} \quad 2a_i + 1 = 2^{i+1}(2^m - 1)r - (2^{i+1} - 1).
+\]
+The numerator for index $i$ equals the denominator for index $i+1$, so the product telescopes:
+\[
+  \prod_{i=0}^{m-1} \frac{2a_i + 1}{a_i + 1} = \frac{2^m(2^m - 1)r - (2^m - 1)}{(2^m - 1)r} = \frac{2^m r - 1}{r} = \frac{k}{r}.
+\]
+Therefore,
+\[
+  \frac{d(n^2)}{d(n)} = \frac{d(n_0^2)}{d(n_0)} \prod_{i=0}^{m-1} \frac{2a_i + 1}{a_i + 1} = r \cdot \frac{k}{r} = k,
+\]
+completing the induction.

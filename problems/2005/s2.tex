@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+First, no integer can appear more than once in the sequence: if $a_i = a_j$ for some $i < j$, then taking $n = j$ gives two terms among $a_1, \dots, a_n$ that leave the same remainder upon division by $n$, contradicting the hypothesis. It remains to prove that every integer appears at least once.
+
+\paragraph{Claim 1.} For all positive integers $i < j$, we have $\lvert a_i - a_j \rvert < j$.
+
+\begin{proof}
+Suppose for contradiction that $\lvert a_i - a_j \rvert \ge j$. Since $a_i \neq a_j$, the number $n = \lvert a_i - a_j \rvert$ is a positive integer with $n \ge j > i$. Then both $a_i$ and $a_j$ belong to $\{a_1, \dots, a_n\}$, and $a_i \equiv a_j \pmod{n}$, which contradicts the hypothesis for $n$.
+\end{proof}
+
+\paragraph{Claim 2.} For every positive integer $n$, the set $\{a_1, \dots, a_n\}$ consists of $n$ consecutive integers; that is, $\{a_1, \dots, a_n\} = \{k+1, k+2, \dots, k+n\}$ for some integer $k$.
+
+\begin{proof}
+We proceed by induction on $n$. The base case $n = 1$ holds with $k = a_1 - 1$.
+
+For the inductive step, suppose that $\{a_1, \dots, a_n\} = \{k+1, k+2, \dots, k+n\}$ for some integer $k$. Modulo $n+1$, these $n$ terms are pairwise incongruent and occupy all residue classes except $k \pmod{n+1}$. Since $a_1, \dots, a_{n+1}$ leave $n+1$ distinct remainders modulo $n+1$, we must have
+\[
+a_{n+1} \equiv k \pmod{n+1}.
+\]
+On the other hand, applying Claim 1 to $1 < n+1$ gives $\lvert a_{n+1} - a_1 \rvert < n+1$. Since $k+1 \le a_1 \le k+n$, it follows that
+\[
+k - n = (k+1) - (n+1) < a_{n+1} < (k+n) + (n+1) = k + 2n + 1.
+\]
+The only integers congruent to $k \pmod{n+1}$ in the open interval $(k-n, k+2n+1)$ are $k$ and $k+n+1$. Hence $a_{n+1} \in \{k, k+n+1\}$, so $\{a_1, \dots, a_{n+1}\}$ is again a set of $n+1$ consecutive integers.
+\end{proof}
+
+Because the sequence contains infinitely many positive terms and infinitely many negative terms, it is neither bounded above nor bounded below. For any integer $m$, we can therefore choose $n$ large enough that $\{a_1, \dots, a_n\}$ contains both an integer greater than $m$ and an integer less than $m$. By Claim 2, $\{a_1, \dots, a_n\}$ is a block of consecutive integers, so it must contain $m$. Thus every integer occurs exactly once in the sequence.

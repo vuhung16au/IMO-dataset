@@ -1,0 +1,20 @@
+\subsection*{Solution 1}
+
+Notice that if a function $f : \mathbb{Q}^+ \to \mathbb{Q}^+$ satisfies $f(xf(y)) = \frac{f(x)}{y}$ for all $x, y \in \mathbb{Q}^+$, then:
+\begin{enumerate}
+\item Setting $x = y = 1$ gives $f(f(1)) = f(1)$, and then setting $x = 1, y = f(1)$ gives $f(1) = f(f(1)) = f(1 \cdot f(f(1))) = \frac{f(1)}{f(1)} = 1$.
+\item For any $y \in \mathbb{Q}^+$, setting $x = \frac{1}{f(y)}$ gives $1 = f(1) = f\left(\frac{1}{f(y)} f(y)\right) = \frac{f(1/f(y))}{y}$, so $f\left(\frac{1}{f(y)}\right) = y$. Hence for all $x, y \in \mathbb{Q}^+$,
+$$f(xy) = f\left(x f\left(\frac{1}{f(y)}\right)\right) = \frac{f(x)}{1 / f(y)} = f(x) f(y).$$
+\item Setting $x = 1$ in the original equation gives $f(f(y)) = \frac{1}{y}$ for all $y \in \mathbb{Q}^+$.
+\end{enumerate}
+
+Motivated by these properties, we construct such a function explicitly. Partition the set of all prime numbers into two countably infinite disjoint sets $P = \{p_1, p_2, \ldots\}$ and $Q = \{q_1, q_2, \ldots\}$ (for example, by listing all primes in increasing order $r_1 < r_2 < \cdots$ and taking $p_k = r_{2k-1}$ and $q_k = r_{2k}$). By unique prime factorization, every $x \in \mathbb{Q}^+$ can be written uniquely as
+$$x = \prod_{k \geq 1} p_k^{a_k} q_k^{b_k},$$
+where $a_k, b_k \in \mathbb{Z}$ and only finitely many exponents are nonzero. Define $f : \mathbb{Q}^+ \to \mathbb{Q}^+$ by
+$$f\left(\prod_{k \geq 1} p_k^{a_k} q_k^{b_k}\right) = \prod_{k \geq 1} p_k^{-b_k} q_k^{a_k}.$$
+In other words, $f(p_k) = q_k$, $f(q_k) = \frac{1}{p_k}$, and $f$ is extended multiplicatively to all of $\mathbb{Q}^+$.
+
+We verify that $f$ satisfies the required equation. Directly from the definition, $f(xy) = f(x)f(y)$ for all $x, y \in \mathbb{Q}^+$. Moreover, for $y = \prod_{k \geq 1} p_k^{c_k} q_k^{d_k}$, we have
+$$f(f(y)) = f\left(\prod_{k \geq 1} p_k^{-d_k} q_k^{c_k}\right) = \prod_{k \geq 1} p_k^{-c_k} q_k^{-d_k} = \frac{1}{y}.$$
+Therefore, for all $x, y \in \mathbb{Q}^+$,
+$$f(x f(y)) = f(x) f(f(y)) = \frac{f(x)}{y}.$$

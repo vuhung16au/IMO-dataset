@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+
+The only solutions are $(a, b, p) = (2, 2, 2)$ and $(a, b, p) = (3, 4, 3)$.
+
+One readily checks that $2^2 = 2! + 2$ and $3^3 = 4! + 3$. Now suppose $(a, b, p)$ is a solution. Clearly $a = 1$ is impossible since $b! + p \ge 1 + 2 = 3 > 1$, so $a \ge 2$.
+
+\paragraph{Claim 1.}
+We have $b \le 2p - 2$, and consequently $a < p^2$.
+
+\begin{proof}
+Suppose first that $b \ge 2p$. Then $p^2 \mid b!$, so $a^p = b! + p \equiv p \pmod{p^2}$. This implies $\nu_p(a^p) = 1$, which is impossible since $p \mid \nu_p(a^p)$ and $p \ge 2$.
+
+Next, suppose $b = 2p - 1$. If $p = 2$, then $a^2 = 3! + 2 = 8$, which has no integer solution. If $p > 2$, then
+\[
+  (2p - 1)! + p = p\bigl((p - 1)!(p + 1)(p + 2)\cdots(2p - 1) + 1\bigr).
+\]
+By Wilson's theorem, $(p + 1)(p + 2)\cdots(2p - 1) \equiv (p - 1)! \equiv -1 \pmod{p}$, so the expression in parentheses is congruent to $(-1)^2 + 1 = 2 \not\equiv 0 \pmod{p}$. Thus $\nu_p(a^p) = 1$, again a contradiction. Hence $b \le 2p - 2$.
+
+For the bound on $a$, if $p = 2$ then $b \le 2$ gives $a^2 \le 2! + 2 = 4 < 2^4$. If $p \ge 3$, pairing $k$ with $2p - 1 - k$ yields
+\[
+  (2p - 2)! = \prod_{k=1}^{p-1} k(2p - 1 - k) \le \bigl(p(p - 1)\bigr)^{p-1} < p^{2p - 2},
+\]
+so $a^p = b! + p \le (2p - 2)! + p < p^{2p - 2} + p^2 < p^{2p}$, giving $a < p^2$.
+\end{proof}
+
+\paragraph{Claim 2.}
+We have $a \ge p$, and consequently $b \ge p$.
+
+\begin{proof}
+Suppose for the sake of contradiction that $a < p$. Since $a \ge 2$, if $a = 2$ then $p \ge 3$ and $2^p = 2^{p-1} + 2^{p-1} > 2! + p$; if $a \ge 3$ then $p \ge a + 1 \ge 4$ and $a^p \ge 3a^{p-1} > a^{a-1} + a^{p-1} > a! + p$. In either case, $b! + p = a^p > a! + p$, so $b > a$. Thus $a \mid b!$, and reducing $a^p = b! + p$ modulo $a$ gives $0 \equiv p \pmod{a}$, which is impossible since $1 < a < p$ and $p$ is prime.
+
+Hence $a \ge p$. Then $b! = a^p - p \ge p^p - p > (p - 1)!$ for all primes $p \ge 2$, so $b \ge p$.
+\end{proof}
+
+\paragraph{Claim 3.}
+We have $a = p$.
+
+\begin{proof}
+By Claim 2, $b \ge p$, so $p \mid b!$ and hence $p \mid b! + p = a^p$, which gives $p \mid a$. Write $a = pk$ for some positive integer $k$. By Claim 1, $a < p^2$, so $1 \le k < p$. If $k > 1$, then $k < p \le b$ implies $k \mid b!$, while $k \mid a^p$; from $a^p = b! + p$ we would get $k \mid p$, contradicting $1 < k < p$ and the primality of $p$. Therefore $k = 1$, so $a = p$.
+\end{proof}
+
+Substituting $a = p$ gives $b! = p^p - p = p(p^{p-1} - 1)$ with $p \le b \le 2p - 2$.
+\begin{itemize}
+  \item If $p = 2$, then $b = 2$, which gives $(2, 2, 2)$.
+  \item If $p = 3$, then $b \in \{3, 4\}$. Checking $3! = 6 \neq 24$ and $4! = 24 = 3^3 - 3$ gives $(3, 4, 3)$.
+  \item If $p \ge 5$, then $p - 1 \ge 4$, so by Zsigmondy's theorem $p^{p-1} - 1$ has a primitive prime divisor $q$. Any primitive prime divisor of $p^{p-1} - 1$ satisfies $q \equiv 1 \pmod{p - 1}$ and $q \neq p$, so $q \ge 2(p - 1) + 1 = 2p - 1 > b$. Hence $q \nmid b!$, contradicting $q \mid p(p^{p-1} - 1) = b!$.
+\end{itemize}
+This completes the proof.

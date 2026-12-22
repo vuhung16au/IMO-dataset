@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+Let $X$ be the point of tangency of $L$ with $C$, let $O$ be the center of $C$, and let $Z$ be the point diametrically opposite to $X$ on $C$. Let $Y$ be the point on $L$ such that $M$ is the midpoint of $XY$. We prove that the required locus is the open ray $r$ starting at $Z$ along the line $YZ$ on the side of $Z$ opposite to $Y$.
+
+First, suppose $P$ belongs to the locus, so there exist points $Q, R$ on $L$ such that $M$ is the midpoint of $QR$ and $C$ is the incircle of $\triangle PQR$. Let $C'$ be the $P$-excircle of $\triangle PQR$ (the circle tangent to segment $QR$ and to the extensions of $PQ$ and $PR$ beyond $Q$ and $R$), and let $C'$ touch $QR$ at $Y'$.
+
+Consider the homothety centered at $P$ that maps $C$ to $C'$. Since the tangent to $C$ at $Z$ is parallel to $L$ and lies on the side of $C$ closer to $P$, this homothety maps $Z$ to the point of tangency of $C'$ with $L$, namely $Y'$. Consequently, $P, Z, Y'$ are collinear, with $Z$ lying strictly between $P$ and $Y'$.
+
+Let $s = \frac{PQ + QR + RP}{2}$ be the semiperimeter of $\triangle PQR$. Because $C$ is the incircle of $\triangle PQR$ touching $QR$ at $X$, we have $QX = s - PR$. Because $C'$ is the $P$-excircle of $\triangle PQR$ touching $QR$ at $Y'$, the tangents from $P$ to $C'$ have length $s$, so $RY' = s - PR$. Thus $QX = RY'$. Since $M$ is the midpoint of $QR$, it follows that $M$ is also the midpoint of $XY'$, which forces $Y' = Y$. Therefore $P, Z, Y$ are collinear with $Z$ strictly between $P$ and $Y$, meaning $P$ lies on the open ray $r$.
+
+Conversely, suppose $P$ lies on the open ray $r$. Let $\ell_Z$ be the tangent to $C$ at $Z$, which is parallel to $L$. Since $P$ lies strictly on the side of $\ell_Z$ opposite to $L$, the two tangents from $P$ to $C$ are not parallel to $L$ and intersect $L$ at two distinct points $Q$ and $R$. Moreover, the chord of contact of $P$ with $C$ separates $P$ and $Z$ from $X$, so $X$ lies in the interior of $\angle QPR$ and hence on the segment $QR$; thus $C$ is the incircle of $\triangle PQR$. Let $C'$ be the $P$-excircle of $\triangle PQR$, touching $QR$ at $Y'$. By the homothety argument above, $P, Z, Y'$ are collinear, so $Y'$ is the intersection of line $PZ$ with $L$, which is $Y$. Hence $Y' = Y$, and therefore $QX = RY' = RY$. Since $M$ is the midpoint of $XY$, it follows that $M$ is also the midpoint of $QR$. Thus $P$ belongs to the locus.
+
+\subsection*{Solution 2}
+
+We also give an analytic proof using Cartesian coordinates. Choose coordinates so that $X = (0, 0)$, $L$ is the $x$-axis, $O = (0, R)$ with $R > 0$, and $M = (a, 0)$. Without loss of generality (reflecting across the $y$-axis if necessary), assume $a \geq 0$. Then $Z = (0, 2R)$ and $Y = (2a, 0)$.
+
+Suppose $P = (u, v)$ belongs to the locus, with corresponding points $Q, R$ on the $x$-axis such that $M$ is their midpoint. Let $R = (b, 0)$ with $b > 0$ (since $X$ lies between $Q$ and $R$, one of $Q, R$ has positive $x$-coordinate and the other has negative $x$-coordinate; label $R$ as the one with $b > 0$). Then $Q = (2a - b, 0)$, and $2a - b < 0$ implies $b > 2a$.
+
+Let $\theta = \angle XRO \in (0, \pi/2)$, so $\tan\theta = \frac{R}{b}$. Since $RO$ bisects $\angle PRX$, we have $\angle PRX = 2\theta$, and thus
+$$\tan \angle PRX = \frac{2\tan\theta}{1 - \tan^2\theta} = \frac{2Rb}{b^2 - R^2}.$$
+Similarly, letting $\phi = \angle XQO$, we have $\tan\phi = \frac{R}{b - 2a}$, so
+$$\tan \angle PQX = \frac{2R(b - 2a)}{(b - 2a)^2 - R^2}.$$
+Note that $P$ lies above the line $y = 2R$ (since $C$ is the incircle of $\triangle PQR$), so $v > 2R > 0$, and $P = (u, v)$ satisfies the two line equations
+$$v = \frac{2Rb}{b^2 - R^2}(b - u) \qquad \text{and} \qquad v = \frac{2R(b - 2a)}{(b - 2a)^2 - R^2}(u - 2a + b).$$
+Solving this linear system for $u$ and $v$ gives
+$$u = \frac{-2aR^2}{b^2 - 2ab - R^2}, \qquad v = \frac{2b(b - 2a)R}{b^2 - 2ab - R^2}.$$
+From $v > 0$ and $b > 2a \geq 0$, we must have $b^2 - 2ab - R^2 > 0$, which is equivalent to $b > a + \sqrt{a^2 + R^2}$.
+
+Let us check that $P = (u, v)$ lies on the line $YZ$, which passes through $Y = (2a, 0)$ and $Z = (0, 2R)$ and has equation $\frac{x}{2a} + \frac{y}{2R} = 1$ (or $x = 0$ if $a = 0$). Indeed, if $a = 0$ then $u = 0$, while for $a > 0$,
+$$\frac{v}{2a - u} = \frac{2b(b - 2a)R}{2a(b^2 - 2ab - R^2) + 2aR^2} = \frac{2b(b - 2a)R}{2ab(b - 2a)} = \frac{R}{a},$$
+which shows that $P$ lies on the line $YZ$ (with $\frac{v - 0}{2a - u} = \frac{R}{a}$, i.e., $v = -\frac{R}{a}(u - 2a)$). Furthermore, $v - 2R = \frac{2R^3}{b^2 - 2ab - R^2} > 0$, so $v > 2R$.
+
+Conversely, as $b$ ranges over the open interval $(a + \sqrt{a^2 + R^2}, \infty)$, the denominator $b^2 - 2ab - R^2$ takes every value in $(0, \infty)$ strictly monotonically, so $v = 2R + \frac{2R^3}{b^2 - 2ab - R^2}$ takes every value in $(2R, \infty)$. For each such $b$, we have $b > 2a \geq 0$, and the two tangent lines from $P = (u, v)$ to $C$ intersect the $x$-axis at $Q = (2a - b, 0)$ and $R = (b, 0)$ (noting that the line equation $v = \frac{2R(b-2a)}{(b-2a)^2 - R^2}(u - 2a + b)$ holds even when $b - 2a \leq R$, in which case $\angle PQX \geq 90^\circ$ and $u \leq 2a - b$). Thus every point $(u, v)$ on the open ray from $Z$ along $YZ$ opposite to $Y$ is realized by a unique $b > a + \sqrt{a^2 + R^2}$.

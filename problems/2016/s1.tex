@@ -1,0 +1,37 @@
+\subsection*{Solution 1}
+Let $\theta = \angle FAB$. Since $FA = FB$ and $F$ lies between $A$ and $C$, we have $\angle FBA = \theta$ and $\angle BFC = 2\theta$. As $\angle FBC = 90^\circ$, we have $\theta < 45^\circ$. Since $AC$ bisects $\angle DAB$ and $DA = DC$, we have $\angle DAC = \angle CAB = \angle DCA = \theta$. Similarly, since $AD$ bisects $\angle EAC$ and $EA = ED$, we have $\angle EAD = \angle EDA = \theta$.
+
+\textbf{Lemma 1.} $F$ and $C$ are the incentre and $A$-excentre of $\triangle DAB$, respectively, and $DA = DB$.
+\begin{proof}
+The triangles $AFB$ and $ADC$ are both isosceles with base angles equal to $\theta$, so $\triangle AFB \sim \triangle ADC$. Hence $\frac{AF}{AD} = \frac{AB}{AC}$, or $\frac{AF}{AB} = \frac{AD}{AC}$. Since $\angle FAD = \angle BAC = \theta$, it follows by SAS similarity that $\triangle AFD \sim \triangle ABC$.
+
+In particular, $\angle AFD = \angle ABC = \angle ABF + \angle FBC = \theta + 90^\circ$. Because $F$ lies between $A$ and $C$, we obtain $\angle DFC = 180^\circ - \angle AFD = 90^\circ - \theta$. In $\triangle DFC$, we have $\angle DCF = \theta$, so
+\[
+\angle FDC = 180^\circ - \theta - (90^\circ - \theta) = 90^\circ.
+\]
+Since $\angle FBC = \angle FDC = 90^\circ$, the points $F, B, C, D$ lie on the circle with diameter $FC$ (centered at $M$). Because $AC$ bisects $\angle DAB$, points $B$ and $D$ lie on opposite sides of line $FC$, so $\angle FBD = \angle FCD = \theta$. Thus $\angle ABD = \angle ABF + \angle FBD = 2\theta = \angle DAB$, which gives $DA = DB$. Moreover, $BF$ and $AF$ bisect $\angle ABD$ and $\angle DAB$ respectively, so $F$ is the incentre of $\triangle DAB$; since $\angle FBC = 90^\circ$, $BC$ is the external angle bisector at $B$, so $C$ is the $A$-excentre of $\triangle DAB$.
+\end{proof}
+
+\textbf{Corollary.} The point $M$ is the centre of $(FBCD)$ and lies on $(DAB)$ as the midpoint of arc $BD$ not containing $A$.
+\begin{proof}
+Since $M$ is the midpoint of the diameter $FC$ of $(FBCD)$, $M$ is its centre, so $MB = MC = MD = MF$. In $\triangle BCF$, $\angle BCF = 90^\circ - 2\theta$, so $\angle BCD = \angle BCF + \angle FCD = 90^\circ - \theta$. As $M$ is the circumcentre of $\triangle BCD$, $\angle BMD = 2\angle BCD = 180^\circ - 2\theta$. Since $\angle BAD = 2\theta$ and $A, M$ lie on opposite sides of $BD$, we have $\angle BAD + \angle BMD = 180^\circ$, so $M$ lies on $(DAB)$. Because $MB = MD$, $M$ is the midpoint of arc $BD$ not containing $A$.
+\end{proof}
+
+\textbf{Claim 1.} Point $E$ lies on $(ABMD)$ and on ray $BF$.
+\begin{proof}
+In $\triangle EAD$, we have $\angle AED = 180^\circ - 2\theta$. Since $AC$ bisects $\angle DAB$ and $AD$ bisects $\angle EAC$, points $B$ and $C$ lie on the same side of $AD$, whereas $E$ and $C$ lie on opposite sides of $AD$; hence $E$ and $B$ lie on opposite sides of $AD$. As $\angle ABD + \angle AED = 2\theta + (180^\circ - 2\theta) = 180^\circ$, point $E$ lies on $(DAB) = (ABMD)$. Furthermore, $\angle EBA = \angle EDA = \theta = \angle FBA$ with $E$ and $F$ on the same side of $AB$, so $E$ lies on ray $BF$.
+\end{proof}
+
+\textbf{Claim 2.} Point $X$ lies on line $ED$ and on $(FBCD)$.
+\begin{proof}
+Since $\angle AED = 180^\circ - 2\theta$ and $\angle EAC = 2\theta$ with $D$ in the interior of $\angle EAC$, we have $ED \parallel AC$. Because $AMXE$ is a parallelogram, $EX \parallel AM$, which is line $AC$. Thus $E, D, X$ are collinear.
+
+In $(ABMD)$, the chords $EA, ED, MB, MD$ each subtend an inscribed angle of $\theta$, so $EA = ED = MB = MD$. Since $AMXE$ is a parallelogram, $MX = AE = MB$, which shows that $X$ lies on the circle $(FBCD)$ centered at $M$.
+\end{proof}
+
+\textbf{Claim 3.} Quadrilateral $EXMF$ is an isosceles trapezoid.
+\begin{proof}
+We already have $EX \parallel AM$, so $EX \parallel FM$. Since $F$ lies inside $\triangle DAB$ and $E$ lies on ray $BF$ outside $\triangle DAB$, $F$ lies between $B$ and $E$. Thus $\angle EFA = 180^\circ - \angle BFA = 2\theta$. On the other hand, $\angle FAE = \angle CAE = 2\theta$, so $\triangle EAF$ is isosceles with $EF = EA = MX$. Since $F \neq A$, we have $FM \neq AM = EX$, so $EXMF$ is a non-degenerate isosceles trapezoid and in particular cyclic.
+\end{proof}
+
+Now consider the three circles $(AEDMB)$, $(FBXCD)$, and $(EXMF)$. Their pairwise radical axes are lines $BD$, $FX$, and $EM$. Since $A, E, D, M, B$ lie on $(AEDMB)$ in cyclic order with $E$ and $M$ on opposite sides of $BD$, lines $EM$ and $BD$ intersect. By the Radical Axis Theorem, lines $BD$, $FX$, and $ME$ are concurrent.

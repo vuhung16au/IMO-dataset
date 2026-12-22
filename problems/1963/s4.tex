@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+
+From the first three equations, we express $x_5, x_3, x_4$ in terms of $x_1$ and $x_2$:
+\begin{align*}
+x_5 &= yx_1 - x_2, \\
+x_3 &= yx_2 - x_1, \\
+x_4 &= yx_3 - x_2 = y(yx_2 - x_1) - x_2 = (y^2 - 1)x_2 - yx_1.
+\end{align*}
+Substituting these expressions into the fourth equation $x_3 + x_5 = yx_4$ gives
+\[
+(yx_2 - x_1) + (yx_1 - x_2) = y\bigl((y^2 - 1)x_2 - yx_1\bigr),
+\]
+which rearranges to
+\[
+(y^2 + y - 1)x_1 - (y^3 - 2y + 1)x_2 = 0.
+\]
+Since $y^3 - 2y + 1 = (y - 1)(y^2 + y - 1)$, this equation factors as
+\[
+(y^2 + y - 1)\bigl(x_1 - (y - 1)x_2\bigr) = 0.
+\]
+Substituting into the fifth equation $x_4 + x_1 = yx_5$ gives
+\[
+(y^2 - 1)x_2 - yx_1 + x_1 = y(yx_1 - x_2),
+\]
+which simplifies to
+\[
+(y^2 + y - 1)(x_1 - x_2) = 0.
+\]
+
+We now consider two cases according to whether $y^2 + y - 1$ vanishes.
+
+\textbf{Case 1:} $y^2 + y - 1 = 0$, that is, $y = \frac{-1 \pm \sqrt{5}}{2}$.
+Then both remaining equations are satisfied for any choice of $x_1 = s$ and $x_2 = t$. Since $y^2 - 1 = -y$, the formulas above give
+\[
+(x_1, x_2, x_3, x_4, x_5) = (s,\, t,\, yt - s,\, -y(s+t),\, ys - t)
+\]
+for arbitrary $s, t$. Conversely, substituting these values back into the fourth and fifth equations confirms that they hold for all $s, t$.
+
+\textbf{Case 2:} $y^2 + y - 1 \neq 0$.
+Dividing both factored equations by $y^2 + y - 1$ yields
+\[
+x_1 - (y-1)x_2 = 0 \quad \text{and} \quad x_1 - x_2 = 0.
+\]
+Hence $x_1 = x_2$, and the first relation becomes $(2 - y)x_1 = 0$.
+\begin{itemize}
+\item If $y = 2$, then $x_1 = x_2 = s$ is arbitrary, and the expressions for $x_3, x_4, x_5$ give $x_3 = x_4 = x_5 = s$. Thus $(x_1, x_2, x_3, x_4, x_5) = (s, s, s, s, s)$ for any $s$.
+\item If $y \neq 2$ (and $y^2 + y - 1 \neq 0$), then $x_1 = x_2 = 0$, which forces $x_3 = x_4 = x_5 = 0$. Thus the only solution is the trivial one $(0, 0, 0, 0, 0)$.
+\end{itemize}

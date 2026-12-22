@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+
+Since $\angle APD = \angle ARD = 90^\circ$, the quadrilateral $APRD$ is cyclic with diameter $AD$. By the Extended Law of Sines in $\triangle APR$, we have
+\[
+RP = AD \sin \angle PAR = AD \sin \angle BAC
+\]
+(regardless of whether $P$ and $R$ lie on the same or opposite sides of $AD$, the angle $\angle PAR$ is either $\angle BAC$ or $180^\circ - \angle BAC$).
+
+Similarly, since $\angle CQD = \angle CRD = 90^\circ$, the quadrilateral $CQRD$ is cyclic with diameter $CD$, which gives
+\[
+RQ = CD \sin \angle QCR = CD \sin \angle BCA.
+\]
+Dividing these two equations and applying the Law of Sines in $\triangle ABC$ yields
+\[
+\frac{RP}{RQ} = \frac{AD}{CD} \cdot \frac{\sin \angle BAC}{\sin \angle BCA} = \frac{AD}{CD} \cdot \frac{BC}{AB}.
+\]
+
+Let the internal angle bisectors of $\angle ABC$ and $\angle CDA$ meet $AC$ at $X$ and $Y$, respectively. By the Angle Bisector Theorem in $\triangle ABC$ and $\triangle CDA$,
+\[
+\frac{AX}{CX} = \frac{AB}{BC} \qquad \text{and} \qquad \frac{AY}{CY} = \frac{AD}{CD}.
+\]
+Substituting these into the ratio above gives
+\[
+\frac{RP}{RQ} = \frac{AY / CY}{AX / CX}.
+\]
+Since $X$ and $Y$ both lie on the segment $AC$, we have $X = Y$ if and only if $\frac{AX}{CX} = \frac{AY}{CY}$, which holds if and only if $RP = RQ$.
+
+\subsection*{Solution 2}
+
+Let $\gamma$ be the circumcircle of $ABCD$. The internal angle bisectors of $\angle ABC$ and $\angle CDA$ meet on $AC$ if and only if $\frac{AB}{BC} = \frac{AD}{CD}$, which is equivalent to $ABCD$ being a harmonic quadrilateral, i.e., $(A, C; B, D)_\gamma = -1$.
+
+On the other hand, by Simson's theorem, the feet $P, Q, R$ are collinear. Note that $P \neq Q$ (otherwise $P = Q = B$, forcing $DB \perp AB$ and $DB \perp BC$, which is impossible). Letting $\infty$ denote the point at infinity on the Simson line $PQR$, the condition $RP = RQ$ holds if and only if $R$ is the midpoint of $PQ$, which is equivalent to $(P, Q; R, \infty) = -1$.
+
+Let lines $BR$ and $DR$ meet $\gamma$ again at $F$ and $E$, respectively. Using directed angles modulo $180^\circ$, since $A, P, R, D$ are concyclic, we have
+\[
+\measuredangle DRP = \measuredangle DAP = \measuredangle DAB = \measuredangle DEB,
+\]
+so $BE \parallel PQR$; that is, line $BE$ passes through $\infty$.
+
+Projecting the Simson line $PQR$ from $B$ onto $\gamma$ gives
+\[
+(P, Q; R, \infty) \overset{B}{=} (A, C; F, E)_\gamma.
+\]
+Next, projecting from $R$ (which lies on chord $AC$ of $\gamma$, and on $BF$ and $DE$) back onto $\gamma$ swaps $A \leftrightarrow C$, $F \leftrightarrow B$, and $E \leftrightarrow D$, yielding
+\[
+(A, C; F, E)_\gamma \overset{R}{=} (C, A; B, D)_\gamma.
+\]
+Since $(C, A; B, D)_\gamma = -1$ if and only if $(A, C; B, D)_\gamma = -1$, we conclude that $RP = RQ$ if and only if the angle bisectors of $\angle ABC$ and $\angle CDA$ meet on $AC$.

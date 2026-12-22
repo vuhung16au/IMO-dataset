@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Let
+\[
+S_n = \sum_{k=0}^n \binom{2n+1}{2k+1} 2^{3k} = \sum_{k=0}^n \binom{2n+1}{2k+1} 8^k.
+\]
+Expanding $(1 + \sqrt{8})^{2n+1}$ by the Binomial Theorem gives
+\[
+(1 + \sqrt{8})^{2n+1} = \sum_{j=0}^{2n+1} \binom{2n+1}{j} (\sqrt{8})^j = A_n + S_n \sqrt{8},
+\]
+where
+\[
+A_n = \sum_{k=0}^n \binom{2n+1}{2k} 8^k
+\]
+is an integer. Similarly,
+\[
+(1 - \sqrt{8})^{2n+1} = A_n - S_n \sqrt{8}.
+\]
+Multiplying these two equations yields
+\[
+A_n^2 - 8 S_n^2 = (1 + \sqrt{8})^{2n+1}(1 - \sqrt{8})^{2n+1} = (1 - 8)^{2n+1} = -7^{2n+1}.
+\]
+
+Suppose for the sake of contradiction that $5$ divides $S_n$. Reducing the above identity modulo $5$, we obtain
+\[
+A_n^2 \equiv -7^{2n+1} \equiv -2^{2n+1} = -2 \cdot 4^n \equiv -2(-1)^n \pmod{5}.
+\]
+Since $-2(-1)^n \equiv \pm 2 \pmod{5}$, this implies $A_n^2 \equiv 2$ or $3 \pmod{5}$. However, the squares modulo $5$ are $0^2 \equiv 0$, $(\pm 1)^2 \equiv 1$, and $(\pm 2)^2 \equiv 4 \pmod{5}$. This is a contradiction. Therefore, $S_n$ is not divisible by $5$ for any integer $n \ge 0$.

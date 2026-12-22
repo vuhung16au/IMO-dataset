@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+Let $R_i = \sum_{j=1}^{n} a_{ij}$ denote the sum of the $i$-th row, $C_j = \sum_{i=1}^{n} a_{ij}$ denote the sum of the $j$-th column, and $S = \sum_{i=1}^{n} R_i = \sum_{j=1}^{n} C_j$ denote the sum of all elements of $A$. Let
+\[
+x = \min(\{R_1, \ldots, R_n\} \cup \{C_1, \ldots, C_n\})
+\]
+be the smallest row or column sum of $A$.
+
+If $x \ge \frac{n}{2}$, then every row sum is at least $\frac{n}{2}$, so
+\[
+S = \sum_{i=1}^{n} R_i \ge n \cdot \frac{n}{2} = \frac{n^2}{2}.
+\]
+
+Now suppose $x < \frac{n}{2}$. By transposing $A$ if necessary (which preserves the hypotheses and the total sum $S$), we may assume that $x$ is attained by a row, say $R_i = x$. Let $y$ be the number of non-zero entries in row $i$. Since the entries of $A$ are non-negative integers, every non-zero entry is at least $1$, so
+\[
+y \le R_i = x < \frac{n}{2}.
+\]
+We now bound $S$ by summing the column sums $C_1, \ldots, C_n$:
+\begin{itemize}
+\item For each of the $y$ columns $j$ with $a_{ij} > 0$, we have $C_j \ge x$ by the definition of $x$.
+\item For each of the $n - y$ columns $j$ with $a_{ij} = 0$, the given condition states that $R_i + C_j \ge n$ (note that $a_{ij} = 0$ is not double-counted), so $C_j \ge n - R_i = n - x$.
+\end{itemize}
+Therefore,
+\[
+S = \sum_{j=1}^{n} C_j \ge yx + (n - y)(n - x) = \frac{n^2}{2} + \frac{(n - 2x)(n - 2y)}{2}.
+\]
+Since $x < \frac{n}{2}$ and $y < \frac{n}{2}$, we have $n - 2x > 0$ and $n - 2y > 0$, so $S > \frac{n^2}{2}$.
+
+In both cases, the sum of all elements of $A$ is at least $\frac{n^2}{2}$.

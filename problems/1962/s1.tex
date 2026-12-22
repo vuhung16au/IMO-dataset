@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+Let $n = 10k + 6$, where $k$ is a non-negative integer. If $k = 0$, then $n = 6$, which does not satisfy condition (b) since $6 \neq 4 \cdot 6$. Hence $k \ge 1$; let $m \ge 1$ be the number of digits in the decimal representation of $k$ (so $10^{m-1} \le k < 10^m$).
+
+Moving the last digit $6$ to the front of $k$ produces the number $6 \cdot 10^m + k$. By condition (b),
+$$6 \cdot 10^m + k = 4(10k + 6) = 40k + 24,$$
+which simplifies to
+$$39k = 6 \cdot 10^m - 24 \implies 13k = 2(10^m - 4).$$
+Thus $10^m \equiv 4 \pmod{13}$. Computing the powers of $10$ modulo $13$:
+\begin{align*}
+10^1 &\equiv 10 \pmod{13}, \\
+10^2 &\equiv 9 \pmod{13}, \\
+10^3 &\equiv 12 \pmod{13}, \\
+10^4 &\equiv 3 \pmod{13}, \\
+10^5 &\equiv 4 \pmod{13}.
+\end{align*}
+The smallest positive integer $m$ satisfying $10^m \equiv 4 \pmod{13}$ is $m = 5$. Substituting $m = 5$ gives
+$$k = \frac{2(10^5 - 4)}{13} = \frac{2 \cdot 99996}{13} = 2 \cdot 7692 = 15384,$$
+which indeed has $5$ digits. This yields $n = 153846$. (Indeed, $4 \times 153846 = 615384$.) Since $n = 10k + 6$ increases with $m$, the smallest such natural number is $153846$.

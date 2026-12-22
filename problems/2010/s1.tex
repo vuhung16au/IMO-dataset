@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+The only solutions are the constant functions $f(x) = c$ for all $x \in \mathbb{R}$, where $c = 0$ or $1 \le c < 2$.
+
+First, we verify that these functions satisfy the equation for all $x, y \in \mathbb{R}$:
+\begin{itemize}
+  \item If $f(x) = 0$ for all $x \in \mathbb{R}$, both sides equal $0$.
+  \item If $f(x) = c$ for all $x \in \mathbb{R}$ with $1 \le c < 2$, then $\lfloor f(y) \rfloor = \lfloor c \rfloor = 1$, so both sides equal $c$.
+\end{itemize}
+
+Conversely, suppose $f : \mathbb{R} \to \mathbb{R}$ satisfies $f(\lfloor x \rfloor y) = f(x) \lfloor f(y) \rfloor$ for all $x, y \in \mathbb{R}$. Setting $x = 0$ yields
+\[
+f(0) = f(0) \lfloor f(y) \rfloor
+\]
+for all $y \in \mathbb{R}$. We consider two cases.
+
+\medskip
+\noindent\textbf{Case 1:} $f(0) \neq 0$. \\
+Then $\lfloor f(y) \rfloor = 1$ for all $y \in \mathbb{R}$, so $1 \le f(y) < 2$ for all $y \in \mathbb{R}$. In particular, $\lfloor f(0) \rfloor = 1$. Setting $y = 0$ in the original equation gives
+\[
+f(0) = f(x) \lfloor f(0) \rfloor = f(x)
+\]
+for all $x \in \mathbb{R}$. Thus $f$ is a constant function $f(x) = c$ with $1 \le c < 2$.
+
+\medskip
+\noindent\textbf{Case 2:} $f(0) = 0$. \\
+Setting $x = y = 1$ gives $f(1) = f(1) \lfloor f(1) \rfloor$, so either $f(1) = 0$ or $\lfloor f(1) \rfloor = 1$ (i.e., $1 \le f(1) < 2$).
+\begin{itemize}
+  \item If $f(1) = 0$, setting $x = 1$ gives $f(y) = f(1) \lfloor f(y) \rfloor = 0$ for all $y \in \mathbb{R}$, so $f$ is identically $0$.
+  \item If $1 \le f(1) < 2$, then $\lfloor f(1) \rfloor = 1$. Setting $y = 1$ gives $f(\lfloor x \rfloor) = f(x)$ for all $x \in \mathbb{R}$. In particular, $f\left(\frac{1}{2}\right) = f(0) = 0$. Now setting $x = 2$ and $y = \frac{1}{2}$ yields
+  \[
+  f(1) = f\left(\lfloor 2 \rfloor \cdot \frac{1}{2}\right) = f(2) \left\lfloor f\left(\frac{1}{2}\right) \right\rfloor = f(2) \cdot 0 = 0,
+  \]
+  contradicting $1 \le f(1) < 2$.
+\end{itemize}
+Therefore, the only solutions are $f(x) = c$ with $c = 0$ or $1 \le c < 2$.

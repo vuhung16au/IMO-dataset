@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+
+For any natural number $x$, let $P(x)$ denote the product of its digits in decimal notation. Clearly $P(x) \ge 0$.
+
+If $x \le 11$, then
+\begin{equation*}
+x^2 - 10x - 22 = (x - 5)^2 - 47 \le 6^2 - 47 = -11 < 0 \le P(x),
+\end{equation*}
+so there are no solutions with $x \le 11$.
+
+Now suppose $x \ge 12$, and let $x$ have $m \ge 2$ digits with leading digit $d \in \{1, 2, \ldots, 9\}$. Then $x \ge d \cdot 10^{m-1}$, while each of the remaining $m - 1$ digits is at most $9$. Hence,
+\begin{equation*}
+P(x) \le d \cdot 9^{m-1} < d \cdot 10^{m-1} \le x.
+\end{equation*}
+On the other hand, for all $x \ge 13$, we have
+\begin{equation*}
+(x^2 - 10x - 22) - x = x(x - 11) - 22 \ge 13 \cdot 2 - 22 = 4 > 0,
+\end{equation*}
+so $x^2 - 10x - 22 > x > P(x)$. Thus there are no solutions with $x \ge 13$.
+
+Finally, for $x = 12$, we have $P(12) = 1 \cdot 2 = 2$ and $12^2 - 10(12) - 22 = 144 - 120 - 22 = 2$. Therefore, $x = 12$ is the unique solution.

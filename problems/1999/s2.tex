@@ -1,0 +1,42 @@
+\subsection*{Solution 1}
+(a) The least constant is $C = \frac{1}{8}$.
+
+(b) Equality holds if and only if two of the numbers $x_1, \dots, x_n$ are equal and the remaining $n - 2$ are zero (including the case where all $x_i$ are zero).
+
+To prove the inequality for $C = \frac{1}{8}$, observe that for all $x_1, \dots, x_n \ge 0$,
+\begin{align*}
+  \sum_{1 \le i < j \le n} x_i x_j (x_i^2 + x_j^2)
+  &\le \left( \sum_{k=1}^n x_k^2 \right) \left( \sum_{1 \le i < j \le n} x_i x_j \right) \\
+  &= \frac{1}{2} \left( \sum_{k=1}^n x_k^2 \right) \left( 2 \sum_{1 \le i < j \le n} x_i x_j \right) \\
+  &\le \frac{1}{2} \left( \frac{\sum_{k=1}^n x_k^2 + 2 \sum_{1 \le i < j \le n} x_i x_j}{2} \right)^2
+  = \frac{1}{8} \left( \sum_{i=1}^n x_i \right)^4,
+\end{align*}
+where the second inequality is AM-GM applied to $\sum_{k=1}^n x_k^2$ and $2 \sum_{1 \le i < j \le n} x_i x_j$.
+
+If $x_1 = x_2 = t \ge 0$ and $x_3 = \dots = x_n = 0$, then the left-hand side is $2t^4$ and the right-hand side is $\frac{1}{8}(2t)^4 = 2t^4$, so equality holds. Taking $t = 1$ shows that $C$ cannot be less than $\frac{1}{8}$, proving part (a).
+
+For part (b), suppose equality holds. If all $x_i = 0$, the condition is trivially satisfied. Otherwise, at least one $x_i$ is positive. For the first inequality above to be an equality, we must have $x_i x_j x_k^2 = 0$ for every triple of distinct indices $i, j, k$, which means at most two of the $x_i$ can be nonzero. If only one $x_i$ is nonzero, the left-hand side is $0$ while the right-hand side is $\frac{1}{8} x_i^4 > 0$, impossible. Thus exactly two of the $x_i$ are nonzero, say $x_1, x_2 > 0$ and $x_3 = \dots = x_n = 0$. Equality in the AM-GM step then requires $x_1^2 + x_2^2 = 2 x_1 x_2$, i.e., $x_1 = x_2$.
+
+\subsection*{Solution 2}
+We give an alternative proof of the bound $C = \frac{1}{8}$ and the equality cases by induction on $n \ge 2$.
+
+For $n = 2$, the inequality with $C = \frac{1}{8}$ is
+\[
+  x_1 x_2 (x_1^2 + x_2^2) \le \frac{1}{8} (x_1 + x_2)^4,
+\]
+which rearranges to $(x_1 - x_2)^4 \ge 0$. This holds for all $x_1, x_2 \ge 0$, with equality if and only if $x_1 = x_2$.
+
+Now let $n \ge 3$ and assume the result holds for $n - 1$. Without loss of generality, assume $0 \le x_1 \le x_2 \le \dots \le x_n$. If all $x_i = 0$, equality holds trivially. Otherwise, by homogeneity, we may scale so that $x_1 + x_2 + \dots + x_n = 1$. Let $S = x_3 + \dots + x_n$. Since $x_1 \le x_2 \le x_3 \le \dots \le x_n$ and $n \ge 3$, the average of $x_3, \dots, x_n$ is at least $\frac{1}{n}$, and in fact $x_1 + x_2 \le \frac{2}{n} \le \frac{2}{3}$, so $S \ge \frac{1}{3}$ (moreover, $x_1 + x_2 \le 2x_3 \le 2S$ gives $1 = x_1 + x_2 + S \le 3S$, so $S \ge \frac{1}{3}$).
+
+Replace $(x_1, x_2)$ by $(0, x_1 + x_2)$. The sum $\sum_{i=1}^n x_i$ remains $1$, while the left-hand side changes by
+\begin{align*}
+  &\bigl((x_1 + x_2)^3 - x_1^3 - x_2^3\bigr) S + 0 - x_1 x_2 (x_1^2 + x_2^2) \\
+  &\qquad = x_1 x_2 \bigl(3(x_1 + x_2) S - (x_1^2 + x_2^2)\bigr) \\
+  &\qquad \ge x_1 x_2 \bigl((x_1 + x_2) - (x_1^2 + x_2^2)\bigr) \\
+  &\qquad = x_1 x_2 \bigl(x_1(1 - x_1) + x_2(1 - x_2)\bigr) \ge 0,
+\end{align*}
+since $S \ge \frac{1}{3}$ and $0 \le x_1, x_2 \le 1$. Furthermore, since $x_1 + x_2 \le \frac{2}{3} < 1$, if $x_1 > 0$ then $x_2 > 0$ and $x_1(1 - x_1) + x_2(1 - x_2) > 0$, so the left-hand side strictly increases. Applying the inductive hypothesis to $(x_1 + x_2, x_3, \dots, x_n)$ yields
+\[
+  \sum_{1 \le i < j \le n} x_i x_j (x_i^2 + x_j^2) \le \frac{1}{8},
+\]
+with equality only if $x_1 = 0$ and two of $x_2, \dots, x_n$ are equal (to $\frac{1}{2}$) while the rest are $0$.

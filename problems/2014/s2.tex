@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+The greatest such positive integer is $k = \lfloor \sqrt{n - 1} \rfloor$.
+
+First, we show that if $k \le \lfloor \sqrt{n - 1} \rfloor$, i.e., $n \ge k^2 + 1$, then every peaceful configuration of $n$ rooks contains an empty $k \times k$ square. Label the rows $1, 2, \ldots, n$ from top to bottom and the columns $1, 2, \ldots, n$ from left to right. Let $R$ be the rook in row $1$, and suppose it lies in column $c$. Since $1 \le c \le n$ and $n \ge k^2 + 1 \ge k$, we can choose $k$ consecutive columns $a, a + 1, \ldots, a + k - 1$ (with $1 \le a \le n - k + 1$) that include column $c$ (for instance, $a = \min(c, n - k + 1)$).
+
+Because $n \ge k^2 + 1$, rows $2, 3, \ldots, k^2 + 1$ all exist on the board. Partition these $k^2$ rows into $k$ contiguous blocks of $k$ rows each, and consider the $k$ pairwise disjoint $k \times k$ squares formed by these $k$ blocks of rows together with columns $a, a + 1, \ldots, a + k - 1$. Since each of these $k$ columns contains exactly one rook, and column $c$ has its rook $R$ in row $1$ (outside rows $2, \ldots, k^2 + 1$), there are at most $k - 1$ rooks in the union of these $k$ squares. By the pigeonhole principle, at least one of the $k$ squares contains no rook.
+
+Conversely, we show that if $k > \lfloor \sqrt{n - 1} \rfloor$, i.e., $n \le k^2$, then there exists a peaceful configuration of $n$ rooks with no empty $k \times k$ square.
+
+We first construct such a configuration on a $k^2 \times k^2$ chessboard, with rows and columns indexed by $0, 1, \ldots, k^2 - 1$. For each pair $(a, b) \in \{0, 1, \ldots, k - 1\}^2$, place a rook at row $ak + b$ and column $bk + a$. As $(a, b)$ varies, both $ak + b$ and $bk + a$ take every value in $\{0, 1, \ldots, k^2 - 1\}$ exactly once, so this configuration is peaceful.
+
+Now consider any $k \times k$ square on this $k^2 \times k^2$ board, occupying rows $r_0, r_0 + 1, \ldots, r_0 + k - 1$ and columns $c_0, c_0 + 1, \ldots, c_0 + k - 1$, where $0 \le r_0, c_0 \le k^2 - k$. Let $a_1 = \lfloor r_0 / k \rfloor$ and $b_0 = r_0 - a_1 k \in \{0, 1, \ldots, k - 1\}$.
+\begin{itemize}
+  \item If $b_0 = 0$, the $k$ rows have $a = a_1$ and $b = 0, 1, \ldots, k - 1$, so their rooks lie in columns $a_1, k + a_1, 2k + a_1, \ldots, (k - 1)k + a_1$.
+  \item If $b_0 > 0$, the $k$ rows have $a = a_1$ for $b = b_0, \ldots, k - 1$ and $a = a_1 + 1$ for $b = 0, \ldots, b_0 - 1$ (note $a_1 + 1 \le k - 1$ since $r_0 \le k^2 - k$ and $b_0 > 0$ imply $a_1 \le k - 2$). Thus their rooks lie in columns
+  \[
+  a_1 + 1, \; k + a_1 + 1, \; \ldots, \; (b_0 - 1)k + a_1 + 1, \; b_0 k + a_1, \; \ldots, \; (k - 1)k + a_1.
+  \]
+\end{itemize}
+In both cases, when these $k$ column indices are arranged in increasing order, the smallest is at most $k - 1 \le c_0 + k - 1$, the largest is at least $(k - 1)k = k^2 - k \ge c_0$, and consecutive indices differ by at most $k$. Since $\{c_0, c_0 + 1, \ldots, c_0 + k - 1\}$ is a block of $k$ consecutive integers, it must contain at least one of these column indices, so the $k \times k$ square contains at least one rook.
+
+Finally, for $n < k^2$, restrict the above $k^2 \times k^2$ configuration to its top-left $n \times n$ subboard. If $t$ rooks remain in this subboard, they occupy $t$ distinct rows and $t$ distinct columns, leaving $n - t$ empty rows and $n - t$ empty columns. Placing $n - t$ additional rooks to match these empty rows and columns bijectively produces a peaceful configuration of $n$ rooks on the $n \times n$ board. Every $k \times k$ square in the $n \times n$ board is also a $k \times k$ square in the $k^2 \times k^2$ board, so it already contains at least one of the original $t$ rooks.

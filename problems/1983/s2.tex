@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+Since $C_1$ and $C_2$ are unequal circles intersecting at two distinct points, their common external tangents $P_1 P_2$ and $Q_1 Q_2$ intersect on the line of centers $O_1 O_2$ at the external center of similitude $O$. The homothety $\mathcal{H}$ centered at $O$ with positive scale factor $\frac{O_2 P_2}{O_1 P_1}$ maps $C_1$ to $C_2$, taking $O_1$ to $O_2$, $P_1$ to $P_2$, $Q_1$ to $Q_2$, and hence $M_1$ to $M_2$.
+
+Let $X$ be the second point of intersection of $C_1$ and $C_2$. Note that $O_1 O_2$ is the perpendicular bisector of $P_1 Q_1$, $P_2 Q_2$, and $AX$, and $M_1, M_2$ lie on $O_1 O_2$. Moreover, the line $OA$ cannot be tangent to $C_2$ at $A$: otherwise $O_2 A \perp OA$, and by $\mathcal{H}$ also $O_1 A \perp OA$, which would make $O_1, O_2, A$ collinear and contradict $A \neq X$. Thus $OA$ meets $C_2$ at a second point $A_2 \neq A$, and since $O_1 A$ and $O_2 A$ are not parallel, $\mathcal{H}(A) = A_2$.
+
+Extend $XA$ to meet line $P_1 P_2$ at $Y$. Since $XA$ is the radical axis of $C_1$ and $C_2$, the power of $Y$ with respect to both circles is the same:
+\[
+YP_1^2 = YA \cdot YX = YP_2^2,
+\]
+so $Y$ is the midpoint of $P_1 P_2$. Since $P_1 Q_1 \perp O_1 O_2$, $P_2 Q_2 \perp O_1 O_2$, and $XA \perp O_1 O_2$, the perpendicular projection of $Y$ onto $O_1 O_2$ is the midpoint of $M_1 M_2$. Hence $XA$ is the perpendicular bisector of $M_1 M_2$, which implies $AM_1 = AM_2$ and $XM_1 = XM_2$.
+
+We now show that $X$, $M_2$, and $A_2$ are collinear. Since $\mathcal{H}$ has positive scale factor, $A_2$ lies on the same side of $O_1 O_2$ as $A$, whereas $X$ lies on the opposite side of $O_1 O_2$. Furthermore, $\overrightarrow{M_1 A}$ and $\overrightarrow{M_2 A_2}$ have the same direction, so the angle from $\overrightarrow{M_2 M_1}$ (extended past $M_2$) to $\overrightarrow{M_2 A_2}$ equals $\angle M_2 M_1 A$. Because $AM_1 = AM_2$, we have $\angle M_2 M_1 A = \angle M_1 M_2 A$, and by reflection across $O_1 O_2$ we also have $\angle M_1 M_2 A = \angle M_1 M_2 X$. Since $X$ and $A_2$ lie on opposite sides of $O_1 O_2$ and $\overrightarrow{M_2 X}$ makes the same angle $\angle M_2 M_1 A$ with $\overrightarrow{M_2 M_1}$ as $\overrightarrow{M_2 A_2}$ makes with the opposite ray of $O_1 O_2$, the points $X$, $M_2$, and $A_2$ are collinear.
+
+Finally, in the isosceles triangle $\triangle O_2 A_2 X$ (where $O_2 A_2 = O_2 X$), we have $\angle M_2 A_2 O_2 = \angle X A_2 O_2 = \angle A_2 X O_2 = \angle M_2 X O_2$. By reflection across $O_1 O_2$, $\angle M_2 X O_2 = \angle M_2 A O_2$. Meanwhile, $\mathcal{H}$ maps $\triangle M_1 A O_1$ to $\triangle M_2 A_2 O_2$, so $\angle M_1 A O_1 = \angle M_2 A_2 O_2 = \angle M_2 A O_2$. Since $\mathcal{H}$ preserves orientation and maps $\overrightarrow{M_1 O_1}$ to $\overrightarrow{M_2 O_2}$ in the same direction along $O_1 O_2$, the directed angles (modulo $180^\circ$) satisfy
+\[
+\measuredangle(M_1 A, A O_1) = \measuredangle(M_2 A, A O_2),
+\]
+whence $\measuredangle(O_1 A, A O_2) = \measuredangle(M_1 A, A M_2)$. Since $O_1, O_2, M_1, M_2$ all lie on the same line $O_1 O_2$ (not containing $A$) and $M_1 O_1$ has the same orientation as $M_2 O_2$, it follows that the unoriented angles are equal:
+\[
+\angle O_1 A O_2 = \angle M_1 A M_2.
+\]

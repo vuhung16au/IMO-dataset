@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+Let $X$ be the orthogonal projection of $Q$ onto the plane $\pi$, so $QX \perp \pi$ and $QX > 0$. Notice that for $R = P$ the ratio $\frac{QP + PR}{QR}$ equals $1$, whereas for any $R \neq P$ in $\pi$, the triangle inequality in $\triangle QPR$ gives $QP + PR > QR$ (equality is impossible because $P, R \in \pi$ and $Q \notin \pi$). Thus the maximum ratio is strictly greater than $1$ and cannot occur at $R = P$.
+
+Fix any radius $d = PR > 0$. As $R$ varies on the circle in $\pi$ centered at $P$ of radius $d$, the numerator $QP + d$ is constant, so $\frac{QP + PR}{QR}$ is maximized when $QR = \sqrt{QX^2 + XR^2}$ is minimized, i.e., when $XR$ is minimized.
+
+\medskip
+\noindent\textbf{Case 1: $X = P$ (i.e., $QP \perp \pi$).}
+Then $QR = \sqrt{QP^2 + d^2}$, so the ratio is $\frac{QP + d}{\sqrt{QP^2 + d^2}}$. By the Cauchy--Schwarz inequality,
+\[
+(QP + d)^2 \le (1^2 + 1^2)(QP^2 + d^2) = 2(QP^2 + d^2),
+\]
+with equality if and only if $d = QP$. Hence, when $QP \perp \pi$, the maximizing points $R$ form the circle in $\pi$ centered at $P$ with radius $QP$.
+
+\medskip
+\noindent\textbf{Case 2: $X \neq P$.}
+For any $R$ with $PR = d$, the triangle inequality gives $XR \ge |PX - d|$, with equality if and only if $R$ lies on the ray $PX$ (starting at $P$ and passing through $X$). Thus any maximizing point $R$ must lie on the open ray $PX$.
+
+Let $S$ be the point on the line $PX$, on the opposite side of $P$ from $X$, such that $PS = PQ$. For any point $R$ on the ray $PX$, we have $SR = SP + PR = QP + PR$, so by the Law of Sines in $\triangle QSR$,
+\[
+\frac{QP + PR}{QR} = \frac{SR}{QR} = \frac{\sin\angle SQR}{\sin\angle QSR}.
+\]
+Because $Q, S, P, X$ are fixed and $R$ lies on the ray $PX$, the angle $\angle QSR = \angle QSX \in (0^\circ, 90^\circ)$ is constant (as $\triangle QSX$ has a right angle at $X$). Therefore, the ratio is maximized if and only if $\sin\angle SQR$ is maximized, which occurs when $\angle SQR = 90^\circ$.
+
+In isosceles triangle $QPS$ ($PQ = PS$), we have $\angle PQS = \angle PSQ = \angle QSX < 90^\circ$. As $R$ moves along the ray $PX$ from $P$ to $\infty$, the angle $\angle SQR$ increases strictly from $\angle PQS < 90^\circ$ to $180^\circ - \angle QSX > 90^\circ$, so there is a unique point $R$ on the ray $PX$ with $\angle SQR = 90^\circ$.
+
+In summary:
+\begin{itemize}
+    \item If $QP \perp \pi$, the maximizing points $R$ form the circle in $\pi$ centered at $P$ of radius $QP$.
+    \item If $QP$ is not perpendicular to $\pi$, let $X$ be the orthogonal projection of $Q$ onto $\pi$ and let $S$ be the point on the ray opposite to $PX$ with $PS = PQ$; there is a unique maximizing point $R$, namely the point on the ray $PX$ such that $\angle SQR = 90^\circ$.
+\end{itemize}

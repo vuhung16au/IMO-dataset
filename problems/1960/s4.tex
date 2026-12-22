@@ -1,0 +1,15 @@
+\subsection*{Solution 1}
+\textbf{Analysis.} Suppose $\triangle ABC$ is constructed, with $M$ the midpoint of $BC$, $H$ the foot of the altitude from $A$ to $BC$ (so $AH = h_a$), and $I$ the foot of the altitude from $B$ to $AC$ (so $BI = h_b$). Right triangle $AHM$ is determined by its leg $AH = h_a$ and hypotenuse $AM = m_a$. Let $X$ be the foot of the perpendicular from $M$ to $AC$. Then $\angle AXM = 90^\circ$, so $X$ lies on the circle with diameter $AM$. Moreover, since $MX \perp AC$ and $BI \perp AC$, we have $MX \parallel BI$; because $M$ is the midpoint of $BC$, $MX$ is a midline of $\triangle CBI$, whence $MX = \frac{1}{2}BI = \frac{h_b}{2}$.
+
+\textbf{Construction.}
+\begin{enumerate}
+\item Construct a right triangle $AHM$ with $\angle AHM = 90^\circ$, $AH = h_a$, and $AM = m_a$ (if $m_a = h_a$, take $M = H$ and let $\ell$ be the line through $H$ perpendicular to $AH$; otherwise let $\ell$ be the line $HM$).
+\item Construct the circle $\omega$ with diameter $AM$.
+\item Construct the circle centered at $M$ with radius $\frac{h_b}{2}$, and let $X$ be an intersection point of this circle with $\omega$ such that $X \neq A$ and line $AX$ is not parallel to $\ell$.
+\item Let $C$ be the intersection of line $AX$ with $\ell$.
+\item Let $B$ be the reflection of $C$ across $M$ (so that $M$ is the midpoint of $BC$).
+\end{enumerate}
+
+\textbf{Proof.} By step 5, $M$ is the midpoint of $BC$, so $AM = m_a$ is the median from $A$. Since $B$ and $C$ lie on $\ell$ and $AH \perp \ell$, $AH$ is the altitude from $A$ to $BC$, of length $h_a$. Because $X$ lies on the circle $\omega$ with diameter $AM$ and $X \neq A, M$ (since $h_b > 0$), we have $\angle AXM = 90^\circ$, so $MX \perp AC$. If $I$ is the foot of the altitude from $B$ to $AC$, then $MX \parallel BI$, and since $M$ is the midpoint of $BC$, $MX$ is a midline of $\triangle CBI$. Therefore $BI = 2MX = h_b$. Thus $\triangle ABC$ satisfies all the given conditions.
+
+(A non-degenerate triangle exists provided $m_a \ge h_a$ and $0 < \frac{h_b}{2} < m_a$, with at least one intersection point $X$ not making $AX \parallel \ell$.)

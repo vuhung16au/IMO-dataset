@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+By Dirichlet's theorem on primes in arithmetic progressions, there exist infinitely many primes $p \equiv 1 \pmod 8$. (Alternatively, infinitely many such primes exist because for any integer $k \ge 1$, every odd prime divisor of $(2k)^4 + 1$ satisfies $(2k)^8 \equiv 1 \pmod p$ and $(2k)^4 \equiv -1 \pmod p$, so $8 \mid p - 1$.)
+
+Fix any prime $p \ge 17$ with $p \equiv 1 \pmod 8$, and let $h = \lceil \sqrt{p} \rceil$. Since $p \equiv 1 \pmod 4$, $-1$ is a quadratic residue modulo $p$, so there exists an integer $x$ with $\frac{p}{2} < x < p$ such that $x^2 \equiv -1 \pmod p$. Because $p$ is odd, we may write
+\[
+x = \frac{p+1}{2} + t
+\]
+for some nonnegative integer $t$. Let $n = p - x$, so $1 \le n < \frac{p}{2}$ and $n^2 + 1 \equiv x^2 + 1 \equiv 0 \pmod p$, meaning $p \mid n^2 + 1$.
+
+We claim that $t \ge \frac{h-1}{2}$. Suppose for contradiction that $t < \frac{h-1}{2}$, so $2t + 1 < h$. Then
+\[
+0 \equiv 4(x^2 + 1) = (p + 1 + 2t)^2 + 4 \equiv (2t + 1)^2 + 4 \pmod p.
+\]
+On the other hand, since $2t + 1 < h = \lceil \sqrt{p} \rceil < \sqrt{p} + 1$ and $p \ge 17$, we have
+\[
+0 < (2t + 1)^2 + 4 < (\sqrt{p} + 1)^2 + 4 = p + 2\sqrt{p} + 5 < 2p.
+\]
+Thus $(2t + 1)^2 + 4$ is a positive multiple of $p$ strictly less than $2p$, which forces
+\[
+(2t + 1)^2 + 4 = p.
+\]
+However, $(2t+1)^2 \equiv 1 \pmod 8$, so $(2t+1)^2 + 4 \equiv 5 \pmod 8$, contradicting $p \equiv 1 \pmod 8$. This proves the claim.
+
+Consequently,
+\[
+n = p - x = \frac{p-1}{2} - t \le \frac{p-1}{2} - \frac{h-1}{2} = \frac{p - h}{2} \le \frac{p - \sqrt{p}}{2}.
+\]
+Rearranging gives $p \ge 2n + \sqrt{p} > 2n + \sqrt{2n}$, since $p > 2n$. Finally, as each fixed positive integer $n$ has only finitely many prime divisors of $n^2 + 1$, the infinitely many primes $p \ge 17$ with $p \equiv 1 \pmod 8$ must produce infinitely many distinct positive integers $n$ satisfying the required condition.

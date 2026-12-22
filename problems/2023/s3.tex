@@ -1,0 +1,52 @@
+\subsection*{Solution 1}
+
+The valid sequences are precisely all nondecreasing arithmetic progressions $a_n = a_1 + (n - 1)d$, where $a_1$ is a positive integer and $d$ is a nonnegative integer.
+
+First, if $a_n = a_1 + (n - 1)d$ with $d \ge 0$, then for every $n \ge 1$ we have
+\[
+  a_{n+1} a_{n+2} \cdots a_{n+k} = (a_n + d)(a_n + 2d)\cdots(a_n + kd) = P(a_n),
+\]
+where $P(x) = \prod_{j=1}^k (x + jd)$ is a monic polynomial of degree $k$ with nonnegative integer coefficients.
+
+Conversely, suppose $(a_n)_{n \ge 1}$ is a sequence of positive integers and $P(x) = x^k + c_{k-1}x^{k-1} + \dots + c_0$ ($c_i \in \mathbb{Z}_{\ge 0}$) satisfies $P(a_n) = a_{n+1}a_{n+2}\cdots a_{n+k}$ for all $n \ge 1$. Note that $P$ is strictly increasing on $\mathbb{Z}^+$.
+
+\paragraph{Claim 1.}
+Either $a_1 < a_2 < a_3 < \dots$ or the sequence $(a_n)$ is constant.
+
+\begin{proof}
+For any $n \ge 2$, dividing $P(a_n) = a_{n+1}\cdots a_{n+k}$ by $P(a_{n-1}) = a_n\cdots a_{n+k-1}$ gives
+\[
+  a_{n+k} = \frac{P(a_n)}{P(a_{n-1})} a_n.
+\]
+Suppose for the sake of contradiction that $a_n < a_{n-1}$ for some $n \ge 2$. Since $P$ is strictly increasing on $\mathbb{Z}^+$, we have $P(a_n) < P(a_{n-1})$, and thus $a_{n+k} < a_n$. Let $\ell \in \{n+1, \dots, n+k\}$ be the smallest index such that $a_\ell < a_n$. Then $a_{\ell-1} \ge a_n > a_\ell$, so we have found $\ell > n$ with $a_\ell < a_{\ell-1}$ and $a_\ell < a_n$. Repeating this argument produces an infinite strictly decreasing sequence of positive integers, which is impossible.
+
+Therefore $a_1 \le a_2 \le a_3 \le \dots$. If $a_n = a_{n-1}$ for some $n \ge 2$, then $a_{n+k} = \frac{P(a_n)}{P(a_{n-1})} a_n = a_n$, which by monotonicity forces $a_{n-1} = a_n = \dots = a_{n+k}$. Proceeding inductively forward shows that $a_m = c$ for all $m \ge n - 1$ (for some constant $c \in \mathbb{Z}^+$). Then $P(c) = c^k$, which implies $c_0 = c_1 = \dots = c_{k-1} = 0$ and hence $P(x) = x^k$. Downward induction using $a_{m-1}^k = P(a_{m-1}) = a_m \cdots a_{m+k-1} = c^k$ then shows that $a_m = c$ for all $m \ge 1$.
+\end{proof}
+
+Assume henceforth that $(a_n)$ is nonconstant, so by Claim 1 it is strictly increasing.
+
+\paragraph{Claim 2.}
+There exists a constant $C$ (depending only on $P$) such that $a_{n+1} < a_n + C$ for all $n \ge 1$.
+
+\begin{proof}
+Set $C = c_0 + c_1 + \dots + c_{k-1} + 1$. Then for every $x \in \mathbb{Z}^+$, we have $P(x) < x^k + C x^{k-1}$. Since $(a_n)$ is strictly increasing, $a_{n+j} \ge a_n + j > a_n$ for all $j \ge 1$, so
+\[
+  a_{n+1} \le a_{n+k} = \frac{P(a_n)}{a_{n+1} a_{n+2} \cdots a_{n+k-1}} < \frac{a_n^k + C a_n^{k-1}}{a_n^{k-1}} = a_n + C. \qedhere
+\]
+\end{proof}
+
+For each $n \ge 1$, consider the $k$-tuple of consecutive differences
+\[
+  \Delta(n) = (a_{n+1} - a_n, \, a_{n+2} - a_{n+1}, \, \dots, \, a_{n+k} - a_{n+k-1}).
+\]
+By Claim 2, each entry of $\Delta(n)$ belongs to $\{1, 2, \dots, C - 1\}$, so $\Delta(n)$ takes only finitely many values. Consequently, at least one tuple $(d_1, \dots, d_k)$ appears as $\Delta(n)$ for infinitely many $n$. For every such $n$, we have
+\[
+  P(a_n) = (a_n + d_1)(a_n + d_1 + d_2) \cdots (a_n + d_1 + \dots + d_k).
+\]
+Since $(a_n)$ is strictly increasing, $a_n$ takes infinitely many distinct values, so the two polynomials $P(x)$ and $\prod_{j=1}^k (x + d_1 + \dots + d_j)$ coincide identically.
+
+Because $P(x)$ uniquely determines its roots $-(d_1 + \dots + d_j)$ (ordered since $d_j \ge 1$), it uniquely determines the tuple $(d_1, \dots, d_k)$. Hence only one tuple $(d_1, \dots, d_k)$ can occur infinitely often as $\Delta(n)$, which means there exists $N$ such that $\Delta(n) = (d_1, \dots, d_k)$ for all $n \ge N$. Comparing $\Delta(n)$ and $\Delta(n+1)$ for $n \ge N$ gives $d_1 = d_2 = \dots = d_k =: d$, so $(a_n)_{n \ge N}$ is an arithmetic progression with common difference $d$, and
+\[
+  P(x) = (x + d)(x + 2d) \cdots (x + kd).
+\]
+Finally, if $a_{n+1}, \dots, a_{n+k}$ form an arithmetic progression with common difference $d$ for some $n \ge 1$, then $a_{n+1} - d > -d$ and $P(a_n) = a_{n+1}\cdots a_{n+k} = P(a_{n+1} - d)$. Since every factor $x + jd$ is positive and strictly increasing on $(-d, \infty)$, $P(x)$ is strictly increasing on $(-d, \infty)$, which forces $a_n = a_{n+1} - d$. By downward induction, $(a_n)_{n \ge 1}$ is an arithmetic progression with common difference $d$ for all $n \ge 1$.

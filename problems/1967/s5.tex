@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+
+Since $a_1, a_2, \ldots, a_8$ are not all zero, let $r_1 > r_2 > \cdots > r_k > 0$ ($k \ge 1$) be the distinct positive values among $|a_1|, |a_2|, \ldots, |a_8|$. For each $j \in \{1, 2, \ldots, k\}$, let $p_j$ be the number of indices $i$ such that $a_i = r_j$, and let $q_j$ be the number of indices $i$ such that $a_i = -r_j$ (so $p_j + q_j \ge 1$). Then for every natural number $n \ge 1$,
+\begin{equation*}
+c_n = \sum_{j=1}^k \bigl(p_j + (-1)^n q_j\bigr) r_j^n.
+\end{equation*}
+
+Observe first that if $n$ is even, then $p_j + (-1)^n q_j = p_j + q_j \ge 1$ for all $j$, so
+\begin{equation*}
+c_n = \sum_{j=1}^k (p_j + q_j) r_j^n > 0.
+\end{equation*}
+Thus $c_n = 0$ can occur only for odd $n$. Since infinitely many terms of $(c_n)$ are zero, there exist infinitely many odd natural numbers $n$ for which $c_n = 0$.
+
+We claim that $p_j = q_j$ for all $j = 1, 2, \ldots, k$. Suppose for the sake of contradiction that this is not the case, and let $j_0 \in \{1, \ldots, k\}$ be the smallest index such that $p_{j_0} \neq q_{j_0}$. For every odd $n$ with $c_n = 0$, the terms with $j < j_0$ vanish (since $p_j = q_j$), leaving
+\begin{equation*}
+0 = c_n = (p_{j_0} - q_{j_0}) r_{j_0}^n + \sum_{j = j_0 + 1}^k (p_j - q_j) r_j^n.
+\end{equation*}
+Dividing both sides by $r_{j_0}^n > 0$ and rearranging gives
+\begin{equation*}
+|p_{j_0} - q_{j_0}| = \left|\sum_{j = j_0 + 1}^k (p_j - q_j) \left(\frac{r_j}{r_{j_0}}\right)^n\right| \le \sum_{j = j_0 + 1}^k |p_j - q_j| \left(\frac{r_j}{r_{j_0}}\right)^n.
+\end{equation*}
+Because $0 < \frac{r_j}{r_{j_0}} < 1$ for every $j > j_0$, the right-hand side tends to $0$ as $n \to \infty$. Since there are infinitely many odd $n$ with $c_n = 0$, we can choose such an $n$ sufficiently large that the right-hand side is strictly less than $1$. However, $|p_{j_0} - q_{j_0}|$ is a positive integer, so $|p_{j_0} - q_{j_0}| \ge 1$, a contradiction. (In the case $j_0 = k$, the right-hand side is $0$, yielding $|p_k - q_k| = 0$, also a contradiction.)
+
+Therefore, $p_j = q_j$ for all $j = 1, 2, \ldots, k$. Consequently, for every odd $n$,
+\begin{equation*}
+c_n = \sum_{j=1}^k (p_j - q_j) r_j^n = 0,
+\end{equation*}
+while for every even $n$, $c_n > 0$. Thus $c_n = 0$ if and only if $n$ is an odd natural number.

@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+Setting $y = 2$ in condition (i) and using (ii) gives
+\[
+f(x + 2) = f\bigl(xf(2)\bigr) f(2) = 0
+\]
+for all $x \geq 0$. Hence $f(t) = 0$ for all $t \geq 2$.
+
+Next, let $y \in [0, 2)$ and set $x = 2 - y > 0$ in condition (i):
+\[
+f\bigl((2 - y)f(y)\bigr) f(y) = f(2) = 0.
+\]
+By condition (iii), $f(y) \neq 0$, so $f\bigl((2 - y)f(y)\bigr) = 0$. Applying (iii) again, we must have $(2 - y)f(y) \geq 2$, that is,
+\[
+f(y) \geq \frac{2}{2 - y} \qquad \text{for all } y \in [0, 2).
+\]
+
+Suppose for contradiction that $f(y_0) > \frac{2}{2 - y_0}$ for some $y_0 \in [0, 2)$. Define $y_1 = 2 - \frac{2}{f(y_0)}$. Since $f(y_0) > \frac{2}{2 - y_0} > 0$, we have $y_0 < y_1 < 2$, and $f(y_0) = \frac{2}{2 - y_1}$. Setting $x_1 = 2 - y_1 > 0$ and $y = y_0$ in (i) gives
+\[
+f(x_1 + y_0) = f\bigl(x_1 f(y_0)\bigr) f(y_0) = f(2) f(y_0) = 0.
+\]
+However, $0 \leq x_1 + y_0 = 2 - y_1 + y_0 < 2$, which contradicts condition (iii). Therefore, $f(y) = \frac{2}{2 - y}$ for all $y \in [0, 2)$.
+
+Thus the only possible solution is
+\[
+f(x) = \begin{cases} \dfrac{2}{2 - x} & \text{if } 0 \leq x < 2, \\[8pt] 0 & \text{if } x \geq 2. \end{cases}
+\]
+We verify that this function satisfies all conditions. Clearly $f(x) \geq 0$ for all $x \geq 0$, $f(2) = 0$, and $f(x) \neq 0$ for $0 \leq x < 2$. For any $x, y \geq 0$:
+\begin{itemize}
+\item If $y \geq 2$, then $x + y \geq 2$, so $f(xf(y)) f(y) = f(0) \cdot 0 = 0 = f(x + y)$.
+\item If $0 \leq y < 2$ and $x + y \geq 2$, then $x \geq 2 - y$, so $xf(y) = \frac{2x}{2 - y} \geq 2$. Thus $f(xf(y)) = 0$ and $f(x + y) = 0$, so both sides of (i) equal $0$.
+\item If $0 \leq y < 2$ and $x + y < 2$, then $xf(y) = \frac{2x}{2 - y} < 2$, so
+\[
+f\bigl(xf(y)\bigr) f(y) = \frac{2}{2 - \frac{2x}{2 - y}} \cdot \frac{2}{2 - y} = \frac{2}{2 - (x + y)} = f(x + y).
+\]
+\end{itemize}
+Hence this function is the unique solution.

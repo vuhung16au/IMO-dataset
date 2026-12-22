@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+\textbf{(a)}
+Consider the pair $(r, P)$, where $r$ is the number of integers on the blackboard strictly greater than $1$, and $P$ is the product of all $2026$ integers on the blackboard. Initially, $r = 2026$ and $P > 1$.
+
+In any move, Confucius selects two integers $m > 1$ and $n > 1$ and replaces them with
+\[
+  d = \gcd(m, n) \qquad \text{and} \qquad q = \frac{\operatorname{lcm}(m, n)}{\gcd(m, n)} = \frac{mn}{d^2}.
+\]
+Notice that:
+\begin{itemize}
+  \item At least one of $d$ and $q$ is greater than $1$ (if $d = 1$, then $q = mn > 1$). Thus $r$ can never drop to $0$; there is always at least one integer greater than $1$ on the board.
+  \item If $d = 1$, then $q = mn > 1$, so the two numbers $m > 1$ and $n > 1$ are replaced by $1$ and $mn > 1$, strictly decreasing $r$ by $1$.
+  \item If $d > 1$, then the product $P$ is replaced by $P \cdot \frac{dq}{mn} = \frac{P}{d} < P$. Meanwhile, $d > 1$ and $q \ge 1$, so $r$ either stays the same (if $q > 1$) or strictly decreases by $1$ (if $q = 1$).
+\end{itemize}
+Thus, each move strictly decreases $(r, P)$ in lexicographical order. Since $r \ge 1$ and $P \ge 1$ are positive integers, the process must terminate after finitely many moves. When no further moves are possible, there cannot be two integers greater than $1$ on the board, so $r = 1$. That is, exactly one integer $M > 1$ remains on the blackboard.
+
+\medskip
+\noindent\textbf{(b)}
+Fix an arbitrary prime $p$. For any state of the blackboard with integers $t_1, t_2, \dots, t_{2026}$, consider the quantity
+\[
+  g_p = \gcd\bigl(\nu_p(t_1),\, \nu_p(t_2),\, \dots,\, \nu_p(t_{2026})\bigr),
+\]
+where $\nu_p(t)$ denotes the exponent of $p$ in the prime factorization of $t$ (with $\gcd(0, 0, \dots, 0) = 0$).
+
+Suppose a move replaces $m$ and $n$ with $d = \gcd(m,n)$ and $q = \operatorname{lcm}(m,n)/\gcd(m,n)$. Let $x = \nu_p(m)$ and $y = \nu_p(n)$, and assume without loss of generality that $x \le y$. Then
+\[
+  \nu_p(d) = \min(x, y) = x \qquad \text{and} \qquad \nu_p(q) = \max(x, y) - \min(x, y) = y - x.
+\]
+Since $\gcd(x, y - x) = \gcd(x, y)$, the greatest common divisor $g_p$ is invariant under every move.
+
+At the end of the process, $2025$ of the integers on the blackboard are equal to $1$ (each having $\nu_p(1) = 0$), and the remaining integer is $M$. Hence the final value of $g_p$ is $\gcd(\nu_p(M), 0, \dots, 0) = \nu_p(M)$. If the initial integers on the blackboard are $a_1, a_2, \dots, a_{2026}$, invariance of $g_p$ gives
+\[
+  \nu_p(M) = \gcd\bigl(\nu_p(a_1),\, \nu_p(a_2),\, \dots,\, \nu_p(a_{2026})\bigr)
+\]
+for every prime $p$. Therefore, $M$ is uniquely determined by the initial numbers and does not depend on the choices of Confucius.

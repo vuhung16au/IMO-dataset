@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+We prove the following more general statement by induction on $k \ge 1$: any finite collection of coins of denominations $\frac{1}{n}$ ($n \in \mathbb{Z}_{>0}$) with total value at most $k - \frac{1}{2}$ can be partitioned into at most $k$ groups, each of total value at most $1$. Setting $k = 100$ will then yield the desired result.
+
+For the base case $k = 1$, the total value of all coins is at most $\frac{1}{2} \le 1$, so placing all coins into a single group (or zero groups if there are no coins) suffices.
+
+Now let $k \ge 2$, and assume the statement holds for $k - 1$. Given a finite collection of coins of total value at most $k - \frac{1}{2}$, we repeatedly apply the following operations as long as any of them is possible:
+\begin{enumerate}
+  \item[(a)] If two coins have the same even denomination $\frac{1}{2m}$ ($m \ge 1$), replace them with a single coin of denomination $\frac{1}{m}$. Any valid partition of the new collection yields a valid partition of the original collection by splitting the coin of value $\frac{1}{m}$ back into two coins of value $\frac{1}{2m}$.
+  \item[(b)] If there is a coin of denomination $1$, place it into its own group of value $1$ and remove it from the collection.
+  \item[(c)] If there are $2m + 1$ coins of the same odd denomination $\frac{1}{2m+1}$ ($m \ge 1$), place those $2m + 1$ coins into a single group of value $1$ and remove them from the collection.
+\end{enumerate}
+Each operation strictly decreases the number of coins, so this process must terminate. Note that if operation (b) or (c) is ever performed, we form one group of value $1$, and the remaining coins have total value at most $(k - 1) - \frac{1}{2}$, so by the induction hypothesis they can be partitioned into at most $k - 1$ groups of value at most $1$, giving at most $k$ groups in total.
+
+Thus we may assume that the process terminates without ever using (b) or (c). In the resulting collection, the total value is still at most $k - \frac{1}{2}$, there are no coins of denomination $1$, at most one coin of denomination $\frac{1}{2m}$ for each $m \ge 1$, and at most $2m$ coins of denomination $\frac{1}{2m+1}$ for each $m \ge 1$.
+
+Create $k$ boxes $B_0, B_1, \ldots, B_{k-1}$ and distribute the coins of denomination $\frac{1}{n}$ with $n \le 2k$ as follows:
+\begin{itemize}
+  \item Place the coin of denomination $\frac{1}{2}$ (if present) into $B_0$. Its total value is at most $\frac{1}{2} < 1$.
+  \item For each $1 \le m \le k - 1$, place all coins of denominations $\frac{1}{2m+1}$ and $\frac{1}{2m+2}$ into $B_m$. Since there are at most $2m$ coins of value $\frac{1}{2m+1}$ and at most one coin of value $\frac{1}{2m+2}$, the total value in $B_m$ is at most
+  \[
+  \frac{2m}{2m + 1} + \frac{1}{2m + 2} = 1 - \frac{1}{2m + 1} + \frac{1}{2m + 2} < 1.
+  \]
+\end{itemize}
+
+All remaining coins have denomination $\frac{1}{n}$ with $n \ge 2k + 1$, so each has value at most $\frac{1}{2k + 1}$. Process these remaining coins one by one, placing each into any box $B_m$ ($0 \le m \le k - 1$) whose total value remains at most $1$ after adding the coin.
+
+Suppose for contradiction that some remaining coin cannot be placed into any of the $k$ boxes. Then every box $B_m$ must already have total value strictly greater than $1 - \frac{1}{2k + 1}$. Summing over all $k$ boxes, the total value of the coins in the boxes is strictly greater than
+\[
+k\left(1 - \frac{1}{2k + 1}\right) = k - \frac{k}{2k + 1} > k - \frac{1}{2},
+\]
+contradicting that the total value of all coins is at most $k - \frac{1}{2}$. Therefore, all coins are successfully placed into the $k$ boxes, each of total value at most $1$.

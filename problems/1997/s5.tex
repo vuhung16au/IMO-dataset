@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+The solutions are $(a,b) = (1,1)$, $(16,2)$, and $(27,3)$.
+
+It is straightforward to check that $(1,1)$ is a solution, and that if $a = 1$ or $b = 1$, then $a = b = 1$. Assume now that $a, b > 1$.
+
+If $p$ is a prime dividing $a$, then $p$ divides $b^a$, so $p \mid b$; symmetrically, any prime dividing $b$ divides $a$. Moreover, for every prime $p$, comparing the $p$-adic valuations on both sides of $a^{b^2} = b^a$ gives
+\[
+  b^2 \cdot v_p(a) = a \cdot v_p(b), \quad \text{so} \quad \frac{v_p(a)}{v_p(b)} = \frac{a}{b^2}.
+\]
+Let $d = \gcd(a, b^2)$ and write $a = de$ and $b^2 = df$ with $\gcd(e, f) = 1$. Then for every prime $p$, $e \cdot v_p(b) = f \cdot v_p(a)$, so $e \mid v_p(a)$ and $f \mid v_p(b)$ with $v_p(a)/e = v_p(b)/f$. Setting $c = \prod_p p^{v_p(a)/e} > 1$, we have
+\[
+  a = c^e \quad \text{and} \quad b = c^f.
+\]
+Substituting these into $a^{b^2} = b^a$ yields $c^{e b^2} = c^{f a}$, so $e b^2 = f a$, or equivalently
+\[
+  e c^{2f} = f c^e.
+\]
+We analyze the relative sizes of $e$ and $2f$:
+\begin{itemize}
+  \item If $e = 2f$, then $e c^{2f} = f c^e$ gives $e = f$, impossible since $e, f \ge 1$.
+
+  \item If $e < 2f$, then $f = e c^{2f - e}$. Since $\gcd(e, f) = 1$ and $e \mid f$, we must have $e = 1$, so $f = c^{2f - 1}$. Because $c \ge 2$ and $f \ge 1$, we have $c^{2f - 1} \ge 2^{2f - 1} > f$ for all $f \ge 1$ (since $2^{2f-1} \ge 2^f > f$), a contradiction.
+
+  \item If $e > 2f$, then $e = f c^{e - 2f}$. Since $\gcd(e, f) = 1$ and $f \mid e$, we must have $f = 1$, so $e = c^{e - 2}$ with $e \ge 3$ and $c \ge 2$.
+  For $e \ge 5$, we have $c^{e-2} \ge 2^{e-2} > e$ (as $2^3 = 8 > 5$ and $2^{e-2}$ grows faster than $e$). Thus $e \in \{3, 4\}$:
+  \begin{itemize}
+    \item If $e = 3$, then $3 = c^1$, so $c = 3$, giving $a = 3^3 = 27$ and $b = 3^1 = 3$.
+    \item If $e = 4$, then $4 = c^2$, so $c = 2$, giving $a = 2^4 = 16$ and $b = 2^1 = 2$.
+  \end{itemize}
+\end{itemize}
+Both $(16,2)$ and $(27,3)$ satisfy $a^{b^2} = b^a$ (indeed, $16^4 = 2^{16}$ and $27^9 = 3^{27}$). Thus the only solutions are $(1,1)$, $(16,2)$, and $(27,3)$.

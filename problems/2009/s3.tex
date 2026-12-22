@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+Write $s(n) = s_n$ for all $n \ge 1$. Since the subsequences $(s(s(n)))_{n \ge 1}$ and $(s(s(n) + 1))_{n \ge 1}$ are arithmetic progressions, there exist integers $D, D', A, B$ (with $D, D' > 0$ because $s$ is strictly increasing) such that
+\[
+s(s(n)) = Dn + A \qquad \text{and} \qquad s(s(n) + 1) = D'n + B
+\]
+for all $n \ge 1$. Since $s(n) < s(n) + 1 \le s(n+1)$ and $s$ is strictly increasing, we have
+\[
+Dn + A = s(s(n)) < s(s(n) + 1) \le s(s(n+1)) = D(n+1) + A
+\]
+for all $n \ge 1$. Dividing by $n$ and letting $n \to \infty$ forces $D = D'$. Substituting $D' = D$ back into the inequality gives $0 < B - A \le D$.
+
+For each $n \ge 1$, let $d_n = s(n+1) - s(n) \ge 1$. Because $s$ is strictly increasing on the positive integers, $s(y) - s(x) \ge y - x$ for all positive integers $y > x$. Applying this with $x = s(n)$ and $y = s(n+1)$ yields
+\[
+d_n = s(n+1) - s(n) \le s(s(n+1)) - s(s(n)) = \bigl(D(n+1) + A\bigr) - (Dn + A) = D.
+\]
+Thus $d_n \in \{1, 2, \dots, D\}$ for all $n \ge 1$, so the sequence $(d_n)_{n \ge 1}$ attains both a minimum $m = \min_{n \ge 1} d_n$ and a maximum $M = \max_{n \ge 1} d_n$.
+
+Choose $a \ge 1$ such that $d_a = s(a+1) - s(a) = M$. Since $s(s(a+1)) - s(s(a)) = D$, we can write
+\[
+\sum_{k = s(s(a))}^{s(s(a+1)) - 1} d_k = s(s(s(a+1))) - s(s(s(a))) = \bigl(D s(a+1) + A\bigr) - \bigl(D s(a) + A\bigr) = D M.
+\]
+This sum has $D$ terms, each at most $M$, so every term must equal $M$. In particular,
+\[
+M = d_{s(s(a))} = s(s(a) + 1) - s(s(a)) = (Da + B) - (Da + A) = B - A.
+\]
+By the exact same argument, choosing $b \ge 1$ such that $d_b = m$ gives
+\[
+\sum_{k = s(s(b))}^{s(s(b+1)) - 1} d_k = s(s(s(b+1))) - s(s(s(b))) = D m,
+\]
+and since each of the $D$ terms is at least $m$, we obtain $m = d_{s(s(b))} = B - A$.
+
+Therefore $m = M = B - A$, so $s(n+1) - s(n) = B - A$ for all $n \ge 1$, which proves that $(s_n)_{n \ge 1}$ is an arithmetic progression.

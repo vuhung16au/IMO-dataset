@@ -1,0 +1,37 @@
+\subsection*{Solution 1}
+
+Define
+\[
+f(x) = \sum_{k=1}^{70} \frac{k}{x - k}
+\]
+for $x \in \mathbb{R} \setminus \{1, 2, \ldots, 70\}$.
+
+On each of the open intervals $(-\infty, 1), (1, 2), \ldots, (69, 70), (70, \infty)$, every summand $\frac{k}{x - k}$ is continuous and strictly decreasing, so $f(x)$ is continuous and strictly decreasing on each interval.
+
+\begin{itemize}
+\item For $x < 1$, we have $x - k < 0$ for every $k \in \{1, 2, \ldots, 70\}$, so $f(x) < 0 < \frac{5}{4}$. Thus there are no solutions in $(-\infty, 1)$.
+\item For each $m \in \{1, 2, \ldots, 69\}$, as $x \to m^+$, the term $\frac{m}{x - m}$ tends to $+\infty$ while all other terms remain bounded, so $\lim_{x \to m^+} f(x) = +\infty$. Similarly, as $x \to (m + 1)^-$, the term $\frac{m + 1}{x - (m + 1)}$ tends to $-\infty$ while all other terms remain bounded, so $\lim_{x \to (m+1)^-} f(x) = -\infty$. Because $f$ is continuous and strictly decreasing on $(m, m + 1)$, there is a unique root $x_m \in (m, m + 1)$ of $f(x) = \frac{5}{4}$, and $f(x) \geq \frac{5}{4}$ on $(m, m + 1)$ if and only if $x \in (m, x_m]$.
+\item On $(70, \infty)$, we have $\lim_{x \to 70^+} f(x) = +\infty$ and $\lim_{x \to +\infty} f(x) = 0$. Since $f$ is continuous and strictly decreasing on $(70, \infty)$ and $0 < \frac{5}{4} < +\infty$, there is a unique root $x_{70} \in (70, \infty)$ of $f(x) = \frac{5}{4}$, and $f(x) \geq \frac{5}{4}$ on $(70, \infty)$ if and only if $x \in (70, x_{70}]$.
+\end{itemize}
+
+Hence, the set of real numbers $x$ satisfying $f(x) \geq \frac{5}{4}$ is the union of the $70$ pairwise disjoint intervals
+\[
+(1, x_1] \cup (2, x_2] \cup \cdots \cup (70, x_{70}].
+\]
+
+Moreover, $x_1, x_2, \ldots, x_{70}$ are the $70$ distinct roots of $f(x) = \frac{5}{4}$. Multiplying both sides by $\prod_{j=1}^{70} (x - j)$ yields the degree-$70$ polynomial equation
+\[
+\frac{5}{4} \prod_{j=1}^{70} (x - j) - \sum_{k=1}^{70} k \prod_{j \neq k} (x - j) = 0.
+\]
+The leading coefficient (of $x^{70}$) is $\frac{5}{4}$, and the coefficient of $x^{69}$ is
+\[
+-\frac{5}{4} \sum_{j=1}^{70} j - \sum_{k=1}^{70} k = -\frac{9}{4} \sum_{k=1}^{70} k.
+\]
+By Vieta's formulas,
+\[
+\sum_{k=1}^{70} x_k = \frac{\frac{9}{4} \sum_{k=1}^{70} k}{\frac{5}{4}} = \frac{9}{5} \sum_{k=1}^{70} k.
+\]
+Therefore, the sum of the lengths of the $70$ intervals is
+\[
+\sum_{k=1}^{70} (x_k - k) = \sum_{k=1}^{70} x_k - \sum_{k=1}^{70} k = \frac{4}{5} \sum_{k=1}^{70} k = \frac{4}{5} \cdot \frac{70 \cdot 71}{2} = 28 \cdot 71 = 1988.
+\]

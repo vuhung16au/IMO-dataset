@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+
+Let $ABCD$ be a tetrahedron, and suppose for the sake of contradiction that at no vertex do the lengths of the three incident edges form the sides of a triangle.
+
+Let $AB$ be a longest edge of the tetrahedron (i.e., $AB \ge \max(AC, AD, BC, BD, CD)$). Consider the vertex $A$, where the three edges $AB, AC, AD$ meet. Since $AB \ge AC$ and $AB \ge AD$, the only way these three lengths can fail to satisfy the triangle inequalities is if
+\begin{equation*}
+AB \ge AC + AD.
+\end{equation*}
+Similarly, considering the vertex $B$, where the three edges $BA, BC, BD$ meet and $BA \ge BC, BD$, we must have
+\begin{equation*}
+AB \ge BC + BD.
+\end{equation*}
+Adding these two inequalities gives
+\begin{equation*}
+2AB \ge AC + AD + BC + BD.
+\end{equation*}
+
+On the other hand, because $A, B, C, D$ are the vertices of a tetrahedron, no three of them are collinear. Applying the strict triangle inequality to $\triangle ABC$ and $\triangle ABD$, we obtain
+\begin{equation*}
+AB < AC + BC \qquad \text{and} \qquad AB < AD + BD.
+\end{equation*}
+Adding these two strict inequalities yields
+\begin{equation*}
+2AB < AC + AD + BC + BD,
+\end{equation*}
+which contradicts $2AB \ge AC + AD + BC + BD$.
+
+Therefore, at least one vertex has three incident edges whose lengths can form a triangle.

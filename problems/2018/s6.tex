@@ -1,0 +1,58 @@
+\subsection*{Solution 1}
+
+Call a convex quadrilateral $PQRS$ \emph{quasi-harmonic} if $PQ \cdot RS = QR \cdot SP$.
+
+Perform an inversion centered at $X$ with radius $1$, sending $A, B, C, D$ to $A^*, B^*, C^*, D^*$, respectively. Since $X$ lies inside $ABCD$, the rays $XA^*, XB^*, XC^*, XD^*$ appear in the same cyclic order around $X$ as $XA, XB, XC, XD$. Moreover, using the given angle conditions $\angle XAB = \angle XCD$ and $\angle XBC = \angle XDA$, we compute the interior angles of $A^*B^*C^*D^*$:
+\begin{align*}
+\angle D^*A^*B^* &= \angle D^*A^*X + \angle XA^*B^* = \angle XDA + \angle XBA = \angle XBC + \angle XBA = \angle ABC, \\
+\angle A^*B^*C^* &= \angle A^*B^*X + \angle XB^*C^* = \angle XAB + \angle XCB = \angle XCD + \angle XCB = \angle BCD, \\
+\angle B^*C^*D^* &= \angle B^*C^*X + \angle XC^*D^* = \angle XBC + \angle XDC = \angle XDA + \angle XDC = \angle CDA, \\
+\angle C^*D^*A^* &= \angle C^*D^*X + \angle XD^*A^* = \angle XCD + \angle XAD = \angle XAB + \angle XAD = \angle DAB.
+\end{align*}
+Since $ABCD$ is convex, all four angles of $A^*B^*C^*D^*$ are less than $180^\circ$, so $A^*B^*C^*D^*$ is also a convex quadrilateral. Furthermore, by the inversion distance formula,
+\[
+A^*B^* \cdot C^*D^* = \frac{AB}{XA \cdot XB} \cdot \frac{CD}{XC \cdot XD} = \frac{BC}{XB \cdot XC} \cdot \frac{DA}{XD \cdot XA} = B^*C^* \cdot D^*A^*,
+\]
+so $A^*B^*C^*D^*$ is also quasi-harmonic.
+
+\paragraph{Claim.}
+A convex quasi-harmonic quadrilateral is uniquely determined up to similarity by its ordered tuple of angles.
+
+\begin{proof}
+Suppose $PQRS$ and $P'Q'R'S'$ are two convex quasi-harmonic quadrilaterals with $\angle P = \angle P'$, $\angle Q = \angle Q'$, $\angle R = \angle R'$, and $\angle S = \angle S'$. Scale $P'Q'R'S'$ so that $P'Q' = PQ$, and superpose $P'Q'$ onto $PQ$ with $R', S'$ on the same side of $PQ$ as $R, S$. Then $R'$ lies on ray $QR$, $S'$ lies on ray $PS$, and $R'S' \parallel RS$.
+
+Suppose for contradiction that $R'S'$ does not coincide with $RS$. Without loss of generality, assume $QR' > QR$ and $PS' > PS$.
+\begin{itemize}
+  \item If $QR \parallel PS$, then $R'S' = RS$, so $PQ \cdot R'S' = PQ \cdot RS = QR \cdot PS < QR' \cdot PS'$, a contradiction.
+  \item If rays $QR$ and $PS$ meet (on the $R, S$ side of $PQ$), then $R'S' < RS$, giving the same contradiction $PQ \cdot R'S' < QR' \cdot PS'$.
+  \item If rays $RQ$ and $SP$ meet at a point $T$ (on the $P, Q$ side of $RS$), let $q = TQ > 0$, $p = TP > 0$, and $k = \frac{TR'}{TR} = \frac{TS'}{TS} = \frac{R'S'}{RS} > 1$. Then $QR' = k \cdot TR - q$ and $PS' = k \cdot TS - p$, while $PQ \cdot RS = QR \cdot PS = (TR - q)(TS - p)$. Therefore,
+  \begin{align*}
+  QR' \cdot PS' - PQ \cdot R'S' &= (k \cdot TR - q)(k \cdot TS - p) - k(TR - q)(TS - p) \\
+  &= (k - 1)(k \cdot TR \cdot TS - pq) > 0,
+  \end{align*}
+  since $k > 1$, $TR > q$, and $TS > p$. This contradicts $QR' \cdot PS' = PQ \cdot R'S'$.
+\end{itemize}
+Hence $R'S' = RS$, so $P'Q'R'S'$ and $PQRS$ are similar.
+\end{proof}
+
+By the Claim, the convex quasi-harmonic quadrilaterals $D^*A^*B^*C^*$ and $ABCD$ are similar (with the same orientation, since both $D^*, A^*, B^*, C^*$ and $A, B, C, D$ are ordered consistently around $X$). Let $\Phi$ be the orientation-preserving similarity sending $(D^*, A^*, B^*, C^*)$ to $(A, B, C, D)$, and let $Y = \Phi(X)$, which lies inside $ABCD$. Then
+\begin{align*}
+\angle YAB &= \angle XD^*A^* = \angle XAD, &
+\angle YBC &= \angle XA^*B^* = \angle XBA, \\
+\angle YCD &= \angle XB^*C^* = \angle XCB, &
+\angle YDA &= \angle XC^*D^* = \angle XDC.
+\end{align*}
+Let $X_1, X_2, X_3, X_4$ be the reflections of $X$ across lines $AB, BC, CD, DA$, respectively. At vertex $A$, we have $AX_1 = AX = AX_4$ and
+\[
+\angle YAX_1 = \angle YAB + \angle XAB = \angle XAD + \angle XAB = \angle YAD + \angle XAD = \angle YAX_4.
+\]
+Hence $\triangle YAX_1 \cong \triangle YAX_4$, so $YX_1 = YX_4$. By the same argument at $B, C, D$, we obtain $YX_1 = YX_2 = YX_3 = YX_4$.
+
+Moreover, if we measure angles around $A$ from ray $AB$ ($0$) to ray $AD$ ($\alpha \in (0, \pi)$), then $X$ lies at angle $\theta \in (0, \alpha)$, $Y$ lies at angle $\alpha - \theta \in (0, \alpha)$, and $X_1$ lies at angle $-\theta \in (-\alpha, 0)$. Since $(\alpha - \theta) - (-\theta) = \alpha \in (0, \pi)$, segment $YX_1$ intersects the open ray $AB$. Applying the same reasoning at $B$, segment $YX_1$ intersects the open segment $AB$ at a point $P_1$. Similarly, $YX_2, YX_3, YX_4$ intersect the open segments $BC, CD, DA$ at points $P_2, P_3, P_4$, respectively.
+
+From $\triangle YAX_1 \cong \triangle YAX_4$, we have $\angle AX_1Y = \angle AX_4Y$, so $\angle AX_1P_1 = \angle AX_4P_4$. By reflection across $AB$ and $DA$, $\angle AXP_1 = \angle AX_1P_1$ and $\angle AXP_4 = \angle AX_4P_4$, whence $\angle AXP_1 = \angle AXP_4$. Thus $XA$ is the internal angle bisector of $\angle P_4 X P_1$. Analogously, $XB, XC, XD$ are the internal angle bisectors of $\angle P_1 X P_2$, $\angle P_2 X P_3$, $\angle P_3 X P_4$, respectively. Since $P_1, P_2, P_3, P_4$ lie on the open sides of $ABCD$ and $X$ is in the interior of $ABCD$, the rays $XP_1, XP_2, XP_3, XP_4$ lie in cyclic order around $X$, and therefore
+\begin{align*}
+\angle BXA + \angle DXC &= \left(\angle P_1 X B + \angle P_1 X A\right) + \left(\angle P_3 X D + \angle P_3 X C\right) \\
+&= \frac{1}{2}\left(\angle P_1 X P_2 + \angle P_4 X P_1 + \angle P_3 X P_4 + \angle P_2 X P_3\right) \\
+&= \frac{1}{2} \cdot 360^\circ = 180^\circ.
+\end{align*}

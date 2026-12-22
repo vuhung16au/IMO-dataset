@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+
+Since $\tan\alpha$ and $\tan\beta$ are defined, we have $\alpha \neq 90^\circ$ and $\beta \neq 90^\circ$, so $\cos\alpha \neq 0$ and $\cos\beta \neq 0$. Moreover, $0^\circ < \gamma < 180^\circ$, so $\cos\frac{\gamma}{2} \neq 0$. Multiplying both sides of the given equation by $\cos\alpha \cos\beta \cos\frac{\gamma}{2}$, we obtain
+\begin{equation*}
+(a + b)\cos\alpha \cos\beta \cos\frac{\gamma}{2} = \sin\frac{\gamma}{2}\bigl(a\sin\alpha \cos\beta + b\cos\alpha \sin\beta\bigr).
+\end{equation*}
+Rearranging the terms by grouping those with $a$ and those with $b$ gives
+\begin{equation*}
+a\cos\beta\left(\cos\alpha \cos\frac{\gamma}{2} - \sin\alpha \sin\frac{\gamma}{2}\right) + b\cos\alpha\left(\cos\beta \cos\frac{\gamma}{2} - \sin\beta \sin\frac{\gamma}{2}\right) = 0.
+\end{equation*}
+By the cosine addition formula, this becomes
+\begin{equation*}
+a\cos\beta \cos\left(\alpha + \frac{\gamma}{2}\right) + b\cos\alpha \cos\left(\beta + \frac{\gamma}{2}\right) = 0.
+\end{equation*}
+Since $\alpha + \beta + \gamma = 180^\circ$, we have $\frac{\gamma}{2} = 90^\circ - \frac{\alpha + \beta}{2}$, and therefore
+\begin{equation*}
+\alpha + \frac{\gamma}{2} = 90^\circ + \frac{\alpha - \beta}{2}, \qquad \beta + \frac{\gamma}{2} = 90^\circ - \frac{\alpha - \beta}{2}.
+\end{equation*}
+It follows that
+\begin{equation*}
+\cos\left(\alpha + \frac{\gamma}{2}\right) = -\sin\frac{\alpha - \beta}{2} \qquad \text{and} \qquad \cos\left(\beta + \frac{\gamma}{2}\right) = \sin\frac{\alpha - \beta}{2}.
+\end{equation*}
+Substituting these into our equation yields
+\begin{equation*}
+\sin\frac{\alpha - \beta}{2}\bigl(b\cos\alpha - a\cos\beta\bigr) = 0.
+\end{equation*}
+By the Law of Sines, $a = 2R\sin\alpha$ and $b = 2R\sin\beta$, where $R$ is the circumradius of the triangle. Hence,
+\begin{equation*}
+b\cos\alpha - a\cos\beta = 2R(\sin\beta\cos\alpha - \sin\alpha\cos\beta) = 2R\sin(\beta - \alpha) = -4R\sin\frac{\alpha - \beta}{2}\cos\frac{\alpha - \beta}{2}.
+\end{equation*}
+Our equation therefore simplifies to
+\begin{equation*}
+-4R\sin^2\frac{\alpha - \beta}{2}\cos\frac{\alpha - \beta}{2} = 0.
+\end{equation*}
+Since $0^\circ < \alpha, \beta < 180^\circ$, we have $\left|\frac{\alpha - \beta}{2}\right| < 90^\circ$, so $\cos\frac{\alpha - \beta}{2} > 0$. Consequently, $\sin\frac{\alpha - \beta}{2} = 0$, which forces $\alpha = \beta$ and $a = b$. Thus, the triangle is isosceles.

@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+Let $I_1$ and $I_2$ be the incenters of $\triangle ABD$ and $\triangle ACD$, respectively. We first show that $AK = AL = AD$.
+
+Let $K'$ and $L'$ be the points on segments $AB$ and $AC$, respectively, such that $AK' = AL' = AD$ (these points lie strictly on segments $AB$ and $AC$ because $AD < AB$ and $AD < AC$ in right triangles $ABD$ and $ACD$). Let the line through $K'$ perpendicular to $AB$ meet ray $AD$ at $X$. Since $AK' = AD$, $\angle K'AX = \angle DAB$, and $\angle AK'X = \angle ADB = 90^\circ$, we have $\triangle AK'X \cong \triangle ADB$.
+
+In particular, $\triangle AK'X$ and $\triangle ADB$ have the same inradius $r_1$. Since $I_1$ lies on the angle bisector of $\angle DAB = \angle K'AX$ at distance $r_1$ from both $AB$ and $AD$, $I_1$ is also the incenter of $\triangle AK'X$. Consequently, $K'I_1$ bisects the right angle $\angle AK'X$, so $\angle AK'I_1 = 45^\circ$.
+
+On the other hand, $\triangle AK'L'$ is an isosceles right triangle with $AK' = AL'$ and $\angle K'AL' = 90^\circ$, so $\angle AK'L' = 45^\circ$. Because both $I_1$ and $L'$ lie on the same side of line $AB$, it follows that $I_1$ lies on the line $K'L'$. By an identical argument applied to $\triangle ACD$, $I_2$ also lies on the line $K'L'$. Since $I_1$ and $I_2$ lie in the interiors of the disjoint triangles $ABD$ and $ACD$, they are distinct, so $K'L'$ is the line $I_1 I_2$. Thus $K = K'$ and $L = L'$, giving $AK = AL = AD$.
+
+Therefore,
+\[
+T = \mathrm{Area}(\triangle AKL) = \frac{1}{2} AK \cdot AL = \frac{1}{2} AD^2,
+\]
+while
+\[
+S = \mathrm{Area}(\triangle ABC) = \frac{1}{2} BC \cdot AD.
+\]
+Let $M$ be the midpoint of the hypotenuse $BC$. Since $\triangle ABC$ is right-angled at $A$, we have $AM = \frac{1}{2} BC$. In $\triangle AMD$ (which is right-angled at $D$ if $D \neq M$), we have $AD \leq AM = \frac{1}{2} BC$, so $BC \geq 2AD$. Hence
+\[
+S = \frac{1}{2} BC \cdot AD \geq AD^2 = 2T,
+\]
+with equality if and only if $D = M$, i.e., $AB = AC$.

@@ -1,0 +1,79 @@
+\subsection*{Solution 1}
+
+If $A, B, C$ are collinear, then $m(ABC) = 0$ and the inequality holds trivially since $m(\cdot) \ge 0$. Assume henceforth that $\triangle ABC$ is non-degenerate. For any three points $P, Q, R$, let $[PQR]$ denote the area of $\triangle PQR$; when $P, Q, R$ are non-collinear, the altitude to side $QR$ has length $\frac{2[PQR]}{QR}$, so
+\[
+m(PQR) = \frac{2[PQR]}{\max(PQ, QR, RP)}.
+\]
+
+We first prove two auxiliary lemmas.
+
+\medskip
+\noindent\textbf{Lemma 1.} \emph{If $Y$ lies on segment $DE$ and $F$ is any point in the plane, then $FY \le \max(FD, FE)$.}
+
+\begin{proof}
+Let $H$ be the foot of the perpendicular from $F$ to line $DE$. Since $Y$ lies on segment $DE$, we have $HY \le \max(HD, HE)$. By the Pythagorean theorem,
+\[
+FY^2 = FH^2 + HY^2 \le FH^2 + \max(HD, HE)^2 = \max(FD^2, FE^2),
+\]
+so $FY \le \max(FD, FE)$.
+\end{proof}
+
+\noindent\textbf{Lemma 2.} \emph{For any points $P, Q, R$ in the plane and any point $S$ on segment $QR$, we have $m(PQR) \ge m(PQS)$.}
+
+\begin{proof}
+If $P, Q, R$ are collinear, then $P, Q, S$ are also collinear and $m(PQR) = 0 = m(PQS)$. If $S = Q$, then $m(PQS) = 0 \le m(PQR)$, and if $S = R$, equality holds. Assume now that $P, Q, R$ are non-collinear and $S$ lies strictly between $Q$ and $R$. Let $h_V(T)$ denote the altitude from vertex $V$ in triangle $T$.
+\begin{enumerate}
+    \item The altitudes from $P$ in $\triangle PQR$ and $\triangle PQS$ are both equal to the distance from $P$ to line $QR$, so $h_P(PQR) = h_P(PQS)$.
+    \item Since $S$ lies on segment $QR$, the distance from $R$ to line $PQ$ is greater than the distance from $S$ to line $PQ$, so $h_R(PQR) > h_S(PQS)$.
+    \item Let $H$ be the foot of the perpendicular from $Q$ to line $PR$, so $h_Q(PQR) = QH$, and let $k$ be the line through $P$ parallel to $QR$.
+    \begin{itemize}
+        \item If $H$ lies on ray $PR$, then because ray $PS$ lies inside $\angle QPR$, segment $QH$ must intersect ray $PS$ at some point $T$. Thus $h_Q(PQR) = QH \ge QT \ge h_Q(PQS)$.
+        \item If $H$ lies on the ray opposite to $PR$ (strictly past $P$), then $H$ and $Q$ lie on opposite sides of $k$ (since $Q$ and $R$ lie on the same side of $k$). Hence segment $QH$ intersects $k$ at some point $U$, giving
+        \[
+        h_Q(PQR) = QH \ge QU \ge \mathrm{dist}(Q, k) = \mathrm{dist}(P, QR) = h_P(PQS).
+        \]
+    \end{itemize}
+\end{enumerate}
+Thus each altitude of $\triangle PQR$ is at least $\min(h_P(PQS), h_S(PQS), h_Q(PQS)) = m(PQS)$, so $m(PQR) \ge m(PQS)$.
+\end{proof}
+
+We now prove the desired inequality by considering two cases.
+
+\medskip
+\noindent\textbf{Case 1: $X$ lies inside or on the boundary of $\triangle ABC$.}
+
+Without loss of generality, assume $BC$ is a longest side of $\triangle ABC$, so $AB \le BC$ and $AC \le BC$, and $m(ABC) = \frac{2[ABC]}{BC}$. Since $X$ lies in the closed triangle $ABC$, we have
+\[
+[ABC] = [ABX] + [AXC] + [XBC].
+\]
+We claim that every side of $\triangle ABX$, $\triangle AXC$, and $\triangle XBC$ has length at most $BC$. Indeed, if $X = C$, this is immediate; otherwise, ray $CX$ intersects segment $AB$ at some point $Y$. By Lemma~1, $CY \le \max(CA, CB) = BC$, and $AY, BY \le AB \le BC$. Since $X$ lies on segment $CY$, applying Lemma~1 again gives
+\[
+AX \le \max(AC, AY) \le BC, \qquad BX \le \max(BC, BY) \le BC.
+\]
+By the same argument (intersecting ray $AX$ with segment $BC$), $CX \le \max(CA, CB) = BC$ as well.
+
+Consequently, for each $T \in \{\triangle ABX, \triangle AXC, \triangle XBC\}$, either $T$ is degenerate (in which case $m(T) = 0 = \frac{2[T]}{BC}$) or its longest side is at most $BC$, so $m(T) \ge \frac{2[T]}{BC}$. Summing over the three triangles gives
+\[
+m(ABX) + m(AXC) + m(XBC) \ge \frac{2([ABX] + [AXC] + [XBC])}{BC} = \frac{2[ABC]}{BC} = m(ABC).
+\]
+
+\medskip
+\noindent\textbf{Case 2: $X$ lies outside $\triangle ABC$.}
+
+There are two geometric possibilities:
+\begin{itemize}
+    \item \emph{Subcase 2a:} One of the segments $XA, XB, XC$ intersects the opposite side of $\triangle ABC$. Without loss of generality, suppose segment $BX$ intersects segment $AC$ at $O$. Applying Lemma~2 to $\triangle ABX$ (with $O \in BX$) and to $\triangle CBX$ (with $O \in BX$) gives
+    \[
+    m(ABX) \ge m(ABO) \qquad \text{and} \qquad m(XBC) \ge m(OBC).
+    \]
+    Since $A, O, C$ are collinear, $m(AOC) = 0 \le m(AXC)$. Because $O$ lies on the boundary of $\triangle ABC$, Case~1 applies to $O$, yielding
+    \[
+    m(ABC) \le m(ABO) + m(AOC) + m(OBC) \le m(ABX) + m(AXC) + m(XBC).
+    \]
+    \item \emph{Subcase 2b:} None of $XA, XB, XC$ intersects the opposite side of $\triangle ABC$. Then one of the vertices $A, B, C$ lies inside or on the boundary of the triangle formed by $X$ and the other two vertices. Without loss of generality, suppose $C$ lies inside or on $\triangle ABX$. Then ray $AC$ intersects segment $BX$ at some point $O$ such that $C$ lies on segment $AO$. Applying Lemma~2 twice gives
+    \[
+    m(ABX) \ge m(ABO) \ge m(ABC),
+    \]
+    and therefore $m(ABC) \le m(ABX) \le m(ABX) + m(AXC) + m(XBC)$.
+\end{itemize}
+In all cases, the inequality holds.

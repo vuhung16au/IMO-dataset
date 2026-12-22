@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+From $x + y + z = a$, we have $x + y = a - z$. Squaring both sides and using $x^2 + y^2 = b^2 - z^2$ and $xy = z^2$ gives
+$$(a - z)^2 = (x + y)^2 = x^2 + y^2 + 2xy = (b^2 - z^2) + 2z^2 = b^2 + z^2.$$
+Expanding the left-hand side and cancelling $z^2$ yields
+$$a^2 - 2az = b^2 \implies 2az = a^2 - b^2.$$
+
+We consider two cases depending on whether $a = 0$:
+\begin{itemize}
+\item If $a = 0$, the equation $0 = -b^2$ requires $b = 0$ (if $a = 0$ and $b \neq 0$, there are no solutions). When $a = b = 0$, the system becomes $x + y = -z$ and $xy = z^2$. Over the real numbers, $x^2 + y^2 + z^2 = 0$ forces $x = y = z = 0$. (Over the complex numbers, the solutions are $(x, y, z) = (t\omega, t\omega^2, t)$ and $(t\omega^2, t\omega, t)$ for arbitrary $t \in \mathbb{C}$, where $\omega = e^{2\pi i/3}$.)
+\item If $a \neq 0$, we obtain
+$$z = \frac{a^2 - b^2}{2a}.$$
+Then
+$$x + y = a - z = \frac{a^2 + b^2}{2a}, \qquad xy = z^2 = \frac{(a^2 - b^2)^2}{4a^2}.$$
+Hence $x$ and $y$ are the roots of the quadratic equation
+$$t^2 - \frac{a^2 + b^2}{2a}t + \frac{(a^2 - b^2)^2}{4a^2} = 0.$$
+The discriminant of this quadratic is
+$$\Delta = \frac{(a^2 + b^2)^2 - 4(a^2 - b^2)^2}{4a^2} = \frac{(3b^2 - a^2)(3a^2 - b^2)}{4a^2}.$$
+Thus the solutions are
+$$z = \frac{a^2 - b^2}{2a}, \qquad x, y = \frac{a^2 + b^2 \pm \sqrt{(3b^2 - a^2)(3a^2 - b^2)}}{4a}$$
+(in either order for $x$ and $y$).
+\end{itemize}
+
+Now we determine the conditions on $a$ and $b$ so that $x, y, z$ are distinct positive real numbers.
+\begin{enumerate}
+\item Since $x, y, z > 0$, we must have $a = x + y + z > 0$.
+\item Since $a > 0$ and $z = \frac{a^2 - b^2}{2a} > 0$, we must have $a^2 - b^2 > 0$, i.e., $|b| < a$.
+\item Since $x$ and $y$ are distinct real numbers, we must have $\Delta > 0$, which means $(3b^2 - a^2)(3a^2 - b^2) > 0$. Because $|b| < a$, the factor $3a^2 - b^2 > 2a^2 > 0$ is automatically positive, so we require $3b^2 - a^2 > 0$, i.e., $|b| > \frac{a}{\sqrt{3}}$.
+\end{enumerate}
+
+Conversely, suppose $a > 0$ and $\frac{a}{\sqrt{3}} < |b| < a$. Then $z = \frac{a^2 - b^2}{2a} > 0$ and $\Delta > 0$, so $x$ and $y$ are distinct real numbers. Moreover, $x + y = \frac{a^2 + b^2}{2a} > 0$ and $xy = z^2 > 0$, which implies $x > 0$ and $y > 0$. Finally, $z$ cannot equal $x$ or $y$: if $z = x$, then $xy = z^2$ would imply $y = z = x$, contradicting $x \neq y$.
+
+Therefore, $x, y, z$ are distinct positive numbers if and only if
+$$a > 0 \qquad \text{and} \qquad \frac{a}{\sqrt{3}} < |b| < a.$$

@@ -1,0 +1,36 @@
+\subsection*{Solution 1}
+
+Let $I$ be the incenter of $\triangle ABC$, which is the intersection of the internal angle bisectors $AA_1, BB_1, CC_1$. Note that $A_0, B_0, C_0$ are the excenters of $\triangle ABC$ opposite $A, B, C$, respectively, so $I$ lies on $AA_0, BB_0, CC_0$ and in the interior of $\triangle ABC$.
+
+\begin{itemize}
+\item[(i)] Since $BI$ and $BA_0$ are the internal and external bisectors of $\angle ABC$, we have $\angle IBA_0 = 90^\circ$. Similarly, $\angle ICA_0 = 90^\circ$. Thus $I, B, A_0, C$ lie on the circle with diameter $IA_0$.
+
+Moreover, $\angle BIC = 180^\circ - \frac{1}{2}\angle ABC - \frac{1}{2}\angle BCA = 90^\circ + \frac{1}{2}\angle BAC$, so
+\[
+\angle BA_0C = 180^\circ - \angle BIC = 90^\circ - \frac{1}{2}\angle BAC.
+\]
+On the other hand, since $ABA_1C$ is cyclic, $\angle BA_1C = 180^\circ - \angle BAC = 2\angle BA_0C$. Because $A_1B = A_1C$ and both $A_1$ and the midpoint of $IA_0$ lie on the perpendicular bisector of $BC$ on the opposite side of $BC$ from $A$, it follows that $A_1$ is the center of the circle through $I, B, A_0, C$, and hence $IA_1 = A_1A_0$.
+
+Consequently, $\triangle IBA_1$ and $\triangle A_0BA_1$ have equal bases $IA_1 = A_1A_0$ and share the same altitude from $B$, so they have equal areas. Similarly, $\triangle ICA_1$ and $\triangle A_0CA_1$ have equal areas. Adding these gives
+\[
+\mathrm{Area}(IBA_0C) = 2\,\mathrm{Area}(IBA_1C).
+\]
+By the same argument, $\mathrm{Area}(ICB_0A) = 2\,\mathrm{Area}(ICB_1A)$ and $\mathrm{Area}(IAC_0B) = 2\,\mathrm{Area}(IAC_1B)$. Since $A \in B_0C_0$, $B \in C_0A_0$, and $C \in A_0B_0$, the quadrilaterals $IBA_0C$, $ICB_0A$, and $IAC_0B$ partition $\triangle A_0B_0C_0$, while $IBA_1C$, $ICB_1A$, and $IAC_1B$ partition the hexagon $AC_1BA_1CB_1$. Summing the three area relations yields
+\[
+\mathrm{Area}(\triangle A_0B_0C_0) = 2\,\mathrm{Area}(AC_1BA_1CB_1).
+\]
+
+\item[(ii)] Since $\mathrm{Area}(AC_1BA_1CB_1) = \mathrm{Area}(\triangle ABC) + \mathrm{Area}(\triangle BA_1C) + \mathrm{Area}(\triangle CB_1A) + \mathrm{Area}(\triangle AC_1B)$, part (i) reduces the desired inequality to
+\[
+\mathrm{Area}(\triangle BA_1C) + \mathrm{Area}(\triangle CB_1A) + \mathrm{Area}(\triangle AC_1B) \geq \mathrm{Area}(\triangle ABC).
+\]
+Let $H$ be the orthocenter of $\triangle ABC$; since $\triangle ABC$ is acute-angled, $H$ lies inside $\triangle ABC$. Let $H_A$ be the reflection of $H$ across $BC$. Since $\angle BH_AC = \angle BHC = 180^\circ - \angle BAC$, the point $H_A$ lies on the circumcircle of $\triangle ABC$ on the arc $BC$ not containing $A$. Because $A_1$ is the midpoint of this arc, the distance from $A_1$ to $BC$ is at least the distance from $H_A$ to $BC$. Therefore,
+\[
+\mathrm{Area}(\triangle BA_1C) \geq \mathrm{Area}(\triangle BH_AC) = \mathrm{Area}(\triangle BHC).
+\]
+Similarly, $\mathrm{Area}(\triangle CB_1A) \geq \mathrm{Area}(\triangle CHA)$ and $\mathrm{Area}(\triangle AC_1B) \geq \mathrm{Area}(\triangle AHB)$. Adding these three inequalities gives
+\[
+\mathrm{Area}(\triangle BA_1C) + \mathrm{Area}(\triangle CB_1A) + \mathrm{Area}(\triangle AC_1B) \geq \mathrm{Area}(\triangle BHC) + \mathrm{Area}(\triangle CHA) + \mathrm{Area}(\triangle AHB) = \mathrm{Area}(\triangle ABC).
+\]
+Hence $\mathrm{Area}(\triangle A_0B_0C_0) \geq 4\,\mathrm{Area}(\triangle ABC)$.
+\end{itemize}

@@ -1,0 +1,62 @@
+\subsection*{Solution 1}
+For a positive integer $m$, let $\operatorname{rad}(m)$ denote the product of the distinct prime factors of $m$. Define a strict partial order $\prec$ on the terms of the sequence by
+\[
+  a_m \prec a_n \iff m < n \text{ and } \operatorname{rad}(a_m) \mid \operatorname{rad}(a_n).
+\]
+Call a term $a_n$ \emph{$\prec$-minimal} if there is no $m < n$ with $a_m \prec a_n$.
+
+\medskip
+\noindent\textbf{Claim 1.} For any integer $x \ge a_1$, the following conditions are equivalent:
+\begin{enumerate}
+  \item $x$ appears in the sequence;
+  \item $\gcd(x, a_i) > 1$ for every $i \ge 1$ such that $a_i < x$;
+  \item $\gcd(x, a_i) > 1$ for every $i \ge 1$ such that $a_i$ is $\prec$-minimal and $a_i < x$.
+\end{enumerate}
+
+\begin{proof}
+Since the sequence is strictly increasing, the terms $a_i < x$ are precisely those before the first term $\ge x$.
+\begin{itemize}
+  \item $(1) \implies (2)$: If $x = a_1$, condition (2) holds vacuously. If $x = a_n$ for $n \ge 2$, then by definition $\gcd(a_n, a_i) > 1$ for all $i < n$.
+  \item $(2) \implies (3)$: Immediate.
+  \item $(3) \implies (2)$: For any $a_i < x$, either $a_i$ is $\prec$-minimal, or there exists a $\prec$-minimal $a_m \prec a_i$ (by finiteness of $\{1, \dots, i-1\}$). Then $a_m < a_i < x$ and $\operatorname{rad}(a_m) \mid \operatorname{rad}(a_i)$, so $\gcd(x, a_m) > 1$ implies $\gcd(x, a_i) > 1$.
+  \item $(2) \implies (1)$: If $x = a_1$, it appears. Otherwise $x > a_1$; since the sequence is strictly increasing and unbounded, let $n \ge 1$ be the largest index with $a_n < x$. Then $a_n < x \le a_{n+1}$ and $\gcd(x, a_i) > 1$ for all $i \le n$, so by the minimality of $a_{n+1}$ we must have $x = a_{n+1}$. \qedhere
+\end{itemize}
+\end{proof}
+
+Call a prime $p$ \emph{large} if $p > a_1^2$, and \emph{small} if $p \le a_1^2$.
+
+\medskip
+\noindent\textbf{Claim 2.} For every $n \ge 1$, if $a_n$ is divisible by a large prime, then $a_n$ is not $\prec$-minimal.
+
+\begin{proof}
+We proceed by strong induction on $n \ge 1$. For $n = 1$, $a_1$ has no prime divisors larger than $a_1^2 \ge a_1$, so the claim holds vacuously.
+
+For $n \ge 2$, suppose $a_n = p c$, where $p > a_1^2$ is a large prime and $c \ge 1$. Since $\gcd(a_n, a_1) > 1$, we may choose a prime $q$ dividing $\gcd(a_1, a_n)$; note that $q \le a_1$. Consider the geometric progression $c, qc, q^2 c, \dots$. Since
+\[
+  \frac{a_n}{a_1} = \frac{pc}{a_1} \ge \frac{p}{a_1} > a_1 \ge q,
+\]
+and $c < a_n$, there exists a nonnegative integer $k \ge 0$ such that
+\[
+  a_1 \le q^k c < a_n.
+\]
+(Specifically, if $c \ge a_1$, take $k = 0$; if $c < a_1$, the smallest $k$ with $q^k c \ge a_1$ satisfies $q^k c < q a_1 < a_n$.)
+
+We show that $q^k c$ appears in the sequence using Claim 1. Let $a_i$ be any $\prec$-minimal term with $a_i < q^k c$. Then $a_i < a_n$, so $i < n$. By the induction hypothesis, $a_i$ is not divisible by the large prime $p$. Since $\gcd(a_n, a_i) > 1$ (as $i < n$) and $p \nmid a_i$, we must have $\gcd(c, a_i) > 1$, and therefore $\gcd(q^k c, a_i) > 1$. By Claim 1, $q^k c$ appears in the sequence, say $q^k c = a_m$ with $m < n$. Since every prime factor of $q^k c$ divides $a_n$, we have $\operatorname{rad}(a_m) \mid \operatorname{rad}(a_n)$, so $a_m \prec a_n$. Thus $a_n$ is not $\prec$-minimal.
+\end{proof}
+
+Let $P$ be the set of all small primes ($p \le a_1^2$), and set
+\[
+  L = \prod_{p \in P} p.
+\]
+By Claim 2, every $\prec$-minimal term $a_i$ has only prime factors in $P$. Furthermore, if an integer $x \ge a_1$ appears in the sequence, say $x = a_n$, then $\gcd(x, a_i) > 1$ for all $i < n$ (by definition) and also for all $i > n$ (since $\gcd(a_i, a_n) > 1$ by definition of $a_i$); hence $\gcd(x, a_i) > 1$ for \emph{all} $\prec$-minimal $a_i$ (and in particular for $a_i = x$ if $x$ is $\prec$-minimal).
+
+Consequently, for any integer $x \ge a_1$:
+\begin{itemize}
+  \item If $x$ appears in the sequence, then $\gcd(x, a_i) > 1$ for all $\prec$-minimal $a_i$. Since every $\prec$-minimal $a_i$ has only prime factors in $P$, we have $\gcd(x + L, a_i) = \gcd(x, a_i) > 1$ for all $\prec$-minimal $a_i$ (and in particular all those $< x + L$), so by Claim 1, $x + L$ also appears in the sequence.
+  \item Conversely, if $x + L$ appears in the sequence, then $\gcd(x + L, a_i) > 1$ for all $\prec$-minimal $a_i$, so $\gcd(x, a_i) > 1$ for all $\prec$-minimal $a_i < x$, and by Claim 1, $x$ also appears in the sequence.
+\end{itemize}
+Thus, for all $x \ge a_1$, $x$ belongs to the sequence if and only if $x + L$ belongs to the sequence. Let $T \ge 1$ be the number of terms of the sequence in the half-open interval $[a_1, a_1 + L)$ (note $T \ge 1$ since $a_1$ is in this interval). Because the sequence is strictly increasing and $x \mapsto x + L$ is an order-preserving bijection between the terms in $[a_1 + mL, a_1 + (m+1)L)$ and $[a_1 + (m+1)L, a_1 + (m+2)L)$ for every $m \ge 0$, it follows by induction on $n$ that
+\[
+  a_{n + T} = a_n + L
+\]
+for every positive integer $n$.

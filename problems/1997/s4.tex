@@ -1,0 +1,41 @@
+\subsection*{Solution 1}
+
+\noindent\textbf{(a)} For each $i \in \{1, 2, \dots, n\}$, call the union of the $i$-th row and the $i$-th column the $i$-th \emph{cross}. Every off-diagonal cell $(i,j)$ ($i \neq j$) belongs to exactly two crosses (the $i$-th and the $j$-th), whereas every diagonal cell $(i,i)$ belongs to only one cross (the $i$-th).
+
+Suppose a silver matrix exists for $n = 1997$. Then each element $s \in S = \{1, 2, \dots, 3993\}$ appears in every cross, and hence appears at least $1997$ times across all $1997$ crosses. On the other hand, if $s$ appears $d_s$ times on the main diagonal and $o_s$ times off the main diagonal, then the number of occurrences of $s$ counted across all crosses is $d_s + 2o_s$ (Wait: $s$ could appear more than once in the same cross, so let us count carefully: summing the number of appearances of $s$ in each of the $n$ crosses gives $d_s + 2o_s$, wait—no, if $s$ appears in every cross, then in each of the $n$ crosses it appears at least once, which only tells us $d_s + 2o_s \ge n$, NOT parity!).
+
+WAIT A MINUTE! Let's check that parity argument in `s4_evanchen.tex` and `s4_kalva.tex`!
+Let's re-read `s4_kalva.tex`:
+"If we list all the elements in the rows followed by all the elements in the columns, then we have listed every element in the array twice, so each number in $S$ must appear an even number of times. But considering the $i$th row with the $i$th column, we have also given $n$ complete copies of $S$ together with an additional copy of the numbers on the diagonal. If $n$ is odd, then each of the $2n-1$ numbers appears an odd number of times in the $n$ complete copies, and at most $n$ numbers can have this converted to an even number by an appearance on the diagonal."
+AHA!! Why does each cross have ONLY ONE copy of $S$?!
+Because a cross (the $i$-th row and $i$-th column) has $2n - 1$ cells! And $|S| = 2n - 1$!
+Since the $i$-th row and $i$-th column together have $2n-1$ cells and contain all $2n-1$ elements of $S$, EVERY element of $S$ appears EXACTLY ONCE in each cross!
+THAT is why $d_s + 2o_s = n$!
+What a crucial check! If we hadn't noticed why it's an equality ($2n-1$ cells in a cross = $|S|$), we would have missed the key step!
+
+Let's double check:
+The $i$-th row has $n$ cells and the $i$-th column has $n$ cells, sharing the diagonal cell $(i,i)$, so their union (the $i$-th cross) has $2n - 1$ cells. Since $|S| = 2n - 1$ and every element of $S$ appears in the $i$-th cross, each element $s \in S$ appears \emph{exactly once} in each of the $n$ crosses.
+Therefore, if $s$ appears $d_s$ times on the main diagonal and $o_s$ times off the main diagonal, counting occurrences of $s$ across all $n$ crosses gives
+\[
+  d_s + 2o_s = n.
+\]
+For $n = 1997$ (which is odd), this implies $d_s$ is odd for every $s \in S$, so $d_s \ge 1$ for all $s \in S$. Thus every element of $S$ must appear at least once on the main diagonal. However, $|S| = 3993 > 1997$, while there are only $1997$ cells on the main diagonal—a contradiction. Hence no silver matrix exists for $n = 1997$.
+
+\medskip
+\noindent\textbf{(b)} We show by induction that if there exists an $n \times n$ silver matrix $A = (A_{i,j})$ whose main diagonal entries are all $1$, then there exists a $2n \times 2n$ silver matrix $B = (B_{i,j})$ whose main diagonal entries are all $1$. Since the $1 \times 1$ matrix $[1]$ (or the $2 \times 2$ matrix $\begin{bmatrix} 1 & 2 \\ 3 & 1 \end{bmatrix}$) has this property, this yields silver matrices for $n = 2^e$ for all $e \ge 0$, and in particular for infinitely many values of $n$.
+
+Given an $n \times n$ silver matrix $A = (A_{i,j})$ with $A_{i,i} = 1$ for all $1 \le i \le n$, define the $2n \times 2n$ matrix $B$ in $n \times n$ blocks by setting, for $1 \le i, j \le n$:
+\[
+  B_{i,j} = A_{i,j}, \qquad B_{i+n,j+n} = A_{i,j}, \qquad B_{i,j+n} = A_{i,j} + 2n,
+\]
+and
+\[
+  B_{i+n,j} = \begin{cases} A_{i,j} + 2n & \text{if } i \neq j, \\ 2n & \text{if } i = j. \end{cases}
+\]
+Clearly all main diagonal entries of $B$ are $1$, and all entries of $B$ lie in $\{1, 2, \dots, 4n-1\}$. We verify that $B$ is silver:
+\begin{itemize}
+  \item For $1 \le i \le n$, the first $n$ entries of row $i$ and the top $n$ entries of column $i$ of $B$ form the $i$-th cross of $A$, so they contain $\{1, 2, \dots, 2n-1\}$. The last $n$ entries of row $i$ are $A_{i,1} + 2n, \dots, A_{i,n} + 2n$, and the bottom $n$ entries of column $i$ are $A_{1,i} + 2n, \dots, A_{n,i} + 2n$ except that $B_{i+n,i} = 2n$ instead of $A_{i,i} + 2n = 2n + 1$. However, $2n + 1 = A_{i,i} + 2n = B_{i,i+n}$ still appears in the last $n$ entries of row $i$. Thus the remaining entries of the $i$-th cross of $B$ contain $\{2n, 2n+1, \dots, 4n-1\}$.
+
+  \item For $n+1 \le i+n \le 2n$ (with $1 \le i \le n$), the last $n$ entries of row $i+n$ and the bottom $n$ entries of column $i+n$ form the $i$-th cross of $A$, giving $\{1, 2, \dots, 2n-1\}$. The first $n$ entries of row $i+n$ are $A_{i,1}+2n, \dots, A_{i,n}+2n$ with $A_{i,i}+2n$ replaced by $2n$, while the top $n$ entries of column $i+n$ are $A_{1,i}+2n, \dots, A_{n,i}+2n$ (including $A_{i,i}+2n = 2n+1$). Together these give $\{2n, 2n+1, \dots, 4n-1\}$.
+\end{itemize}
+Thus $B$ is a $2n \times 2n$ silver matrix with $1$'s on the main diagonal, completing the induction.

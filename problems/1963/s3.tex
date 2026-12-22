@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+
+Label the vertices of the $n$-gon in order as $A_1, A_2, \dots, A_n$ (with $A_{n+1} = A_1$) so that the side $A_k A_{k+1}$ has length $a_k$ for $k = 1, 2, \dots, n$. Each interior angle is $\frac{(n-2)\pi}{n}$, so each exterior angle is $\theta = \frac{2\pi}{n}$.
+
+Let $\mathbf{u}_k$ be the unit vector in the direction of $\overrightarrow{A_k A_{k+1}}$. Because the exterior angle at every vertex is $\theta$, the vector $\mathbf{u}_k$ is obtained from $\mathbf{u}_n$ by rotating by $k\theta$ in the same orientation around the polygon. Since the polygon is closed,
+\[
+\sum_{k=1}^n a_k \mathbf{u}_k = \mathbf{0}.
+\]
+
+Let $\mathbf{v}$ be a unit vector perpendicular to $\mathbf{u}_n$, chosen so that $\mathbf{u}_k \cdot \mathbf{v} = \sin(k\theta)$ for all $k = 1, 2, \dots, n$. Taking the dot product of the closure equation with $\mathbf{v}$ eliminates the $k=n$ term (as $\sin(n\theta) = \sin 2\pi = 0$) and gives
+\[
+\sum_{k=1}^{n-1} a_k \sin\frac{2\pi k}{n} = 0.
+\]
+Using $\sin\frac{2\pi(n-k)}{n} = -\sin\frac{2\pi k}{n}$, we can pair the $k$-th and $(n-k)$-th terms. Letting $m = \lfloor (n-1)/2 \rfloor$ (and noting that when $n$ is even, the middle term $k = n/2$ has $\sin\pi = 0$), we obtain
+\[
+\sum_{k=1}^{m} (a_k - a_{n-k}) \sin\frac{2\pi k}{n} = 0.
+\]
+For every $1 \le k \le m$, we have $0 < \frac{2\pi k}{n} < \pi$, so $\sin\frac{2\pi k}{n} > 0$. Moreover, $k < n - k$, so $a_k \ge a_{n-k}$ by hypothesis. Consequently, each term in the sum is non-negative, and since the sum is zero, every term must vanish. In particular, for $k = 1$ we obtain $a_1 = a_{n-1}$, which together with $a_1 \ge a_2 \ge \cdots \ge a_{n-1}$ forces
+\[
+a_1 = a_2 = \cdots = a_{n-1}.
+\]
+
+To show $a_n = a_1$, we apply the same projection perpendicular to $\mathbf{u}_1$ instead of $\mathbf{u}_n$. Choosing a unit vector $\mathbf{w}$ with $\mathbf{u}_{k+1} \cdot \mathbf{w} = \sin(k\theta)$ for $k = 1, \dots, n$ (with $a_{n+1} = a_1$), we similarly obtain
+\[
+\sum_{k=1}^{m} (a_{k+1} - a_{n+1-k}) \sin\frac{2\pi k}{n} = 0.
+\]
+For $2 \le k \le m$, both $k+1$ and $n+1-k$ lie in $\{2, 3, \dots, n-1\}$, so $a_{k+1} = a_{n+1-k}$. Thus only the $k = 1$ term remains, yielding
+\[
+(a_2 - a_n)\sin\frac{2\pi}{n} = 0.
+\]
+Since $\sin\frac{2\pi}{n} > 0$ for all $n \ge 3$, we conclude that $a_n = a_2 = a_1$, and therefore $a_1 = a_2 = \cdots = a_n$.

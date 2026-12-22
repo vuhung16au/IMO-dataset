@@ -1,0 +1,44 @@
+\subsection*{Solution 1}
+
+We proceed by induction on $n \ge 1$.
+
+For $n = 1$, the left-hand side is $\sqrt{|x_1 - x_1|} = 0$, while the right-hand side is $\sqrt{|2x_1|} \ge 0$, so the inequality holds.
+
+For $n = 2$, the inequality becomes
+\[
+  2\sqrt{|x_1 - x_2|} \le \sqrt{|2x_1|} + \sqrt{|2x_2|} + 2\sqrt{|x_1 + x_2|}.
+\]
+If $x_1$ and $x_2$ have the same sign or at least one of them is $0$, then $|x_1 - x_2| \le |x_1 + x_2|$, so $2\sqrt{|x_1 - x_2|} \le 2\sqrt{|x_1 + x_2|}$ and the inequality holds. Otherwise, $x_1$ and $x_2$ have opposite signs; without loss of generality, let $x_1 = a > 0$ and $x_2 = -b < 0$ with $a \ge b > 0$. We must show
+\[
+  2\sqrt{a+b} - 2\sqrt{a-b} \le \sqrt{2a} + \sqrt{2b}.
+\]
+Both sides are nonnegative, and squaring the left-hand side gives
+\[
+  \bigl(2\sqrt{a+b} - 2\sqrt{a-b}\bigr)^2 = 8\bigl(a - \sqrt{a^2 - b^2}\bigr) = \frac{8b^2}{a + \sqrt{a^2 - b^2}} \le \frac{8b^2}{a} \le 8b \le 2a + 2b + 4\sqrt{ab} = \bigl(\sqrt{2a} + \sqrt{2b}\bigr)^2.
+\]
+Taking square roots establishes the $n = 2$ base case.
+
+Now let $n \ge 3$ and assume the inequality holds for $n-1$ and $n-2$. For any $t \in \mathbb{R}$, consider shifting all variables by $t$, i.e., replacing $x_i$ by $x_i + t$. The left-hand side $\sum_{i=1}^n \sum_{j=1}^n \sqrt{|x_i - x_j|}$ is independent of $t$, while the right-hand side becomes
+\[
+  F(t) = \sum_{i=1}^n \sum_{j=1}^n \sqrt{|x_i + x_j + 2t|}.
+\]
+We claim that $F(t)$ attains its global minimum at $t = -\frac{x_i + x_j}{2}$ for some $i, j \in \{1, \dots, n\}$. Indeed, as $|t| \to \infty$, we have $F(t) \to \infty$, so $F$ attains its global minimum on $\mathbb{R}$. Ordering the finitely many points of the form $-\frac{x_i + x_j}{2}$, on each closed interval between consecutive such points (as well as on the two outer rays), each summand $\sqrt{|x_i + x_j + 2t|}$ is of the form $\sqrt{c + 2t}$ or $\sqrt{c - 2t}$ with a nonnegative argument, and hence is concave. Being a sum of concave functions, $F(t)$ is concave on each such interval, so it cannot attain a strict local minimum in the interior of any interval; furthermore, on the leftmost ray $F$ is nonincreasing and on the rightmost ray $F$ is nondecreasing. Thus $F(t)$ attains its minimum at one of the points $t = -\frac{x_i + x_j}{2}$.
+
+Replacing each $x_k$ by $x_k + t$ for this minimizing $t$ does not change the left-hand side and does not increase the right-hand side (since $F(t) \le F(0)$). Hence we may assume without loss of generality that either $x_i = 0$ for some $i$, or $x_i + x_j = 0$ for some $i \neq j$.
+
+\begin{itemize}
+  \item \textbf{Case 1:} $x_i = 0$ for some $i$.
+  The terms involving index $i$ on the left-hand side sum to $2\sum_{k \neq i} \sqrt{|x_k|} + 0$, and on the right-hand side they also sum to $2\sum_{k \neq i} \sqrt{|x_k|} + 0$. Canceling these terms leaves the inequality for the remaining $n-1$ variables, which holds by the inductive hypothesis.
+
+  \item \textbf{Case 2:} $x_j = -x_i$ for some $i \neq j$.
+  For each $k \notin \{i, j\}$, the terms involving $k$ and either $i$ or $j$ on the left-hand side are
+  \[
+    2\sqrt{|x_k - x_i|} + 2\sqrt{|x_k - x_j|} = 2\sqrt{|x_k - x_i|} + 2\sqrt{|x_k + x_i|},
+  \]
+  and on the right-hand side are
+  \[
+    2\sqrt{|x_k + x_i|} + 2\sqrt{|x_k + x_j|} = 2\sqrt{|x_k + x_i|} + 2\sqrt{|x_k - x_i|},
+  \]
+  which are equal. Moreover, the terms involving only $i$ and $j$ on the left-hand side sum to $2\sqrt{|x_i - x_j|} = 2\sqrt{|2x_i|}$, and on the right-hand side sum to $\sqrt{|2x_i|} + \sqrt{|2x_j|} + 2\sqrt{|x_i + x_j|} = 2\sqrt{|2x_i|}$, which are also equal. Canceling all these terms leaves the inequality for the remaining $n-2$ variables, which holds by the inductive hypothesis.
+\end{itemize}
+This completes the induction.

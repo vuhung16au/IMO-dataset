@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+
+Let $N$ be the number of pairs $(\{J_1, J_2\}, C)$, where $\{J_1, J_2\}$ is an unordered pair of distinct judges and $C$ is a contestant to whom $J_1$ and $J_2$ give the same rating.
+
+Counting by pairs of judges, there are $\binom{b}{2} = \frac{b(b-1)}{2}$ pairs of distinct judges, and by hypothesis each pair's ratings coincide for at most $k$ contestants. Hence
+\[
+  N \le \frac{b(b-1)}{2} k.
+\]
+
+Counting by contestants, write $b = 2m + 1$ (so $m = \frac{b-1}{2}$). For a fixed contestant $C$, suppose $x$ judges rate $C$ as ``pass'' and $b - x$ judges rate $C$ as ``fail''. The number of pairs of judges who give $C$ the same rating is
+\[
+  \binom{x}{2} + \binom{b-x}{2} = \frac{x(x-1) + (2m+1-x)(2m-x)}{2} = (x - m)(x - m - 1) + m^2.
+\]
+Since $x$ and $m$ are integers, $(x - m)(x - m - 1) \ge 0$, so every contestant contributes at least $m^2 = \left(\frac{b-1}{2}\right)^2$ to $N$. Summing over all $a$ contestants yields
+\[
+  N \ge a \left(\frac{b-1}{2}\right)^2.
+\]
+
+Combining the two bounds gives
+\[
+  a \frac{(b-1)^2}{4} \le \frac{b(b-1)}{2} k.
+\]
+Since $b \ge 3$, we can divide both sides by $\frac{a b (b-1)}{2} > 0$ to obtain
+\[
+  \frac{k}{a} \ge \frac{b-1}{2b}.
+\]

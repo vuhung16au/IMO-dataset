@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+Let $X = 4444^{4444}$, and let $C$ be the sum of the digits of $B$.
+
+Since $4444 < 10^4$, we have
+\[
+X < (10^4)^{4444} = 10^{17776},
+\]
+so $X$ has at most $17776$ digits in base $10$. Consequently,
+\[
+A \le 9 \cdot 17776 = 159984.
+\]
+Every positive integer at most $159984$ has at most $6$ digits, so
+\[
+B \le 9 \cdot 6 = 54.
+\]
+Among all positive integers at most $54$, the largest possible digit sum is $4 + 9 = 13$ (for $B = 49$), so $1 \le C \le 13$.
+
+On the other hand, any positive integer is congruent to the sum of its decimal digits modulo $9$, so
+\[
+X \equiv A \equiv B \equiv C \pmod{9}.
+\]
+Note that $4444 \equiv 4 + 4 + 4 + 4 = 16 \equiv -2 \pmod{9}$. Since $(-2)^3 = -8 \equiv 1 \pmod{9}$ and $4444 = 3 \cdot 1481 + 1$, we have
+\[
+X = 4444^{4444} \equiv (-2)^{4444} = \bigl((-2)^3\bigr)^{1481} \cdot (-2) \equiv 1 \cdot (-2) \equiv 7 \pmod{9}.
+\]
+Thus $C \equiv 7 \pmod{9}$. Since $1 \le C \le 13$, the only possibility is $C = 7$.

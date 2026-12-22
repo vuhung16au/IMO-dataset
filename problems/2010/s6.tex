@@ -1,0 +1,53 @@
+\subsection*{Solution 1}
+For each $i \in \{1, 2, \dots, s\}$, define the weight $w_i = \frac{a_i}{i}$, and choose an index $\ell \in \{1, 2, \dots, s\}$ maximizing $w_\ell$.
+
+For any positive integer $n$, an \emph{$n$-type} is a tuple $T = (t_1, t_2, \dots, t_s)$ of nonnegative integers such that $\sum_{i=1}^s t_i = n$ and $i \mid t_i$ for each $i = 1, 2, \dots, s$. Define its \emph{valuation} by
+\[
+v(T) = \sum_{i=1}^s w_i t_i.
+\]
+We define \emph{valid} $n$-types recursively:
+\begin{itemize}
+  \item For $1 \le n \le s$, the only valid $n$-type is $T_n$, which has $n$ in the $n$-th coordinate and $0$ in all other coordinates (so $v(T_n) = w_n \cdot n = a_n$).
+  \item For $n > s$, an $n$-type is valid if it can be written as the componentwise sum $T' + T''$ of a valid $k$-type $T'$ and a valid $(n - k)$-type $T''$ for some $1 \le k \le n - 1$.
+\end{itemize}
+By induction on $n$, the recurrence $a_n = \max_{1 \le k \le n-1} (a_k + a_{n-k})$ for $n > s$ translates directly into
+\[
+a_n = \max_{T \text{ is a valid } n\text{-type}} v(T)
+\]
+for all $n \ge 1$.
+
+We next characterize valid $n$-types for $n > s$: an $n$-type $T = (t_1, \dots, t_s)$ with $n > s$ is valid if and only if either
+\begin{enumerate}
+  \item[(i)] there exist indices $1 \le i < j \le s$ with $i + j > s$, $t_i \ge i$, and $t_j \ge j$; or
+  \item[(ii)] there exists an index $i$ with $\frac{s}{2} < i \le s$ and $t_i \ge 2i$.
+\end{enumerate}
+
+To prove the forward direction, we induct on $n > s$. Write $T = T' + T''$ for a valid $k$-type $T'$ and a valid $(n - k)$-type $T''$. If $k > s$ or $n - k > s$, then by the induction hypothesis $T'$ or $T''$ satisfies (i) or (ii), and hence so does $T$. Otherwise, $1 \le k \le s$ and $1 \le n - k \le s$ with $k + (n - k) = n > s$, so $T' = T_k$ and $T'' = T_{n-k}$; then $T$ satisfies (i) if $k \neq n - k$, and (ii) if $k = n - k$.
+
+For the reverse direction, let $m(T) = \sum_{i=1}^s \frac{t_i}{i}$. Any $n$-type $T$ satisfying (i) or (ii) has $m(T) \ge 2$, and we induct on $m(T) \ge 2$. If $m(T) = 2$, then $T$ is either $T_i + T_j$ (in case (i)) or $2T_i$ (in case (ii)), which is valid by definition. If $m(T) \ge 3$, then we can choose an index $r \in \{1, \dots, s\}$ with $t_r \ge r$ such that $T - T_r$ still satisfies (i) or (ii) (for instance, in case (i) pick $r \notin \{i, j\}$ if possible, or $r \in \{i, j\}$ with $t_r \ge 2r$; in case (ii) pick $r \neq i$ if possible, or $r = i$ with $t_i \ge 3i$). Note that $n - r > s$ automatically because $T - T_r$ satisfies (i) or (ii). By the induction hypothesis, $T - T_r$ is a valid $(n - r)$-type, so $T = (T - T_r) + T_r$ is a valid $n$-type.
+
+Now, for each $n > s$, choose a valid $n$-type $T^{(n)} = (t_1^{(n)}, \dots, t_s^{(n)})$ such that $v(T^{(n)}) = a_n$, and among all such valid $n$-types, choose one maximizing $t_\ell^{(n)}$.
+
+We claim that $t_i^{(n)} < (\ell + 2)i$ for every $n > s$ and every $i \neq \ell$. Suppose for contradiction that $t_i^{(n)} \ge (\ell + 2)i$ for some $i \neq \ell$. Consider the $n$-type
+\[
+T' = T^{(n)} - \ell T_i + i T_\ell,
+\]
+obtained by decreasing $t_i^{(n)}$ by $\ell i$ and increasing $t_\ell^{(n)}$ by $\ell i$. Since $t_i^{(n)} - \ell i \ge 2i$, any condition (i) or (ii) satisfied by $T^{(n)}$ remains satisfied by $T'$, so $T'$ is a valid $n$-type. Moreover, by the maximality of $w_\ell$,
+\[
+v(T') - v(T^{(n)}) = \ell i (w_\ell - w_i) \ge 0,
+\]
+so $v(T') = a_n$. However, $T'$ has a strictly larger $\ell$-th entry than $T^{(n)}$, contradicting the choice of $T^{(n)}$.
+
+Consequently, for every $n > s$,
+\[
+\sum_{i \neq \ell} t_i^{(n)} < \sum_{i \neq \ell} (\ell + 2)i \le (\ell + 2)\frac{s(s+1)}{2}.
+\]
+Let $C = (\ell + 2)\frac{s(s+1)}{2}$ and set $N = C + 3\ell + s$. For any $n \ge N$, we have $n - \ell > s$ and
+\[
+t_\ell^{(n)} = n - \sum_{i \neq \ell} t_i^{(n)} > 3\ell + s \ge 3\ell.
+\]
+Consider $T'' = T^{(n)} - T_\ell$. Because $t_\ell'' = t_\ell^{(n)} - \ell \ge 2\ell$ and all other entries of $T''$ match those of $T^{(n)}$, $T''$ still satisfies (i) or (ii), so $T''$ is a valid $(n - \ell)$-type. Hence $v(T'') \le a_{n - \ell}$, which gives
+\[
+a_n = v(T^{(n)}) = v(T_\ell) + v(T'') \le a_\ell + a_{n - \ell}.
+\]
+On the other hand, $a_n \ge a_\ell + a_{n - \ell}$ holds by the given recurrence since $1 \le \ell \le s < n$. Therefore, $a_n = a_\ell + a_{n - \ell}$ for all $n \ge N$.

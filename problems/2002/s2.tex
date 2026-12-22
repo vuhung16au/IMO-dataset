@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+Let $R$ be the radius of the circle $\omega$. Since $EF$ is the perpendicular bisector of $OA$ and $OE = OF = OA = R$, we have $AE = AF = OE = OF = R$, so $AEOF$ is a rhombus formed by two equilateral triangles $\triangle AOE$ and $\triangle AOF$ of side length $R$.
+
+Let $\theta = \angle BOD = \angle DOA$, so that $\angle AOB = 2\theta$. Because $BC$ is a diameter of $\omega$, $\angle AOC = 180^\circ - 2\theta > 60^\circ$, which gives $0^\circ < \theta < 60^\circ$. Moreover, in isosceles $\triangle AOC$ ($OA = OC = R$), we have
+\[
+  \angle OAC = \frac{180^\circ - \angle AOC}{2} = \theta.
+\]
+In isosceles $\triangle OAD$ ($OA = OD = R$), we have $\angle OAD = 90^\circ - \frac{1}{2}\theta$. Since $OJ \parallel AD$ and $D, C$ lie on opposite sides of $OA$ (as $D$ is on the minor arc $AB$ and $BC$ is a diameter), $J$ lies on ray $AC$ with
+\[
+  \angle AOJ = \angle OAD = 90^\circ - \frac{1}{2}\theta.
+\]
+In $\triangle AOJ$, we then have
+\[
+  \angle AJO = 180^\circ - \angle OAJ - \angle AOJ = 180^\circ - \theta - \left(90^\circ - \frac{1}{2}\theta\right) = 90^\circ - \frac{1}{2}\theta = \angle AOJ.
+\]
+Therefore, $\triangle AOJ$ is isosceles with $AJ = AO = R$.
+
+We now verify that $J$ lies inside $\triangle CEF$. First, $AC = 2R\cos\theta > 2R\cos 60^\circ = R = AJ$, so $J$ lies strictly between $A$ and $C$. Next, the distance from $O$ to line $EF$ is $\frac{R}{2}$, with $A$ on one side of $EF$ and $O$ on the other. Since $\angle AOC > 60^\circ$, the projection of $OC$ onto $OA$ has length $R\cos(\angle AOC) < \frac{R}{2}$, so $C$ lies on the same side of $EF$ as $O$ (opposite to $A$). In particular, $A$ is the midpoint of the arc $EF$ of $\omega$ not containing $C$, and $J$ lies on the arc $EOF$ of the circle centered at $A$ with radius $R$, which lies strictly inside $\omega$ and on the same side of $EF$ as $C$. Thus $J$ lies inside $\triangle CEF$.
+
+Finally, since $A$ is the midpoint of the arc $EF$ of $\omega$ not containing $C$, ray $CJ$ (which lies along $CA$) bisects $\angle ECF$. Moreover, since $AE = AF = AJ = R$, the points $E$, $F$, and $J$ lie on the circle centered at $A$ with radius $R$. Because $J$ lies on the arc $EOF$ of this circle (on the opposite side of $EF$ from $A$), the inscribed angle $\angle EFJ$ in this circle equals $\frac{1}{2}\angle EAJ$. On the other hand, in $\omega$, the points $E, A, F, C$ lie in that cyclic order (since $A$ is the midpoint of arc $EF$ not containing $C$), so $A$ and $F$ lie on the same side of $EC$, giving $\angle EAJ = \angle EAC = \angle EFC$. Therefore,
+\[
+  \angle EFJ = \frac{1}{2}\angle EFC,
+\]
+so $FJ$ bisects $\angle EFC$. Since $J$ lies inside $\triangle CEF$ and on the internal angle bisectors of both $\angle ECF$ and $\angle EFC$, $J$ is the incenter of $\triangle CEF$.

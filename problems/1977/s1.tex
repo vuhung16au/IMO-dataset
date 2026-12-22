@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+Place the square $ABCD$ in the Cartesian plane with vertices $A = (1,1)$, $B = (-1,1)$, $C = (-1,-1)$, and $D = (1,-1)$. Let $k = \frac{\sqrt{3} - 1}{2} > 0$. Since the equilateral triangles $ABK$, $BCL$, $CDM$, and $DAN$ are constructed inside the square of side length $2$, their third vertices have coordinates
+\[
+K = (0, 1 - \sqrt{3}) = (0, -2k), \quad L = (-1 + \sqrt{3}, 0) = (2k, 0), \quad M = (0, 2k), \quad N = (-2k, 0).
+\]
+
+The midpoints of the four segments $KL$, $LM$, $MN$, and $NK$ are
+\[
+(k, -k), \quad (k, k), \quad (-k, k), \quad (-k, -k).
+\]
+Each of these four points lies at distance $R = \sqrt{k^2 + k^2} = k\sqrt{2}$ from the origin $O = (0,0)$, at polar angles $315^\circ$, $45^\circ$, $135^\circ$, and $225^\circ$, respectively.
+
+Next, set $h = \frac{1}{2}$ and $j = \frac{1 - 2k}{2} = 1 - \frac{\sqrt{3}}{2}$. The midpoints of the eight segments $AK$, $BK$, $BL$, $CL$, $CM$, $DM$, $DN$, and $AN$ are, respectively,
+\[
+(h, j), \quad (-h, j), \quad (-j, h), \quad (-j, -h), \quad (-h, -j), \quad (h, -j), \quad (j, -h), \quad (j, h).
+\]
+Observe that
+\[
+h^2 + j^2 = \frac{1}{4} + \left(1 - \frac{\sqrt{3}}{2}\right)^2 = 2 - \sqrt{3} = 2\left(\frac{\sqrt{3}-1}{2}\right)^2 = 2k^2 = R^2,
+\]
+so all eight points also lie on the circle centered at $O$ of radius $R = k\sqrt{2}$.
+
+Since $0 < j = 1 - \frac{\sqrt{3}}{2} < \frac{1}{2} = h$, there is a unique angle $\alpha \in (0^\circ, 45^\circ)$ such that $\cos\alpha = \frac{h}{R}$ and $\sin\alpha = \frac{j}{R}$. Then
+\[
+\sin(2\alpha) = 2\sin\alpha\cos\alpha = \frac{2hj}{R^2} = \frac{2 \cdot \frac{1}{2}\left(1 - \frac{\sqrt{3}}{2}\right)}{2 - \sqrt{3}} = \frac{1}{2},
+\]
+and since $0^\circ < 2\alpha < 90^\circ$, we obtain $2\alpha = 30^\circ$, so $\alpha = 15^\circ$.
+
+Consequently, the eight midpoints $(h, j)$, $(j, h)$, $(-j, h)$, $(-h, j)$, $(-h, -j)$, $(-j, -h)$, $(j, -h)$, $(h, -j)$ lie at polar angles
+\[
+15^\circ, \quad 75^\circ, \quad 105^\circ, \quad 165^\circ, \quad 195^\circ, \quad 255^\circ, \quad 285^\circ, \quad 345^\circ,
+\]
+respectively. Together with the four angles $45^\circ, 135^\circ, 225^\circ, 315^\circ$, the twelve midpoints all lie on the circle of radius $R$ centered at $O$ at polar angles $15^\circ + 30^\circ m$ for $m = 0, 1, \dots, 11$. Therefore, they are the twelve vertices of a regular dodecagon.

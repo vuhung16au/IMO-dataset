@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+Let $\omega_A$ be the circle centered at $A$ with radius $AC$, and let $\omega_B$ be the circle centered at $B$ with radius $BC$. Since $\angle BCA = 90^\circ$, the radii $AC$ and $BC$ are perpendicular at $C$, so $\omega_A$ and $\omega_B$ are orthogonal. Moreover, $CD$ is perpendicular to the line of centers $AB$ and passes through the intersection point $C$, so $CD$ is the radical axis of $\omega_A$ and $\omega_B$.
+
+Since $\angle ADC = \angle BDC = 90^\circ$, we have $AD < AC$ and $BD < BC$, and since $X$ lies in the interior of segment $CD$, we have $AX < AC$ and $BX < BC$. Thus $X$ lies strictly inside both $\omega_A$ and $\omega_B$.
+
+By definition, $K$ lies on segment $AX$ with $BK = BC$, so $K \in \omega_B$; similarly, $L$ lies on segment $BX$ with $AL = AC$, so $L \in \omega_A$. Extend rays $AX$ and $BX$ beyond $X$ to meet $\omega_B$ and $\omega_A$ again at $K^*$ and $L^*$, respectively.
+
+Because $X$ lies on the radical axis $CD$ of $\omega_A$ and $\omega_B$, it has equal powers with respect to both circles:
+\[
+  XK \cdot XK^* = XL \cdot XL^*.
+\]
+Since $X$ lies between $K$ and $K^*$ as well as between $L$ and $L^*$, the four points $K, L, K^*, L^*$ are concyclic. Let $\omega$ be their circumcircle.
+
+Finally, because $\omega_A$ and $\omega_B$ are orthogonal, the power of the center $A$ of $\omega_A$ with respect to $\omega_B$ equals the square of the radius of $\omega_A$. Since $A, K, K^*$ are collinear with $K, K^* \in \omega_B$, we have
+\[
+  AK \cdot AK^* = AC^2 = AL^2.
+\]
+As $K, K^*, L$ all lie on $\omega$, this means the power of $A$ with respect to $\omega$ equals $AL^2$, so the line $AL$ is tangent to $\omega$ at $L$. By the same reasoning,
+\[
+  BL \cdot BL^* = BC^2 = BK^2,
+\]
+so the line $BK$ is tangent to $\omega$ at $K$. Since $M$ is the intersection of the two tangents $AL$ and $BK$ to $\omega$, we conclude that $MK = ML$.

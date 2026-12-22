@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+For any integers $a$ and $b$, we have the algebraic identity
+\begin{equation*}
+c_a - c_b = a(a + 1) - b(b + 1) = (a^2 - b^2) + (a - b) = (a - b)(a + b + 1).
+\end{equation*}
+Applying this to each factor in the given product yields
+\begin{equation*}
+\prod_{i=1}^n (c_{m+i} - c_k) = \left(\prod_{i=1}^n (m - k + i)\right) \left(\prod_{i=1}^n (m + k + i + 1)\right).
+\end{equation*}
+On the other hand, the target divisor is
+\begin{equation*}
+c_1 c_2 \cdots c_n = (1 \cdot 2)(2 \cdot 3) \cdots (n(n + 1)) = n!\, (n + 1)!.
+\end{equation*}
+Thus it suffices to prove that the first product $\prod_{i=1}^n (m - k + i)$ is divisible by $n!$ and the second product $\prod_{i=1}^n (m + k + i + 1)$ is divisible by $(n + 1)!$.
+
+First, $\prod_{i=1}^n (m - k + i)$ is a product of $n$ consecutive integers, so it is divisible by $n!$ (if $0$ is one of the factors, the product is $0$, which is divisible by $n!$; otherwise it equals $\pm \binom{|m-k+n|}{n} n!$ or $\pm \binom{|m-k+1|+n-1}{n} n!$, an integer multiple of $n!$).
+
+Second, consider
+\begin{equation*}
+P = \prod_{i=1}^n (m + k + i + 1) = \frac{1}{m + k + 1} \prod_{i=0}^n (m + k + 1 + i) = \frac{(n + 1)!}{m + k + 1} \binom{m + k + n + 1}{n + 1}.
+\end{equation*}
+Since $p = m + k + 1$ is a prime greater than $n + 1$, $p$ is coprime to $(n + 1)!$. Because $p \cdot P = (n + 1)! \binom{m + k + n + 1}{n + 1}$ is divisible by $p$ and $\gcd(p, (n + 1)!) = 1$, $p$ must divide $\binom{m + k + n + 1}{n + 1}$. Therefore,
+\begin{equation*}
+P = (n + 1)! \cdot \frac{\binom{m + k + n + 1}{n + 1}}{m + k + 1}
+\end{equation*}
+is an integer multiple of $(n + 1)!$.
+
+Multiplying the two divisibility results, we conclude that $\prod_{i=1}^n (c_{m+i} - c_k)$ is divisible by $n!(n + 1)! = c_1 c_2 \cdots c_n$.

@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+In any triangle $ABC$ with angles $A = \angle CAB$ and $B = \angle CBA$, let $r$ be the inradius and $q$ be the radius of the excircle lying in $\angle ACB$ (opposite $C$). Let $I$ be the incenter and $I_C$ be the corresponding excenter.
+
+Because $AI$ and $BI$ bisect $\angle CAB$ and $\angle CBA$, the angles $\angle IAB = A/2$ and $\angle IBA = B/2$ are both acute, so the foot of the perpendicular from $I$ to $AB$ lies between $A$ and $B$. Thus
+\[
+AB = r\left(\cot\frac{A}{2} + \cot\frac{B}{2}\right).
+\]
+Similarly, $AI_C$ and $BI_C$ are the external angle bisectors at $A$ and $B$, so $\angle I_C AB = 90^\circ - A/2$ and $\angle I_C BA = 90^\circ - B/2$. Both angles are acute, so the foot of the perpendicular from $I_C$ to $AB$ also lies between $A$ and $B$, giving
+\[
+AB = q\left(\cot\left(90^\circ - \frac{A}{2}\right) + \cot\left(90^\circ - \frac{B}{2}\right)\right) = q\left(\tan\frac{A}{2} + \tan\frac{B}{2}\right).
+\]
+Equating these two expressions for $AB$ yields
+\[
+\frac{r}{q} = \frac{\tan\frac{A}{2} + \tan\frac{B}{2}}{\cot\frac{A}{2} + \cot\frac{B}{2}} = \frac{\tan\frac{A}{2} + \tan\frac{B}{2}}{\frac{1}{\tan\frac{A}{2}} + \frac{1}{\tan\frac{B}{2}}} = \tan\frac{A}{2}\tan\frac{B}{2}.
+\]
+
+Applying this formula to triangles $AMC$ and $BMC$, we obtain
+\[
+\frac{r_1}{q_1} = \tan\frac{A}{2}\tan\frac{\angle AMC}{2} \qquad \text{and} \qquad \frac{r_2}{q_2} = \tan\frac{B}{2}\tan\frac{\angle BMC}{2}.
+\]
+Since $M$ lies on the segment $AB$, we have $\angle AMC + \angle BMC = 180^\circ$, so $\frac{\angle BMC}{2} = 90^\circ - \frac{\angle AMC}{2}$ and therefore
+\[
+\tan\frac{\angle BMC}{2} = \cot\frac{\angle AMC}{2} = \frac{1}{\tan\frac{\angle AMC}{2}}.
+\]
+Multiplying the two ratios gives
+\[
+\frac{r_1}{q_1} \cdot \frac{r_2}{q_2} = \tan\frac{A}{2}\tan\frac{\angle AMC}{2} \cdot \tan\frac{B}{2}\cot\frac{\angle AMC}{2} = \tan\frac{A}{2}\tan\frac{B}{2} = \frac{r}{q},
+\]
+as desired.

@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+In the second prediction $DAECB$, the pairs of consecutive contestants are $DA$, $AE$, $EC$, and $CB$. We are told that two disjoint pairs from these four actually finished consecutively in the same order. The only pairs of disjoint pairs among $\{DA, AE, EC, CB\}$ are:
+\begin{enumerate}
+\item $DA$ and $EC$;
+\item $DA$ and $CB$;
+\item $AE$ and $CB$.
+\end{enumerate}
+
+We also know that exactly two contestants finished in the positions predicted by $DAECB$ (namely, 1st: $D$, 2nd: $A$, 3rd: $E$, 4th: $C$, 5th: $B$). Let us list the permutations in each of the three cases above and check which ones have exactly two fixed points relative to $DAECB$:
+\begin{itemize}
+\item Case 1 (blocks $DA$, $EC$, $B$): Among the $3! = 6$ permutations of these three blocks, $DAECB$ has $5$ fixed points, $DABEC$ has $2$ fixed points ($D$ and $A$), and the remaining four ($ECBDA$, $ECDAB$, $BDAEC$, $BECDA$) each have $0$ fixed points. Thus only $DABEC$ is possible.
+\item Case 2 (blocks $DA$, $CB$, $E$): Among the $6$ permutations, $DAECB$ has $5$ fixed points, $DACBE$ has $2$ fixed points ($D$ and $A$), $EDACB$ has $2$ fixed points ($C$ and $B$), and the remaining three ($CBDAE$, $CBEDA$, $ECBDA$) each have $0$ fixed points. Thus only $DACBE$ and $EDACB$ are possible.
+\item Case 3 (blocks $AE$, $CB$, $D$): Among the $6$ permutations, $DAECB$ has $5$ fixed points, $AEDCB$ has $2$ fixed points ($C$ and $B$), $DCBAE$ has $1$ fixed point ($D$), and the remaining three ($AECBD$, $CBAED$, $CBDAE$) each have $0$ fixed points. Thus only $AEDCB$ is possible.
+\end{itemize}
+
+This leaves four candidates: $DABEC$, $DACBE$, $EDACB$, and $AEDCB$. Now we apply the conditions from the first prediction $ABCDE$:
+\begin{itemize}
+\item $DABEC$ is ruled out because $A$ and $B$ finish consecutively.
+\item $DACBE$ is ruled out because $C$ finishes 3rd, as predicted.
+\item $AEDCB$ is ruled out because $A$ finishes 1st, as predicted.
+\end{itemize}
+
+The only remaining candidate is $EDACB$. Checking $EDACB$ against both predictions confirms that no contestant is in the position predicted by $ABCDE$, no two of $AB, BC, CD, DE$ appear consecutively, two contestants ($C$ and $B$) are in their predicted positions in $DAECB$, and two disjoint consecutive pairs ($DA$ and $CB$) from $DAECB$ are preserved. Thus the finishing order was $EDACB$.

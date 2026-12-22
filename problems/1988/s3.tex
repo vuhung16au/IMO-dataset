@@ -1,0 +1,44 @@
+\subsection*{Solution 1}
+
+The number of such positive integers $n \leq 1988$ is $92$.
+
+For each positive integer $n$, let $\operatorname{rev}(n)$ denote the positive integer obtained by reversing the binary representation of $n$ (ignoring any leading zeros that result). For example, $\operatorname{rev}(1) = 1$, $\operatorname{rev}(2) = \operatorname{rev}(10_2) = 01_2 = 1$, and $\operatorname{rev}(11) = \operatorname{rev}(1011_2) = 1101_2 = 13$.
+
+We prove by strong induction on $m \geq 1$ that $f(m) = \operatorname{rev}(m)$. For the base cases $m = 1, 2, 3$, we have
+\[
+f(1) = 1 = \operatorname{rev}(1), \quad f(2) = f(1) = 1 = \operatorname{rev}(2), \quad f(3) = 3 = \operatorname{rev}(3).
+\]
+Now let $m \geq 4$, and assume $f(j) = \operatorname{rev}(j)$ for all $1 \leq j < m$.
+\begin{itemize}
+\item If $m = 2n$ is even, then appending a $0$ to the binary representation of $n$ prepends a $0$ to its reversal, which does not change the value. Thus
+\[
+f(2n) = f(n) = \operatorname{rev}(n) = \operatorname{rev}(2n).
+\]
+\item If $m = 4n + 1$ or $m = 4n + 3$ ($n \geq 1$), let $k \geq 1$ be the number of binary digits of $n$, so $2^{k-1} \leq n < 2^k$. Writing $n = (b_{k-1} \ldots b_0)_2$, we have
+\begin{align*}
+2n + 1 &= (b_{k-1} \ldots b_0 1)_2 \implies \operatorname{rev}(2n + 1) = (1 b_0 \ldots b_{k-1})_2 = 2^k + \operatorname{rev}(n), \\
+4n + 1 &= (b_{k-1} \ldots b_0 0 1)_2 \implies \operatorname{rev}(4n + 1) = (1 0 b_0 \ldots b_{k-1})_2 = 2^{k+1} + \operatorname{rev}(n), \\
+4n + 3 &= (b_{k-1} \ldots b_0 1 1)_2 \implies \operatorname{rev}(4n + 3) = (1 1 b_0 \ldots b_{k-1})_2 = 2^{k+1} + 2^k + \operatorname{rev}(n).
+\end{align*}
+By the induction hypothesis applied to $n$ and $2n + 1$ (both strictly less than $m$), we obtain
+\begin{align*}
+f(4n + 1) &= 2f(2n + 1) - f(n) = 2(2^k + \operatorname{rev}(n)) - \operatorname{rev}(n) = 2^{k+1} + \operatorname{rev}(n) = \operatorname{rev}(4n + 1), \\
+f(4n + 3) &= 3f(2n + 1) - 2f(n) = 3(2^k + \operatorname{rev}(n)) - 2\operatorname{rev}(n) = 2^{k+1} + 2^k + \operatorname{rev}(n) = \operatorname{rev}(4n + 3).
+\end{align*}
+\end{itemize}
+This completes the induction, so $f(n) = \operatorname{rev}(n)$ for all $n \geq 1$.
+
+Consequently, $f(n) = n$ if and only if the binary representation of $n$ is a palindrome (which in particular requires $n$ to be odd, since its first bit is $1$). We count the binary palindromes $n \leq 1988$ by their number of binary digits $d$:
+\begin{itemize}
+\item For $d = 1$ and $d = 2$, the only binary palindromes are $1_2 = 1$ and $11_2 = 3$ (one each).
+\item For $3 \leq d \leq 10$, the first and last bits are $1$, and the remaining $d - 2$ bits form an arbitrary palindrome of length $d - 2$, which is uniquely determined by its first $\lceil (d - 2)/2 \rceil = \lfloor (d - 1)/2 \rfloor$ bits. Thus there are $2^{\lfloor (d-1)/2 \rfloor}$ such palindromes of length $d$.
+\end{itemize}
+Summing over $1 \leq d \leq 10$ (covering $1 \leq n \leq 1023$) gives
+\[
+1 + 1 + 2 + 2 + 4 + 4 + 8 + 8 + 16 + 16 = 62
+\]
+palindromes.
+
+Finally, for $d = 11$ (covering $1024 \leq n \leq 2047$), there are $2^{\lfloor 10/2 \rfloor} = 32$ binary palindromes, each of the form $(1abcde d cba 1)_2$ with $a, b, c, d, e \in \{0, 1\}$. Since $1988 = (11111000100)_2$, an $11$-bit palindrome exceeds $1988$ if and only if its first five bits are $11111$, which occurs only for $(11111011111)_2 = 2015$ and $(11111111111)_2 = 2047$. Thus $32 - 2 = 30$ palindromes of length $11$ are at most $1988$.
+
+In total, there are $62 + 30 = 92$ positive integers $n \leq 1988$ satisfying $f(n) = n$.

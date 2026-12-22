@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+First, by induction on $n \ge 1$ using condition (ii), we have $f(nx) \ge nf(x)$ for every positive integer $n$ and every $x \in \mathbb{Q}_{>0}$. Setting $x = a$ and $y = 1$ in (i) gives $f(a)f(1) \ge f(a)$. Since $f(a) = a > 1 > 0$, dividing by $f(a)$ yields $f(1) \ge 1$. Consequently, for every positive integer $n$,
+\[
+f(n) \ge nf(1) \ge n.
+\]
+
+Next, we show that $f(x) > 0$ for all $x \in \mathbb{Q}_{>0}$. Write $x = p/q$ with $p, q \in \mathbb{Z}_{>0}$. By (i),
+\[
+f(q)f\left(\frac{p}{q}\right) \ge f(p).
+\]
+Since $f(p) \ge p > 0$ and $f(q) \ge q > 0$, it follows that $f(p/q) > 0$. By (ii), for any $x, y \in \mathbb{Q}_{>0}$ with $y > x$, we have $f(y) \ge f(x) + f(y - x) > f(x)$, so $f$ is strictly increasing on $\mathbb{Q}_{>0}$.
+
+We now prove that $f(x) \ge x$ for all $x \in \mathbb{Q}_{>0}$ with $x > 1$. Since $f$ takes positive values, induction on (i) gives $f(x)^N \ge f(x^N)$ for every positive integer $N$. Because $x > 1$, we have $\lfloor x^N \rfloor \ge 1$, and since $f$ is strictly increasing,
+\[
+f(x)^N \ge f(x^N) \ge f(\lfloor x^N \rfloor) \ge \lfloor x^N \rfloor > x^N - 1.
+\]
+If $f(x) < x$, then $x^N - f(x)^N = (x - f(x))\sum_{j=0}^{N-1} x^j f(x)^{N-1-j} \ge (x - f(x)) x^{N-1}$, which exceeds $1$ for sufficiently large $N$, a contradiction. Thus $f(x) \ge x$ for all $x > 1$.
+
+In particular, for every positive integer $m$, we have $a^m > 1$, so $f(a^m) \ge a^m$. On the other hand, by (i) and $f(a) = a$, induction gives $f(a^m) \le f(a)^m = a^m$. Hence $f(a^m) = a^m$ for all integers $m \ge 1$.
+
+Now let $x \in \mathbb{Q}_{>0}$ satisfy $x > 1$. Since $a > 1$, we can choose a positive integer $m$ large enough that $a^m - x > 1$. Applying (ii) and the inequality $f(t) \ge t$ for $t > 1$, we obtain
+\[
+a^m = f(a^m) \ge f(a^m - x) + f(x) \ge (a^m - x) + x = a^m.
+\]
+Equality must hold throughout, so $f(x) = x$ for all $x > 1$.
+
+Finally, let $x \in \mathbb{Q}_{>0}$ satisfy $x \le 1$. Choose a positive integer $n \ge 2$ large enough that $nx > 1$. Then $n > 1$ and $nx > 1$, so $f(n) = n$ and $f(nx) = nx$. Combining (i) with $f(nx) \ge nf(x)$ gives
+\[
+nf(x) = f(n)f(x) \ge f(nx) \ge nf(x),
+\]
+whence $nf(x) = f(nx) = nx$, and therefore $f(x) = x$. Thus $f(x) = x$ for all $x \in \mathbb{Q}_{>0}$.

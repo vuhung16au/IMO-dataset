@@ -1,0 +1,47 @@
+\subsection*{Solution 1}
+Label the vertices of the convex $n$-gon $A_0, A_1, \dots, A_{n-1}$ in counterclockwise order, with indices taken modulo $n$.
+
+We first prove the lower bound $n - 3 < \frac{2d}{p}$. Consider any ordered pair of indices $(i, j)$ such that $A_i A_j$ is a diagonal (so $j \not\equiv i - 1, i, i + 1 \pmod{n}$). Since $n > 3$, the chord $A_{i+1} A_{j+1}$ is also a diagonal, and the four vertices $A_i, A_{i+1}, A_j, A_{j+1}$ appear in cyclic order around the polygon. Hence the diagonals $A_i A_j$ and $A_{i+1} A_{j+1}$ intersect at an interior point $K$ of the polygon. Applying the strict triangle inequality to $\triangle A_i K A_{i+1}$ and $\triangle A_j K A_{j+1}$ gives
+\[
+A_i K + K A_{i+1} > A_i A_{i+1} \qquad \text{and} \qquad A_j K + K A_{j+1} > A_j A_{j+1}.
+\]
+Adding these two inequalities yields
+\[
+A_i A_j + A_{i+1} A_{j+1} > A_i A_{i+1} + A_j A_{j+1}.
+\]
+Now sum this inequality over all $n(n - 3)$ ordered pairs $(i, j)$ forming a diagonal:
+\begin{itemize}
+\item On the left-hand side, each unordered diagonal $\{A_i, A_j\}$ appears twice as $A_i A_j$ (for $(i, j)$ and $(j, i)$) and twice as $A_{i+1} A_{j+1}$ (for $(i - 1, j - 1)$ and $(j - 1, i - 1)$), so the sum is $4d$.
+\item On the right-hand side, for each fixed $i$, there are $n - 3$ choices of $j$, so each side $A_i A_{i+1}$ appears $n - 3$ times as the first term and $n - 3$ times as the second term, giving a sum of $2(n - 3)p$.
+\end{itemize}
+Therefore $4d > 2(n - 3)p$, which simplifies to $\frac{2d}{p} > n - 3$.
+
+Next we prove the upper bound $\frac{2d}{p} < \left\lfloor \frac{n}{2} \right\rfloor \left\lfloor \frac{n+1}{2} \right\rfloor - 2$. For any $i$ and any $2 \leq r \leq n - 2$, the triangle inequality gives
+\[
+A_i A_{i+r} \leq \sum_{t=0}^{r-1} A_{i+t} A_{i+t+1},
+\]
+with strict inequality whenever $A_i, A_{i+1}, \dots, A_{i+r}$ are not all collinear. Because the polygon is non-degenerate, not all $n$ vertices are collinear, so for each $r \geq 2$ at least one of these inequalities (as $i$ varies) is strict. We consider the parity of $n$.
+
+\textbf{Case 1: $n = 2m + 1$ ($m \geq 2$).}
+Every diagonal appears exactly once in the form $A_i A_{i+r}$ with $0 \leq i \leq n - 1$ and $2 \leq r \leq m$. Summing the triangle-inequality bounds over all such $i$ and $r$, each side $A_k A_{k+1}$ appears $r$ times for a fixed $r$ (namely for $i \equiv k, k - 1, \dots, k - r + 1 \pmod n$), with strict inequality for at least one term. Hence
+\[
+d < \sum_{r=2}^{m} r p = \left(\frac{m(m + 1)}{2} - 1\right) p,
+\]
+so
+\[
+\frac{2d}{p} < m(m + 1) - 2 = \left\lfloor \frac{n}{2} \right\rfloor \left\lfloor \frac{n+1}{2} \right\rfloor - 2.
+\]
+
+\textbf{Case 2: $n = 2m$ ($m \geq 2$).}
+The diagonals $A_i A_{i+r}$ with $2 \leq r \leq m - 1$ and $0 \leq i \leq 2m - 1$ are each counted once, and summing as above gives at most $\sum_{r=2}^{m-1} r p = \left(\frac{m(m - 1)}{2} - 1\right) p$ (with strict inequality when $m \geq 3$). For $r = m$, the $m$ main diagonals are $A_i A_{i+m}$ for $0 \leq i \leq m - 1$. Each satisfies both
+\[
+A_i A_{i+m} \leq \sum_{t=0}^{m-1} A_{i+t} A_{i+t+1} \qquad \text{and} \qquad A_i A_{i+m} \leq \sum_{t=m}^{2m-1} A_{i+t} A_{i+t+1},
+\]
+and at least one of these two inequalities is strict because the polygon is non-degenerate; adding them gives $2 A_i A_{i+m} < p$. Summing over $0 \leq i \leq m - 1$ gives $\sum_{i=0}^{m-1} A_i A_{i+m} < \frac{m}{2} p$. Combining all diagonals yields
+\[
+d < \left(\frac{m(m - 1)}{2} - 1 + \frac{m}{2}\right) p = \left(\frac{m^2}{2} - 1\right) p,
+\]
+so
+\[
+\frac{2d}{p} < m^2 - 2 = \left\lfloor \frac{n}{2} \right\rfloor \left\lfloor \frac{n+1}{2} \right\rfloor - 2.
+\]

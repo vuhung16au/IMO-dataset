@@ -1,0 +1,136 @@
+IMO-dataset
+Copyright 2026 Vu Hung Nguyen
+
+This product includes software and formalizations derived from:
+
+1. formal-imo (https://github.com/google-deepmind/formal-imo)
+   Copyright 2025 Google LLC
+   Licensed under the Apache License, Version 2.0
+
+2. mathlib4 (https://github.com/leanprover-community/mathlib4)
+   Copyright mathlib4 contributors
+   Licensed under the Apache License, Version 2.0
+
+3. compfiles (https://github.com/dwrensha/compfiles)
+   Copyright compfiles contributors
+   Licensed under the Apache License, Version 2.0
+
+================================================================================
+ADDITIONAL ATTRIBUTIONS AND DETAILS
+================================================================================
+
+The notices above are retained verbatim. The sections below add the detail
+needed to identify what was derived from each upstream work and under which
+terms. Where a third-party file carries its own copyright header, that header
+is preserved in the file and takes precedence for that file.
+
+Project licence
+---------------
+Original content of this repository (scripts, metadata, rewritten solution
+prose, documentation, and the selection and arrangement of the dataset) is
+licensed under the Apache License, Version 2.0; see LICENSE. Third-party
+material remains the property of its respective authors and is included with
+attribution under the terms described below.
+
+Lean 4 formalizations
+---------------------
+a) formal-imo (Apache-2.0) -- helper modules
+   Imo/ProblemImports.lean, Imo/ProblemImports/Attributes.lean and
+   Imo/ProblemImports/CircularOrder.lean are ported from Google DeepMind's
+   formal-imo (Copyright 2025 Google LLC, Apache-2.0). The original copyright
+   and Apache-2.0 headers are preserved. Imports were adjusted for the
+   standalone Lake build.
+
+b) dwrensha/compfiles (Apache-2.0) -- 324 proofs
+   All 324 Lean 4 proof files under problems/YYYY/pX.lean are ported from
+   dwrensha/compfiles at pinned commit
+   9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0
+   (https://github.com/dwrensha/compfiles/tree/9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0).
+   Each ported file preserves the upstream copyright header (copyright
+   holder(s), year, authors, and the Apache-2.0 reference) and adds a port
+   note naming the source path, pinned commit, and local edits. The local
+   edits are limited to replacing ProblemExtraction commands (problem_file,
+   problem, determine, snip) with standard Lean (theorem, abbrev), normalizing
+   two theorem identifiers that had upstream typos (imo_2022_p3 and
+   imo_2023_p2; see summary.theorem_renames in data/lean_sources.json), and
+   one documented portability patch in problems/1965/p4.lean: the upstream
+   `grind +suggestions` step is replaced by the explicit missing fact
+   `(S.erase 0).card = 3` (the pinned upstream compfiles copy still has the
+   old line). The rest of the mathematical proof content is unchanged. The
+   patch is recorded in the file's header and under local_patches in
+   data/lean_sources.json. Per-proof provenance (source path, URL, SHA-256,
+   theorem names, upstream origins) is also recorded in
+   data/lean_sources.json.
+
+c) mathlib4 (Apache-2.0) -- dependency and Archive/Imo proofs
+   The project builds against mathlib4 v4.37.1. The mathlib4 Archive/Imo
+   collection in that revision contains 55 Lean proof files; all 55
+   correspond to problems that are also present among the 324 compfiles
+   proofs (55 entries with also_in_mathlib_archive = true in
+   data/lean_sources.json). 43 of those 55 ported proofs explicitly record a
+   mathlib4 Archive/Imo URL as an upstream proof origin in their header; a
+   further 3 ported proofs record mathlib4 pull-request URLs as upstream
+   origins, and 80 ported proofs in total record at least one upstream origin.
+   The original copyright headers (for example, "Copyright (c) 2020 Kevin
+   Lacker") are preserved in the ported files.
+
+d) Other upstream formalizations recorded by compfiles
+   Some compfiles proofs were themselves adapted from other formalization
+   projects. Where compfiles records such an origin, the upstream URL is
+   preserved in the ported file's header and in data/lean_sources.json.
+   Recorded upstream origins include, for example: mathlib4 Archive/Imo,
+   jsm28/IMOLean, mortarsanjaya/imo-A-and-N, mortarsanjaya/IMOSLLean4,
+   roozbeh-yz/IMO-Steps, humanfia/imo2026, AI-MO/NuminaMath-LEAN, and
+   dwrensha/compfiles PR #234. The terms of those upstream projects apply to
+   their respective contributions; consult the repositories and the
+   preserved headers.
+
+Problem statements and figures
+------------------------------
+a) pythagoras.eisatopon.gr (Eisatopon IMO problem bank)
+   All 404 problem statements (problems/YYYY/pX.tex) are adapted from
+   https://pythagoras.eisatopon.gr/?c=imo&y=YYYY and the underlying
+   Eisatopon/national-olympiads-bank IMO problem data
+   (https://github.com/Eisatopon/national-olympiads-bank). Each record's
+   statement_source is the exact year URL. One figure asset,
+   problems/2023/assets/p5_fig1.png, was localized from that source.
+   Statements are included as factual mathematical problem texts with
+   attribution to the source; the official IMO problems remain authoritative.
+
+b) AoPS Wiki
+   No text from the AoPS Wiki is included in this dataset.
+
+Solutions and solution figures
+------------------------------
+a) Solution prose
+   The solution text in problems/YYYY/sX.tex is an editorial rewrite prepared
+   for this dataset. It is not a verbatim reproduction of any reference
+   solution, and personal commentary from the references is omitted. The
+   reference sources below were consulted for mathematical content; they are
+   not redistributed as solutions.
+
+b) Evan Chen's IMO notes (https://web.evanchen.cc/problems.html)
+   Reference for 180 problems (1997-2026), from the IMO-YYYY-notes.tex
+   handouts. Copyright Evan Chen. The rewritten solutions in this dataset are
+   not verbatim copies. 107 figure files under problems/YYYY/assets/
+   (106 Asymptote .asy and 1 TikZ .tex) were extracted from Evan Chen's notes
+   and are included with this attribution.
+
+c) John Scholes' Kalva archive (https://prase.cz/kalva/imo.html)
+   Reference for 266 problems (1959-2003). Solutions were rewritten, not
+   copied verbatim.
+
+d) solution_source
+   Each record's solution_source field joins all reference URLs used for that
+   problem with "; ". The raw reference material is cached only under
+   .cache/ and is not part of the release.
+
+Trademarks and endorsement
+--------------------------
+This project is an independent dataset. It is not affiliated with, or
+endorsed by, the International Mathematical Olympiad, Google DeepMind, the
+mathlib4 or compfiles maintainers, Evan Chen, John Scholes, Eisatopon, or any
+other upstream author. All trademarks remain the property of their owners.
+
+Upstream primary texts and licences are available at the URLs above; the
+Apache License, Version 2.0 text is included in LICENSE.

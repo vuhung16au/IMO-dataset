@@ -1,0 +1,12 @@
+\subsection*{Solution 1}
+Suppose for the sake of contradiction that no problem was solved by at least three girls and at least three boys. Then every problem was solved by at most two girls or by at most two boys.
+
+Construct a $21 \times 21$ grid whose rows are indexed by the $21$ girls and whose columns are indexed by the $21$ boys. In each cell $(g, b)$, write one problem that was solved by both girl $g$ and boy $b$ (such a problem exists by hypothesis).
+
+Color each cell $(g, b)$ \emph{red} if the problem written in it was solved by at most two boys, and color it \emph{blue} otherwise. Notice that if a cell is blue, the problem written in it was solved by at least three boys, so by our assumption it was solved by at most two girls.
+
+We count the red cells by rows. Fix a girl $g$. She solved at most $6$ distinct problems, so at most $6$ distinct problems appear in row $g$. Since row $g$ has $21$ cells and $6 \times 2 = 12 < 21$, at least one problem appearing in row $g$ must appear at least $3$ times in row $g$, meaning it was solved by at least $3$ boys. Consequently, at most $5$ problems appearing in row $g$ were solved by at most $2$ boys. Each such problem can appear at most twice in row $g$, so row $g$ contains at most $5 \times 2 = 10$ red cells. Summing over all $21$ rows, there are at most $21 \times 10 = 210$ red cells in the grid.
+
+Symmetrically, we count the blue cells by columns. Fix a boy $b$. He solved at most $6$ distinct problems, so at most $6$ distinct problems appear in column $b$. Since column $b$ has $21$ cells and $6 \times 2 = 12 < 21$, at least one problem appearing in column $b$ appears at least $3$ times in column $b$, meaning it was solved by at least $3$ girls and therefore produces no blue cells. Hence at most $5$ problems appearing in column $b$ can produce blue cells, and each such problem was solved by at most $2$ girls, so it appears at most twice in column $b$. Thus column $b$ contains at most $5 \times 2 = 10$ blue cells. Summing over all $21$ columns, there are at most $21 \times 10 = 210$ blue cells in the grid.
+
+Since every cell is colored either red or blue, the total number of cells in the grid is at most $210 + 210 = 420$. However, the grid has $21 \times 21 = 441$ cells, a contradiction. Therefore, some problem was solved by at least three girls and at least three boys.

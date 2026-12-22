@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+Since $a, b, c, d > 0$ and $a + b + c + d = 1$, the weighted AM-GM inequality gives
+\[
+a^a b^b c^c d^d \leq a \cdot a + b \cdot b + c \cdot c + d \cdot d = a^2 + b^2 + c^2 + d^2.
+\]
+Since $a + 2b + 3c + 4d > 0$, it suffices to prove that
+\[
+(a^2 + b^2 + c^2 + d^2)(a + 2b + 3c + 4d) < 1 = (a + b + c + d)^3.
+\]
+Expanding both sides and subtracting, we have
+\begin{align*}
+&(a + b + c + d)^3 - (a^2 + b^2 + c^2 + d^2)(a + 2b + 3c + 4d) \\
+&\quad = (2ab^2 - b^3 - b^2d) + (2ac^2 - 2c^3) + (2ad^2 - 2d^3) \\
+&\qquad + (a^2b - a^2d) + (bc^2 - c^2d) + (bd^2 - d^3) + 6(abc + bcd + cda + dab).
+\end{align*}
+Using $a \geq b \geq c \geq d > 0$, each of the first six terms is non-negative:
+\begin{align*}
+2ab^2 - b^3 - b^2d &= b^2(a - b) + b^2(a - d) \geq 0, \\
+2ac^2 - 2c^3 &= 2c^2(a - c) \geq 0, \\
+2ad^2 - 2d^3 &= 2d^2(a - d) \geq 0, \\
+a^2b - a^2d &= a^2(b - d) \geq 0, \\
+bc^2 - c^2d &= c^2(b - d) \geq 0, \\
+bd^2 - d^3 &= d^2(b - d) \geq 0,
+\end{align*}
+while $6(abc + bcd + cda + dab) > 0$. Therefore,
+\[
+(a + 2b + 3c + 4d) a^a b^b c^c d^d \leq (a^2 + b^2 + c^2 + d^2)(a + 2b + 3c + 4d) < 1.
+\]

@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+Since $0 < a < c < d$, multiplying $a < c$ by $d - c > 0$ gives $ad - ac < cd - c^2$. Using $ad = bc$, this becomes $bc - ac < cd - c^2$, or $c(b - a) < c(d - c)$. Dividing by $c > 0$ yields $b - a < d - c$, so $b + c < a + d$. Thus $2^m < 2^k$, which implies $k > m$.
+
+Substituting $d = 2^k - a$ and $c = 2^m - b$ into $ad = bc$ gives
+\[
+a(2^k - a) = b(2^m - b),
+\]
+which rearranges to
+\[
+(b - a)(b + a) = b^2 - a^2 = 2^m b - 2^k a = 2^m(b - 2^{k-m}a).
+\]
+Since $k > m$, the right-hand side is divisible by $2^m$. On the left-hand side, $a$ and $b$ are both odd, so $b - a$ and $b + a$ are both even, and their difference $(b + a) - (b - a) = 2a$ is congruent to $2 \pmod{4}$. Hence $b - a$ and $b + a$ cannot both be divisible by $4$, which forces $2^{m-1}$ to divide either $b - a$ or $b + a$.
+
+If $2^{m-1} \mid (b - a)$, then since $b - a > 0$, we have $b - a \geq 2^{m-1}$, so $c > b > 2^{m-1}$. This gives $b + c > 2^m$, contradicting $b + c = 2^m$. Therefore, $2^{m-1} \mid (b + a)$. Because $0 < a < b < c$, we have
+\[
+0 < a + b < b + c = 2^m,
+\]
+and the only positive multiple of $2^{m-1}$ strictly less than $2^m$ is $2^{m-1}$ itself. Thus $a + b = 2^{m-1}$.
+
+It follows that $b = 2^{m-1} - a$, $c = 2^m - b = 2^{m-1} + a$, and $d = 2^k - a$. Substituting these into $ad = bc$ gives
+\[
+a(2^k - a) = (2^{m-1} - a)(2^{m-1} + a) = 2^{2m-2} - a^2,
+\]
+so $a \cdot 2^k = 2^{2m-2}$. Since $a$ is odd, we conclude that $a = 1$.

@@ -1,0 +1,15 @@
+\subsection*{Solution 1}
+
+Let $N = n + 1$, and consider the $n$ consecutive positive integers
+\[
+m_r = (N!)^2 + r \qquad \text{for } r = 2, 3, \ldots, N.
+\]
+Fix any $r \in \{2, 3, \ldots, N\}$. Since $r \leq N$, $r$ divides $N!$, so $r$ divides $m_r$ and we may write
+\[
+\frac{m_r}{r} = N! \cdot \frac{N!}{r} + 1.
+\]
+Because $r \geq 2$, we have $\frac{m_r}{r} > 1$. Moreover, since $r \mid N!$, the integer $r$ divides $N! \cdot \frac{N!}{r}$, so
+\[
+\gcd\left(r, \frac{m_r}{r}\right) = 1.
+\]
+Let $p$ be a prime divisor of $r$, and let $q$ be a prime divisor of $\frac{m_r}{r}$ (which exists since $\frac{m_r}{r} > 1$). Since $\gcd(r, m_r / r) = 1$, we have $p \neq q$. Both $p$ and $q$ divide $m_r = r \cdot \frac{m_r}{r}$, so $m_r$ has at least two distinct prime factors and therefore cannot be an integral power of a prime number.

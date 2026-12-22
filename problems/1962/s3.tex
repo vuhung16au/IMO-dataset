@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Let $s > 0$ be the side length of the cube, and introduce Cartesian coordinates with $A' = (0,0,0)$, $B' = (s,0,0)$, $C' = (s,s,0)$, $D' = (0,s,0)$ for the lower base, and $A = (0,0,s)$, $B = (s,0,s)$, $C = (s,s,s)$, $D = (0,s,s)$ for the upper base.
+
+Let $U = \left(\frac{s}{2}, \frac{s}{2}, s\right)$ be the center of face $ABCD$, $V = \left(\frac{s}{2}, 0, \frac{s}{2}\right)$ the center of face $ABB'A'$, and $W = \left(s, \frac{s}{2}, \frac{s}{2}\right)$ the center of face $BCC'B'$. Since $X$ and $Y$ move at the same constant speed starting simultaneously from $A$ and $B'$, they traverse corresponding edges simultaneously. Parameterizing each edge by $t \in [0, 1]$, we trace the midpoint $M = \frac{X + Y}{2}$ over the four stages of one full cycle:
+\begin{enumerate}
+\item As $X$ moves along $AB$ and $Y$ moves along $B'C'$, we have $X = (ts, 0, s)$ and $Y = (s, ts, 0)$, so
+$$M = \left(\frac{1 + t}{2}s, \, \frac{t}{2}s, \, \frac{s}{2}\right) = (1 - t)V + tW.$$
+Thus $M$ traces the segment $VW$.
+
+\item As $X$ moves along $BC$ and $Y$ moves along $C'C$, we have $X = (s, ts, s)$ and $Y = (s, s, ts)$, so
+$$M = \left(s, \, \frac{1 + t}{2}s, \, \frac{1 + t}{2}s\right) = (1 - t)W + tC.$$
+Thus $M$ traces the segment $WC$.
+
+\item As $X$ moves along $CD$ and $Y$ moves along $CB$, we have $X = ((1 - t)s, s, s)$ and $Y = (s, (1 - t)s, s)$, so
+$$M = \left(\frac{2 - t}{2}s, \, \frac{2 - t}{2}s, \, s\right) = (1 - t)C + tU.$$
+Thus $M$ traces the segment $CU$.
+
+\item As $X$ moves along $DA$ and $Y$ moves along $BB'$, we have $X = (0, (1 - t)s, s)$ and $Y = (s, 0, (1 - t)s)$, so
+$$M = \left(\frac{s}{2}, \, \frac{1 - t}{2}s, \, \frac{2 - t}{2}s\right) = (1 - t)U + tV.$$
+Thus $M$ traces the segment $UV$.
+\end{enumerate}
+
+The points $V, W, C, U$ all lie in the plane $x - y + z = s$, and
+$$\overrightarrow{VW} = \overrightarrow{UC} = \left(\frac{s}{2}, \frac{s}{2}, 0\right), \qquad \overrightarrow{WC} = \overrightarrow{VU} = \left(0, \frac{s}{2}, \frac{s}{2}\right).$$
+All four sides have length $\frac{\sqrt{2}}{2}s$, and $\cos(\angle VWC) = \frac{\overrightarrow{WV} \cdot \overrightarrow{WC}}{|\overrightarrow{WV}|\,|\overrightarrow{WC}|} = -\frac{1}{2}$, so $\angle VWC = \angle VUC = 120^\circ$ and $\angle UVW = \angle WCU = 60^\circ$.
+
+Therefore, the locus of $M$ is the perimeter of the rhombus $VWCU$ (with side length $\frac{\sqrt{2}}{2}s$ and angles $60^\circ$ and $120^\circ$), where $U, V, W$ are the centers of the faces $ABCD$, $ABB'A'$, $BCC'B'$, respectively.

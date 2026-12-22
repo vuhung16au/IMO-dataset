@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+
+Call the two players Alice ($A$) and Bob ($B$).
+
+\paragraph{Part 1.}
+Suppose $n \ge 2^k$. We first show that whenever $N \ge 2^k + 1$, Bob can rule out at least one integer in $\{1, 2, \dots, 2^k + 1\}$ from being $x$.
+
+Bob begins by repeatedly asking the question $S_0 = \{2^k + 1\}$ until either Alice answers ``yes'' or she has answered ``no'' $k + 1$ times in a row.
+\begin{itemize}
+  \item If Alice answers ``no'' $k + 1$ times in a row, then at least one of these $k + 1$ consecutive answers is truthful, so $x \neq 2^k + 1$, and Bob rules out $2^k + 1$.
+  \item Otherwise, Alice eventually answers ``yes'' to $S_0 = \{2^k + 1\}$. Immediately after this ``yes'' answer, Bob asks $k$ additional questions $S_1, S_2, \dots, S_k$, where for each $i \in \{1, 2, \dots, k\}$, $S_i$ is the set of all integers in $\{1, 2, \dots, 2^k\}$ whose $i$-th least significant bit in binary (starting with $i = 1$ for the units bit) is $1$.
+
+  Let $a_i \in \{\text{yes}, \text{no}\}$ be Alice's answer to $S_i$ for $i = 1, \dots, k$. Define $y \in \{1, 2, \dots, 2^k\}$ as follows:
+  \begin{itemize}
+    \item If $a_1 = a_2 = \dots = a_k = \text{yes}$, set $y = 2^k$. Since $2^k$ has $0$ in all $k$ least significant bits, $y \notin S_i$ for all $i = 1, \dots, k$, and also $y \notin S_0$.
+    \item Otherwise, at least one $a_i$ is ``no''. Let $y \in \{1, 2, \dots, 2^k - 1\}$ be the unique integer whose $i$-th least significant bit is $0$ if $a_i = \text{yes}$ and $1$ if $a_i = \text{no}$ (for $i = 1, \dots, k$). Then $y \notin S_0$, and for each $i = 1, \dots, k$, we have $y \in S_i$ if and only if $a_i = \text{no}$.
+  \end{itemize}
+  In either case, if $x = y$, then all $k + 1$ consecutive answers to $S_0, S_1, \dots, S_k$ would be false, which is impossible. Thus $x \neq y$, and Bob rules out $y$.
+\end{itemize}
+
+By repeating this procedure—each time restricting attention to the remaining candidate numbers (relabeled $1, 2, \dots, N'$ where $N'$ decreases by $1$ each time)—Bob can eliminate candidates until at most $2^k$ candidates remain. Since $n \ge 2^k$, Bob can then specify this remaining set as $X$ and guarantee a win.
+
+\paragraph{Part 2.}
+For sufficiently large $k$, set $n = \lceil 1.99^k \rceil$ and $N = n + 1$. We describe a strategy for Alice so that after any finite sequence of questions $S_1, S_2, \dots, S_m$ from Bob, every integer $y \in \{1, 2, \dots, N\}$ remains consistent with Alice's answers; since Bob can only name at most $n < N$ integers in $X$, at least one consistent integer will lie outside $X$, so Bob cannot guarantee a win.
+
+At step $t \ge 1$, Bob specifies a set $S_t$. Answering ``yes'' is equivalent to asserting $x \notin B_t$ where $B_t = \{1, \dots, N\} \setminus S_t$, and answering ``no'' is equivalent to asserting $x \notin B_t$ where $B_t = S_t \cap \{1, \dots, N\}$. Thus Alice chooses $B_t$ to be one of $S_t \cap \{1, \dots, N\}$ or $\{1, \dots, N\} \setminus S_t$.
+
+For each $y \in \{1, \dots, N\}$ and $t \ge 0$, define the \emph{weight} of $y$ after $t$ steps to be
+\[
+  w_t(y) = 1.998^{e_t(y)},
+\]
+where $e_t(y)$ is the largest integer $e \in \{0, 1, \dots, t\}$ such that $y \in B_t \cap B_{t-1} \cap \dots \cap B_{t-e+1}$ (with $e_t(y) = 0$ if $t = 0$ or $y \notin B_t$). Let $W_t = \sum_{y=1}^N w_t(y)$ be the total weight after $t$ steps.
+
+We claim that Alice can maintain $W_t < 2000n$ for all $t \ge 0$. Initially, $W_0 = N = n + 1 \le 2n < 2000n$. At step $t + 1$, Alice chooses $B_{t+1}$ to be whichever of $S_{t+1} \cap \{1, \dots, N\}$ and $\{1, \dots, N\} \setminus S_{t+1}$ has smaller total weight under $w_t$, so that
+\[
+  \sum_{y \in B_{t+1}} w_t(y) \le \frac{W_t}{2}.
+\]
+For $y \in B_{t+1}$, we have $e_{t+1}(y) = e_t(y) + 1$ and $w_{t+1}(y) = 1.998 w_t(y)$, whereas for $y \notin B_{t+1}$, we have $e_{t+1}(y) = 0$ and $w_{t+1}(y) = 1$. Hence
+\[
+  W_{t+1} = 1.998 \sum_{y \in B_{t+1}} w_t(y) + \bigl|\{1, \dots, N\} \setminus B_{t+1}\bigr| \le 1.998 \cdot \frac{W_t}{2} + (n + 1) \le 0.999 W_t + 2n.
+\]
+By induction, if $W_t < 2000n$, then $W_{t+1} < 0.999(2000n) + 2n = 2000n$.
+
+Finally, since $1.998 > 1.99$, for all sufficiently large $k$ we have
+\[
+  2000n = 2000 \lceil 1.99^k \rceil < 2000(1.99^k + 1) < 1.998^{k+1}.
+\]
+Thus $w_t(y) \le W_t < 1.998^{k+1}$ for all $t \ge 0$ and all $y \in \{1, \dots, N\}$, which means $e_t(y) \le k$ always. In other words, no $y \in \{1, \dots, N\}$ belongs to $k + 1$ consecutive sets $B_t, B_{t+1}, \dots, B_{t+k}$, so among any $k + 1$ consecutive answers, Alice's answer is truthful for $x = y$. Therefore, when Bob stops and outputs a set $X$ of at most $n$ positive integers, there exists $x_0 \in \{1, \dots, N\} \setminus X$ that is consistent with Alice's entire answer history, and Bob cannot guarantee a win.

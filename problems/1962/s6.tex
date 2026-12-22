@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+Let the isosceles triangle be $ABC$ with $AB = AC$, let $O$ be its circumcenter, $I$ its incenter, and $M$ the midpoint of $BC$. By symmetry, both $O$ and $I$ lie on the ray $AM$, with $OA = r$.
+
+Let $\theta = \angle BAM = \angle CAM \in (0, \frac{\pi}{2})$. Since $O$ lies on $AM$ and $OA = OB = r$, we have $\angle OAB = \theta$, so $\angle AOB = 180^\circ - 2\theta$. By the Law of Sines (or dropping the perpendicular from $O$ to $AB$),
+$$AB = 2r\cos\theta.$$
+In right triangle $ABM$, we therefore have
+$$BM = AB\sin\theta = 2r\sin\theta\cos\theta, \qquad AM = AB\cos\theta = 2r\cos^2\theta.$$
+Since $I$ lies on $AM$ at distance $\rho$ from $BC$ and from $AB$, we have $IM = \rho$ and $AI = \frac{\rho}{\sin\theta}$. Because $AM = AI + IM$, it follows that
+$$\rho\left(\frac{1}{\sin\theta} + 1\right) = 2r\cos^2\theta = 2r(1 - \sin^2\theta).$$
+Dividing both sides by $1 + \sin\theta > 0$ gives
+$$\frac{\rho}{\sin\theta} = 2r(1 - \sin\theta), \qquad \text{or} \qquad \rho = 2r\sin\theta(1 - \sin\theta).$$
+Since $O$ and $I$ both lie on the ray $AM$ at distances $AO = r$ and $AI = \frac{\rho}{\sin\theta} = 2r(1 - \sin\theta)$ from $A$, the distance $d = OI = |AO - AI|$ satisfies
+\begin{align*}
+d^2 &= \big(r - 2r(1 - \sin\theta)\big)^2 = r^2(2\sin\theta - 1)^2 \\
+&= r^2\big(1 - 4\sin\theta(1 - \sin\theta)\big) = r^2 - 2r\rho = r(r - 2\rho).
+\end{align*}
+Taking square roots yields $d = \sqrt{r(r - 2\rho)}$.
+
+\subsection*{Solution 2}
+We prove Euler's formula $d = \sqrt{r(r - 2\rho)}$ for any triangle $ABC$ with circumcenter $O$ and incenter $I$. If $O = I$, then $\triangle ABC$ is equilateral, $d = 0$, and $r = 2\rho$, so the formula holds.
+
+Assume $O \neq I$, and extend $AI$ to meet the circumcircle at $D$. By the Power of a Point theorem at $I$ with respect to the circumcircle (if line $OI$ meets the circumcircle at $P$ and $Q$, then $AI \cdot ID = PI \cdot IQ = (r - d)(r + d)$), we have
+$$AI \cdot ID = r^2 - d^2.$$
+Let $\alpha = \frac{1}{2}\angle BAC$ and $\beta = \frac{1}{2}\angle ABC$. Then
+$$\angle BID = \angle IAB + \angle IBA = \alpha + \beta,$$
+$$\angle IBD = \angle IBC + \angle CBD = \beta + \angle CAD = \beta + \alpha.$$
+Hence $\angle BID = \angle IBD$, so $ID = BD$. Drawing the diameter $DF$ of the circumcircle gives $\angle DBF = 90^\circ$ and $\sin(\angle DFB) = \sin(\angle DAB) = \sin\alpha$, so $BD = 2r\sin\alpha$. On the other hand, if $E$ is the foot of the perpendicular from $I$ to $AB$, then $IE = \rho$ and $AI = \frac{\rho}{\sin\alpha}$.
+
+Multiplying gives
+$$AI \cdot ID = AI \cdot BD = \frac{\rho}{\sin\alpha} \cdot 2r\sin\alpha = 2r\rho.$$
+Therefore $r^2 - d^2 = 2r\rho$, and hence $d = \sqrt{r(r - 2\rho)}$.

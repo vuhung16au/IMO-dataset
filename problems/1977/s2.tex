@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+The maximum number of terms in the sequence is $16$.
+
+First, suppose for contradiction that there exists such a sequence $x_1, x_2, \dots, x_n$ with $n \ge 17$. From the given conditions on any $14$-term prefix $x_1, \dots, x_{14}$, we have
+\[
+(x_1 + \cdots + x_7) + (x_8 + \cdots + x_{14}) < 0, \qquad \text{while} \qquad x_4 + \cdots + x_{14} > 0.
+\]
+Subtracting the second inequality from the first gives $x_1 + x_2 + x_3 < 0$. Moreover,
+\[
+x_1 + \cdots + x_{11} > 0 \qquad \text{and} \qquad x_5 + \cdots + x_{11} < 0,
+\]
+so subtracting yields $x_1 + x_2 + x_3 + x_4 > 0$. Combining this with $x_1 + x_2 + x_3 < 0$ forces $x_4 > 0$.
+
+Since $n \ge 17$, we may apply the exact same argument to the shifted $14$-term blocks starting at $x_2$, $x_3$, and $x_4$ (namely $x_2, \dots, x_{15}$, $x_3, \dots, x_{16}$, and $x_4, \dots, x_{17}$), which yields
+\[
+x_5 > 0, \qquad x_6 > 0, \qquad x_7 > 0.
+\]
+On the other hand, we have $x_1 + \cdots + x_7 < 0$, $x_5 + \cdots + x_{11} < 0$, and $x_1 + \cdots + x_{11} > 0$, whence
+\[
+x_5 + x_6 + x_7 = (x_1 + \cdots + x_7) + (x_5 + \cdots + x_{11}) - (x_1 + \cdots + x_{11}) < 0,
+\]
+contradicting $x_5, x_6, x_7 > 0$. Thus $n \le 16$.
+
+To show that $n = 16$ is achievable, consider the sequence
+\[
+5,\; 5,\; -13,\; 5,\; 5,\; 5,\; -13,\; 5,\; 5,\; -13,\; 5,\; 5,\; 5,\; -13,\; 5,\; 5.
+\]
+The $-13$'s occur at positions $3, 7, 10, 14$. Every block of $7$ consecutive terms contains exactly two $-13$'s and five $5$'s, giving sum $5 \cdot 5 - 2 \cdot 13 = -1 < 0$. Every block of $11$ consecutive terms contains exactly three $-13$'s and eight $5$'s, giving sum $8 \cdot 5 - 3 \cdot 13 = 1 > 0$. Hence $16$ is the maximum number of terms.

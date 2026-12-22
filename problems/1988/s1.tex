@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+Let $O$ be the common center of the two circles, and let $M$ be the midpoint of $BC$. Since $O$ is the center of the larger circle, $OM \perp BC$, and hence $OM \perp BP$. Let $x = PM$.
+
+\begin{itemize}
+\item[(i)] Let $N$ be the midpoint of $AP$ (with $N = A = P$ if $\ell$ is tangent to the smaller circle at $P$). Since $OA = OP = r$, we have $ON \perp AP$. Because $AP \perp BP$ and $OM \perp BP$, the quadrilateral $ONPM$ is a rectangle (possibly degenerate when $M = P$ or $M = O$), so $ON = PM = x$. By the Pythagorean theorem in $\triangle ONA$,
+\[
+AN^2 = OA^2 - ON^2 = r^2 - x^2,
+\]
+and therefore
+\[
+AP^2 = (2AN)^2 = 4(r^2 - x^2).
+\]
+Similarly, in $\triangle OMP$ we have $OM^2 = OP^2 - PM^2 = r^2 - x^2$, and in $\triangle OMB$ we have
+\[
+BM^2 = OB^2 - OM^2 = R^2 - (r^2 - x^2) = R^2 - r^2 + x^2.
+\]
+Since $P$ lies on the smaller circle and $R > r$, $P$ lies strictly inside the larger circle, so $P$ lies strictly between $B$ and $C$. Thus $\{BP, CP\} = \{BM - x, BM + x\}$. Since $AP \perp BC$, the Pythagorean theorem applied to $\triangle APB$ and $\triangle APC$ gives
+\begin{align*}
+BC^2 + CA^2 + AB^2 &= (2BM)^2 + \bigl(AP^2 + (BM + x)^2\bigr) + \bigl(AP^2 + (BM - x)^2\bigr) \\
+&= 2AP^2 + 6BM^2 + 2x^2 \\
+&= 8(r^2 - x^2) + 6(R^2 - r^2 + x^2) + 2x^2 \\
+&= 6R^2 + 2r^2.
+\end{align*}
+Since this expression is independent of $B$, the set of values of $BC^2 + CA^2 + AB^2$ is the singleton $\{6R^2 + 2r^2\}$.
+
+\item[(ii)] As shown above, $OM \perp PM$ for every position of $B$ (with $M = P$ when $BP$ is tangent to the smaller circle at $P$, and $M = O$ when $BP$ passes through $O$). Hence $M$ always lies on the circle $\gamma$ with diameter $OP$.
+
+Conversely, let $M$ be any point on $\gamma$. If $M = P$, choose $B$ to be an intersection of the tangent line to the smaller circle at $P$ with the larger circle; then $OM = OP \perp BP$, so $M = P$ is the midpoint of $BC$. If $M \neq P$, then the line $PM$ meets the larger circle at two points $B$ and $C$ (since $P$ lies inside the larger circle). Because $M$ lies on the circle with diameter $OP$, we have $OM \perp PM$ (or $M = O$, in which case $BC$ is a diameter with midpoint $O = M$), so $OM \perp BC$ and $M$ is indeed the midpoint of $BC$.
+
+Therefore, the locus of the midpoint of $BC$ is the entire circle with diameter $OP$.
+\end{itemize}

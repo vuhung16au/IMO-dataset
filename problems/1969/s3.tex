@@ -1,0 +1,55 @@
+\subsection*{Solution 1}
+
+Label the vertices of the tetrahedron $A, B, C, D$. Note that a tetrahedron is non-degenerate if and only if its four vertices are not coplanar. We analyze each value of $k \in \{1, 2, 3, 4, 5\}$ in turn.
+
+\paragraph{Case $k = 1$.}
+Suppose $AB = a$ and the remaining five edges have length $1$. Let $M$ be the midpoint of $CD$. Since $\triangle ACD$ and $\triangle BCD$ are equilateral triangles of side length $1$, we have $AM \perp CD$, $BM \perp CD$, and $AM = BM = \frac{\sqrt{3}}{2}$. For $A, B, C, D$ to be non-coplanar, the points $A, B, M$ must not be collinear, so by the triangle inequality in $\triangle ABM$,
+\[
+0 < AB < AM + BM = \sqrt{3},
+\]
+which gives $0 < a < \sqrt{3}$.
+
+Conversely, for any $0 < a < \sqrt{3}$, there exists an isosceles triangle $ABM$ with $AM = BM = \frac{\sqrt{3}}{2}$ and $AB = a$. Placing $CD$ perpendicular to the plane of $\triangle ABM$ at $M$ with $MC = MD = \frac{1}{2}$ yields a non-degenerate tetrahedron with $AB = a$ and all other edges equal to $\sqrt{\bigl(\frac{\sqrt{3}}{2}\bigr)^2 + \bigl(\frac{1}{2}\bigr)^2} = 1$. Thus, the necessary and sufficient condition for $k = 1$ is
+\[
+0 < a < \sqrt{3}.
+\]
+
+\paragraph{Case $k = 5$.}
+Scaling all edge lengths by $1/a$ transforms a tetrahedron with five edges of length $a$ and one edge of length $1$ into a tetrahedron with five edges of length $1$ and one edge of length $1/a$. By the result for $k = 1$, such a tetrahedron exists if and only if $0 < 1/a < \sqrt{3}$, that is,
+\[
+a > \frac{1}{\sqrt{3}}.
+\]
+
+\paragraph{Case $k = 2$.}
+Up to relabeling, the two edges of length $a$ either share a vertex or are opposite.
+\begin{itemize}
+\item \emph{Subcase 2a: The two edges share a vertex.} Suppose $AC = AD = a$ and $AB = BC = BD = CD = 1$. For $\triangle ACD$ to exist, we must have $2a > 1$, i.e., $a > \frac{1}{2}$. Let $M$ be the midpoint of $CD$. Then $AM \perp CD$, $BM \perp CD$, $AM = \sqrt{a^2 - \frac{1}{4}}$, and $BM = \frac{\sqrt{3}}{2}$. Since $A, B, M$ cannot be collinear, the triangle inequality in $\triangle ABM$ gives
+\[
+\left|\sqrt{a^2 - \frac{1}{4}} - \frac{\sqrt{3}}{2}\right| < 1 < \sqrt{a^2 - \frac{1}{4}} + \frac{\sqrt{3}}{2}.
+\]
+The right-hand inequality is $\sqrt{a^2 - \frac{1}{4}} > 1 - \frac{\sqrt{3}}{2} > 0$, which squares to $a^2 > 2 - \sqrt{3}$ (note that $2 - \sqrt{3} > \frac{1}{4}$ since $\frac{7}{4} > \sqrt{3}$). The left-hand inequality is $\sqrt{a^2 - \frac{1}{4}} < 1 + \frac{\sqrt{3}}{2}$, which squares to $a^2 < 2 + \sqrt{3}$. Conversely, for any $a$ with $\sqrt{2 - \sqrt{3}} < a < \sqrt{2 + \sqrt{3}}$, a non-degenerate triangle $ABM$ with side lengths $1$, $\sqrt{a^2 - \frac{1}{4}}$, and $\frac{\sqrt{3}}{2}$ exists, and placing $CD$ perpendicular to its plane at $M$ with $MC = MD = \frac{1}{2}$ produces a valid tetrahedron.
+
+\item \emph{Subcase 2b: The two edges are opposite.} Suppose $AB = CD = a$ and $AC = AD = BC = BD = 1$. Let $M$ and $N$ be the midpoints of $CD$ and $AB$, respectively. Since $\triangle ACD$ and $\triangle BCD$ are isosceles with $AC = AD = BC = BD = 1$, we have $AM = BM = \sqrt{1 - \frac{a^2}{4}}$ (requiring $a < 2$) and $MN \perp AB$, $MN \perp CD$. In right triangle $AMN$, we have
+\[
+MN^2 = AM^2 - AN^2 = \left(1 - \frac{a^2}{4}\right) - \frac{a^2}{4} = 1 - \frac{a^2}{2}.
+\]
+Non-degeneracy requires $MN > 0$, so $0 < a < \sqrt{2}$. Conversely, for any $0 < a < \sqrt{2}$, the points $A = (\frac{a}{2}, 0, \frac{h}{2})$, $B = (-\frac{a}{2}, 0, \frac{h}{2})$, $C = (0, \frac{a}{2}, -\frac{h}{2})$, $D = (0, -\frac{a}{2}, -\frac{h}{2})$ with $h = \sqrt{1 - \frac{a^2}{2}} > 0$ form a non-degenerate tetrahedron with $AB = CD = a$ and the remaining four edges equal to $1$.
+\end{itemize}
+Combining both subcases, a tetrahedron exists for $k = 2$ if and only if $a \in (\sqrt{2 - \sqrt{3}}, \sqrt{2 + \sqrt{3}}) \cup (0, \sqrt{2})$. Since $\sqrt{2 - \sqrt{3}} < 1 < \sqrt{2}$, this union simplifies to
+\[
+0 < a < \sqrt{2 + \sqrt{3}}.
+\]
+
+\paragraph{Case $k = 4$.}
+Scaling all edge lengths by $1/a$ reduces this to $k = 2$ with edge length $1/a$. Hence a tetrahedron exists if and only if $0 < 1/a < \sqrt{2 + \sqrt{3}}$, which is equivalent to
+\[
+a > \frac{1}{\sqrt{2 + \sqrt{3}}} = \sqrt{2 - \sqrt{3}}.
+\]
+
+\paragraph{Case $k = 3$.}
+Every $a > 0$ is possible:
+\begin{itemize}
+\item If $0 < a \le 1$, take $\triangle ABC$ to be an equilateral triangle of side length $a$ with circumcenter $O$ (so $OA = OB = OC = \frac{a}{\sqrt{3}}$). Since $1 - \frac{a^2}{3} \ge \frac{2}{3} > 0$, we may place $D$ on the line perpendicular to plane $ABC$ through $O$ at distance $OD = \sqrt{1 - \frac{a^2}{3}}$. Then $DA = DB = DC = 1$ and $AB = BC = CA = a$.
+\item If $a > 1$, take $\triangle ABC$ to be an equilateral triangle of side length $1$ with circumcenter $O$ (so $OA = OB = OC = \frac{1}{\sqrt{3}}$). Since $a^2 - \frac{1}{3} > \frac{2}{3} > 0$, we may place $D$ on the line perpendicular to plane $ABC$ through $O$ at distance $OD = \sqrt{a^2 - \frac{1}{3}}$. Then $DA = DB = DC = a$ and $AB = BC = CA = 1$.
+\end{itemize}
+Thus, the necessary and sufficient condition for $k = 3$ is $a > 0$.

@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+By the division algorithm, $a^2 + b^2 = q(a + b) + r$ with $0 \le r < a + b$. Since $(a - b)^2 \ge 0$, we have $a^2 + b^2 \ge \frac{(a + b)^2}{2}$, and hence
+\[
+\frac{a + b}{2} \le \frac{a^2 + b^2}{a + b} = q + \frac{r}{a + b} < q + 1.
+\]
+Because $a$, $b$, and $q$ are integers, this implies $a + b \le 2q + 1$. Since $r < a + b$, it follows that $r \le a + b - 1 \le 2q$.
+
+Substituting $r \le 2q$ into $q^2 + r = 1977$ gives
+\[
+1977 = q^2 + r \le q^2 + 2q = (q + 1)^2 - 1,
+\]
+so $(q + 1)^2 \ge 1978 > 44^2 = 1936$, which forces $q + 1 \ge 45$, i.e., $q \ge 44$. On the other hand, $q^2 \le q^2 + r = 1977 < 45^2 = 2025$, so $q \le 44$. Thus $q = 44$ and $r = 1977 - 44^2 = 41$.
+
+The relation $a^2 + b^2 = 44(a + b) + 41$ rearranges to
+\[
+(a - 22)^2 + (b - 22)^2 = 41 + 2 \cdot 22^2 = 1009.
+\]
+Let $x = |a - 22|$ and $y = |b - 22|$, assuming without loss of generality that $0 \le x \le y$. Then $2y^2 \ge x^2 + y^2 = 1009 \ge y^2$, so $23 \le y \le 31$. Testing $1009 - y^2$ for $y \in \{23, 24, \dots, 31\}$ yields:
+\[
+480,\; 433,\; 384,\; 333,\; 280,\; 225,\; 168,\; 109,\; 48,
+\]
+of which only $225 = 15^2$ (for $y = 28$) is a perfect square. Hence $\{|a - 22|, |b - 22|\} = \{15, 28\}$.
+
+Since $a$ and $b$ are positive integers, the number with $| \cdot - 22| = 28$ must be $22 + 28 = 50$, while the other can be either $22 + 15 = 37$ or $22 - 15 = 7$. Both $(50, 37)$ and $(50, 7)$ satisfy $a + b > 41 = r$. Accounting for symmetry between $a$ and $b$, the solutions are
+\[
+(a, b) \in \{(50, 37), (37, 50), (50, 7), (7, 50)\}.
+\]

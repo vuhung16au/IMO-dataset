@@ -1,0 +1,35 @@
+\subsection*{Solution 1}
+The answer is all $a_0 > 1$ such that $a_0 \equiv 0 \pmod{3}$.
+
+\textbf{Lemma.} Let $c$ be the smallest term in the sequence $(a_n)_{n \ge 0}$. Then either $c \equiv 2 \pmod{3}$ or $c = 3$.
+\begin{proof}
+Since $a_0 > 1$, every term of the sequence is an integer greater than $1$, so $c \ge 2$. Moreover, $c$ cannot be a perfect square, since otherwise the next term would be $\sqrt{c} < c$, contradicting the minimality of $c$. In particular, $c \neq 4$.
+
+Suppose $c \not\equiv 2 \pmod{3}$, so $c \equiv 0$ or $1 \pmod{3}$. Let $k = \lfloor \sqrt{c} \rfloor$, so $k^2 < c < (k+1)^2$. Starting from $c$, the sequence repeatedly adds $3$ until it reaches a perfect square. Among the three consecutive integers $k+1, k+2, k+3$, one is congruent to $0 \pmod{3}$ and the other two are congruent to $1$ and $2 \pmod{3}$; hence their squares cover both $0 \pmod{3}$ and $1 \pmod{3}$. Therefore, the sequence must hit a perfect square $m^2 \le (k+3)^2$, and the following term is $m \le k + 3 = \lfloor \sqrt{c} \rfloor + 3 \le \sqrt{c} + 3$. By the minimality of $c$, we must have
+\[
+c \le \sqrt{c} + 3,
+\]
+which implies $\left(\sqrt{c} - \frac{1}{2}\right)^2 \le \frac{13}{4}$, so $\sqrt{c} \le \frac{1 + \sqrt{13}}{2} < 2.31$, and hence $c \le 5$. Since $c \ge 2$, $c \neq 4$, and $c \not\equiv 2 \pmod{3}$, the only remaining possibility is $c = 3$.
+\end{proof}
+
+We now consider two cases:
+\begin{itemize}
+  \item If $a_0 \equiv 0 \pmod{3}$, then every term of the sequence is divisible by $3$ (since both $\sqrt{a_n}$ and $a_n + 3$ preserve divisibility by $3$). By the lemma, the minimum term of the sequence must be $3$. Once the sequence reaches $3$, it cycles as $3 \to 6 \to 9 \to 3 \to \dots$, so $A = 3$ appears infinitely many times.
+  \item If $a_0 \not\equiv 0 \pmod{3}$, then no term of the sequence is divisible by $3$. In particular, $3$ never appears in the sequence, so by the lemma the minimum term $c$ satisfies $c \equiv 2 \pmod{3}$. Since no perfect square is congruent to $2 \pmod{3}$, from the first occurrence of $c$ onwards the sequence never hits a perfect square and instead increases by $3$ at every step. Thus the sequence tends to infinity, and no value $A$ can appear infinitely many times.
+\end{itemize}
+
+\subsection*{Solution 2}
+\textbf{Lemma.} Suppose $a_n \equiv r \pmod{3}$ for all $n \ge 0$, where $r \in \{0, 1\}$. Then $(a_n)$ is eventually periodic with a cycle of the form $(m, m+3, \dots, m^2)$, where $m^2$ is the only perfect square in the cycle.
+\begin{proof}
+Because among any three consecutive perfect squares $(k+1)^2, (k+2)^2, (k+3)^2$ there is at least one congruent to $r \pmod{3}$, the sequence cannot add $3$ indefinitely and must hit a perfect square infinitely often.
+
+Suppose $a_k = c^2$ is a perfect square, so $a_{k+1} = c$. We claim that $a_n \le c^2$ for all $n > k$. Assume for contradiction that there is a minimal index $\ell > k$ with $a_\ell > c^2$. Then $a_{\ell-1} \le c^2 < a_\ell$, so $a_\ell = a_{\ell-1} + 3$ and $a_{\ell-1} \in \{c^2 - 2, c^2 - 1, c^2\}$. Since $a_{\ell-1} \equiv a_k = c^2 \pmod{3}$, we must have $a_{\ell-1} = c^2$, which forces $a_\ell = c < c^2$, a contradiction.
+
+Consequently, the sequence $M_k = \sup_{n \ge k} a_n$ is a non-increasing sequence of positive integers, so it eventually stabilizes at some value $m^2$ (since perfect squares are hit infinitely often). Once $a_n \le m^2$ for all sufficiently large $n$ and $m^2$ is visited infinitely often, the sequence must eventually repeat the cycle $(m, m+3, \dots, m^2)$, with no square other than $m^2$ appearing in the cycle (as any smaller square $s^2$ would cap all subsequent terms at $s^2 < m^2$).
+\end{proof}
+
+If $a_0 \equiv 0 \pmod{3}$, then $a_n \equiv 0 \pmod{3}$ for all $n \ge 0$, so the lemma applies and $m^2$ appears infinitely often.
+
+If $a_0 \equiv 2 \pmod{3}$, then no perfect square is congruent to $2 \pmod{3}$, so $a_n = a_0 + 3n$ for all $n \ge 0$ and no value appears more than once.
+
+Finally, suppose $a_0 \equiv 1 \pmod{3}$. If some term $a_k$ is congruent to $2 \pmod{3}$, then $a_n = a_k + 3(n-k)$ for all $n \ge k$ and the sequence diverges. Otherwise, $a_n \equiv 1 \pmod{3}$ for all $n \ge 0$, so the lemma produces a cycle $(m, m+3, \dots, m^2)$ with $m \equiv 1 \pmod{3}$ and $m > 1$, hence $m \ge 4$. Then $(m-2)^2 \equiv 1 \pmod{3}$ and $m \le (m-2)^2 < m^2$, so $(m-2)^2$ lies in the cycle $(m, m+3, \dots, m^2)$, contradicting that $m^2$ is the only square in the cycle. Thus only $a_0 \equiv 0 \pmod{3}$ works.

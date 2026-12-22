@@ -1,0 +1,57 @@
+\subsection*{Solution 1}
+
+We begin by showing that $BCEF$ is cyclic. Let $D'$ be the isogonal conjugate of $D$ in $\triangle ABC$. Since $\angle DAB = \angle CAD$, the point $D'$ also lies on the ray $AD$. By the definition of the isogonal conjugate,
+\[
+  \angle ACD' = \angle BCD = \angle ADE \quad \text{and} \quad \angle ABD' = \angle DBC = \angle FDA.
+\]
+Together with $\angle DAE = \angle CAD'$ and $\angle DAF = \angle D'AB$, this gives $\triangle ADE \sim \triangle ACD'$ and $\triangle ADF \sim \triangle ABD'$. Consequently,
+\[
+  AE \cdot AC = AD \cdot AD' = AF \cdot AB.
+\]
+Since $E$ lies on segment $AC$ and $F$ lies on segment $AB$, it follows that quadrilateral $BCEF$ is cyclic.
+
+Because $AB > AC$, we have $\angle ACB > \angle ABC$, so $\angle AFE = \angle ACB > \angle ABC = \angle AEF$. In particular, $EF$ is not parallel to $BC$; let $Z = EF \cap BC$.
+
+Next, we prove that $ZD$ is tangent to both $(BCD)$ and $(DEF)$. Let $\alpha = \angle CAD = \angle BAD$, $\beta = \angle BCD$, $\gamma = \angle DBC$, $\phi = \angle ACD$, and $\varepsilon = \angle ABD$, so that $2\alpha + \beta + \gamma + \phi + \varepsilon = 180^\circ$. Let $\ell$ be the tangent line to $(BCD)$ at $D$, and choose a point $K$ on $\ell$ on the same side of line $DC$ as $A$. Since $D$ is in the interior of $\triangle ABC$, the points $A$ and $B$ lie on opposite sides of $DC$, so by the tangent-chord theorem on $(BCD)$ we have $\angle KDC = \angle DBC = \gamma$. Moreover,
+\[
+  \angle EDC = \angle ADC - \angle ADE = (180^\circ - \alpha - \phi) - \beta = \alpha + \gamma + \varepsilon > \gamma,
+\]
+so ray $DK$ lies inside $\angle EDC$, and hence
+\[
+  \angle EDK = \angle EDC - \angle KDC = \alpha + \varepsilon.
+\]
+On the other hand, $\angle AFD = 180^\circ - \alpha - \gamma = \alpha + \beta + \phi + \varepsilon > \beta + \phi = \angle AFE$, so ray $FE$ lies inside $\angle AFD$, giving
+\[
+  \angle DFE = \angle AFD - \angle AFE = (180^\circ - \alpha - \gamma) - (\beta + \phi) = \alpha + \varepsilon = \angle EDK.
+\]
+Using directed angles modulo $180^\circ$ (or noting that $K$ and $F$ lie on opposite sides of $DE$), we deduce that $\ell$ is also tangent to $(DEF)$ at $D$. Thus $\ell$ is the radical axis of $(BCD)$ and $(DEF)$. Meanwhile, since $Z$ lies on both $BC$ and $EF$ and $BCEF$ is cyclic, we have
+\[
+  \operatorname{Pow}\bigl(Z, (BCD)\bigr) = ZB \cdot ZC = ZE \cdot ZF = \operatorname{Pow}\bigl(Z, (DEF)\bigr),
+\]
+so $Z$ lies on the radical axis $\ell$ of $(BCD)$ and $(DEF)$. Hence $\ell$ is the line $ZD$, and $ZD$ is tangent to both $(BCD)$ and $(DEF)$ with $ZD^2 = ZB \cdot ZC = ZE \cdot ZF$.
+
+Now let $M$ be the Miquel point of the complete quadrilateral formed by $AB, AC, BC, EF$, i.e., the second intersection of $(AEF)$ and $(ABC)$. Then $M$ also lies on $(ZCE)$ and $(ZBF)$. Using directed angles modulo $180^\circ$,
+\[
+  \measuredangle AMC = \measuredangle ABC = \measuredangle AEF = \measuredangle ZEC = \measuredangle ZMC,
+\]
+so $A, M, Z$ are collinear. Next, we show that $B, X, M, E$ are concyclic. Since $M$ lies on $(ZCE)$ and $(ABC)$, we have
+\[
+  \measuredangle EMB = \measuredangle EMA + \measuredangle AMB = \measuredangle EMZ + \measuredangle AMB = \measuredangle ECZ + \measuredangle ACB = 2\measuredangle ACB.
+\]
+On the other hand, since $XB = XC$ and $X$ lies on $AC$, we have $\measuredangle CXB = -2\measuredangle BCX = 2\measuredangle ACB$, so $\measuredangle EXB = 2\measuredangle ACB = \measuredangle EMB$. Thus $B, X, M, E$ are concyclic.
+
+Let $N$ be the second intersection of $(ACD)$ and $(DEX)$ (if they are tangent at $D$, take $N = D$), and let $R = AC \cap BM$ (handling the case $BM \parallel AC$ by continuity). By power of a point,
+\[
+  \operatorname{Pow}\bigl(R, (ACD)\bigr) = RA \cdot RC = RM \cdot RB = RE \cdot RX = \operatorname{Pow}\bigl(R, (DEX)\bigr),
+\]
+where $RA \cdot RC = RM \cdot RB$ holds because $A, B, C, M$ are concyclic and $RM \cdot RB = RE \cdot RX$ holds because $B, X, M, E$ are concyclic. Hence $R$ lies on the radical axis $DN$ of $(ACD)$ and $(DEX)$, so $D, N, R$ are collinear. Furthermore,
+\[
+  RN \cdot RD = RA \cdot RC = RM \cdot RB,
+\]
+which implies that $B, D, M, N$ are concyclic (or $(BDM)$ is tangent to $RD$ at $D$ if $N = D$).
+
+Since $(ACD)$, $(BDMN)$, and $(DEX)$ all pass through $D$ and $N$ (or are mutually tangent at $D$), they are coaxial, so their centers $O_1$, $O$ (the center of $(BDMN)$), and $O_2$ are collinear. Finally, consider the inversion centered at $Z$ with radius $ZD$. Since $A, M, Z$ are collinear and $A, B, C, M$ are concyclic, we have
+\[
+  ZM \cdot ZA = ZB \cdot ZC = ZD^2.
+\]
+Thus this inversion fixes $D$, swaps $A$ with $M$, and swaps $C$ with $B$. Consequently, it maps $(ACD)$ to $(MBD) = (BDMN)$. It follows that the center of inversion $Z$ is collinear with the centers $O_1$ and $O$ of $(ACD)$ and $(BDMN)$. Since $O_1, O, O_2$ are collinear, $Z$ lies on $O_1 O_2$, so the lines $BC$, $EF$, and $O_1 O_2$ concur at $Z$.

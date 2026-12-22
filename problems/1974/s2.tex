@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+Let $a = BC$, $b = CA$, and $c = AB$. Note that if $D = A$ or $D = B$, then $\sqrt{AD \cdot DB} = 0 < CD$, so any valid point $D$ must lie strictly between $A$ and $B$.
+
+Suppose $D$ is an interior point of segment $AB$. Extend $CD$ to meet the circumcircle of $\triangle ABC$ again at $E$, which lies on the open arc $AB$ not containing $C$. By the intersecting chords theorem,
+\[
+CD \cdot DE = AD \cdot DB.
+\]
+Hence $CD = \sqrt{AD \cdot DB}$ if and only if $CD^2 = CD \cdot DE$, which is equivalent to $CD = DE$, i.e., $D$ is the midpoint of $CE$. Since $C$ and $E$ lie on opposite sides of line $AB$, $D$ is the midpoint of $CE$ if and only if $E$ and $C$ are at the same perpendicular distance from line $AB$. Conversely, for any point $E$ on the open arc $AB$ not containing $C$ whose distance to line $AB$ equals the altitude $h_c$ from $C$ to $AB$, the chord $CE$ meets the chord $AB$ at an interior point $D$ of both $AB$ and $CE$, and $D$ is the midpoint of $CE$, giving $CD = DE$ and thus $CD = \sqrt{AD \cdot DB}$.
+
+As $E$ varies over the open arc $AB$ not containing $C$, its distance to line $AB$ varies continuously from $0$ (as $E \to A$ or $E \to B$) up to a maximum value $d_{\max}$ attained at the midpoint $F$ of this arc. Therefore, such a point $E$ (and hence such a point $D$) exists if and only if
+\[
+h_c \le d_{\max}.
+\]
+Since $F$ is the midpoint of the arc $AB$ not containing $C$, we have $FA = FB$ and
+\[
+\angle FAB = \angle FBA = \frac{C}{2}.
+\]
+The perpendicular from $F$ to $AB$ meets $AB$ at its midpoint $M$, so
+\[
+d_{\max} = FM = \frac{c}{2} \tan\frac{C}{2}.
+\]
+Meanwhile, the altitude from $C$ to $AB$ is $h_c = a \sin B$. Thus the condition $h_c \le d_{\max}$ becomes
+\[
+a \sin B \le \frac{c}{2} \tan\frac{C}{2}.
+\]
+By the Law of Sines, $\frac{a}{c} = \frac{\sin A}{\sin C}$, so this inequality is equivalent to
+\[
+\sin A \sin B \le \frac{\sin C}{2} \tan\frac{C}{2} = \frac{2 \sin\frac{C}{2} \cos\frac{C}{2}}{2} \cdot \frac{\sin\frac{C}{2}}{\cos\frac{C}{2}} = \sin^2\frac{C}{2},
+\]
+as desired.

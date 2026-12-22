@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+
+The greatest such $K$ is $100$.
+
+First, we show that Amy can always place at least $100$ red stones. Color the $20 \times 20$ grid like a checkerboard: a site $(x, y)$ is black if $x + y$ is even and white if $x + y$ is odd. There are $200$ black sites and $200$ white sites. Any two sites at distance $\sqrt{5}$ differ by $(\pm 1, \pm 2)$ or $(\pm 2, \pm 1)$, so their coordinate sums $x + y$ have opposite parities. Thus, no two black sites are at distance $\sqrt{5}$ from each other.
+
+Amy's strategy is to always place her red stones on unoccupied black sites. On her $k$th turn ($1 \leq k \leq 100$), Amy has already placed $k - 1$ red stones and Ben has placed $k - 1$ blue stones, so at most $2(k - 1) \leq 198$ sites in total—and hence at most $198$ black sites—are occupied. Therefore, there is always at least one unoccupied black site available for Amy to place her $k$th red stone, guaranteeing that she places at least $100$ red stones.
+
+Second, we show that Ben can prevent Amy from placing more than $100$ red stones. Partition the $20 \times 20$ grid into $25$ disjoint $4 \times 4$ subgrids, and partition each $4 \times 4$ subgrid into four $4$-element subsets labeled $1, 2, 3, 4$ as shown below:
+\[
+\begin{bmatrix}
+  1 & 2 & 3 & 4 \\
+  3 & 4 & 1 & 2 \\
+  2 & 1 & 4 & 3 \\
+  4 & 3 & 2 & 1
+\end{bmatrix}.
+\]
+In each $4 \times 4$ subgrid, the four sites with the same label form a $4$-cycle in which consecutive sites are at distance $\sqrt{5}$ (for instance, the sites labeled $1$ are $(1,1) - (2,3) - (4,4) - (3,2) - (1,1)$).
+
+Whenever Amy places a red stone on a site $s$ in one of these $100$ four-cycles $C$, let $s'$ be the site opposite $s$ in $C$. If $s'$ is unoccupied, Ben places a blue stone on $s'$; if $s'$ is already occupied, Ben places a blue stone on any unoccupied site on the board (if any remain). Note that $s'$ cannot have been occupied by a red stone earlier, because if Amy had placed a red stone on $s'$ earlier, Ben would have immediately occupied $s$ (or $s$ was already occupied by Ben), making it impossible for Amy to play on $s$ now. Thus, after Ben's response (or immediately if the board is full), both $s$ and $s'$ are occupied, and the other two sites of $C$ are at distance $\sqrt{5}$ from $s$, so Amy can never place another red stone in $C$.
+
+Since there are $25 \times 4 = 100$ four-cycles in total and Amy can place at most one red stone in each, she can place at most $100$ red stones.

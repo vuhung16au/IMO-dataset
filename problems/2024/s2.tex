@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+The only such pair is $(a, b) = (1, 1)$, for which $\gcd(1^n + 1, 1^n + 1) = 2$ for all $n \ge 1$.
+
+Conversely, suppose that the sequence $x_n = \gcd(a^n + b, b^n + a)$ is eventually constant. Set
+\[
+M = ab + 1.
+\]
+Note that $\gcd(a, M) = \gcd(b, M) = 1$. By Euler's theorem, $a^{\varphi(M)} \equiv b^{\varphi(M)} \equiv 1 \pmod{M}$. Choose a positive integer $n$ that is a sufficiently large multiple of $\varphi(M)$ so that
+\[
+x_{n-1} = x_n = x_{n+1}.
+\]
+\begin{enumerate}
+  \item First, consider $x_{n-1} = \gcd(a^{n-1} + b, b^{n-1} + a)$. Multiplying by $a$ and using $a^n \equiv 1 \pmod{M}$ gives
+  \[
+  a(a^{n-1} + b) = a^n + ab \equiv 1 + (M - 1) \equiv 0 \pmod{M}.
+  \]
+  Since $\gcd(a, M) = 1$, it follows that $M \mid (a^{n-1} + b)$. By symmetry, $M \mid (b^{n-1} + a)$. Hence $M \mid x_{n-1}$, and therefore $M \mid x_n$ and $M \mid x_{n+1}$ as well.
+
+  \item Next, from $M \mid x_n$ we have $M \mid (a^n + b)$ and $M \mid (b^n + a)$. Since $a^n \equiv b^n \equiv 1 \pmod{M}$, this yields
+  \[
+  1 + b \equiv 0 \pmod{M} \quad \text{and} \quad 1 + a \equiv 0 \pmod{M},
+  \]
+  so $a \equiv b \equiv -1 \pmod{M}$.
+
+  \item Finally, from $M \mid x_{n+1}$ we have $M \mid (a^{n+1} + b)$. Using $a^{n+1} \equiv a \pmod{M}$ and $a \equiv b \equiv -1 \pmod{M}$, we obtain
+  \[
+  0 \equiv a^{n+1} + b \equiv a + b \equiv -2 \pmod{M}.
+  \]
+\end{enumerate}
+Thus $M \mid 2$. Since $a, b \ge 1$, we have $M = ab + 1 \ge 2$, which forces $M = 2$, so $ab = 1$ and hence $(a, b) = (1, 1)$.

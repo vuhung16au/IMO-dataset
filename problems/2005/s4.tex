@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+
+The only such positive integer is $1$, which is trivially relatively prime to every integer.
+
+To show that no integer $k > 1$ works, it suffices to show that every prime $p$ divides $a_n$ for at least one positive integer $n$.
+\begin{itemize}
+\item For $p = 2$ and $p = 3$, we have $a_2 = 2^2 + 3^2 + 6^2 - 1 = 48$, which is divisible by both $2$ and $3$.
+\item For any prime $p \ge 5$, we have $\gcd(p, 6) = 1$, so by Fermat's Little Theorem,
+\[
+2^{p-1} \equiv 3^{p-1} \equiv 6^{p-1} \equiv 1 \pmod{p}.
+\]
+Setting $n = p - 2 \ge 3$, we obtain
+\[
+6a_{p-2} = 3 \cdot 2^{p-1} + 2 \cdot 3^{p-1} + 6^{p-1} - 6 \equiv 3 + 2 + 1 - 6 = 0 \pmod{p}.
+\]
+Since $\gcd(p, 6) = 1$, it follows that $p \mid a_{p-2}$.
+\end{itemize}
+Hence no integer greater than $1$ is relatively prime to all terms of the sequence.

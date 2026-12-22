@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+If $P = Q$, then $\{P, Q, P_1, Q_1\}$ consists of at most three distinct points, which are trivially concyclic. Assume henceforth that $P \neq Q$. Note also that since $B_1$ lies strictly between $P$ and $P_1$, we have $P \neq B_1$, and similarly $Q \neq A_1$.
+
+Let lines $AA_1$ and $BB_1$ intersect the circumcircle of $\triangle ABC$ again at $A_2$ and $B_2$, respectively. Since $A_1$ lies on side $BC$ and $B_1$ lies on side $AC$, $A_2$ lies on the arc $BC$ not containing $A$, and $B_2$ lies on the arc $AC$ not containing $B$.
+
+Using directed angles modulo $180^\circ$, since $PQ \parallel AB$ and $A, B, A_2, B_2$ are concyclic, we have
+\[
+\measuredangle PQB_2 = \measuredangle PQB = \measuredangle ABB_2 = \measuredangle AA_2B_2 = \measuredangle PA_2B_2.
+\]
+Note that $P, Q, A_2, B_2$ are not collinear, because if line $PQ$ passed through $A_2$, then $PQ$ would coincide with $AA_1$, contradicting $PQ \parallel AB$ and $A_1 \neq B$. Hence $P, Q, A_2, B_2$ lie on a unique circle $\Gamma'$.
+
+We now show that $P, Q, A_2, Q_1$ are concyclic. Since $Q$ lies inside $\triangle BB_1C$ (or on $BB_1$) and $A_1$ lies strictly between $Q$ and $Q_1$, the point $Q_1$ lies on the side of line $BC$ opposite $A$, and the ray $Q_1Q$ has $C$ on the same side relative to $Q_1$ as $A$ is relative to $BC$? More precisely, in $\triangle ABC$, the orientation of $\triangle CQ_1Q$ matches that of $\triangle CBA$, so the given condition $\angle CQ_1Q = \angle CBA$ gives
+\[
+\measuredangle CQ_1A_1 = \measuredangle CQ_1Q = \measuredangle CBA = \measuredangle CA_2A = \measuredangle CA_2A_1.
+\]
+Thus $C, A_1, A_2, Q_1$ are concyclic. It follows that
+\[
+\measuredangle QQ_1A_2 = \measuredangle A_1Q_1A_2 = \measuredangle A_1CA_2 = \measuredangle BCA_2 = \measuredangle BAA_2 = \measuredangle QPA_2,
+\]
+where the last equality uses $PQ \parallel AB$. Therefore $P, Q, A_2, Q_1$ are concyclic, so $Q_1$ lies on $\Gamma'$.
+
+By the symmetric argument, $C, B_1, B_2, P_1$ are concyclic, which implies $\measuredangle PP_1B_2 = \measuredangle PQB_2$? Wait: $\measuredangle PP_1B_2 = \measuredangle B_1P_1B_2 = \measuredangle B_1CB_2 = \measuredangle ACB_2 = \measuredangle ABB_2 = \measuredangle PQB_2$, so $P, Q, B_2, P_1$ are concyclic and $P_1$ also lies on $\Gamma'$.
+
+Since $P, Q, P_1, Q_1$ all lie on $\Gamma'$, they are concyclic.

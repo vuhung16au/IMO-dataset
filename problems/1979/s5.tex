@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+Taking the linear combination $a^2$ times the first equation, minus $2a$ times the second equation, plus the third equation yields
+\[
+\sum_{k=1}^{5} (a^2 k - 2a k^3 + k^5) x_k = a^3 - 2a^3 + a^3 = 0.
+\]
+Factoring the coefficient of $x_k$ gives
+\[
+\sum_{k=1}^{5} k(a - k^2)^2 x_k = 0.
+\]
+Since $k > 0$, $(a - k^2)^2 \ge 0$, and $x_k \ge 0$ for each $k = 1, 2, 3, 4, 5$, every term in the sum is non-negative, so each term must vanish individually:
+\[
+k(a - k^2)^2 x_k = 0 \qquad \text{for } k = 1, 2, 3, 4, 5.
+\]
+
+Thus, for each $k \in \{1, 2, 3, 4, 5\}$, either $x_k = 0$ or $a = k^2$.
+\begin{itemize}
+    \item If $x_k = 0$ for all $k \in \{1, 2, 3, 4, 5\}$, then $a = \sum_{k=1}^5 k x_k = 0$, which indeed satisfies all three equations.
+    \item Otherwise, $x_m > 0$ for some $m \in \{1, 2, 3, 4, 5\}$, which forces $a = m^2 \in \{1, 4, 9, 16, 25\}$. Conversely, for any $m \in \{1, 2, 3, 4, 5\}$, setting $a = m^2$, $x_m = m$, and $x_k = 0$ for $k \neq m$ gives non-negative real numbers satisfying
+    \[
+    \sum_{k=1}^5 k x_k = m^2 = a, \qquad \sum_{k=1}^5 k^3 x_k = m^4 = a^2, \qquad \sum_{k=1}^5 k^5 x_k = m^6 = a^3.
+    \]
+\end{itemize}
+Therefore, the possible values of $a$ are $0, 1, 4, 9, 16, 25$.

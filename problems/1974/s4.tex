@@ -1,0 +1,51 @@
+\subsection*{Solution 1}
+The maximum value of $p$ is $7$, and the possible sequences $(a_1, a_2, \ldots, a_7)$ are
+\[
+(1, 2, 3, 4, 5, 7, 10), \quad (1, 2, 3, 4, 5, 8, 9), \quad (1, 2, 3, 4, 6, 7, 9), \quad (1, 2, 3, 5, 6, 7, 8).
+\]
+
+First, since each rectangle has an equal number of white and black squares, the $i$-th rectangle contains $a_i$ white squares and $a_i$ black squares, for a total of $2a_i$ squares. Because the $8 \times 8$ chessboard has $32$ white squares and $1 \le a_1 < a_2 < \dots < a_p$, we have
+\[
+32 = a_1 + a_2 + \dots + a_p \ge 1 + 2 + \dots + p = \frac{p(p+1)}{2}.
+\]
+For $p = 8$, $\frac{8 \cdot 9}{2} = 36 > 32$, so $p \le 7$.
+
+Now let $p = 7$. Since $1 + 2 + 3 + 4 + 5 + 6 + 7 = 28$, we need to partition the excess $32 - 28 = 4$ as $d_1 + d_2 + \dots + d_7 = 4$ with $0 \le d_1 \le d_2 \le \dots \le d_7$, where $a_i = i + d_i$. The five such partitions of $4$ yield the following five candidate sequences $(a_1, \ldots, a_7)$:
+\begin{enumerate}
+    \item $(1, 2, 3, 4, 5, 6, 11)$, corresponding to rectangle areas $2, 4, 6, 8, 10, 12, 22$. A rectangle of area $22$ has dimensions $1 \times 22$ or $2 \times 11$, neither of which fits inside an $8 \times 8$ board. Hence this sequence is impossible.
+    \item $(1, 2, 3, 4, 5, 7, 10)$, corresponding to areas $2, 4, 6, 8, 10, 14, 20$.
+    \item $(1, 2, 3, 4, 5, 8, 9)$, corresponding to areas $2, 4, 6, 8, 10, 16, 18$.
+    \item $(1, 2, 3, 4, 6, 7, 9)$, corresponding to areas $2, 4, 6, 8, 12, 14, 18$.
+    \item $(1, 2, 3, 5, 6, 7, 8)$, corresponding to areas $2, 4, 6, 10, 12, 14, 16$.
+\end{enumerate}
+
+Notice that any grid rectangle with an even number of squares can be tiled by $1 \times 2$ or $2 \times 1$ dominoes and therefore automatically has an equal number of white and black squares. Thus it suffices to exhibit decompositions of the $8 \times 8$ board into $7$ rectangles of the required areas for each of the remaining four sequences (listing rectangles by row range $\times$ column range, with rows and columns indexed $1$ to $8$):
+\begin{itemize}
+    \item For $(1, 2, 3, 4, 5, 7, 10)$ (areas $2, 4, 6, 8, 10, 14, 20$):
+    \begin{itemize}
+        \item Rows $1$–$4$: $4 \times 5$ (cols $1$–$5$, area $20$), $4 \times 2$ (cols $6$–$7$, area $8$), $4 \times 1$ (col $8$, area $4$).
+        \item Rows $5$–$6$: $2 \times 7$ (cols $1$–$7$, area $14$), $2 \times 1$ (col $8$, area $2$).
+        \item Rows $7$–$8$: $2 \times 5$ (cols $1$–$5$, area $10$), $2 \times 3$ (cols $6$–$8$, area $6$).
+    \end{itemize}
+    \item For $(1, 2, 3, 4, 5, 8, 9)$ (areas $2, 4, 6, 8, 10, 16, 18$):
+    \begin{itemize}
+        \item Rows $1$–$3$: $3 \times 6$ (cols $1$–$6$, area $18$), $3 \times 2$ (cols $7$–$8$, area $6$).
+        \item Rows $4$–$5$: $2 \times 8$ (cols $1$–$8$, area $16$).
+        \item Rows $6$–$7$: $2 \times 5$ (cols $1$–$5$, area $10$), $2 \times 2$ (cols $6$–$7$, area $4$), $2 \times 1$ (col $8$, area $2$).
+        \item Row $8$: $1 \times 8$ (cols $1$–$8$, area $8$).
+    \end{itemize}
+    \item For $(1, 2, 3, 4, 6, 7, 9)$ (areas $2, 4, 6, 8, 12, 14, 18$):
+    \begin{itemize}
+        \item Rows $1$–$3$: $3 \times 6$ (cols $1$–$6$, area $18$), $3 \times 2$ (cols $7$–$8$, area $6$).
+        \item Rows $4$–$5$: $2 \times 7$ (cols $1$–$7$, area $14$), $2 \times 1$ (col $8$, area $2$).
+        \item Rows $6$–$8$: $3 \times 4$ (cols $1$–$4$, area $12$), $2 \times 4$ (rows $6$–$7$, cols $5$–$8$, area $8$), $1 \times 4$ (row $8$, cols $5$–$8$, area $4$).
+    \end{itemize}
+    \item For $(1, 2, 3, 5, 6, 7, 8)$ (areas $2, 4, 6, 10, 12, 14, 16$):
+    \begin{itemize}
+        \item Rows $1$–$2$: $2 \times 8$ (cols $1$–$8$, area $16$).
+        \item Rows $3$–$4$: $2 \times 7$ (cols $1$–$7$, area $14$), $2 \times 1$ (col $8$, area $2$).
+        \item Rows $5$–$6$: $2 \times 6$ (cols $1$–$6$, area $12$), $2 \times 2$ (cols $7$–$8$, area $4$).
+        \item Rows $7$–$8$: $2 \times 5$ (cols $1$–$5$, area $10$), $2 \times 3$ (cols $6$–$8$, area $6$).
+    \end{itemize}
+\end{itemize}
+Thus $p_{\max} = 7$, and the four sequences listed above are all possible sequences.

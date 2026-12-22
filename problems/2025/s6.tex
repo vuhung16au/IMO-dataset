@@ -1,0 +1,109 @@
+\subsection*{Solution 1}
+The minimum number of tiles Matilda needs is $2112 = 2025 + 2 \cdot 45 - 3$.
+
+More generally, for an $n \times n$ grid where $n = k^2$ is a perfect square, the minimum number of tiles is $n + 2k - 3 = k^2 + 2k - 3$. (Here $n = 2025 = 45^2$.)
+
+\medskip
+\noindent\textbf{Construction.}
+For $n = k^2$ (illustrated for $k = 5$ in the figure below), we partition the grid into $k^2 + 2k - 3$ tiles and $k^2$ uncovered unit squares as follows. Place $(k-1)^2$ tiles of size $k \times k$ in the interior, and $4(k-1)$ rectangular tiles along the four edges of the board, leaving one uncovered unit square in each row and each column. This uses
+\[
+  (k-1)^2 + 4(k-1) = k^2 + 2k - 3
+\]
+tiles. For $k = 45$, this gives $44^2 + 4 \cdot 44 = 1936 + 176 = 2112$ tiles.
+
+\begin{center}
+% [figure: assets/s6_fig1.asy]
+\end{center}
+
+\medskip
+\noindent\textbf{Lower Bound.}
+We prove that for any $n \ge 1$, any valid tiling of an $n \times n$ grid requires at least $n + 2\sqrt{n} - 3$ tiles. Call the $n$ uncovered unit squares \emph{black} cells. Since each row and each column contains exactly one black cell, the black cells form a permutation of $\{1, \dots, n\}$.
+
+By the Erd\H{o}s--Szekeres theorem, any permutation of $\{1, \dots, n\}$ has a longest increasing subsequence (LIS) of length $a$ and a longest decreasing subsequence (LDS) of length $b$ such that $ab \ge n$. Fix one LIS and one LDS. Viewing the grid in standard Cartesian coordinates (columns $1, \dots, n$ from left to right; rows $1, \dots, n$ from bottom to top, so that an LIS goes from southwest to northeast and an LDS goes from northwest to southeast):
+\begin{itemize}
+  \item Connect the centers of the cells in the LIS by a broken line, and extend it to the southwest corner and northeast corner of the board.
+  \item Connect the centers of the cells in the LDS by a broken line, and extend it to the northwest corner and southeast corner of the board.
+\end{itemize}
+These two monotone paths partition the board into four quadrants—north (above both paths), east (right of both paths), south (below both paths), and west (left of both paths)—with cells on the paths belonging to multiple quadrants (specifically, a cell on the LIS belongs to two adjacent quadrants, a cell on the LDS belongs to two adjacent quadrants, and a cell on both belongs to all four quadrants).
+
+For each black cell in the north quadrant, write the letter $\mathbf{N}$ in the unit square immediately above it (or off the board if the black cell is in the top row). Similarly, write $\mathbf{E}$, $\mathbf{S}$, and $\mathbf{W}$ in the unit square immediately to the right, below, and left, respectively, of each black cell in the east, south, and west quadrants. If a black cell lies in multiple quadrants, write all corresponding letters.
+
+\begin{center}
+% [figure: assets/s6_fig2.asy]
+\qquad
+% [figure: assets/s6_fig3.asy]
+\end{center}
+
+\medskip
+\noindent\textbf{Claim 1.} The total number of letters written is
+\[
+  C = \begin{cases}
+    n + a + b + 1 & \text{if the LIS and LDS share a black cell}, \\
+    n + a + b & \text{otherwise}.
+  \end{cases}
+\]
+
+\begin{proof}
+Each of the $n$ black cells belongs to at least one quadrant and thus contributes at least $1$ letter. Each black cell on the LIS (respectively, LDS) alone lies in two quadrants and contributes $1$ extra letter. If a black cell lies on both the LIS and LDS, it lies in all four quadrants and contributes $4 = 1 + 1 + 1 + 1$ letters. Summing over all black cells yields $C = n + a + b + \varepsilon$, where $\varepsilon = 1$ if the LIS and LDS intersect, and $\varepsilon = 0$ otherwise.
+\end{proof}
+
+By the AM--GM inequality and Erd\H{o}s--Szekeres, $a + b \ge 2\sqrt{ab} \ge 2\sqrt{n}$, so
+\[
+  C \ge n + 2\sqrt{n} + \varepsilon.
+\]
+
+\medskip
+\noindent\textbf{Claim 2.} Every tile placed by Matilda contains at most one letter in total across all of its unit squares.
+
+\begin{proof}
+Suppose a tile $R = [x_1, x_2] \times [y_1, y_2]$ contains two letters $L_1$ and $L_2$ (possibly in the same cell).
+\begin{itemize}
+  \item First, $R$ cannot contain two $\mathbf{N}$'s: if a cell $(x, y) \in R$ has an $\mathbf{N}$, then $(x, y-1)$ is black. Since $R$ contains no black cells, we must have $y = y_1$. Thus any $\mathbf{N}$ in $R$ corresponds to a black cell in row $y_1 - 1$, which contains at most one black cell. By symmetry, $R$ contains at most one $\mathbf{E}$, at most one $\mathbf{S}$, and at most one $\mathbf{W}$.
+  \item Second, $R$ cannot contain both an $\mathbf{N}$ and an $\mathbf{S}$. Otherwise, there would be a black cell $b_N = (x_N, y_1 - 1)$ in the north quadrant and a black cell $b_S = (x_S, y_2 + 1)$ in the south quadrant. Note that $y(b_N) < y(b_S)$. Because the LIS is increasing and the LDS is decreasing: if $x_N \le x_S$, then $b_N$ being above the LDS and $b_S$ being below the LDS forces $y(b_N) \ge y(b_S)$, a contradiction; if $x_N \ge x_S$, then $b_N$ being above the LIS and $b_S$ being below the LIS again forces $y(b_N) \ge y(b_S)$, a contradiction. By symmetry, $R$ cannot contain both an $\mathbf{E}$ and a $\mathbf{W}$.
+  \item Third, $R$ cannot contain both an $\mathbf{N}$ and an $\mathbf{E}$. Otherwise, there would be a black cell $b_N = (x_N, y_1 - 1)$ in the north quadrant (with $x_N \ge x_1$) and a black cell $b_E = (x_1 - 1, y_E)$ in the east quadrant (with $y_E \ge y_1$). Then $x(b_E) < x(b_N)$ and $y(b_E) > y(b_N)$. However, $b_E$ lies below (or on) the LIS and $b_N$ lies above (or on) the LIS, which is increasing, so $x(b_E) < x(b_N)$ forces $y(b_E) \le y(b_N)$, a contradiction. By symmetry, no pair of perpendicular directions can both appear in $R$.
+\end{itemize}
+Hence $R$ contains at most one letter.
+\end{proof}
+
+Now we complete the bound in two cases:
+\begin{itemize}
+  \item If $\varepsilon = 1$, at most $4$ letters fall off the board (at most one in each of the four directions, since each row and column has only one black cell). Thus at least $C - 4$ letters lie inside the board, and by Claim 2 they must lie in distinct tiles. Hence the number of tiles is at least
+  \[
+    C - 4 \ge n + 2\sqrt{n} + 1 - 4 = n + 2\sqrt{n} - 3.
+  \]
+  \item If $\varepsilon = 0$, the LIS and LDS do not share any black cell. Since the LIS broken line connects the southwest and northeast corners of the board and the LDS broken line connects the northwest and southeast corners, they must intersect at some point $P = (x_P, y_P)$ that is not the center of any black cell. Thus $P$ lies in (or on the boundary of) at least one tile $R = [x_1 - \frac{1}{2}, x_2 + \frac{1}{2}] \times [y_1 - \frac{1}{2}, y_2 + \frac{1}{2}]$ (where unit cell $(x,y)$ is centered at $(x,y)$).
+
+  We claim that $R$ contains no letters at all. Suppose for contradiction that $R$ contains an $\mathbf{N}$, corresponding to a black cell $b_N = (x_N, y_1 - 1)$ in the north quadrant. Since $P \in R$, we have $y(b_N) = y_1 - 1 < y_1 - \frac{1}{2} \le y_P$. However, $b_N$ lies on or above both the LIS and the LDS, whereas $P$ lies on both: if $x_N \le x_P$, the decreasing LDS gives $y(b_N) \ge y_P$, and if $x_N \ge x_P$, the increasing LIS gives $y(b_N) \ge y_P$, a contradiction in either case. By symmetry, $R$ cannot contain $\mathbf{S}$, $\mathbf{E}$, or $\mathbf{W}$ either.
+
+  Since $R$ contains no letters, and at least $C - 4$ letters lie in the remaining tiles (at most one per tile by Claim 2), the total number of tiles is at least
+  \[
+    1 + (C - 4) \ge n + 2\sqrt{n} - 3.
+  \]
+\end{itemize}
+For $n = 2025$, this gives at least $2025 + 2 \cdot 45 - 3 = 2112$ tiles, matching the construction.
+Wait—let's check that carefully! What if the LIS and LDS cross on a grid line between two tiles, or inside a cell? Let's verify how $\varepsilon = 0$ is handled!
+In `s6_evanchen.tex`:
+"However, we make the additional observation here that the tile where the LIS and LDS meet has no letters on it either; hence there are at least $1 + (C-4) \ge n + 2 \sqrt n - 3$ tiles."
+Wait: why must there be a tile with NO letters on it when $\varepsilon = 0$?
+Let's check! Suppose $\varepsilon = 0$, so the LIS and LDS have no black cell in common. Consider the point where the LIS broken line and the LDS broken line intersect! Every unit square (and hence every tile) is either in one of the four quadrants or intersected by the LIS/LDS. Wait: if the LIS and LDS cross at some point $P$ inside the board (which is NOT a black cell), then $P$ lies inside some tile $R$ (or on the boundary of some tiles).
+Wait: if $P$ lies in the interior of a tile $R$, can $R$ contain ANY letter?
+Let's check! Suppose $R$ contains a letter, say $\mathbf{N}$, from a black cell $b_N = (x_N, y_1 - 1)$ in the north quadrant. Since $b_N$ is in the north quadrant (above both LIS and LDS) and $b_N$ is strictly below $R$, the ENTIRE tile $R$? No, $R$ could extend above the LIS/LDS! Wait: $b_N$ is at $(x_N, y_1 - 1)$, which is strictly below $R$, and $b_N$ is above both LIS and LDS! Could the LIS and LDS cross INSIDE $R$ if $b_N$ is below $R$ and above both LIS and LDS?
+Let $P = (x_P, y_P) \in R$ be the intersection of the LIS and LDS! Then $x_1 - \frac{1}{2} \le x_P \le x_2 + \frac{1}{2}$ and $y_1 - \frac{1}{2} \le y_P \le y_2 + \frac{1}{2}$ (if we center cells at integers, or $[x_1-1, x_2] \times [y_1-1, y_2]$).
+Wait: $b_N$ is at $(x_N, y_1 - 1)$, so $y(b_N) < y_P$. Since $b_N$ is above both LIS and LDS, at $x = x_N$ we have $\max(\text{LIS}(x_N), \text{LDS}(x_N)) \le y(b_N) < y_P$.
+If $x_N \le x_P$, then since LDS is decreasing, $\text{LDS}(x_N) \ge \text{LDS}(x_P) = y_P$, contradicting $\text{LDS}(x_N) < y_P$!
+If $x_N \ge x_P$, then since LIS is increasing, $\text{LIS}(x_N) \ge \text{LIS}(x_P) = y_P$, contradicting $\text{LIS}(x_N) < y_P$!
+WHOA! That works even if $P$ is on the boundary of $R$! Because for ANY tile $R$ containing $P$ (even on its boundary!), every point $(x, y)$ in $R$ has $y \ge y_1 > y(b_N)$, wait: if $P$ is on the bottom boundary of $R$ ($y_P = y_1 - 1/2$), then $y(b_N) = y_1 - 1 < y_P$ STILL holds!
+Let's check that! Center cell $(x, y)$ at $(x, y)$. The tile $R$ covers $[x_1 - 1/2, x_2 + 1/2] \times [y_1 - 1/2, y_2 + 1/2]$.
+The black cell $b_N$ is centered at $(x_N, y_1 - 1)$, with $x_N \in [x_1, x_2]$.
+Any point $P = (x_P, y_P) \in R$ has $y_P \ge y_1 - 1/2 > y_1 - 1 = y(b_N)$!
+So $y(b_N) < y_P$ ALWAYS!
+And by the exact same argument, if $R$ contains $\mathbf{S}$, $\mathbf{E}$, or $\mathbf{W}$, then $b_S, b_E, b_W$ cannot be in their respective quadrants if $P \in R$!
+Let's double check!
+- For $\mathbf{S}$: $b_S = (x_S, y_2 + 1)$, so $y(b_S) > y_2 + 1/2 \ge y_P$. Since $b_S$ is in the south quadrant (below both LIS and LDS), at $x_S$ we have $\min(\text{LIS}(x_S), \text{LDS}(x_S)) \ge y(b_S) > y_P$. If $x_S \le x_P$, $\text{LIS}(x_S) \le \text{LIS}(x_P) = y_P$, contradiction! If $x_S \ge x_P$, $\text{LDS}(x_S) \le \text{LDS}(x_P) = y_P$, contradiction!
+- For $\mathbf{E}$: $b_E = (x_1 - 1, y_E)$, so $x(b_E) < x_1 - 1/2 \le x_P$. Since $b_E$ is in the east quadrant (to the right of both LIS and LDS, i.e., above LDS and below LIS), if $y_E \le y_P$, then $x_{\text{LDS}}(y_E) \ge x_{\text{LDS}}(y_P) = x_P > x(b_E)$, contradiction! If $y_E \ge y_P$, then $x_{\text{LIS}}(y_E) \ge x_{\text{LIS}}(y_P) = x_P > x(b_E)$, contradiction!
+- For $\mathbf{W}$: symmetric to $\mathbf{E}$!
+
+Therefore, ANY tile $R$ containing the intersection point $P$ of the LIS and LDS (note that $P$ cannot be a black cell since $\varepsilon = 0$, so $P$ lies in at least one tile $R$) contains NO letters at all!
+Hence there is at least one tile with no letters, so the total number of tiles is at least $1 + (C - 4) \ge n + 2\sqrt{n} - 3$.
+
+For $n = 2025$, this gives at least $2025 + 2 \cdot 45 - 3 = 2112$ tiles, matching the construction.

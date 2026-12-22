@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+
+Let $S_1 = \{1, 2, \ldots, p\}$ and $S_2 = \{p+1, p+2, \ldots, 2p\}$. For any $p$-element subset $A \subseteq \{1, 2, \ldots, 2p\}$, let $A_1 = A \cap S_1$, $A_2 = A \cap S_2$, and $r = |A_1|$.
+
+The only $p$-element subsets with $r = 0$ or $r = p$ are $A = S_2$ and $A = S_1$. Since $p$ is odd, both $p + 1$ and $3p + 1$ are even, so the sums
+\[
+\sum_{x \in S_1} x = \frac{p(p+1)}{2} \qquad \text{and} \qquad \sum_{x \in S_2} x = \frac{p(3p+1)}{2}
+\]
+are both divisible by $p$.
+
+Let $\mathcal{F}$ be the collection of all remaining $p$-element subsets $A$, each of which satisfies $1 \leq |A_1| \leq p - 1$; clearly $|\mathcal{F}| = \binom{2p}{p} - 2$. Define a map $\sigma$ on subsets $X \subseteq S_1$ by
+\[
+\sigma(X) = \{ (x \bmod p) + 1 : x \in X \},
+\]
+which adds $1$ to each element of $X$ modulo $p$ (replacing $p$ with $1$). For each $A = A_1 \cup A_2 \in \mathcal{F}$, set $\tau(A) = \sigma(A_1) \cup A_2$.
+
+Notice that $\tau$ is a bijection from $\mathcal{F}$ to itself with $\tau^p = \mathrm{id}$, so $\mathcal{F}$ is partitioned into orbits $\{A, \tau(A), \ldots, \tau^{p-1}(A)\}$. Let $s(A)$ denote the sum of the elements of $A$. Since each element of $A_1$ increases by $1$ modulo $p$ under $\sigma$ while $A_2$ is unchanged, we have
+\[
+s(\tau(A)) \equiv s(A) + r \pmod{p},
+\]
+where $r = |A_1|$. Thus, for $j = 0, 1, \ldots, p - 1$,
+\[
+s(\tau^j(A)) \equiv s(A) + jr \pmod{p}.
+\]
+Because $1 \leq r \leq p - 1$ and $p$ is prime, $\gcd(r, p) = 1$, so the $p$ numbers $s(A) + jr$ ($0 \leq j \leq p - 1$) form a complete residue system modulo $p$. In particular, the subsets $\tau^j(A)$ ($0 \leq j \leq p - 1$) are pairwise distinct (so every orbit has size $p$), and exactly one subset in each orbit has its sum divisible by $p$.
+
+Therefore, the number of subsets in $\mathcal{F}$ whose sum is divisible by $p$ is $\frac{1}{p}\left(\binom{2p}{p} - 2\right)$. Including $S_1$ and $S_2$, the total number of $p$-element subsets of $\{1, 2, \ldots, 2p\}$ with sum divisible by $p$ is
+\[
+2 + \frac{\binom{2p}{p} - 2}{p}.
+\]

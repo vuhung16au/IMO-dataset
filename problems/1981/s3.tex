@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+Suppose $m, n \in \{1, 2, \ldots, 1981\}$ satisfy $(n^2 - mn - m^2)^2 = 1$.
+
+If $m = n$, the equation becomes $(-n^2)^2 = 1$, which gives $m = n = 1$ and $m^3 + n^3 = 2$.
+
+If $m > n \ge 1$, then $m^2 + mn - n^2 = m^2 + n(m-n) \ge 2^2 + 1 \cdot 1 = 5$, so $(n^2 - mn - m^2)^2 \ge 25 > 1$, which is impossible.
+
+Thus we may assume $n > m \ge 1$. If $m = 1$, then $(n^2 - n - 1)^2 = 1$. Since $n \ge 2$, we have $n^2 - n - 1 \ge 1$, so $n^2 - n - 1 = 1$, i.e., $(n-2)(n+1) = 0$, giving the unique solution $(m,n) = (1,2)$.
+
+Now suppose $(m,n)$ is any solution with $n > m > 1$. Consider the pair $(m', n') = (n-m, m)$. We have
+\[
+(n')^2 - m'n' - (m')^2 = m^2 - m(n-m) - (n-m)^2 = m^2 + mn - n^2 = -(n^2 - mn - m^2),
+\]
+so $((n')^2 - m'n' - (m')^2)^2 = 1$. Moreover, $m' = n - m \ge 1$, and we claim that $n' > m'$, i.e., $n < 2m$. Indeed, if $n \ge 2m$, then
+\[
+n^2 - mn - m^2 = n(n-m) - m^2 \ge 2m \cdot m - m^2 = m^2 \ge 4 > 1,
+\]
+contradicting $(n^2 - mn - m^2)^2 = 1$.
+
+Thus every solution $(m,n)$ with $n > m > 1$ reduces to a solution $(n-m, m)$ with $m > n-m \ge 1$ and strictly smaller second component. Conversely, any solution $(m', n')$ with $n' > m' \ge 1$ lifts uniquely to $(n', m'+n')$ with $m'+n' > n'$. Starting from the unique base solution $(1,2)$, all solutions with $n > m \ge 1$ are therefore consecutive Fibonacci numbers $(F_k, F_{k+1})$ for $k \ge 2$ (where $F_1 = F_2 = 1$, $F_{k+1} = F_k + F_{k-1}$). Listing the pairs up to $1981$:
+\[
+(1,2),\ (2,3),\ (3,5),\ (5,8),\ (8,13),\ (13,21),\ (21,34),\ (34,55),\ (55,89),\ (89,144),\ (144,233),\ (233,377),\ (377,610),\ (610,987),\ (987,1597).
+\]
+The next pair is $(1597, 2584)$, which exceeds $1981$. Since $m^3 + n^3$ is strictly increasing in both $m$ and $n$, the maximum value of $m^3 + n^3$ is attained at $(m,n) = (987, 1597)$ and equals
+\[
+987^3 + 1597^3.
+\]

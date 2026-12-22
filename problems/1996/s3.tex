@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+
+Setting $m = n = 0$ in the given functional equation gives $f(f(0)) = f(f(0)) + f(0)$, so $f(0) = 0$. Next, setting $m = 0$ yields
+\[
+f(f(n)) = f(f(0)) + f(n) = f(0) + f(n) = f(n) \qquad \forall n \in S.
+\]
+Substituting $f(f(m)) = f(m)$ back into the original equation gives
+\[
+f(m + f(n)) = f(m) + f(n) \qquad \forall m, n \in S.
+\]
+
+Observe that every value $f(n)$ is a fixed point of $f$, since $f(f(n)) = f(n)$.
+
+\textbf{Case 1:} $f(n) = 0$ for all $n \in S$. Clearly the constant zero function satisfies the equation.
+
+\textbf{Case 2:} $f$ is not identically zero. Then the set of positive fixed points of $f$ is nonempty; let $k \in S$ be the smallest positive fixed point of $f$. An immediate induction on $q \in S$ shows that $f(qk) = qk$ for all $q \in S$: the base case $q = 0$ holds since $f(0) = 0$, and if $f(qk) = qk$, then
+\[
+f((q+1)k) = f(qk + f(k)) = f(qk) + f(k) = qk + k = (q+1)k.
+\]
+Now let $x \in S$ be any fixed point of $f$, and write $x = qk + r$ with $q \in S$ and $0 \leq r < k$. Then
+\[
+qk + r = x = f(x) = f(r + f(qk)) = f(r) + f(qk) = f(r) + qk,
+\]
+so $f(r) = r$. Since $0 \leq r < k$ and $k$ is the smallest positive fixed point of $f$, we must have $r = 0$. Hence the fixed points of $f$ are precisely the multiples of $k$.
+
+Since $f(n)$ is a fixed point for every $n \in S$, $f(n)$ must be a multiple of $k$ for all $n \in S$. For each $r \in \{0, 1, \ldots, k - 1\}$, write $f(r) = n_r k$ for some $n_r \in S$ (with $n_0 = 0$ since $f(0) = 0$). Then for any $n = qk + r$ with $q \in S$ and $0 \leq r < k$,
+\[
+f(qk + r) = f(r + f(qk)) = f(r) + f(qk) = (q + n_r)k.
+\]
+
+Conversely, for any positive integer $k$ and any nonnegative integers $n_0 = 0, n_1, \ldots, n_{k-1} \in S$, define $f(qk + r) = (q + n_r)k$ for $q \in S$ and $0 \leq r < k$. Let $m = ak + r$ and $n = bk + s$ with $a, b \in S$ and $0 \leq r, s < k$. Then $f(m) = (a + n_r)k$ is a multiple of $k$, so
+\[
+f(f(m)) = f((a + n_r)k + 0) = (a + n_r + n_0)k = (a + n_r)k = f(m).
+\]
+Moreover, $m + f(n) = (a + b + n_s)k + r$, so
+\[
+f(m + f(n)) = (a + b + n_s + n_r)k = (a + n_r)k + (b + n_s)k = f(f(m)) + f(n).
+\]
+Thus all solutions are given by the zero function $f(n) = 0$ together with all functions of the form $f(qk + r) = (q + n_r)k$ ($q \in S$, $0 \leq r < k$), where $k \geq 1$ is an integer, $n_0 = 0$, and $n_1, \ldots, n_{k-1} \in S$ are arbitrary.

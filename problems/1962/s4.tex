@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+Using the half-angle identity $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$, the equation becomes
+$$\frac{1 + \cos 2x}{2} + \frac{1 + \cos 4x}{2} + \frac{1 + \cos 6x}{2} = 1,$$
+which simplifies to
+$$(\cos 2x + \cos 6x) + (1 + \cos 4x) = 0.$$
+Applying the sum-to-product formula $\cos 2x + \cos 6x = 2\cos 4x\cos 2x$ and the double-angle identity $1 + \cos 4x = 2\cos^2 2x$, we obtain
+$$2\cos 4x\cos 2x + 2\cos^2 2x = 0 \implies 2\cos 2x(\cos 4x + \cos 2x) = 0.$$
+Applying the sum-to-product formula once more to $\cos 4x + \cos 2x = 2\cos 3x\cos x$ yields
+$$4\cos x\cos 2x\cos 3x = 0.$$
+Hence the equation holds if and only if $\cos x = 0$, $\cos 2x = 0$, or $\cos 3x = 0$:
+\begin{itemize}
+\item $\cos x = 0 \iff x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$);
+\item $\cos 2x = 0 \iff x = \frac{\pi}{4} + \frac{k\pi}{2}$ ($k \in \mathbb{Z}$);
+\item $\cos 3x = 0 \iff x = \frac{\pi}{6} + \frac{k\pi}{3}$ ($k \in \mathbb{Z}$).
+\end{itemize}
+Note that the first family ($x = \frac{\pi}{2} + k\pi$) is contained in the third family (taking $k \equiv 1 \pmod{3}$). Thus, the complete set of solutions is
+$$x = \frac{\pi}{4} + \frac{k\pi}{2} \qquad \text{or} \qquad x = \frac{\pi}{6} + \frac{k\pi}{3}, \qquad k \in \mathbb{Z}.$$

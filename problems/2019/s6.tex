@@ -1,0 +1,61 @@
+\subsection*{Solution 1}
+
+Since $AB \neq AC$, line $DI$ (which is perpendicular to $BC$) is not perpendicular to $AI$, so $DI$ intersects the line through $A$ perpendicular to $AI$ at a point $T$. We wish to prove that $P, Q, T$ are collinear. Note also that $P \neq D$ (if $P = D$, then $A, R, D$ would be collinear, so $DR \perp EF$ would pass through $A$, forcing $D$ to lie on the perpendicular bisector of $EF$ and hence $AB = AC$, a contradiction) and $P \neq G$, where $G$ is the antipode of $D$ on $\omega$ (as shown below, $P, A^*, G$ are collinear, so $P = G$ would imply $A^* \in DI$, again forcing $AB = AC$).
+
+Perform an inversion around $\omega$ (centered at $I$ with radius equal to the inradius of $\triangle ABC$), denoting the inverse of any point $Z$ by $Z^*$. Since $E, F \in \omega$ are fixed and $AE, AF$ are tangent to $\omega$, $A^*$ is the midpoint of $EF$. Similarly, $B^*$ is the midpoint of $DF$ and $C^*$ is the midpoint of $DE$. Because $T \in DI$ and $\angle IAT = 90^\circ$, the inverse $T^*$ lies on $DI$ and satisfies $\angle A^*T^*I = 90^\circ$, so $T^*$ is the foot of the perpendicular from $A^*$ to $DI$.
+
+The circumcircles $(PCE)$ and $(PBF)$ invert to $(PC^*E)$ and $(PB^*F)$, respectively, so $Q^*$ is their second intersection (other than $P$). Since $P \notin DI$, the points $P, Q, T$ are collinear if and only if $P, I, Q^*, T^*$ are concyclic.
+
+\paragraph{Claim 1.}
+Points $Q^*, B^*, C^*$ are collinear.
+
+\begin{proof}
+Using directed angles modulo $180^\circ$, since $P, Q^*, C^*, E$ are concyclic and $C^*$ lies on $DE$,
+\[
+\measuredangle PQ^*C^* = \measuredangle PEC^* = \measuredangle PED.
+\]
+Since $P, E, D, F$ lie on $\omega$, $P, Q^*, B^*, F$ are concyclic, and $B^*$ lies on $DF$,
+\[
+\measuredangle PED = \measuredangle PFD = \measuredangle PFB^* = \measuredangle PQ^*B^*.
+\]
+Thus $\measuredangle PQ^*C^* = \measuredangle PQ^*B^*$, so $Q^*, B^*, C^*$ are collinear.
+\end{proof}
+
+\paragraph{Claim 2.}
+Points $P, A^*, G$ are collinear.
+
+\begin{proof}
+Since $AE$ and $AF$ are tangent to $\omega$ and $A, R, P$ are collinear, $PERF$ is a harmonic quadrilateral on $\omega$, i.e., $(P, R; E, F) = -1$. Because $GD$ is a diameter of $\omega$, $\angle GRD = 90^\circ$; combined with $DR \perp EF$, this gives $GR \parallel EF$. Projecting $(P, R; E, F) = -1$ from $G$ onto line $EF$ sends $R$ to the point at infinity on $EF$, so $GP \cap EF$ is the harmonic conjugate of $\infty_{EF}$ with respect to $E$ and $F$, which is the midpoint $A^*$ of $EF$. Hence $P, A^*, G$ are collinear.
+\end{proof}
+
+Let $M$ be the midpoint of $DA^*$. Since $A^*B^*C^*$ is the medial triangle of $\triangle DEF$, $DC^*A^*B^*$ is a parallelogram, so $M$ is also the midpoint of $B^*C^*$. Moreover, since $I$ is the midpoint of $DG$, $MI$ is a midline of $\triangle DGA^*$, so $MI \parallel GA^*$, and thus $MI \parallel PA^*$.
+
+Consider the circle with diameter $DA^*$, centered at $M$. Since $\angle DT^*A^* = 90^\circ$, $T^*$ lies on this circle. Also, since $GD$ is a diameter of $\omega$, $\angle DPG = 90^\circ$, and by Claim 2 this means $\angle DPA^* = 90^\circ$, so $P$ also lies on the circle with diameter $DA^*$. Therefore, $MA^* = MP = MT^*$.
+
+\paragraph{Claim 3.}
+Points $P, M, I, T^*$ are concyclic.
+
+\begin{proof}
+Since $D, T^*, A^*, P$ are concyclic, $MA^* = MP$, and $MI \parallel A^*P$, we have
+\[
+\measuredangle IT^*P = \measuredangle DT^*P = \measuredangle DA^*P = \measuredangle MA^*P = \measuredangle A^*PM = \measuredangle IMP,
+\]
+so $P, M, I, T^*$ are concyclic.
+\end{proof}
+
+\paragraph{Claim 4.}
+Points $P, M, I, Q^*$ are concyclic.
+
+\begin{proof}
+By Claim 1, $M, Q^*, C^*$ are collinear (as $M$ lies on $B^*C^*$). Since $P, Q^*, C^*, E$ are concyclic, $C^*$ lies on $DE$, and $D, E, P, G$ lie on $\omega$, we obtain
+\[
+\measuredangle MQ^*P = \measuredangle C^*Q^*P = \measuredangle C^*EP = \measuredangle DEP = \measuredangle DGP = \measuredangle IGP.
+\]
+Since $IG = IP$ (both are radii of $\omega$) and $MI \parallel GP$, we have
+\[
+\measuredangle IGP = \measuredangle GPI = \measuredangle MIP.
+\]
+Thus $\measuredangle MQ^*P = \measuredangle MIP$, so $P, M, I, Q^*$ are concyclic.
+\end{proof}
+
+Finally, note that $P, M, I$ are not collinear, because otherwise $MI \parallel PA^*$ would imply $I \in PA^*$, so $A^* \in DI$, forcing $AB = AC$. Hence $(PMI)$ is a well-defined circle, and Claims 3 and 4 show that $Q^*$ and $T^*$ both lie on $(PMI)$. Inverting back around $\omega$, we conclude that $P, Q, T$ are collinear, completing the proof.

@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+By negating all $x_i$ if necessary, we may assume without loss of generality that
+\[
+  x_1 + x_2 + \cdots + x_n = 1.
+\]
+For any permutation $y = (y_1, y_2, \dots, y_n)$ of $(x_1, x_2, \dots, x_n)$, define
+\[
+  S(y) = y_1 + 2y_2 + \cdots + ny_n.
+\]
+Let $y^{(0)} = (x_1, x_2, \dots, x_n)$ and let $y^{\mathrm{rev}} = (x_n, x_{n-1}, \dots, x_1)$ be its reverse. Note that
+\[
+  S(y^{(0)}) + S(y^{\mathrm{rev}}) = (n+1)(x_1 + x_2 + \cdots + x_n) = n+1,
+\]
+so the average of $S(y^{(0)})$ and $S(y^{\mathrm{rev}})$ is $\frac{n+1}{2}$. In particular, either one of $S(y^{(0)})$ and $S(y^{\mathrm{rev}})$ already lies in the interval $I = \left[-\frac{n+1}{2}, \frac{n+1}{2}\right]$ (in fact, at least one is $\ge \frac{n+1}{2}$ and the other is $\le \frac{n+1}{2}$), or one is strictly greater than $\frac{n+1}{2}$ and the other is strictly less than $-\frac{n+1}{2}$.
+
+Suppose neither $S(y^{(0)})$ nor $S(y^{\mathrm{rev}})$ lies in $I$, so one is greater than $\frac{n+1}{2}$ and the other is less than $-\frac{n+1}{2}$. We can transform $y^{(0)}$ into $y^{\mathrm{rev}}$ by a finite sequence of adjacent transpositions. If a transposition swaps two adjacent entries $u$ and $v$ at positions $k$ and $k+1$, the value of $S$ changes by
+\[
+  \bigl|(ku + (k+1)v) - (kv + (k+1)u)\bigr| = |v - u| \le |v| + |u| \le \frac{n+1}{2} + \frac{n+1}{2} = n+1.
+\]
+Since the length of the interval $I = \left[-\frac{n+1}{2}, \frac{n+1}{2}\right]$ is $n+1$, and each step changes $S$ by at most $n+1$, it is impossible to jump from a value strictly less than $-\frac{n+1}{2}$ to a value strictly greater than $\frac{n+1}{2}$ (or vice versa) without landing in $I$. Hence at some intermediate permutation $y$, we must have $S(y) \in I$, that is,
+\[
+  |y_1 + 2y_2 + \cdots + ny_n| \le \frac{n+1}{2}.
+\]

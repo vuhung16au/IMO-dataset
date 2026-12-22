@@ -1,0 +1,24 @@
+\subsection*{Solution 1}
+
+Assume for the sake of contradiction that no such $k$ exists. That is, on every move $k \in \{1, 2, \dots, 2021\}$, the two walnuts adjacent to walnut $k$ are either both less than $k$ or both greater than $k$.
+
+Color all $2021$ walnuts black initially. Right after the $k$-th move (for $k = 1, 2, \dots, 2021$), we color walnut $k$ red. Thus, immediately before the $k$-th move, the red walnuts are precisely $\{1, 2, \dots, k-1\}$ and the black walnuts are $\{k, k+1, \dots, 2021\}$.
+
+Consider how the circular pattern of colors changes during the $k$-th move:
+\begin{itemize}
+  \item By assumption, the two walnuts adjacent to walnut $k$ are either both red or both black. Swapping them therefore leaves the color at every position in the circle unchanged.
+  \item Afterward, walnut $k$ (which is currently black) is recolored red.
+\end{itemize}
+
+We claim by induction on $k$ that after every move $k \in \{1, 2, \dots, 2021\}$, there is at least one maximal consecutive block of black walnuts of positive even length.
+
+For the base case $k = 1$, after the first move walnut $1$ is red and the remaining $2020$ walnuts are black, forming a single maximal block of black walnuts of even length $2020$.
+
+Now suppose that after move $k-1$ (for some $k \ge 2$), there exists a maximal consecutive block $B$ of black walnuts of positive even length $2m$. During move $k$, swapping the neighbors of $k$ does not alter $B$. When walnut $k$ is colored red:
+\begin{itemize}
+  \item If $k \notin B$, then $B$ remains a maximal block of black walnuts of positive even length $2m$.
+  \item If $k \in B$, note that $k$ cannot be an endpoint of $B$ because an endpoint of a maximal black block (when at least one red walnut exists) has one black neighbor and one red neighbor, contradicting the fact that both neighbors of $k$ have the same color. In particular, $2m$ cannot be $2$, so $2m \ge 4$. Recoloring $k$ red splits $B$ into two nonempty maximal blocks of black walnuts whose lengths sum to $2m - 1$. Since $2m - 1$ is odd, one of these two blocks must have positive even length.
+\end{itemize}
+This completes the induction.
+
+However, after move $2021$, all $2021$ walnuts are red, so there are no black walnuts at all, a contradiction. Hence there must exist a $k$ such that on the $k$-th move, Jumpy swaps two walnuts $a$ and $b$ with $a < k < b$.

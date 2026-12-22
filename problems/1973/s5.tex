@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+If $G$ is empty, any real number $k$ satisfies the conclusion vacuously. Assume $G$ is nonempty. Since every $f \in G$ is non-constant, if $f(x) = ax + b \in G$, then $a \neq 0$.
+
+First, suppose $f(x) = x + b \in G$ has leading coefficient $a = 1$. By property (c), there exists $x_f \in \mathbb{R}$ such that $x_f + b = x_f$, which forces $b = 0$, so $f$ is the identity function $\mathrm{id}(x) = x$. Consequently, if two functions $u(x) = mx + p$ and $v(x) = mx + q$ in $G$ have the same leading coefficient $m \neq 0$, then by properties (a) and (b) the function
+\[
+(v^{-1} \circ u)(x) = \frac{(mx + p) - q}{m} = x + \frac{p - q}{m}
+\]
+belongs to $G$ and has leading coefficient $1$, so it must be the identity. Thus $p = q$ and $u = v$.
+
+If every function in $G$ is the identity, then any real number $k$ is a common fixed point. Otherwise, choose some $f(x) = ax + b \in G$ with $a \neq 1$. Its unique fixed point is $k = \frac{b}{1 - a}$.
+
+Now let $g(x) = cx + d$ be an arbitrary function in $G$. By property (a), both $(f \circ g)(x) = acx + (ad + b)$ and $(g \circ f)(x) = acx + (cb + d)$ belong to $G$. Since they have the same leading coefficient $ac$, the observation above implies $f \circ g = g \circ f$. Evaluating both sides at $k$ gives
+\[
+f(g(k)) = g(f(k)) = g(k).
+\]
+Thus $g(k)$ is a fixed point of $f$. Because $f$ has $k$ as its unique fixed point, we conclude that $g(k) = k$. Since $g \in G$ was arbitrary, $f(k) = k$ for all $f \in G$.

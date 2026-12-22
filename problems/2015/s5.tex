@@ -1,0 +1,48 @@
+\subsection*{Solution 1}
+The only solutions are $f(x) = x$ and $f(x) = 2 - x$. It is immediate to verify that both satisfy the given equation:
+\begin{itemize}
+  \item For $f(x) = x$, both sides equal $2x + y + xy$.
+  \item For $f(x) = 2 - x$, both sides equal $2 + y - xy$.
+\end{itemize}
+
+Let $P(x, y)$ denote the assertion $f(x + f(x + y)) + f(xy) = x + f(x + y) + y f(x)$, and let $S = \{t \in \mathbb{R} : f(t) = t\}$ be the set of fixed points of $f$.
+\begin{itemize}
+  \item Setting $x = y = 0$ in $P(0, 0)$ gives $f(f(0)) + f(0) = f(0)$, so $f(f(0)) = 0$.
+  \item Setting $x = 0$ and $y = f(0)$ in $P(0, f(0))$ gives $f(f(f(0))) + f(0) = f(f(0)) + f(0)^2$. Using $f(f(0)) = 0$, this simplifies to $2f(0) = f(0)^2$, whence $f(0) \in \{0, 2\}$.
+  \item Setting $y = 1$ in $P(x, 1)$ gives $f(x + f(x + 1)) + f(x) = x + f(x + 1) + f(x)$, so $f(x + f(x + 1)) = x + f(x + 1)$. Hence $x + f(x + 1) \in S$ for all $x \in \mathbb{R}$.
+\end{itemize}
+
+We now analyze the two possible values of $f(0)$.
+
+\textbf{Case 1:} $f(0) = 2$.
+For any $t \in S$, $P(0, t)$ yields $f(f(t)) + f(0) = f(t) + t f(0)$. Since $f(t) = t$ and $f(0) = 2$, we obtain $t + 2 = t + 2t$, which implies $t = 1$. Thus $S \subseteq \{1\}$. Because $x + f(x + 1) \in S$ for every $x \in \mathbb{R}$, we must have $x + f(x + 1) = 1$, so $f(x + 1) = 1 - x$ for all $x \in \mathbb{R}$. Replacing $x + 1$ by $x$ yields $f(x) = 2 - x$ for all $x \in \mathbb{R}$.
+
+\textbf{Case 2:} $f(0) = 0$.
+First, $P(1, -1)$ gives $f(1 + f(0)) + f(-1) = 1 + f(0) - f(1)$, so $2f(1) + f(-1) = 1$. Next, $P(-1, 1)$ gives $f(-1 + f(0)) + f(-1) = -1 + f(0) + f(-1)$, so $2f(-1) = -1 + f(-1)$, which gives $f(-1) = -1$ and therefore $f(1) = 1$.
+
+We next show that $f$ is an odd function by producing additional fixed points:
+\begin{itemize}
+  \item $P(x, 0)$ gives $f(x + f(x)) + f(0) = x + f(x)$, so $x + f(x) \in S$ for all $x \in \mathbb{R}$.
+  \item Substituting $x - 1$ for $x$ in $x + f(x + 1) \in S$ gives $x - 1 + f(x) \in S$ for all $x \in \mathbb{R}$.
+  \item $P(1, f(x) + x - 1)$ gives
+  \[
+  f(1 + f(x + f(x))) + f(f(x) + x - 1) = 1 + f(x + f(x)) + (f(x) + x - 1) f(1).
+  \]
+  Since $x + f(x) \in S$, $x - 1 + f(x) \in S$, and $f(1) = 1$, this simplifies to
+  \[
+  f(x + 1 + f(x)) + (x - 1 + f(x)) = 1 + x + f(x) + f(x) + x - 1,
+  \]
+  whence $f(x + 1 + f(x)) = x + 1 + f(x)$, so $x + 1 + f(x) \in S$ for all $x \in \mathbb{R}$.
+\end{itemize}
+Replacing $x$ by $x - 1$ in $x + 1 + f(x) \in S$ shows that $x + f(x - 1) \in S$ for all $x \in \mathbb{R}$. Now $P(x, -1)$ gives
+\[
+f(x + f(x - 1)) + f(-x) = x + f(x - 1) - f(x),
+\]
+and since $f(x + f(x - 1)) = x + f(x - 1)$, we conclude that $f(-x) = -f(x)$ for all $x \in \mathbb{R}$.
+
+Finally, evaluating $P(x, -x)$ and $P(-x, x)$ and using $f(0) = 0$ and $f(-x) = -f(x)$ gives
+\begin{align*}
+  f(x) + f(-x^2) &= x - x f(x), \\
+  -f(x) + f(-x^2) &= -x - x f(x).
+\end{align*}
+Subtracting the second equation from the first yields $2 f(x) = 2x$, so $f(x) = x$ for all $x \in \mathbb{R}$.

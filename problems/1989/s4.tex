@@ -1,0 +1,73 @@
+\subsection*{Solution 1}
+
+Let $a = AD$ and $b = BC$, so that $AB = a + b$. Let $\omega_A$ be the circle with center $A$ and radius $a$, and let $\omega_B$ be the circle with center $B$ and radius $b$. Since $AB = a + b$, $\omega_A$ and $\omega_B$ are externally tangent on segment $AB$.
+
+Let $t$ be the common external tangent to $\omega_A$ and $\omega_B$ lying on the same side of line $AB$ as $C$ and $D$, and let $D'$ and $C'$ be its points of tangency with $\omega_A$ and $\omega_B$, respectively. In the right trapezoid $ABC'D'$, we have $AD' = a$, $BC' = b$, and $AB = a + b$, so
+\[
+D'C' = \sqrt{AB^2 - (a - b)^2} = \sqrt{(a + b)^2 - (a - b)^2} = 2\sqrt{ab}.
+\]
+Set up Cartesian coordinates so that $t$ is the $x$-axis ($y = 0$), and $A$ and $B$ lie in the upper half-plane $y > 0$:
+\[
+A = (0, a), \qquad B = (2\sqrt{ab}, b).
+\]
+Since $D \in \omega_A$ and $C \in \omega_B$, we have $y_D \geq 0$ and $y_C \geq 0$. Together with $y_A, y_B > 0$, this implies that the convex quadrilateral $ABCD$ lies in the half-plane $y \geq 0$. Since $P = (x, y)$ is strictly inside $ABCD$, we have $y > 0$, and $P$ lies on the $t$-side of line $AB$, which is given by
+\[
+2\sqrt{ab}(y - a) < (b - a)x.
+\]
+
+We first show that $y \geq h$. Suppose for contradiction that $y < h$, and let $Q = (x, 0)$ be the projection of $P$ onto $t$. Since $PQ = y < h = \mathrm{dist}(P, CD)$ and $P$ lies on the $AB$-side of line $CD$, the point $Q$ also lies strictly on the $AB$-side of line $CD$, so segment $PQ$ does not meet line $CD$. Likewise, since $P$ lies on the $t$-side of $AB$ and $y_Q = 0 < y$, segment $PQ$ does not meet line $AB$. Because $P$ is inside $ABCD$ and $Q$ lies on $y = 0$ (and cannot lie on $CD$), segment $PQ$ must intersect either side $AD$ or side $BC$ at some point $R = (x, y_R)$ with $0 \leq y_R < y$.
+\begin{itemize}
+\item If $R$ lies on segment $AD$, then $AR \leq AD = a$, and in particular $|x| \leq a$. If $y < a$, then $|y - a| = a - y < a - y_R = |y_R - a|$, so
+\[
+AP = \sqrt{x^2 + (y - a)^2} < \sqrt{x^2 + (y_R - a)^2} = AR \leq a < h + a,
+\]
+contradicting $AP = h + a$. If $y \geq a$, then $h > y \geq a$, so $0 \leq y - a < h - a$, and the triangle inequality gives
+\[
+AP = \sqrt{x^2 + (y - a)^2} \leq |x| + (y - a) < a + (h - a) = h < h + a,
+\]
+again a contradiction.
+\item Symmetrically, if $R$ lies on segment $BC$, we obtain $BP < h + b$, contradicting $BP = h + b$.
+\end{itemize}
+Therefore, $y \geq h$.
+
+Now use $AP = h + a$ and $BP = h + b$:
+\begin{align}
+x^2 + (y - a)^2 &= (h + a)^2, \label{eq:AP} \\
+(x - 2\sqrt{ab})^2 + (y - b)^2 &= (h + b)^2. \label{eq:BP}
+\end{align}
+Subtracting \eqref{eq:BP} from \eqref{eq:AP} gives
+\[
+4\sqrt{ab}\,x - 4ab + 2(b - a)y = 2(a - b)h \implies x = \sqrt{ab} + \frac{a - b}{2\sqrt{ab}}(y + h).
+\]
+Substituting this expression for $x$ into $2\sqrt{ab}(y - a) < (b - a)x$ and multiplying by $2\sqrt{ab}$ yields
+\[
+4ab(y - a) < 2ab(b - a) - (b - a)^2(y + h),
+\]
+which rearranges to
+\[
+(a + b)^2 y < 2ab(a + b) - (b - a)^2 h.
+\]
+Using $y \geq h$, we deduce that $(a + b)^2 h < 2ab(a + b) - (b - a)^2 h$, and hence
+\[
+h < \frac{ab(a + b)}{a^2 + b^2}.
+\]
+
+Next, substituting $x = \sqrt{ab} + \frac{a - b}{2\sqrt{ab}}(y + h)$ into \eqref{eq:AP} and multiplying by $4ab$ gives $Q(y) = 0$, where
+\[
+Q(y) = \bigl(2ab + (a - b)(y + h)\bigr)^2 + 4ab(y - a)^2 - 4ab(h + a)^2.
+\]
+Viewing $Q(y)$ as a quadratic in $y$, its leading coefficient is $(a - b)^2 + 4ab = (a + b)^2 > 0$, and its axis of symmetry is at
+\[
+y_{\mathrm{sym}} = \frac{2ab(a + b) - (a - b)^2 h}{(a + b)^2}.
+\]
+From the inequality above, $h \leq y < y_{\mathrm{sym}}$. Since $Q$ is strictly decreasing on $(-\infty, y_{\mathrm{sym}}]$, we must have $Q(h) \geq Q(y) = 0$. Evaluating $Q(h)$ gives
+\begin{align*}
+Q(h) &= 4\bigl(ab + (a - b)h\bigr)^2 + 4ab\bigl((h - a)^2 - (h + a)^2\bigr) \\
+&= 4\bigl((a - b)^2 h^2 - 2ab(a + b)h + a^2 b^2\bigr) \\
+&= 4\bigl((\sqrt{a} + \sqrt{b})^2 h - ab\bigr)\bigl((\sqrt{a} - \sqrt{b})^2 h - ab\bigr) \geq 0.
+\end{align*}
+Finally, since $(a + b)(\sqrt{a} - \sqrt{b})^2 = (a + b)(a + b - 2\sqrt{ab}) < (a + b)^2 - 2ab = a^2 + b^2$ and $h < \frac{ab(a + b)}{a^2 + b^2}$, we have $(\sqrt{a} - \sqrt{b})^2 h < ab$, so the second factor in $Q(h)$ is strictly negative. Therefore, the first factor must be non-positive:
+\[
+(\sqrt{a} + \sqrt{b})^2 h \leq ab \implies \sqrt{h} \leq \frac{\sqrt{ab}}{\sqrt{a} + \sqrt{b}} \implies \frac{1}{\sqrt{h}} \geq \frac{1}{\sqrt{a}} + \frac{1}{\sqrt{b}},
+\]
+which is $\frac{1}{\sqrt{h}} \geq \frac{1}{\sqrt{AD}} + \frac{1}{\sqrt{BC}}$.

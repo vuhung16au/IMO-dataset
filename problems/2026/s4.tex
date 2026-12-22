@@ -1,0 +1,52 @@
+\subsection*{Solution 1}
+Mulan can guarantee her victory in finitely many steps if and only if $\theta = \frac{180^\circ}{n}$ for some integer $n \ge 2$.
+
+\medskip
+\noindent\textbf{Sufficiency ($\theta = 180^\circ / n$ for an integer $n \ge 2$).}
+We first prove a general winning criterion.
+
+\medskip
+\noindent\textbf{Claim 1.} If the current triangle $\mathcal{T}$ has an angle equal to $k\theta$ for some integer $k \ge 1$, then Mulan can win in at most $k - 1$ further steps.
+
+\begin{proof}
+We proceed by induction on $k \ge 1$. For $k = 1$, $\mathcal{T}$ already has an angle of $\theta$, so Mulan wins immediately. For $k \ge 2$, suppose $\mathcal{T} = \triangle XYZ$ has $\angle X = k\theta$. Mulan chooses a point $P$ strictly on side $YZ$ such that $\angle YXP = \theta$ (and hence $\angle PXZ = (k-1)\theta$). Whichever of $\triangle XYP$ or $\triangle XZP$ Shan-Yu keeps has an angle of $\theta$ or $(k-1)\theta$, so Mulan wins by the induction hypothesis.
+\end{proof}
+
+On her very first turn, Mulan drops the altitude from the vertex of the largest angle of Shan-Yu's initial triangle (which meets the opposite side strictly between its endpoints). Whichever of the two resulting right triangles Shan-Yu keeps, label it $\triangle ABC$ with $\angle A = 90^\circ$ and $\angle B \le 45^\circ \le \angle C$.
+
+If $n = 2$, then $\theta = 90^\circ = \angle A$, so Mulan has already won. Assume now that $n \ge 3$, so $\theta = \frac{180^\circ}{n} \le 60^\circ$. Either $\theta = 60^\circ$ (so $k = 1$ gives $45^\circ < k\theta \le 90^\circ$) or $\theta \le 45^\circ$ (so the half-open interval $(45^\circ, 90^\circ]$ of length $45^\circ \ge \theta$ contains a multiple of $\theta$). In either case, there exists an integer $k \ge 1$ such that
+\[
+  45^\circ < k\theta \le 90^\circ.
+\]
+If $k\theta = 90^\circ$, then $\angle A = k\theta$ and Mulan wins by Claim 1. Otherwise, $\angle B \le 45^\circ < k\theta < 90^\circ = \angle A$. Mulan chooses $D$ on segment $BC$ such that $\angle BAD = k\theta - \angle B$ (which lies strictly between $0^\circ$ and $90^\circ$, so $D$ lies strictly between $B$ and $C$).
+\begin{center}
+% [figure: assets/s4_fig1.asy]
+\end{center}
+Then in $\triangle ADC$ we have $\angle ADC = \angle B + \angle BAD = k\theta$, while in $\triangle ABD$ we have $\angle ADB = 180^\circ - k\theta = (n - k)\theta$ with $n - k \ge 1$. Thus, whichever triangle Shan-Yu keeps has an angle that is a positive integer multiple of $\theta$, and Mulan wins by Claim 1.
+
+\medskip
+\noindent\textbf{Necessity ($\theta \neq 180^\circ / n$ for all integers $n \ge 2$).}
+Call an angle \emph{safe} if it is not an integer multiple of $\theta$, and call a triangle \emph{safe} if all three of its angles are safe. Since there are only finitely many integer multiples of $\theta$ in $(0^\circ, 180^\circ)$, Shan-Yu can easily choose his initial triangle to have three safe angles (for instance, choose $\alpha \in (0^\circ, 60^\circ)$ not a multiple of $\theta$, and then choose $\beta \in (0^\circ, 60^\circ)$ avoiding the finitely many values of the form $m\theta$ and $180^\circ - \alpha - m\theta$; then $\alpha, \beta, 180^\circ - \alpha - \beta$ are all positive and safe).
+
+\medskip
+\noindent\textbf{Claim 2.} If $\theta \neq \frac{180^\circ}{n}$ for all integers $n \ge 2$, then whenever a safe triangle $\triangle ABC$ is split into two triangles $\triangle ABD$ and $\triangle ACD$ by a cut from $A$ to a point $D$ strictly on $BC$, at least one of $\triangle ABD$ and $\triangle ACD$ is safe.
+
+\begin{proof}
+Suppose $\triangle ABD$ is not safe. Since $\angle B$ is safe, at least one of $\angle BAD$ or $\angle ADB$ must be an integer multiple of $\theta$.
+\begin{center}
+% [figure: assets/s4_fig2.asy]
+\end{center}
+In $\triangle ACD$, the angle $\angle C$ is safe, and the other two angles satisfy
+\begin{align*}
+  \angle CDA &= 180^\circ - \angle ADB = \angle B + \angle BAD, \\
+  \angle DAC &= \angle ADB - \angle C = \angle A - \angle BAD.
+\end{align*}
+Note that $180^\circ$ is not an integer multiple of $\theta$, and $\angle A, \angle B, \angle C$ are all safe.
+\begin{itemize}
+  \item If $\angle BAD$ is a multiple of $\theta$, then $\angle CDA = \angle B + \angle BAD$ and $\angle DAC = \angle A - \angle BAD$ are both safe.
+  \item If $\angle ADB$ is a multiple of $\theta$, then $\angle CDA = 180^\circ - \angle ADB$ and $\angle DAC = \angle ADB - \angle C$ are both safe.
+\end{itemize}
+In either case, all three angles of $\triangle ACD$ are safe.
+\end{proof}
+
+By Claim 2, Shan-Yu can always discard an unsafe triangle and keep a safe triangle on every turn. Thus $\mathcal{T}$ never has an angle of $\theta$, and Mulan can never win.

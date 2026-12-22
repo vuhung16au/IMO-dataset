@@ -1,0 +1,52 @@
+\subsection*{Solution 1}
+
+We use directed angles modulo $180^\circ$. Let $M$ be the midpoint of the arc $BC$ of $\Omega$ not containing $A$, so that $AM$ is the internal angle bisector of $\angle BAC$ and $MS$ is a diameter of $\Omega$ perpendicular to $BC$. Let $F$ be the antipode of $A$ on $\Omega$. Since $AF$ and $MS$ are both diameters of $\Omega$, the quadrilateral $AMFS$ is a rectangle; in particular, $AM \parallel SF$ and $AE \parallel SM$ (as $AE \perp BC$ and $MS \perp BC$).
+
+\paragraph{Claim 1.}
+The points $L, P, S$ are collinear.
+
+\begin{proof}
+Since $B, D, L, P$ lie on $\omega$, $LD \parallel BC$, $B, D, S$ are collinear, $SB = SC$, and $S, B, C, P$ lie on $\Omega$, we have
+\[
+  \measuredangle(LP, PB) = \measuredangle(LD, DB) = \measuredangle(CB, BD) = \measuredangle(CB, BS) = \measuredangle(SC, CB) = \measuredangle(SP, PB).
+\]
+Hence $L, P, S$ are collinear.
+\end{proof}
+
+\paragraph{Claim 2.}
+The points $P, D, F$ are collinear.
+
+\begin{proof}
+Since $AF$ is a diameter of $\Omega$ and $AE \perp BC$, we have $FE \perp AE$ and thus $FE \parallel BC$. Because $S$ lies on the perpendicular bisector of $BC$, reflection across $MS$ swaps $B$ with $C$ and $E$ with $F$ while fixing $S$, so $\measuredangle(EB, BS) = \measuredangle(SC, CF)$. Using $B, D, L, P \in \omega$, Claim 1, and $P, C, F, S \in \Omega$, we obtain
+\[
+  \measuredangle(SP, PD) = \measuredangle(LP, PD) = \measuredangle(LB, BD) = \measuredangle(EB, BS) = \measuredangle(SC, CF) = \measuredangle(SP, PF).
+\]
+Hence $P, D, F$ are collinear.
+\end{proof}
+
+Let $X = AM \cap BS$, and let $Q$ be the second intersection of line $PX$ with $\Omega$ (or $Q = P$ if $PX$ is tangent to $\Omega$ at $P$, though we will see $XP = XA$ forces $Q \neq P$).
+
+\paragraph{Claim 3.}
+We have $XP = XA$.
+
+\begin{proof}
+Let $Y = DF \cap AM$. Since $AB < AC$ in the acute triangle $ABC$, the cyclic order of points on $\Omega$ is $A, B, F, M, C, S$, and $E$ lies on the arc $BF$. In particular, $X = AM \cap BS$ lies strictly between $A$ and $M$ and strictly between $B$ and $S$, while $D = AE \cap BS$ lies strictly between $B$ and $X$. Thus $AX + XM = AM$ and $XD + XS = SD$.
+
+From $AE \parallel SM$, we have $\triangle AXD \sim \triangle MXS$, which gives
+\[
+  \frac{AX}{XD} = \frac{XM}{XS} = \frac{AX + XM}{XD + XS} = \frac{AM}{SD}.
+\]
+From $AM \parallel SF$, we have $\triangle XDY \sim \triangle SDF$, which gives $\frac{XY}{XD} = \frac{SF}{SD}$. Since $AMFS$ is a rectangle, $AM = SF$, so
+\[
+  \frac{AX}{XD} = \frac{AM}{SD} = \frac{SF}{SD} = \frac{XY}{XD},
+\]
+and therefore $AX = XY$. Moreover, because $D$ lies between $B$ and $X$ while $F$ lies on the $M$-side of $BS$, $Y$ also lies on the $M$-side of $BS$, so $X$ is the midpoint of segment $AY$. Since $AF$ is a diameter of $\Omega$, we have $\angle APY = \angle APF = 90^\circ$. In the right triangle $\triangle APY$, the midpoint $X$ of the hypotenuse $AY$ is equidistant from the three vertices, so $XP = XA$.
+\end{proof}
+
+Finally, since $XP = XA$, we have $\measuredangle(QP, PA) = \measuredangle(XP, PA) = \measuredangle(PA, AX) = \measuredangle(PA, AM)$. Using $P, Q, E, S, A, M \in \Omega$, $AE \parallel SM$, and $FE \parallel BC \parallel DL$, we compute
+\begin{align*}
+  \measuredangle(QP, PL) &= \measuredangle(QP, PS) = \measuredangle(QE, ES) = \measuredangle(QE, EA) + \measuredangle(EA, ES) \\
+  &= \measuredangle(QP, PA) + \measuredangle(MS, ES) = \measuredangle(PA, AM) + \measuredangle(MA, EA) \\
+  &= \measuredangle(PA, EA) = \measuredangle(PQ, QE) = \measuredangle(PF, FE) = \measuredangle(PD, DL).
+\end{align*}
+By the converse of the tangent-chord theorem on $\omega = (BDLP)$, the line $PQ$ is tangent to $\omega$ at $P$. Since $PQ$ meets $BS$ at $X \in AM$, this tangent meets line $BS$ on the internal angle bisector of $\angle BAC$.

@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+By Heron's formula, with $s = \frac{a + b + c}{2}$, the area $T$ satisfies
+\begin{align*}
+16T^2 &= (a + b + c)(a + b - c)(b + c - a)(c + a - b) \\
+&= \big((a + b)^2 - c^2\big)\big(c^2 - (a - b)^2\big) \\
+&= 2(a^2b^2 + b^2c^2 + c^2a^2) - (a^4 + b^4 + c^4).
+\end{align*}
+Since both $a^2 + b^2 + c^2$ and $4\sqrt{3}\,T$ are positive, the desired inequality $a^2 + b^2 + c^2 \ge 4\sqrt{3}\,T$ is equivalent to
+$$(a^2 + b^2 + c^2)^2 \ge 48T^2,$$
+which expands to
+$$a^4 + b^4 + c^4 + 2(a^2b^2 + b^2c^2 + c^2a^2) \ge 6(a^2b^2 + b^2c^2 + c^2a^2) - 3(a^4 + b^4 + c^4).$$
+Rearranging terms gives
+$$4(a^4 + b^4 + c^4 - a^2b^2 - b^2c^2 - c^2a^2) \ge 0,$$
+or equivalently,
+$$2\big((a^2 - b^2)^2 + (b^2 - c^2)^2 + (c^2 - a^2)^2\big) \ge 0.$$
+This inequality clearly holds for all real $a, b, c$, with equality if and only if $a^2 = b^2 = c^2$, i.e., $a = b = c$. Thus equality holds if and only if the triangle is equilateral.
+
+\subsection*{Solution 2}
+Let $\gamma$ be the angle opposite side $c$. Then $T = \frac{1}{2}ab\sin\gamma$, and by the Law of Cosines, $c^2 = a^2 + b^2 - 2ab\cos\gamma$. Substituting these into $a^2 + b^2 + c^2 - 4\sqrt{3}\,T$ yields
+\begin{align*}
+a^2 + b^2 + c^2 - 4\sqrt{3}\,T &= 2(a^2 + b^2) - 2ab(\cos\gamma + \sqrt{3}\sin\gamma) \\
+&= 2(a^2 + b^2) - 4ab\cos(\gamma - 60^\circ).
+\end{align*}
+Since $a^2 + b^2 \ge 2ab$ (with equality if and only if $a = b$) and $\cos(\gamma - 60^\circ) \le 1$ (with equality if and only if $\gamma = 60^\circ$), we obtain
+$$2(a^2 + b^2) - 4ab\cos(\gamma - 60^\circ) \ge 4ab - 4ab = 0,$$
+so $a^2 + b^2 + c^2 \ge 4\sqrt{3}\,T$. Equality holds if and only if $a = b$ and $\gamma = 60^\circ$, which means the triangle is equilateral.

@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+The valid real numbers are precisely the even integers.
+
+For any real number $\alpha$ and positive integer $n$, define
+\[
+S(n, \alpha) = \sum_{k=1}^{n} \lfloor k\alpha \rfloor.
+\]
+
+\paragraph{Case 1: $\alpha$ is an integer.}
+When $\alpha \in \mathbb{Z}$, each term is $\lfloor k\alpha \rfloor = k\alpha$, so
+\[
+S(n, \alpha) = \alpha \sum_{k=1}^{n} k = \frac{n(n+1)}{2} \alpha.
+\]
+If $\alpha$ is an even integer, then $\frac{n+1}{2} \alpha$ is an integer (or $\frac{\alpha}{2} \in \mathbb{Z}$), so $n \mid S(n, \alpha)$ for every positive integer $n$. If $\alpha$ is an odd integer, then $S(2, \alpha) = 3\alpha$ is odd and hence not divisible by $2$.
+
+\paragraph{Case 2: $\alpha$ is not an integer.}
+Observe that for every integer $k$ and real $\alpha$, $\lfloor k(\alpha \pm 2) \rfloor = \lfloor k\alpha \rfloor \pm 2k$, so
+\[
+S(n, \alpha \pm 2) - S(n, \alpha) = \pm 2 \sum_{k=1}^{n} k = \pm n(n+1) \equiv 0 \pmod{n}.
+\]
+Thus replacing $\alpha$ by $\alpha \pm 2$ preserves the divisibility condition for all $n$. By shifting $\alpha$ by an appropriate even integer, we may assume without loss of generality that $-1 < \alpha < 1$ with $\alpha \neq 0$.
+
+\begin{itemize}
+  \item If $0 < \alpha < 1$, let $m \ge 2$ be the smallest integer such that $m\alpha \ge 1$. For $1 \le k \le m - 1$, we have $0 < k\alpha < 1$, so $\lfloor k\alpha \rfloor = 0$. Meanwhile, $1 \le m\alpha < 2$ (since $(m-1)\alpha < 1$ and $\alpha < 1$), so $\lfloor m\alpha \rfloor = 1$. Therefore $S(m, \alpha) = 1$, which is not divisible by $m$.
+  \item If $-1 < \alpha < 0$, let $m \ge 2$ be the smallest integer such that $m\alpha < -1$. For $1 \le k \le m - 1$, we have $-1 \le k\alpha < 0$, so $\lfloor k\alpha \rfloor = -1$. Since $(m-1)\alpha \ge -1$ and $\alpha > -1$, we have $-2 < m\alpha < -1$, so $\lfloor m\alpha \rfloor = -2$. Therefore $S(m, \alpha) = -(m - 1) - 2 = -(m + 1)$, which is not divisible by $m$.
+\end{itemize}
+
+Hence no non-integer $\alpha$ satisfies the condition, and the only solutions are the even integers.

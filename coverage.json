@@ -1,0 +1,927 @@
+{
+  "by_year": {
+    "1959": {
+      "lean_proofs": 3,
+      "missing_lean": [
+        "imo_1959_p4",
+        "imo_1959_p5",
+        "imo_1959_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1960": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1960_p4",
+        "imo_1960_p6",
+        "imo_1960_p7"
+      ],
+      "problems": 7,
+      "solutions": 7,
+      "statements": 7
+    },
+    "1961": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1961_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1962": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1962_p5",
+        "imo_1962_p6",
+        "imo_1962_p7"
+      ],
+      "problems": 7,
+      "solutions": 7,
+      "statements": 7
+    },
+    "1963": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1963_p3"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1964": {
+      "lean_proofs": 3,
+      "missing_lean": [
+        "imo_1964_p3",
+        "imo_1964_p5",
+        "imo_1964_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1965": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1965_p3",
+        "imo_1965_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1966": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1967": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1967_p1",
+        "imo_1967_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1968": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1969": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1969_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1970": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1971": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1971_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1972": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1973": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1973_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1974": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1975": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1975_p3"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1976": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1976_p1"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1977": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1977_p1"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1978": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1979": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1981": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1981_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1982": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1983": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1983_p2"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1984": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1984_p4",
+        "imo_1984_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1985": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1985_p1",
+        "imo_1985_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1986": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1986_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1987": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1987_p2"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1988": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1988_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1989": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1989_p2",
+        "imo_1989_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1990": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1990_p1",
+        "imo_1990_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1991": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1992": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1992_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1993": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_1993_p2"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1994": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1995": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1996": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1996_p2",
+        "imo_1996_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1997": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1997_p1",
+        "imo_1997_p2"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1998": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_1998_p1",
+        "imo_1998_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "1999": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2000": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2000_p1",
+        "imo_2000_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2001": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2002": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2002_p2",
+        "imo_2002_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2003": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2003_p3",
+        "imo_2003_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2004": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2004_p1",
+        "imo_2004_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2005": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2005_p1",
+        "imo_2005_p5"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2006": {
+      "lean_proofs": 3,
+      "missing_lean": [
+        "imo_2006_p1",
+        "imo_2006_p2",
+        "imo_2006_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2007": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2007_p2",
+        "imo_2007_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2008": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2008_p1",
+        "imo_2008_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2009": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2010": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2010_p2",
+        "imo_2010_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2011": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2011_p2",
+        "imo_2011_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2012": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_2012_p1"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2013": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2014": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_2014_p3"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2015": {
+      "lean_proofs": 3,
+      "missing_lean": [
+        "imo_2015_p1",
+        "imo_2015_p3",
+        "imo_2015_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2016": {
+      "lean_proofs": 3,
+      "missing_lean": [
+        "imo_2016_p1",
+        "imo_2016_p3",
+        "imo_2016_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2017": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2018": {
+      "lean_proofs": 4,
+      "missing_lean": [
+        "imo_2018_p1",
+        "imo_2018_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2019": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_2019_p6"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2020": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_2020_p1"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2021": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_2021_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2022": {
+      "lean_proofs": 5,
+      "missing_lean": [
+        "imo_2022_p4"
+      ],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2023": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2024": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2025": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    },
+    "2026": {
+      "lean_proofs": 6,
+      "missing_lean": [],
+      "problems": 6,
+      "solutions": 6,
+      "statements": 6
+    }
+  },
+  "counts": {
+    "assets": 108,
+    "coverage": 0.80198,
+    "lean_proofs": 324,
+    "missing_lean": 80,
+    "problems": 404,
+    "solutions": 404,
+    "statements": 404,
+    "status": {
+      "complete": 324,
+      "missing": 0,
+      "partial": 80
+    },
+    "total_solution_count": 450,
+    "years": 67
+  },
+  "dataset": "IMO-dataset",
+  "license": "Apache-2.0",
+  "missing_lean": [
+    "imo_1959_p4",
+    "imo_1959_p5",
+    "imo_1959_p6",
+    "imo_1960_p4",
+    "imo_1960_p6",
+    "imo_1960_p7",
+    "imo_1961_p5",
+    "imo_1962_p5",
+    "imo_1962_p6",
+    "imo_1962_p7",
+    "imo_1963_p3",
+    "imo_1964_p3",
+    "imo_1964_p5",
+    "imo_1964_p6",
+    "imo_1965_p3",
+    "imo_1965_p5",
+    "imo_1967_p1",
+    "imo_1967_p4",
+    "imo_1969_p4",
+    "imo_1971_p4",
+    "imo_1973_p4",
+    "imo_1975_p3",
+    "imo_1976_p1",
+    "imo_1977_p1",
+    "imo_1981_p5",
+    "imo_1983_p2",
+    "imo_1984_p4",
+    "imo_1984_p5",
+    "imo_1985_p1",
+    "imo_1985_p5",
+    "imo_1986_p4",
+    "imo_1987_p2",
+    "imo_1988_p5",
+    "imo_1989_p2",
+    "imo_1989_p4",
+    "imo_1990_p1",
+    "imo_1990_p6",
+    "imo_1992_p4",
+    "imo_1993_p2",
+    "imo_1996_p2",
+    "imo_1996_p5",
+    "imo_1997_p1",
+    "imo_1997_p2",
+    "imo_1998_p1",
+    "imo_1998_p5",
+    "imo_2000_p1",
+    "imo_2000_p6",
+    "imo_2002_p2",
+    "imo_2002_p6",
+    "imo_2003_p3",
+    "imo_2003_p4",
+    "imo_2004_p1",
+    "imo_2004_p5",
+    "imo_2005_p1",
+    "imo_2005_p5",
+    "imo_2006_p1",
+    "imo_2006_p2",
+    "imo_2006_p6",
+    "imo_2007_p2",
+    "imo_2007_p4",
+    "imo_2008_p1",
+    "imo_2008_p6",
+    "imo_2010_p2",
+    "imo_2010_p4",
+    "imo_2011_p2",
+    "imo_2011_p6",
+    "imo_2012_p1",
+    "imo_2014_p3",
+    "imo_2015_p1",
+    "imo_2015_p3",
+    "imo_2015_p4",
+    "imo_2016_p1",
+    "imo_2016_p3",
+    "imo_2016_p6",
+    "imo_2018_p1",
+    "imo_2018_p6",
+    "imo_2019_p6",
+    "imo_2020_p1",
+    "imo_2021_p4",
+    "imo_2022_p4"
+  ],
+  "missing_lean_by_year": {
+    "1959": [
+      "imo_1959_p4",
+      "imo_1959_p5",
+      "imo_1959_p6"
+    ],
+    "1960": [
+      "imo_1960_p4",
+      "imo_1960_p6",
+      "imo_1960_p7"
+    ],
+    "1961": [
+      "imo_1961_p5"
+    ],
+    "1962": [
+      "imo_1962_p5",
+      "imo_1962_p6",
+      "imo_1962_p7"
+    ],
+    "1963": [
+      "imo_1963_p3"
+    ],
+    "1964": [
+      "imo_1964_p3",
+      "imo_1964_p5",
+      "imo_1964_p6"
+    ],
+    "1965": [
+      "imo_1965_p3",
+      "imo_1965_p5"
+    ],
+    "1966": [],
+    "1967": [
+      "imo_1967_p1",
+      "imo_1967_p4"
+    ],
+    "1968": [],
+    "1969": [
+      "imo_1969_p4"
+    ],
+    "1970": [],
+    "1971": [
+      "imo_1971_p4"
+    ],
+    "1972": [],
+    "1973": [
+      "imo_1973_p4"
+    ],
+    "1974": [],
+    "1975": [
+      "imo_1975_p3"
+    ],
+    "1976": [
+      "imo_1976_p1"
+    ],
+    "1977": [
+      "imo_1977_p1"
+    ],
+    "1978": [],
+    "1979": [],
+    "1981": [
+      "imo_1981_p5"
+    ],
+    "1982": [],
+    "1983": [
+      "imo_1983_p2"
+    ],
+    "1984": [
+      "imo_1984_p4",
+      "imo_1984_p5"
+    ],
+    "1985": [
+      "imo_1985_p1",
+      "imo_1985_p5"
+    ],
+    "1986": [
+      "imo_1986_p4"
+    ],
+    "1987": [
+      "imo_1987_p2"
+    ],
+    "1988": [
+      "imo_1988_p5"
+    ],
+    "1989": [
+      "imo_1989_p2",
+      "imo_1989_p4"
+    ],
+    "1990": [
+      "imo_1990_p1",
+      "imo_1990_p6"
+    ],
+    "1991": [],
+    "1992": [
+      "imo_1992_p4"
+    ],
+    "1993": [
+      "imo_1993_p2"
+    ],
+    "1994": [],
+    "1995": [],
+    "1996": [
+      "imo_1996_p2",
+      "imo_1996_p5"
+    ],
+    "1997": [
+      "imo_1997_p1",
+      "imo_1997_p2"
+    ],
+    "1998": [
+      "imo_1998_p1",
+      "imo_1998_p5"
+    ],
+    "1999": [],
+    "2000": [
+      "imo_2000_p1",
+      "imo_2000_p6"
+    ],
+    "2001": [],
+    "2002": [
+      "imo_2002_p2",
+      "imo_2002_p6"
+    ],
+    "2003": [
+      "imo_2003_p3",
+      "imo_2003_p4"
+    ],
+    "2004": [
+      "imo_2004_p1",
+      "imo_2004_p5"
+    ],
+    "2005": [
+      "imo_2005_p1",
+      "imo_2005_p5"
+    ],
+    "2006": [
+      "imo_2006_p1",
+      "imo_2006_p2",
+      "imo_2006_p6"
+    ],
+    "2007": [
+      "imo_2007_p2",
+      "imo_2007_p4"
+    ],
+    "2008": [
+      "imo_2008_p1",
+      "imo_2008_p6"
+    ],
+    "2009": [],
+    "2010": [
+      "imo_2010_p2",
+      "imo_2010_p4"
+    ],
+    "2011": [
+      "imo_2011_p2",
+      "imo_2011_p6"
+    ],
+    "2012": [
+      "imo_2012_p1"
+    ],
+    "2013": [],
+    "2014": [
+      "imo_2014_p3"
+    ],
+    "2015": [
+      "imo_2015_p1",
+      "imo_2015_p3",
+      "imo_2015_p4"
+    ],
+    "2016": [
+      "imo_2016_p1",
+      "imo_2016_p3",
+      "imo_2016_p6"
+    ],
+    "2017": [],
+    "2018": [
+      "imo_2018_p1",
+      "imo_2018_p6"
+    ],
+    "2019": [
+      "imo_2019_p6"
+    ],
+    "2020": [
+      "imo_2020_p1"
+    ],
+    "2021": [
+      "imo_2021_p4"
+    ],
+    "2022": [
+      "imo_2022_p4"
+    ],
+    "2023": [],
+    "2024": [],
+    "2025": [],
+    "2026": []
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "lean": {
+      "commit": "9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0",
+      "distinct_source_urls": 324,
+      "name": "dwrensha/compfiles",
+      "problem_count": 324,
+      "url": "https://github.com/dwrensha/compfiles"
+    },
+    "solutions": {
+      "evanchen": {
+        "problem_count": 180,
+        "provider": "Evan Chen IMO notes",
+        "url_template": "https://web.evanchen.cc/exams/IMO-{year}-notes.tex"
+      },
+      "kalva": {
+        "problem_count": 266,
+        "provider": "Kalva archive (John Scholes)",
+        "url_template": "https://prase.cz/kalva/imo/isoln/isoln{yy}{number}.html"
+      },
+      "problems_with_solution_source": 404,
+      "total_references": 446
+    },
+    "statements": {
+      "distinct_urls": 67,
+      "problem_count": 404,
+      "provider": "pythagoras.eisatopon.gr",
+      "url_template": "https://pythagoras.eisatopon.gr/?c=imo&y={year}"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.37.1"
+}

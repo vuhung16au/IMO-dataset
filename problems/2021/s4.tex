@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Let $P, Q, R, S$ be the points of tangency of $\Gamma$ with segments $AB, BC, CD, DA$, respectively.
+
+We first show that $\triangle IQZ \cong \triangle IRT$ and $\triangle IPX \cong \triangle ISY$. Since $IQ \perp BC$ at $Q$ and $IR \perp CD$ at $R$, we have $\angle IQZ = \angle IRT = 90^\circ$, and clearly $IQ = IR$ as both are radii of $\Gamma$. Moreover, because $ABCD$ is convex and $I$ lies in the interior of $\angle BCD$, the ray $CI$ bisects $\angle BCD$. Since $Z$ lies on the extension of $BC$ beyond $C$, the rays $CZ$ and $CB$ are opposite, so $Z$ and $T$ (which lies on the extension of $CD$ beyond $D$) lie on the same side of line $CI$. As $C, I, T, Z$ all lie on $\Omega$, it follows that $\angle IZC = \angle ITC$. Since $Q$ lies on segment $BC$ and $R$ lies on segment $CD$, we have $\angle IZQ = \angle IZC = \angle ITC = \angle ITR$. By AAS, $\triangle IQZ \cong \triangle IRT$.
+
+By an analogous argument, $AI$ bisects $\angle BAD$, so $X$ (on the extension of $BA$ beyond $A$) and $Y$ (on the extension of $AD$ beyond $D$) lie on the same side of line $AI$ on $\Omega$. Hence $\angle IXP = \angle IXA = \angle IYA = \angle IYS$. Combined with $\angle IPX = \angle ISY = 90^\circ$ and $IP = IS$, we obtain $\triangle IPX \cong \triangle ISY$.
+
+From these two congruences, we deduce that
+\[
+  IT = IZ, \quad IX = IY, \quad RT = ZQ, \quad \text{and} \quad XP = SY.
+\]
+Since $X, Y, T, Z$ all lie on $\Omega$ with $X \neq Y$ and $T \neq Z$, the equalities $IX = IY$ and $IT = IZ$ imply that $Y$ is the reflection of $X$ across the diameter of $\Omega$ passing through $I$, and $Z$ is the reflection of $T$ across the same diameter. Therefore, this reflection maps segment $TX$ to segment $ZY$, which yields
+\[
+  TX = YZ.
+\]
+
+Finally, since $P, Q, R, S$ lie on segments $AB, BC, CD, DA$ respectively, the points along the four lines appear in the orders $B-P-A-X$, $B-Q-C-Z$, $C-R-D-T$, and $A-S-D-Y$. Thus
+\[
+  XA = XP - AP, \quad DT = RT - RD, \quad DY = SY - SD, \quad ZC = ZQ - QC.
+\]
+Using the equal tangents $AP = AS$, $RD = SD$, and $QC = RC$, we have $AD - RD - AP = AD - SD - AS = 0$ and $CD - SD - QC = CD - RD - RC = 0$. Consequently,
+\begin{align*}
+  AD + DT + TX + XA &= (AD - RD - AP) + RT + XP + TX = RT + XP + TX, \\
+  CD + DY + YZ + ZC &= (CD - SD - QC) + SY + ZQ + YZ = SY + ZQ + YZ.
+\end{align*}
+Since $RT = ZQ$, $XP = SY$, and $TX = YZ$, the two sums are equal.

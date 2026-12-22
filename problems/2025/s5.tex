@@ -1,0 +1,55 @@
+\subsection*{Solution 1}
+Alice has a winning strategy if and only if $\lambda > \frac{1}{\sqrt{2}}$, and Bazza has a winning strategy if and only if $\lambda < \frac{1}{\sqrt{2}}$. (When $\lambda = \frac{1}{\sqrt{2}}$, neither player can force a win, and both can force the game to continue indefinitely.)
+
+We analyze the two regimes $\lambda \ge \frac{1}{\sqrt{2}}$ and $\lambda \le \frac{1}{\sqrt{2}}$ separately.
+
+\medskip
+\noindent\textbf{Case 1: $\lambda \ge \frac{1}{\sqrt{2}}$.}
+Suppose Alice plays $x_{2i+1} = 0$ on her first $k$ turns ($i = 0, 1, \dots, k-1$). Before Alice's $(k+1)$-st turn (which is turn $n = 2k+1$), Bazza has chosen $x_2, x_4, \dots, x_{2k}$ satisfying
+\[
+  x_2^2 + x_4^2 + \dots + x_{2k}^2 \le 2k.
+\]
+By the Cauchy--Schwarz inequality (or QM--AM),
+\[
+  \sum_{i=1}^{2k} x_i = \sum_{j=1}^{k} x_{2j} \le \sqrt{k \sum_{j=1}^{k} x_{2j}^2} \le \sqrt{2k^2} = \sqrt{2}\,k.
+\]
+Since $\lambda \ge \frac{1}{\sqrt{2}}$, we have $\lambda(2k+1) > \sqrt{2}\,k$, so on turn $2k+1$ Alice can legally choose any number
+\[
+  x_{2k+1} \in \bigl[0,\, \lambda(2k+1) - \sqrt{2}\,k\bigr].
+\]
+In particular, this interval is nonempty for every $k \ge 0$, so Alice can never lose when $\lambda \ge \frac{1}{\sqrt{2}}$ (hence Bazza does not have a winning strategy for $\lambda \ge \frac{1}{\sqrt{2}}$).
+
+Now suppose further that $\lambda > \frac{1}{\sqrt{2}}$. Then $\lambda(2k+1) - \sqrt{2}\,k = (2\lambda - \sqrt{2})k + \lambda$ grows linearly in $k$, whereas $\sqrt{2k+2}$ grows sublinearly. Thus we can choose $k$ large enough so that
+\[
+  \lambda(2k+1) - \sqrt{2}\,k > \sqrt{2k+2}.
+\]
+After playing $x_1 = x_3 = \dots = x_{2k-1} = 0$, Alice can choose $x_{2k+1} = \lambda(2k+1) - \sum_{i=1}^{2k} x_i > \sqrt{2k+2}$ on turn $2k+1$. Then
+\[
+  x_1^2 + \dots + x_{2k+1}^2 \ge x_{2k+1}^2 > 2k + 2,
+\]
+so Bazza has no valid move on turn $2k+2$ and Alice wins.
+
+\medskip
+\noindent\textbf{Case 2: $\lambda \le \frac{1}{\sqrt{2}}$.}
+Suppose Bazza always plays the largest possible number on each of his turns, namely
+\[
+  x_{2j} = \sqrt{2 - x_{2j-1}^2}
+\]
+whenever $x_{2j-1} \le \sqrt{2}$ (which ensures $x_1^2 + \dots + x_{2j}^2 = 2j$). Let us verify by induction on $k \ge 0$ that as long as the game reaches turn $2k+1$ with Alice having a valid move $x_{2k+1}$, we must have $x_{2k+1} < \sqrt{2}$, so Bazza also has a valid move on turn $2k+2$.
+
+Indeed, after $k$ rounds of Bazza's strategy, Alice's move $x_{2k+1}$ must satisfy
+\begin{align*}
+  \lambda(2k+1) &\ge x_1 + x_2 + \dots + x_{2k+1} \\
+  &= \sum_{j=1}^{k} \left(x_{2j-1} + \sqrt{2 - x_{2j-1}^2}\right) + x_{2k+1}.
+\end{align*}
+For any $t \in [0, \sqrt{2}]$, we have $(t + \sqrt{2-t^2})^2 = 2 + 2t\sqrt{2-t^2} \ge 2$, so $t + \sqrt{2-t^2} \ge \sqrt{2}$. Therefore,
+\[
+  \lambda(2k+1) \ge \sqrt{2}\,k + x_{2k+1},
+\]
+which rearranges to
+\[
+  x_{2k+1} \le \lambda(2k+1) - \sqrt{2}\,k.
+\]
+Since $\lambda \le \frac{1}{\sqrt{2}}$, we have $\lambda(2k+1) - \sqrt{2}\,k \le \frac{1}{\sqrt{2}} < \sqrt{2}$. Hence $x_{2k+1} < \sqrt{2}$, and Bazza can indeed choose $x_{2k+2} = \sqrt{2 - x_{2k+1}^2}$ on turn $2k+2$. Thus Bazza can never lose when $\lambda \le \frac{1}{\sqrt{2}}$ (hence Alice does not have a winning strategy for $\lambda \le \frac{1}{\sqrt{2}}$).
+
+Finally, if $\lambda < \frac{1}{\sqrt{2}}$, then $\lambda(2k+1) - \sqrt{2}\,k = (2\lambda - \sqrt{2})k + \lambda$ is negative for sufficiently large $k$. Since Alice must choose $x_{2k+1} \ge 0$, she has no valid move on turn $2k+1$ for large enough $k$, so Bazza wins.

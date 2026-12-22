@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+
+Since $a_1, a_2, a_3, a_4$ are four distinct real numbers, there is a unique permutation $(i, j, k, \ell)$ of $(1, 2, 3, 4)$ such that
+\begin{equation*}
+a_i > a_j > a_k > a_\ell.
+\end{equation*}
+With this ordering, the four equations corresponding to $i, j, k, \ell$ become
+\begin{align}
+(a_i - a_j)x_j + (a_i - a_k)x_k + (a_i - a_\ell)x_\ell &= 1, \label{eq:i} \\
+(a_i - a_j)x_i + (a_j - a_k)x_k + (a_j - a_\ell)x_\ell &= 1, \label{eq:j} \\
+(a_i - a_k)x_i + (a_j - a_k)x_j + (a_k - a_\ell)x_\ell &= 1, \label{eq:k} \\
+(a_i - a_\ell)x_i + (a_j - a_\ell)x_j + (a_k - a_\ell)x_k &= 1. \label{eq:l}
+\end{align}
+
+Subtracting \eqref{eq:j} from \eqref{eq:i} gives
+\begin{equation*}
+-(a_i - a_j)x_i + (a_i - a_j)x_j + (a_i - a_j)x_k + (a_i - a_j)x_\ell = 0.
+\end{equation*}
+Dividing by $a_i - a_j > 0$, we obtain
+\begin{equation}
+-x_i + x_j + x_k + x_\ell = 0. \label{eq:ij}
+\end{equation}
+Similarly, subtracting \eqref{eq:l} from \eqref{eq:k} and dividing by $a_k - a_\ell > 0$ yields
+\begin{equation}
+-x_i - x_j - x_k + x_\ell = 0. \label{eq:kl}
+\end{equation}
+Subtracting \eqref{eq:k} from \eqref{eq:j} and dividing by $a_j - a_k > 0$ gives
+\begin{equation}
+-x_i - x_j + x_k + x_\ell = 0. \label{eq:jk}
+\end{equation}
+
+Adding \eqref{eq:ij} and \eqref{eq:kl} gives $-2x_i + 2x_\ell = 0$, so $x_i = x_\ell$. Subtracting \eqref{eq:jk} from \eqref{eq:ij} gives $2x_j = 0$, so $x_j = 0$. Subtracting \eqref{eq:kl} from \eqref{eq:jk} gives $2x_k = 0$, so $x_k = 0$. Substituting $x_j = x_k = 0$ into \eqref{eq:i} gives $(a_i - a_\ell)x_\ell = 1$, hence
+\begin{equation*}
+x_i = x_\ell = \frac{1}{a_i - a_\ell}, \qquad x_j = x_k = 0.
+\end{equation*}
+
+We verify that these values satisfy all four equations \eqref{eq:i}--\eqref{eq:l}: when $x_j = x_k = 0$ and $x_i = x_\ell = \frac{1}{a_i - a_\ell}$, the left-hand side of \eqref{eq:i} is $(a_i - a_\ell)x_\ell = 1$, the left-hand side of \eqref{eq:j} is $(a_i - a_j + a_j - a_\ell)x_i = (a_i - a_\ell)x_i = 1$, the left-hand side of \eqref{eq:k} is $(a_i - a_k + a_k - a_\ell)x_i = (a_i - a_\ell)x_i = 1$, and the left-hand side of \eqref{eq:l} is $(a_i - a_\ell)x_i = 1$.
+
+In terms of $M = \max\{a_1, a_2, a_3, a_4\}$ and $m = \min\{a_1, a_2, a_3, a_4\}$, the unique solution is $x_r = \frac{1}{M - m}$ for the two indices $r$ such that $a_r \in \{M, m\}$, and $x_r = 0$ for the remaining two indices.

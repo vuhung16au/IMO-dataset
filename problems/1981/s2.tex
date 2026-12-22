@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+There are $\binom{n}{r}$ subsets of $\{1,2,\ldots,n\}$ of size $r$. For each $k \in \{1, 2, \ldots, n-r+1\}$, a subset of size $r$ has smallest element $k$ if and only if its remaining $r-1$ elements are chosen from $\{k+1, k+2, \ldots, n\}$, which can be done in $\binom{n-k}{r-1}$ ways. Thus the sum of the smallest elements over all $r$-element subsets is
+\[
+g(n,r) = \sum_{k=1}^{n-r+1} k\binom{n-k}{r-1},
+\]
+and $F(n,r) = \frac{g(n,r)}{\binom{n}{r}}$.
+
+We prove by induction on $n \ge 1$ that $g(n,r) = \binom{n+1}{r+1}$ for all $1 \le r \le n$. For $r = 1$, we have
+\[
+g(n,1) = \sum_{k=1}^{n} k = \frac{n(n+1)}{2} = \binom{n+1}{2},
+\]
+which also covers the base case $n = 1$. For $r = n$, $g(n,n) = 1 \cdot \binom{0}{n-1} = 1 = \binom{n+1}{n+1}$.
+
+Now suppose $n \ge 2$ and $2 \le r \le n-1$, and assume the claim holds for $n-1$. Using Pascal's identity $\binom{n-k}{r-1} = \binom{n-1-k}{r-1} + \binom{n-1-k}{r-2}$ for $1 \le k \le n-r$ and $\binom{r-1}{r-1} = \binom{r-2}{r-2} = 1$ for $k = n-r+1$, we obtain
+\begin{align*}
+g(n,r) &= \sum_{k=1}^{n-r} k\binom{n-1-k}{r-1} + \sum_{k=1}^{n-r+1} k\binom{n-1-k}{r-2} \\
+&= g(n-1, r) + g(n-1, r-1).
+\end{align*}
+By the induction hypothesis,
+\[
+g(n,r) = \binom{n}{r+1} + \binom{n}{r} = \binom{n+1}{r+1}.
+\]
+Consequently,
+\[
+F(n,r) = \frac{\binom{n+1}{r+1}}{\binom{n}{r}} = \frac{n+1}{r+1}.
+\]
+
+\subsection*{Solution 2}
+As in Solution 1, the sum of the smallest elements of all $r$-element subsets of $\{1,2,\ldots,n\}$ is
+\[
+g(n,r) = \sum_{k=1}^{n-r+1} k\binom{n-k}{r-1}.
+\]
+Consider all $(r+1)$-element subsets of $\{1,2,\ldots,n+1\}$, of which there are $\binom{n+1}{r+1}$. We count these subsets according to their second smallest element, say $k+1$, where $1 \le k \le n-r+1$. For a fixed $k$, the smallest element can be any of $1, 2, \ldots, k$ ($k$ choices), and the remaining $r-1$ elements must be chosen from $\{k+2, k+3, \ldots, n+1\}$ ($\binom{n-k}{r-1}$ choices). Summing over $k$ yields
+\[
+\binom{n+1}{r+1} = \sum_{k=1}^{n-r+1} k\binom{n-k}{r-1} = g(n,r).
+\]
+Dividing by $\binom{n}{r}$ gives
+\[
+F(n,r) = \frac{\binom{n+1}{r+1}}{\binom{n}{r}} = \frac{n+1}{r+1}.
+\]

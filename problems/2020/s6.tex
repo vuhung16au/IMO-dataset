@@ -1,0 +1,49 @@
+\subsection*{Solution 1}
+
+We prove that the statement holds with $c = \frac{1}{2}\left(\frac{3}{256}\right)^{1/3}$.
+
+Suppose for contradiction that for some integer $n > 1$ and some set $S$ of $n$ points in the plane with pairwise distances at least $1$, every line $\ell$ separating $S$ has a point of $S$ at distance less than $c n^{-1/3}$ from $\ell$. Let $\delta = 2c n^{-1/3} = \left(\frac{3}{256}\right)^{1/3} n^{-1/3}$. Note that since $n \geq 2$, we have
+\[
+\delta \leq \left(\frac{3}{512}\right)^{1/3} < \left(\frac{1}{64}\right)^{1/3} = \frac{1}{4}.
+\]
+Under our assumption, for every line $m$ in the plane, if we project $S$ orthogonally onto $m$ to obtain $n$ points with coordinates $x_1 \leq x_2 \leq \dots \leq x_n$ along $m$, we must have $x_{i+1} - x_i < \delta$ for all $1 \leq i \leq n - 1$ (otherwise the line perpendicular to $m$ at coordinate $\frac{x_i + x_{i+1}}{2}$ would separate $S$ and have distance at least $\frac{\delta}{2} = c n^{-1/3}$ from every point of $S$).
+
+Let $A, B \in S$ be two points maximizing the distance $R = AB$. Since $n > 1$ and all pairwise distances are at least $1$, we have $R \geq 1$. Every point of $S$ lies in the intersection of the closed disks of radius $R$ centered at $A$ and $B$.
+
+Let $XY$ be the chord of the circle centered at $B$ of radius $R$ such that $XY \perp AB$ and the distance from $A$ to line $XY$ is $\frac{1}{2}$ (so the distance from $B$ to $XY$ is $R - \frac{1}{2} \geq \frac{1}{2}$). Let $\mathcal{T}$ be the circular segment of the closed disk centered at $B$ of radius $R$ bounded by chord $XY$ on the side of $A$.
+
+\paragraph{Claim 1.}
+We have $XY < 2\sqrt{n\delta}$.
+
+\begin{proof}
+Projecting $S$ onto line $AB$, all $n$ projections lie on segment $AB$ of length $R$, and consecutive projections are less than $\delta$ apart, so $R < (n - 1)\delta < n\delta$. Applying the Pythagorean theorem to the right triangle formed by $B$, $X$, and the midpoint of $XY$ gives
+\[
+XY = 2\sqrt{R^2 - \left(R - \frac{1}{2}\right)^2} = 2\sqrt{R - \frac{1}{4}} < 2\sqrt{R} < 2\sqrt{n\delta}. \qedhere
+\]
+\end{proof}
+
+\paragraph{Claim 2.}
+We have $XY > \frac{\sqrt{3}}{2}\left(\frac{1}{2\delta} - 1\right)$.
+
+\begin{proof}
+Let $k = |S \cap \mathcal{T}|$. Projecting $S$ onto ray $AB$ (with $A$ at coordinate $0$ and $B$ at coordinate $R > \frac{1}{2}$), a point of $S$ lies in $\mathcal{T}$ if and only if its projection onto $AB$ lies in $\left[0, \frac{1}{2}\right]$. Let the projections of $S$ onto $AB$ be $0 = x_1 \leq x_2 \leq \dots \leq x_n = R$, and let $x_k \leq \frac{1}{2} < x_{k+1}$. Then
+\[
+\frac{1}{2} < x_{k+1} - x_1 = \sum_{i=1}^k (x_{i+1} - x_i) < k\delta,
+\]
+so $k > \frac{1}{2\delta}$.
+
+For any two distinct points $P, Q \in S \cap \mathcal{T}$, their projections onto $AB$ differ by at most $\frac{1}{2}$, whereas $PQ \geq 1$. By the Pythagorean theorem, the distance between their projections onto line $XY$ (which is perpendicular to $AB$) is at least
+\[
+\sqrt{1^2 - \left(\frac{1}{2}\right)^2} = \frac{\sqrt{3}}{2}.
+\]
+Since $\mathcal{T}$ projects orthogonally into segment $XY$, it follows that
+\[
+XY \geq \frac{\sqrt{3}}{2}(k - 1) > \frac{\sqrt{3}}{2}\left(\frac{1}{2\delta} - 1\right). \qedhere
+\]
+\end{proof}
+
+Since $\delta < \frac{1}{4}$, we have $\frac{1}{2\delta} - 1 > \frac{1}{4\delta}$, so Claim 2 gives $XY > \frac{\sqrt{3}}{8\delta}$. Combining this with Claim 1 yields
+\[
+2\sqrt{n\delta} > \frac{\sqrt{3}}{8\delta} \implies \delta^{3/2} > \frac{\sqrt{3}}{16\sqrt{n}} \implies \delta > \left(\frac{3}{256}\right)^{1/3} n^{-1/3},
+\]
+contradicting the definition of $\delta$. This completes the proof.

@@ -1,0 +1,20 @@
+\subsection*{Solution 1}
+\begin{enumerate}
+  \item[(a)] Because $AMCD$ and $MBEF$ are squares on the same side of $AB$, the angles $\angle ACM$ and $\angle FEM$ are both $45^\circ$ (formed by a side and a diagonal). Since $A, M, C, D$ lie on the circle centered at $P$ and $M, B, E, F$ lie on the circle centered at $Q$, inscribed angles give
+  \[
+  \angle ANM = \angle ACM = 45^\circ \quad \text{and} \quad \angle FNM = \angle FEM = 45^\circ.
+  \]
+  (Note that $N$ lies on the arc $AM$ not containing $C$ or on the opposite arc depending on the relative sizes of $AM$ and $MB$; using directed angles modulo $180^\circ$, $\measuredangle ANM = \measuredangle ACM = \measuredangle FEM = \measuredangle FNM$.) Hence $A, F, N$ are collinear. Similarly, $\measuredangle BNM = \measuredangle BEM = 45^\circ$ and $\measuredangle CNM = \measuredangle CAM = 45^\circ$, so $\measuredangle BNM = \measuredangle CNM$ and $B, N, C$ are collinear. Therefore $N$ is the intersection of $AF$ and $BC$, meaning $N = N'$.
+
+  \item[(b)] From part (a), $\angle ANM = 45^\circ$ and $\angle BNM = 45^\circ$ on opposite sides of $MN$, so $\angle ANB = 90^\circ$. Thus $N$ always lies on the semicircle with diameter $AB$ on the same side of $AB$ as the squares. Let $S$ be the midpoint of the opposite semicircle on diameter $AB$ (the arc not containing $N$). Since $MN$ bisects $\angle ANB$, it passes through the midpoint $S$ of the arc $AB$ not containing $N$. Because $S$ depends only on $A$ and $B$, the line $MN$ always passes through the fixed point $S$.
+
+  \item[(c)] Let $X$ be the midpoint of $PQ$, and let $P', Q', X'$ be the orthogonal projections of $P, Q, X$ onto $AB$. Since $P$ and $Q$ are the centers of squares $AMCD$ and $MBEF$, we have $PP' = \frac{AM}{2}$ and $QQ' = \frac{MB}{2}$. Thus
+  \[
+  XX' = \frac{PP' + QQ'}{2} = \frac{AM + MB}{4} = \frac{AB}{4},
+  \]
+  which is constant. Moreover, $AP' = \frac{AM}{2}$ and $AQ' = AM + \frac{MB}{2} = \frac{AB + AM}{2}$, so
+  \[
+  AX' = \frac{AP' + AQ'}{2} = \frac{AB + 2AM}{4} = \frac{AB}{4} + \frac{AM}{2}.
+  \]
+  As $M$ varies strictly inside $AB$ ($0 < AM < AB$), $AX'$ varies continuously over the open interval $\left(\frac{AB}{4}, \frac{3AB}{4}\right)$. Hence the locus of $X$ is the open line segment of length $\frac{AB}{2}$ parallel to $AB$ at distance $\frac{AB}{4}$ on the same side of $AB$ as the squares, centered over the midpoint of $AB$.
+\end{enumerate}

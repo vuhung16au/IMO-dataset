@@ -1,0 +1,30 @@
+\begin{asy}
+    size(5cm);
+    draw(unitcircle);
+    pair O = dir(210);
+    pair N = dir(330);
+    draw(O--N);
+    pair A1 = dir(100);
+    pair A2 = dir(140);
+    pair B1 = dir( 80);
+    pair B2 = dir( 40);
+    draw(A1--A2);
+    draw(B1--B2);
+    pair U = dir(200);
+    pair V = dir(340);
+    draw(U--V, blue);
+    pair X = dir(250);
+    pair Y = dir(310);
+    draw(X--Y, red);
+    draw(O--X, blue+dashed);
+    dot("$a$", A1, A1);
+    dot("$b$", B1, B1);
+    dot("$n-a$", A2, A2);
+    dot("$n-b$", B2, B2);
+    dot("$u$", U, U, blue);
+    dot("$v$", V, V, blue);
+    dot("$u+v$", X, X, red);
+    dot("$n-(u+v)$", Y, Y, red);
+    dot("$0$", O, O);
+    dot("$n$", N, N);
+  \end{asy}

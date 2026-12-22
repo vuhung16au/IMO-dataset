@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+Since $x, y, z \geq 0$ and $x + y + z = 1$, at most one of $x, y, z$ can exceed $\frac{1}{2}$. Without loss of generality, assume $z \leq \frac{1}{2}$. Then $1 - 2z \geq 0$, and therefore
+\[
+yz + zx + xy - 2xyz = xy(1 - 2z) + zx + yz \geq 0.
+\]
+
+For the upper bound, observe that
+\[
+(1 - 2x)(1 - 2y)(1 - 2z) = 1 - 2(x + y + z) + 4(yz + zx + xy) - 8xyz.
+\]
+Using $x + y + z = 1$, this simplifies to
+\[
+(1 - 2x)(1 - 2y)(1 - 2z) = 4(yz + zx + xy - 2xyz) - 1,
+\]
+so that
+\[
+yz + zx + xy - 2xyz = \frac{1}{4}\bigl((1 - 2x)(1 - 2y)(1 - 2z) + 1\bigr).
+\]
+We now bound $(1 - 2x)(1 - 2y)(1 - 2z)$ from above in two cases:
+\begin{itemize}
+\item If one of $x, y, z$ exceeds $\frac{1}{2}$, say $x > \frac{1}{2}$, then $y + z = 1 - x < \frac{1}{2}$, so $y < \frac{1}{2}$ and $z < \frac{1}{2}$. Hence $1 - 2x < 0$ while $1 - 2y > 0$ and $1 - 2z > 0$, which gives $(1 - 2x)(1 - 2y)(1 - 2z) < 0 < \frac{1}{27}$.
+\item If $x, y, z \leq \frac{1}{2}$, then $1 - 2x$, $1 - 2y$, and $1 - 2z$ are all non-negative. By the AM-GM inequality,
+\[
+(1 - 2x)(1 - 2y)(1 - 2z) \leq \left(\frac{(1 - 2x) + (1 - 2y) + (1 - 2z)}{3}\right)^3 = \left(\frac{3 - 2(x + y + z)}{3}\right)^3 = \frac{1}{27}.
+\]
+\end{itemize}
+In both cases, $(1 - 2x)(1 - 2y)(1 - 2z) \leq \frac{1}{27}$, and hence
+\[
+yz + zx + xy - 2xyz \leq \frac{1}{4}\left(\frac{1}{27} + 1\right) = \frac{7}{27}.
+\]

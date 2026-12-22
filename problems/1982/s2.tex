@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+Let $I$ be the incenter of $\triangle A_1A_2A_3$, and let $B_i$ be the foot of the internal angle bisector of $A_i$ on side $a_i$ for $i = 1, 2, 3$. Since the triangle is non-isosceles, we may assume without loss of generality that $A_1 > A_2 > A_3$.
+
+We first determine the relative positions of $T_i$ and $B_i$ on each side. In $\triangle A_1 B_2 A_2$, we have
+\[
+\angle I B_2 A_1 = 180^\circ - A_1 - \frac{A_2}{2} = A_3 + \frac{A_2}{2}.
+\]
+Because $A_3 < A_1$, we have $A_3 + \frac{A_2}{2} < A_1 + \frac{A_2}{2}$, and since the sum of these two angles is $A_1 + A_2 + A_3 = 180^\circ$, it follows that $\angle I B_2 A_1 < 90^\circ$. As $I T_2 \perp A_1 A_3$ and $T_2$ lies on segment $A_1 A_3$, $T_2$ must lie strictly between $A_1$ and $B_2$. By the same reasoning:
+\begin{itemize}
+\item $\angle I B_3 A_1 = A_2 + \frac{A_3}{2} < 90^\circ$, so $T_3$ lies strictly between $A_1$ and $B_3$;
+\item $\angle I B_1 A_2 = A_3 + \frac{A_1}{2} < 90^\circ$, so $T_1$ lies strictly between $A_2$ and $B_1$.
+\end{itemize}
+
+Since $I$ lies on each angle bisector $A_i B_i$, the reflection $S_i$ of $T_i$ across $A_i B_i$ also lies on the incircle of $\triangle A_1 A_2 A_3$. Note that $I T_1 \perp A_2 A_3$ and $I T_2 \perp A_1 A_3$, so $\angle T_1 I T_2 = 180^\circ - A_3$. In right triangle $\triangle I T_2 B_2$, we have
+\[
+\angle T_2 I B_2 = 90^\circ - \angle I B_2 T_2 = 90^\circ - \left(A_3 + \frac{A_2}{2}\right).
+\]
+Because $B_2$ lies between $T_2$ and $A_3$, the ray $I B_2$ lies inside $\angle T_2 I T_1$. Reflecting $T_2$ across $I B_2$ therefore gives
+\[
+\angle T_1 I S_2 = \angle T_1 I T_2 - 2\angle T_2 I B_2 = (180^\circ - A_3) - 2\left(90^\circ - A_3 - \frac{A_2}{2}\right) = A_2 + A_3,
+\]
+with $S_2$ on the same side of line $I T_1$ as $T_2$ (since $0^\circ < A_2 + A_3 < 180^\circ$). Similarly, $B_3$ lies between $T_3$ and $A_2$, so ray $I B_3$ lies inside $\angle T_3 I T_1$, and reflecting $T_3$ across $I B_3$ gives
+\[
+\angle T_1 I S_3 = \angle T_1 I T_3 - 2\angle T_3 I B_3 = (180^\circ - A_2) - 2\left(90^\circ - A_2 - \frac{A_3}{2}\right) = A_2 + A_3,
+\]
+with $S_3$ on the same side of line $I T_1$ as $T_3$, which is opposite to $T_2$. Since $I S_2 = I S_3$ and $\angle T_1 I S_2 = \angle T_1 I S_3$, line $I T_1$ is the perpendicular bisector of $S_2 S_3$. As $I T_1 \perp A_2 A_3$, we obtain $S_2 S_3 \parallel A_2 A_3$.
+
+Next, observe that $T_1$ lies between $A_2$ and $B_1$ on $A_2 A_3$, so ray $I T_1$ lies between $I T_3$ and $I B_1$. Reflecting $T_1$ across $I B_1$ gives
+\[
+\angle T_3 I S_1 = \angle T_3 I T_1 + 2\angle T_1 I B_1 = (180^\circ - A_2) + 2\left(90^\circ - A_3 - \frac{A_1}{2}\right) = 360^\circ - A_1 - A_2 - 2A_3 = A_1 + A_2,
+\]
+with $S_1$ on the same side of line $I T_3$ as $T_1$. On the other hand, $\angle T_3 I T_1 + \angle T_1 I S_2 = (180^\circ - A_2) + (A_2 + A_3) = 180^\circ + A_3 > 180^\circ$, so $S_2$ lies on the opposite side of $I T_3$ from $T_1$ (and $S_1$), and
+\[
+\angle T_3 I S_2 = 360^\circ - (180^\circ + A_3) = 180^\circ - A_3 = A_1 + A_2.
+\]
+Hence $I T_3$ is the perpendicular bisector of $S_1 S_2$, which implies $S_1 S_2 \parallel A_1 A_2$. By an analogous calculation, $\angle T_2 I S_1 = \angle T_2 I S_3 = A_1 + A_3$ on opposite sides of $I T_2$, so $S_1 S_3 \parallel A_1 A_3$.
+
+Tracing the orientation around $I$, since $T_3, T_1, T_2$ are arranged in the same cyclic order as $A_1, A_2, A_3$, the points $S_2$ and $S_3$ lie on the $T_2$- and $T_3$-sides of $I T_1$, respectively, so $\overrightarrow{S_2 S_3}$ has the same direction as $\overrightarrow{A_3 A_2} = -\overrightarrow{A_2 A_3}$. The same holds for the other two sides, so $\triangle S_1 S_2 S_3$ is homothetic to $\triangle A_1 A_2 A_3$ with a negative scale factor. Likewise, the medial triangle $\triangle M_1 M_2 M_3$ is homothetic to $\triangle A_1 A_2 A_3$ with scale factor $-\frac{1}{2}$.
+
+Therefore, $\triangle S_1 S_2 S_3$ and $\triangle M_1 M_2 M_3$ are homothetic to each other with a positive scale factor. Because $\triangle A_1 A_2 A_3$ is non-isosceles (and in particular not equilateral), Euler's inequality gives $R > 2r$, where $R$ and $r$ are the circumradius and inradius of $\triangle A_1 A_2 A_3$. Since the circumradii of $\triangle M_1 M_2 M_3$ and $\triangle S_1 S_2 S_3$ are $R/2$ and $r$ respectively, these two triangles are not congruent. Thus the positive homothety mapping $\triangle M_1 M_2 M_3$ to $\triangle S_1 S_2 S_3$ has a unique center, and the lines $M_1 S_1$, $M_2 S_2$, and $M_3 S_3$ concur at this center.

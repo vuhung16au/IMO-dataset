@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+Let $t = BM = BK$ be the length of the tangents from $B$ to the incircle. Since $BM = BK$ and $IM = IK$, the line $BI$ is the perpendicular bisector of $MK$. Because $RS \parallel MK$, we also have $BI \perp RS$. By the Pythagorean theorem,
+\[
+  IR^2 = BI^2 + BR^2 \quad \text{and} \quad IS^2 = BI^2 + BS^2.
+\]
+Moreover, $M$ lies on segment $AB$, $K$ lies on segment $BC$, and $L$ lies on segment $AC$, so $B$ and $L$ lie on opposite sides of the line $MK$. Consequently, the lines $LM$ and $LK$ intersect the line through $B$ parallel to $MK$ at points $R$ and $S$ on opposite sides of $B$, meaning $B$ lies between $R$ and $S$ and $RS = BR + BS$.
+
+By the Law of Cosines in $\triangle RIS$, $\angle RIS$ is acute if and only if $IR^2 + IS^2 - RS^2 > 0$. We compute
+\[
+  IR^2 + IS^2 - RS^2 = (BI^2 + BR^2) + (BI^2 + BS^2) - (BR + BS)^2 = 2(BI^2 - BR \cdot BS).
+\]
+In $\triangle BMK$, we have $\angle BMK = \angle BKM = 90^\circ - \frac{B}{2}$. Since $BR \parallel MK$ and $R, B$ lie on the same side of $MK$ (opposite $L$), we have $\angle RBM = \angle BMK = 90^\circ - \frac{B}{2}$ and $\angle BMR = \angle AML = 90^\circ - \frac{A}{2}$ (as $AM = AL$). Hence $\angle BRM = 180^\circ - (90^\circ - \frac{B}{2}) - (90^\circ - \frac{A}{2}) = 90^\circ - \frac{C}{2}$. By the Law of Sines in $\triangle BRM$,
+\[
+  \frac{BR}{\sin(90^\circ - A/2)} = \frac{BM}{\sin(90^\circ - C/2)} \implies BR = t \frac{\cos(A/2)}{\cos(C/2)}.
+\]
+Analogously, in $\triangle BSK$, we have $\angle SBK = \angle BKM = 90^\circ - \frac{B}{2}$, $\angle BKS = \angle CKL = 90^\circ - \frac{C}{2}$, and $\angle BSK = 90^\circ - \frac{A}{2}$. By the Law of Sines in $\triangle BSK$,
+\[
+  \frac{BS}{\sin(90^\circ - C/2)} = \frac{BK}{\sin(90^\circ - A/2)} \implies BS = t \frac{\cos(C/2)}{\cos(A/2)}.
+\]
+Multiplying these two relations gives $BR \cdot BS = t^2 = BK^2$. Since $\triangle BIK$ is right-angled at $K$, we have $BI^2 - BK^2 = IK^2 > 0$. Therefore,
+\[
+  IR^2 + IS^2 - RS^2 = 2(BI^2 - BK^2) = 2IK^2 > 0,
+\]
+which proves that $\angle RIS$ is acute.

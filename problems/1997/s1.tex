@@ -1,0 +1,50 @@
+\subsection*{Solution 1}
+
+Define the \emph{discrepancy} of any measurable region in the plane to be the area of its black part minus the area of its white part. Discrepancy is additive over regions with disjoint interiors, and $f(m,n)$ is the absolute value of the discrepancy of a right-angled triangle with legs $m$ and $n$.
+
+\medskip
+\noindent\textbf{(a)} We claim that $f(m,n) = 0$ when $m$ and $n$ are both even, and $f(m,n) = \frac{1}{2}$ when $m$ and $n$ are both odd.
+
+Consider a right-angled triangle $ABC$ with legs $AC = m$ and $BC = n$ along the grid lines, and let $M$ be the midpoint of the hypotenuse $AB$. Rotating $ABC$ by $180^\circ$ about $M$ produces a congruent triangle $BAD$ that together with $ABC$ forms an $m \times n$ grid rectangle $ACBD$.
+
+\begin{itemize}
+  \item If $m$ and $n$ are both even, then $M$ is a lattice point. A $180^\circ$ rotation about a lattice point $(a,b)$ maps each unit square $[i,i+1]\times[j,j+1]$ to $[2a-i-1, 2a-i]\times[2b-j-1, 2b-j]$. Since $(2a-i-1) + (2b-j-1) \equiv i+j \pmod{2}$, the rotation preserves the chessboard coloring. Thus $ABC$ and $BAD$ have the same discrepancy. Because $m$ and $n$ are even, the rectangle $ACBD$ has equal numbers of black and white unit squares, so its total discrepancy is $0$. Hence each triangle has discrepancy $0$, and $f(m,n) = 0$.
+
+  \item If $m$ and $n$ are both odd, then $M = (a + \frac{1}{2}, b + \frac{1}{2})$ for some integers $a, b$, so $M$ is the center of a unit square. A $180^\circ$ rotation about $M$ maps $[i,i+1]\times[j,j+1]$ to $[2a-i, 2a+1-i]\times[2b-j, 2b+1-j]$, and $(2a-i) + (2b-j) \equiv i+j \pmod{2}$, so the coloring is again preserved. Thus $ABC$ and $BAD$ have the same discrepancy. Since $m$ and $n$ are both odd, the $m \times n$ rectangle $ACBD$ has $mn$ unit squares, with the numbers of black and white squares differing by $1$. Therefore the rectangle has discrepancy $\pm 1$, each triangle has discrepancy $\pm \frac{1}{2}$, and $f(m,n) = \frac{1}{2}$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{(b)} If $m$ and $n$ have the same parity, part (a) gives $f(m,n) \le \frac{1}{2} \le \frac{1}{2}\max\{m,n\}$ since $m, n \ge 1$.
+
+If $m$ and $n$ have opposite parity, assume without loss of generality that $m$ is even and $n$ is odd. Dissect the triangle by drawing the segment from the vertex opposite the leg of length $n$ to the lattice point on that leg at distance $n-1$ from the right angle. This splits the triangle into a right-angled triangle with legs $m$ and $n-1$, and a thin triangle of base $1$ and height $m$. Since $m$ and $n-1$ are both even, the first triangle has discrepancy $0$ by part (a). The thin triangle has area $\frac{1}{2} \cdot 1 \cdot m = \frac{m}{2}$, so the absolute value of its discrepancy cannot exceed its area. Thus
+\[
+  f(m,n) \le \frac{m}{2} \le \frac{1}{2}\max\{m,n\}.
+\]
+
+\medskip
+\noindent\textbf{(c)} For each integer $k \ge 1$, we compute $f(2k, 2k+1)$ and show that it is unbounded as $k \to \infty$. Place the triangle with vertices $(0,0)$, $(0, 2k)$, and $(2k+1, 0)$, and color each unit square $[i, i+1] \times [j, j+1]$ black if $i+j$ is odd and white if $i+j$ is even.
+
+The hypotenuse has equation $y = 2k - \frac{2k}{2k+1}x$. At $x = i$ ($0 \le i \le 2k$), we have
+\[
+  y(i) = 2k - i + \frac{i}{2k+1} \in [2k - i, 2k - i + 1).
+\]
+Hence:
+\begin{itemize}
+  \item For each $0 \le i \le 2k$, the part of the triangle inside the white square $[i, i+1] \times [2k-i, 2k-i+1]$ (for $i = 2k$, this is $[2k, 2k+1] \times [0,1]$) is a right-angled triangle with vertical leg $y(i) - (2k-i) = \frac{i}{2k+1}$ and horizontal leg $\frac{2k+1}{2k} \cdot \frac{i}{2k+1} = \frac{i}{2k}$. Its area is $\frac{i^2}{4k(2k+1)}$. Summing over $0 \le i \le 2k$, the total white area in these boundary squares is
+  \[
+    \sum_{i=0}^{2k} \frac{i^2}{4k(2k+1)} = \frac{2k(2k+1)(4k+1)}{6 \cdot 4k(2k+1)} = \frac{4k+1}{12}.
+  \]
+
+  \item For each $0 \le i \le 2k-1$, the square $[i, i+1] \times [2k-i-1, 2k-i]$ is black, and the portion of it outside the triangle is a right-angled triangle at its upper-right corner with vertical leg $(2k-i) - y(i+1) = \frac{2k-i}{2k+1}$ and horizontal leg $\frac{2k-i}{2k}$. Thus the black area inside this square is $1 - \frac{(2k-i)^2}{4k(2k+1)}$. Summing over $0 \le i \le 2k-1$, the total black area in these boundary squares is
+  \[
+    \sum_{i=0}^{2k-1} \left( 1 - \frac{(2k-i)^2}{4k(2k+1)} \right) = 2k - \sum_{j=1}^{2k} \frac{j^2}{4k(2k+1)} = 2k - \frac{4k+1}{12} = \frac{20k-1}{12}.
+  \]
+
+  \item The remaining unit squares completely inside the triangle are $[i, i+1] \times [j, j+1]$ with $0 \le i \le 2k-2$ and $0 \le j \le 2k - i - 2$. In each odd-indexed column ($i$ odd), there is an even number $2k - i - 1$ of such squares, split equally between black and white. In each of the $k$ even-indexed columns ($i = 0, 2, \dots, 2k-2$), the bottom and top squares both have $i+j$ even (white), so there is $1$ more white square than black square. Together, these full squares contribute $-k$ to the discrepancy.
+\end{itemize}
+
+Combining all three contributions, we obtain
+\[
+  f(2k, 2k+1) = \left| -k + \frac{20k-1}{12} - \frac{4k+1}{12} \right| = \frac{2k-1}{6}.
+\]
+Since $\frac{2k-1}{6} \to \infty$ as $k \to \infty$, no constant $C$ can satisfy $f(m,n) < C$ for all positive integers $m$ and $n$.

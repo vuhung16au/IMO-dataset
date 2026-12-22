@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+The least such value is $k = 2013$.
+
+First, we show that $k \ge 2013$ is necessary. Place $4026$ points at the vertices of a regular $4026$-gon, colored alternately red and blue so that there are $2013$ red vertices and $2013$ blue vertices. Place the $2014$-th blue point in the plane so that it does not lie on any line passing through two vertices of the $4026$-gon; then no three of the $4027$ points are collinear.
+
+Suppose an arrangement of $k$ lines is good for this configuration. Because no region contains both colors, each of the $4026$ sides of the regular $4026$-gon—each of which joins a red vertex and a blue vertex—must be intersected in its interior by at least one of the $k$ lines. Since a line that does not pass through any vertex of a convex polygon can intersect at most two sides of the polygon, the $k$ lines can intersect at most $2k$ sides in total. Thus $2k \ge 4026$, which gives $k \ge 2013$.
+
+Next, we show that $k = 2013$ lines always suffice for any Colombian configuration. Let $\mathcal{H}$ be the convex hull of the $4027$ points. Since no three points are collinear, $\mathcal{H}$ is a convex polygon with at least $3$ vertices, and no points of the configuration lie on the boundary of $\mathcal{H}$ except its vertices. We consider two cases.
+
+\textbf{Case 1: $\mathcal{H}$ has at least one red vertex $R$.}
+Since $R$ is a vertex of $\mathcal{H}$, there exists a line $\ell_0$ avoiding all $4027$ points such that $R$ lies on one side of $\ell_0$ and all other $4026$ points lie on the other side. Partition the remaining $2012$ red points arbitrarily into $1006$ pairs $\{A_i, B_i\}$ for $1 \le i \le 1006$. For each $i$, because no three points of the configuration are collinear, the line $A_i B_i$ contains no other points of the configuration. Therefore, we can draw two lines $\ell_i$ and $\ell_i'$ parallel to $A_i B_i$, one on each side of $A_i B_i$ and sufficiently close to it, so that the open strip between $\ell_i$ and $\ell_i'$ contains $A_i$ and $B_i$ and no other points of the configuration.
+
+This arrangement uses $1 + 2 \cdot 1006 = 2013$ lines, and none of them passes through any point of the configuration. Moreover, $R$ is separated from all other points by $\ell_0$, and each pair $\{A_i, B_i\}$ is separated from all blue points by $\ell_i$ and $\ell_i'$. Consequently, no region contains both a red point and a blue point.
+
+\textbf{Case 2: All vertices of $\mathcal{H}$ are blue.}
+Since $\mathcal{H}$ has at least $3$ vertices, we may choose two consecutive vertices $B_1$ and $B_2$ of $\mathcal{H}$. Because no other point of the configuration lies on the segment $B_1 B_2$, we can draw a line $\ell_0$ parallel to $B_1 B_2$ and sufficiently close to it so that $B_1$ and $B_2$ lie on one side of $\ell_0$ and all other $4025$ points lie on the other side.
+
+Among the remaining $4025$ points, there are $2012$ blue points. Partition these $2012$ blue points into $1006$ pairs and, as in Case 1, enclose each pair in a narrow open strip bounded by two parallel lines that contain no other points of the configuration. This again uses $1 + 2 \cdot 1006 = 2013$ lines, avoids all points of the configuration, and isolates every blue point (either in the half-plane with $\{B_1, B_2\}$ or in one of the $1006$ strips) from all red points. Hence no region contains points of both colors.

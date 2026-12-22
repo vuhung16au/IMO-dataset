@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+We first recall a standard two-variable lemma: if $b$ and $c$ are coprime positive integers, then every integer $k > bc - b - c$ can be written as $yb + zc$ with $y, z \in \mathbb{Z}_{\ge 0}$, whereas $bc - b - c$ cannot.
+
+To prove this lemma, note that $\{0, c, 2c, \ldots, (b-1)c\}$ is a complete residue system modulo $b$ because $\gcd(b, c) = 1$. Thus for any integer $k > bc - b - c$, there exists $z \in \{0, 1, \ldots, b-1\}$ such that $k \equiv zc \pmod{b}$. Then $b \mid (k - zc)$ and
+\[
+k - zc > (bc - b - c) - (b - 1)c = -b,
+\]
+so $k - zc \ge 0$, meaning $k - zc = yb$ for some integer $y \ge 0$. On the other hand, if $bc - b - c = yb + zc$ with $y, z \ge 0$, then $zc \equiv -c \equiv (b-1)c \pmod{b}$, which forces $z \equiv b - 1 \pmod{b}$ and hence $z \ge b - 1$. Then $yb + zc \ge (b-1)c = bc - c > bc - b - c$, a contradiction.
+
+Now let $N > 2abc - ab - bc - ca$ be any integer. Since $\gcd(a, bc) = 1$, the set $\{0, bc, 2bc, \ldots, (a-1)bc\}$ is a complete residue system modulo $a$. Choose $x \in \{0, 1, \ldots, a-1\}$ such that $N \equiv xbc \pmod{a}$. Then $N - xbc = ka$ for some integer $k$, and
+\[
+ka = N - xbc > (2abc - ab - bc - ca) - (a - 1)bc = abc - ab - ca = a(bc - b - c),
+\]
+so $k > bc - b - c$. By the lemma (using $\gcd(b, c) = 1$), there exist non-negative integers $y$ and $z$ such that $k = zb + yc$. Therefore,
+\[
+N = xbc + ka = xbc + yca + zab.
+\]
+
+Finally, suppose that $N_0 = 2abc - ab - bc - ca$ could be written as $N_0 = xbc + yca + zab$ for some non-negative integers $x, y, z$. Reducing modulo $a$ gives
+\[
+xbc \equiv N_0 \equiv -bc \pmod{a}.
+\]
+Since $\gcd(a, bc) = 1$, this implies $x \equiv -1 \pmod{a}$, and because $x \ge 0$, we must have $x \ge a - 1$. By symmetry, $y \ge b - 1$ and $z \ge c - 1$. Consequently,
+\[
+xbc + yca + zab \ge (a - 1)bc + (b - 1)ca + (c - 1)ab = 3abc - ab - bc - ca > 2abc - ab - bc - ca = N_0,
+\]
+a contradiction. Thus $2abc - ab - bc - ca$ is the largest integer that cannot be expressed in the form $xbc + yca + zab$ with $x, y, z \ge 0$.

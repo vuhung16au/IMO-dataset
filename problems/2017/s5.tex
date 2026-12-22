@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+Label the $N(N+1)$ players from $1$ (tallest) to $N(N+1)$ (shortest) in order of height, and partition them into $N$ height groups $G_1, G_2, \dots, G_N$ of $N+1$ players each:
+\[
+G_k = \{(k - 1)(N + 1) + 1, (k - 1)(N + 1) + 2, \dots, k(N + 1)\} \qquad (1 \le k \le N).
+\]
+Every player in $G_k$ is taller than every player in $G_{k+1}$. Therefore, if we select exactly $2$ players from each group $G_k$ ($1 \le k \le N$), then among the $2N$ remaining players, the two players from $G_1$ are the two tallest, the two from $G_2$ are the third and fourth tallest, and so on, down to the two shortest from $G_N$.
+
+It thus suffices to prove by induction on $m \ge 1$ the following stronger statement: given any row of players partitioned into $m$ groups $H_1, \dots, H_m$ of at least $m + 1$ players each, we can remove all but $2m$ players so that exactly $2$ players remain from each group $H_k$ and those $2$ players stand adjacent to each other in the final row.
+
+For $m = 1$, $H_1$ has at least $2$ players; we simply keep any $2$ of them and remove the rest.
+
+For the inductive step, let $m \ge 2$ and assume the claim holds for $m - 1$. Scan the row from left to right until we first encounter two players belonging to the same group, say $H_k$. By the Pigeonhole Principle, this happens within the first $m + 1$ players. Keep these two players from $H_k$, and remove all other players scanned so far (who stand to the left of the second chosen player of $H_k$) as well as all remaining players of $H_k$.
+
+Among the players strictly to the right of our chosen pair from $H_k$, each of the $m - 1$ remaining groups $H_j$ ($j \neq k$) lost at most $1$ player during the scan (since $H_k$ was the first group to appear twice). Hence each of these $m - 1$ groups still has at least $(m + 1) - 1 = m$ players remaining to the right of the chosen pair. By the induction hypothesis applied to these $m - 1$ groups, we can select $2$ adjacent players from each of them. Placing the chosen pair from $H_k$ at the far left yields a valid row of $2m$ players.
+
+Applying this result with $m = N$ and $H_k = G_k$ completes the proof.

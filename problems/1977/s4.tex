@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+Set $c = \sqrt{a^2 + b^2} \ge 0$ and $C = \sqrt{A^2 + B^2} \ge 0$. We can choose real numbers $y$ and $z$ such that
+\[
+a = c\cos y, \quad b = c\sin y, \qquad A = C\cos(2z), \quad B = C\sin(2z).
+\]
+By the cosine subtraction formula, $f(\theta)$ can be written as
+\[
+f(\theta) = 1 - c\cos(\theta - y) - C\cos\bigl(2(\theta - z)\bigr).
+\]
+
+Since $f(\theta) \ge 0$ for all real $\theta$, we have
+\[
+0 \le f(z) + f(z + \pi) = \bigl(1 - c\cos(z - y) - C\bigr) + \bigl(1 + c\cos(z - y) - C\bigr) = 2 - 2C,
+\]
+which implies $C \le 1$, and hence $A^2 + B^2 = C^2 \le 1$.
+
+Similarly, evaluating $f$ at $\theta = y + \frac{\pi}{4}$ and $\theta = y - \frac{\pi}{4}$ and using $\cos\bigl(2(y - z) \pm \frac{\pi}{2}\bigr) = \mp \sin\bigl(2(y - z)\bigr)$, we obtain
+\[
+0 \le f\left(y + \frac{\pi}{4}\right) + f\left(y - \frac{\pi}{4}\right) = 2 - 2c\cos\frac{\pi}{4} = 2 - c\sqrt{2},
+\]
+which implies $c \le \sqrt{2}$, and hence $a^2 + b^2 = c^2 \le 2$.

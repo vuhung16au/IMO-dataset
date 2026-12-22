@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+Suppose for the sake of contradiction that no two distinct permutations $b \neq c$ satisfy $n! \mid S(b) - S(c)$. Then the $n!$ values $S(a)$, as $a$ ranges over all $n!$ permutations of $(1, 2, \dots, n)$, represent all $n!$ distinct residue classes modulo $n!$.
+
+Summing over all permutations $a$, we obtain on the one hand
+\[
+  \sum_{a} S(a) \equiv 0 + 1 + 2 + \dots + (n! - 1) = \frac{n!(n! - 1)}{2} \pmod{n!}.
+\]
+Since $n > 1$, $n!$ is even, so $n! - 1$ is odd; hence $\frac{n! - 1}{2}$ is not an integer, which implies
+\[
+  \sum_{a} S(a) \not\equiv 0 \pmod{n!}.
+\]
+
+On the other hand, for each fixed index $i \in \{1, 2, \dots, n\}$ and each value $j \in \{1, 2, \dots, n\}$, there are exactly $(n-1)!$ permutations $a$ with $a_i = j$. Therefore,
+\begin{align*}
+  \sum_{a} S(a)
+  &= \sum_{a} \sum_{i=1}^n k_i a_i \\
+  &= \sum_{i=1}^n k_i \sum_{a} a_i \\
+  &= \sum_{i=1}^n k_i \cdot (n-1)! (1 + 2 + \dots + n) \\
+  &= \sum_{i=1}^n k_i \cdot (n-1)! \cdot \frac{n(n+1)}{2} \\
+  &= n! \cdot \frac{n+1}{2} \sum_{i=1}^n k_i.
+\end{align*}
+Because $n$ is odd, $\frac{n+1}{2}$ is an integer, so $\sum_{a} S(a)$ is divisible by $n!$. This contradicts $\sum_{a} S(a) \not\equiv 0 \pmod{n!}$. Thus, there exist two distinct permutations $b$ and $c$ such that $n!$ divides $S(b) - S(c)$.

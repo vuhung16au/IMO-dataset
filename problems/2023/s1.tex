@@ -1,0 +1,29 @@
+\subsection*{Solution 1}
+
+The desired composite integers are precisely the prime powers $n = p^e$, where $p$ is a prime and $e \ge 2$ is an integer.
+
+First, if $n = p^e$ with $p$ prime and $e \ge 2$, then $n$ is composite and has $k = e + 1 \ge 3$ positive divisors given by $d_i = p^{i-1}$ for $1 \le i \le e + 1$. For every $1 \le i \le k - 2$, we have
+\[
+  d_{i+1} + d_{i+2} = p^i + p^{i+1} = p^{i-1}(p + p^2),
+\]
+which is divisible by $p^{i-1} = d_i$.
+
+Conversely, suppose $n > 1$ is a composite integer satisfying the condition, and assume for the sake of contradiction that $n$ has at least two distinct prime divisors. Let $p < q$ be the two smallest prime divisors of $n$, and let $p^e$ be the largest power of $p$ that divides $n$ and satisfies $p^e < q$ (note that $e \ge 1$ since $p \mid n$ and $p < q$). Every positive divisor of $n$ smaller than $q$ can only have prime factors smaller than $q$, hence must be a power of $p$ at most $p^e$. Therefore, the smallest $e + 2$ positive divisors of $n$ are
+\[
+  1, \; p, \; p^2, \; \dots, \; p^e, \; q.
+\]
+Using the bijection $d \mapsto n/d$ on the divisors of $n$, the largest $e + 2$ positive divisors of $n$ are
+\[
+  d_{k-e-1} = \frac{n}{q}, \quad d_{k-e} = \frac{n}{p^e}, \quad d_{k-e+1} = \frac{n}{p^{e-1}}, \quad \dots, \quad d_k = n.
+\]
+Applying the divisibility condition at $i = k - e - 1$ gives
+\[
+  \frac{n}{q} \;\Big|\; \frac{n}{p^e} + \frac{n}{p^{e-1}} = \frac{n(p + 1)}{p^e}.
+\]
+Hence the ratio
+\[
+  \frac{n(p + 1)/p^e}{n/q} = \frac{q(p + 1)}{p^e}
+\]
+must be an integer, so $p^e \mid q(p + 1)$. However, $\gcd(p, q) = 1$ (since $p < q$ are distinct primes) and $\gcd(p, p + 1) = 1$, so $\gcd\bigl(p^e, q(p + 1)\bigr) = 1$. This contradicts $p^e \ge p \ge 2$.
+
+Thus $n$ has only one prime divisor, so $n = p^e$ for some prime $p$ and integer $e \ge 2$.

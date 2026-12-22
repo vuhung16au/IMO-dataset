@@ -1,0 +1,55 @@
+\subsection*{Solution 1}
+
+For any integer $n \ge 2$, define a \emph{ring} on $[0, n]$ to be a labeling of $n + 1$ equally spaced points on a circle with $0, 1, \ldots, n$ (up to rotation) such that for any $0 \le a < b < c < d \le n$ with $a + d = b + c$, the chords $\{a, d\}$ and $\{b, c\}$ do not intersect. Let $M_n$ be the number of rings on $[0, n]$, and let $N_n$ be the number of ordered pairs $(x, y)$ of positive integers with $x + y \le n$ and $\gcd(x, y) = 1$. Note that $M_2 = 2$ (since all $2! = 2$ labelings of $3$ points up to rotation are vacuously rings) and $N_2 = 1$ (only $(1, 1)$), so $M_2 = N_2 + 1$.
+
+For $n \ge 3$, $N_n - N_{n-1}$ is the number of positive integer pairs $(x, y)$ with $x + y = n$ and $\gcd(x, y) = 1$. Since $\gcd(x, n - x) = \gcd(x, n)$, there are $\varphi(n)$ such pairs. Thus it suffices to prove that $M_n - M_{n-1} = \varphi(n)$ for all $n \ge 3$.
+
+Call a ring on $[0, m]$ ($m \ge 2$) \emph{linear} if, in one direction around the circle, the labels form an arithmetic progression $0, r, 2r, \ldots, mr \pmod{m+1}$ for some integer $r$ with $\gcd(r, m+1) = 1$. Every such progression is indeed a ring: if label $k$ is at vertex $k r^{-1} \pmod{m+1}$ of a regular $(m+1)$-gon, then $a + d = b + c$ implies $ar^{-1} + dr^{-1} \equiv br^{-1} + cr^{-1} \pmod{m+1}$, so the chords $\{a, d\}$ and $\{b, c\}$ are parallel and hence disjoint. Thus there are $\varphi(m+1)$ linear rings on $[0, m]$.
+
+Throughout, we allow \emph{degenerate} chords $\{x, x\}$ consisting of a single point. A family of pairwise disjoint chords on a circle is \emph{pseudo-parallel} if for any three chords in the family, one separates the other two (i.e., removing that chord places the other two in different connected components of the circle; note that a degenerate chord cannot separate two chords). Equivalently, the chords can be ordered linearly $C_1, C_2, \ldots, C_k$ so that each $C_i$ ($2 \le i \le k-1$) separates $C_{i-1}$ and $C_{i+1}$, and any degenerate chord can only appear at an end ($C_1$ or $C_k$).
+
+\textbf{Lemma 1.} \emph{In any ring on $[0, n]$ ($n \ge 2$), for every integer $k$ with $0 \le k \le 2n$, the chords $\{a, b\}$ (with $0 \le a \le b \le n$ and $a + b = k$, including $\{k/2, k/2\}$ if $k$ is even) are pseudo-parallel.}
+
+\begin{proof}
+By definition of a ring, any two chords of sum $k$ are disjoint and do not intersect. We prove by induction on $n \ge 2$ that no three chords of sum $k$ fail to have one separate the other two. For $n = 2$, there are at most two chords of any sum $k$, so the claim holds vacuously.
+
+Suppose $n \ge 3$ and assume for contradiction that some ring on $[0, n]$ has three chords $\{a_1, k - a_1\}, \{a_2, k - a_2\}, \{a_3, k - a_3\}$ of sum $k$ with $0 \le a_1 < a_2 < a_3 \le k/2$ such that none separates the other two. Replacing every label $t$ with $n - t$ if necessary (which preserves the ring property), we may assume $k \le n$. Subtracting $a_1$ from all labels and discarding labels outside $[0, k - 2a_1]$ yields a ring on $[0, k - 2a_1]$ (since non-intersection of chords depends only on the cyclic order of points) containing three chords of sum $k - 2a_1$ that violate pseudo-parallelism. By the induction hypothesis, we must have $k - 2a_1 = n$, so $a_1 = 0$ and $k = n$. Thus the three chords are $\{0, n\}$, $\{a, n-a\}$, and $\{b, n-b\}$, with $\{a, n-a\}$ and $\{b, n-b\}$ lying on the same side of $\{0, n\}$.
+
+Consider the open arc of the circle between $0$ and $n$ that does \emph{not} contain $\{a, n-a\}$ and $\{b, n-b\}$.
+\begin{itemize}
+  \item If this arc is empty (so $0$ and $n$ are adjacent), let $x$ be the neighbor of $n$ and $y$ the neighbor of $0$ in the other arc, so the cyclic order is $0, n, x, \ldots, y$.
+  If $x + y = n$, then $\{x, y\}$ separates $\{0, n\}$ from all remaining points, hence separates $\{0, n\}$ from at least one of $\{a, n-a\}, \{b, n-b\}$ (or equals one of them, separating $\{0, n\}$ from the other), a contradiction.
+  If $x + y < n$, then $0 < x, y < x + y < n$, so the label $x + y$ lies strictly between $x$ and $y$ on the arc from $x$ to $y$ not containing $0, n$. Then $x$ and $y$ lie on opposite sides of $\{0, x + y\}$, so $\{0, x + y\}$ intersects $\{x, y\}$, contradicting $0 + (x + y) = x + y$.
+  If $x + y > n$, applying $t \mapsto n - t$ reduces to the case $x + y < n$.
+
+  \item If this arc contains exactly one point $u$, then $2u \neq n$ is impossible: otherwise $n - u \neq u$ would lie on the other side of $\{0, n\}$, so $\{u, n - u\}$ would intersect $\{0, n\}$, contradicting $0 + n = u + (n - u)$. Thus $2u = n$, and deleting $0, n$ and subtracting $1$ from the remaining labels gives a ring on $[0, n - 2]$ with three chords $\{a - 1, n - a - 1\}, \{b - 1, n - b - 1\}, \{u - 1, u - 1\}$ of sum $n - 2$ violating pseudo-parallelism, contradicting the induction hypothesis.
+
+  \item If this arc contains at least two points, let $u$ be the point adjacent to $0$ and $v$ the point adjacent to $n$ in this arc, so the cyclic order is $0, u, \ldots, v, n, \ldots$.
+  If $u + v = n$, deleting $0, n$ and subtracting $1$ from the remaining labels contradicts the induction hypothesis for $[0, n - 2]$.
+  If $u + v < n$, then $\{0, u + v\}$ cannot intersect $\{u, v\}$, so $u + v$ cannot lie on the $\{a, n-a\}$-side of $\{0, n\}$ (otherwise $u$ and $v$ would lie on opposite sides of $\{0, u + v\}$). Thus $u + v$ lies on the $\{u, v\}$-side of $\{0, n\}$. Since $\{u + v, n - (u + v)\}$ cannot intersect $\{0, n\}$, the label $n - (u + v)$ also lies on the $\{u, v\}$-side of $\{0, n\}$. Deleting $0, n$ and subtracting $1$ from all remaining labels yields three chords $\{a-1, n-a-1\}$, $\{b-1, n-b-1\}$, $\{u+v-1, n-u-v-1\}$ of sum $n - 2$ on $[0, n - 2]$ violating pseudo-parallelism, contradicting the induction hypothesis.
+  If $u + v > n$, applying $t \mapsto n - t$ reduces to the case $u + v < n$.
+\end{itemize}
+This completes the induction.
+\end{proof}
+
+Now let $R$ be a ring on $[0, n - 1]$ ($n \ge 3$). Deleting $n$ from any ring on $[0, n]$ produces a ring on $[0, n - 1]$, so it suffices to show that $R$ extends to $[0, n]$ in exactly two ways if $R$ is linear, and in exactly one way if $R$ is nonlinear.
+
+By Lemma 1, the chords of sum $n$ in $R$—namely $\{1, n-1\}, \{2, n-2\}, \ldots, \{\lfloor n/2 \rfloor, \lceil n/2 \rceil\}$—are pseudo-parallel, so they can be ordered linearly as $C_1, \ldots, C_m$ ($m = \lfloor n/2 \rfloor$). Note that if $R'$ is any ring on $[0, n]$ extending $R$, then by Lemma 1 the chords $\{0, n\}, C_1, \ldots, C_m$ are pseudo-parallel in $R'$. In particular, if $n$ is even, $\{n/2, n/2\}$ cannot lie between two non-degenerate chords of sum $n$, so the map $t \mapsto n - t$ reverses the cyclic order of the $n + 1$ points of $R'$ (it swaps the endpoints of every non-degenerate chord of sum $n$ and fixes $n/2$ at an end).
+
+\textbf{Lemma 2.} \emph{For $n \ge 3$, $R$ is linear if and only if $0$ is separated from all other chords of sum $n$ by a single non-degenerate end chord of the family $C_1, \ldots, C_m$ (when $n = 3$, there is only one chord $\{1, 2\}$, which separates $0$ from all other chords vacuously).}
+
+\begin{proof}
+If $R$ is linear, the reflection $t \mapsto n - t \pmod n$ fixes $0$ and swaps the two neighbors of $0$, which form a non-degenerate chord of sum $n$ separating $0$ from all other chords of sum $n$.
+
+Conversely, suppose a non-degenerate end chord $C_1$ separates $0$ from all other chords of sum $n$. Then $0$ is the sole point on its side of $C_1$ (and if $n$ is even, $\{n/2, n/2\}$ is at the opposite end). Hence the map $\sigma_1(t) = n - t \pmod n$ reverses the cyclic order of the $n$ equally spaced points of $R$, so $\sigma_1$ is a reflection of the regular $n$-gon. By Lemma 1, the chords of sum $n - 1$ in $R$ are also pseudo-parallel and cover all $n$ points (with at most one degenerate chord at an end), so $\sigma_2(t) = n - 1 - t \pmod n$ is also a reflection of the regular $n$-gon. Their composition $\sigma_2(\sigma_1(t)) = t - 1 \pmod n$ is therefore a rotation of the regular $n$-gon, which means $R$ is linear.
+\end{proof}
+
+Finally, we count the valid positions for $n$ in $R$. Whenever a position for $n$ makes $\{0, n\}, C_1, \ldots, C_m$ pseudo-parallel, we claim it produces a valid ring $R'$ on $[0, n]$: indeed, all chords of sum at most $n$ are non-intersecting by construction (from $R$ and pseudo-parallelism of sum $n$). If $R'$ had intersecting chords $\{n, c\}$ and $\{a, b\}$ with $n + c = a + b$ ($1 \le a, b, c \le n - 1$), then since $t \mapsto n - t$ reverses the cyclic order of $R'$, the chords $\{0, n - c\}$ and $\{n - a, n - b\}$ would also intersect in $R'$ and hence in $R$, contradicting that $R$ is a ring since $0 + (n - c) = (n - a) + (n - b)$.
+
+Thus the valid extensions of $R$ to $[0, n]$ correspond bijectively to the positions of $n$ that make $\{0, n\}, C_1, \ldots, C_m$ pseudo-parallel:
+\begin{itemize}
+  \item If $R$ is linear, by Lemma 2 a non-degenerate end chord $C_1$ separates $0$ from all other chords of sum $n$, and $0$ is the sole point on its side of $C_1$. For $\{0, n\}$ not to intersect $C_1$, $n$ must lie on the $0$-side of $C_1$, giving exactly two positions (immediately to the left or right of $0$). Both keep $\{0, n\}, C_1, \ldots, C_m$ pseudo-parallel, so $R$ has exactly $2$ extensions.
+
+  \item If $R$ is nonlinear, by Lemma 2 either $0$ lies between two non-degenerate chords $C_i$ and $C_{i+1}$ of sum $n$, or $n$ is even and $0$ lies in the end arc bounded by the last non-degenerate chord $C_{m-1}$ that also contains $n/2$. In the first case, $\{0, n\}$ must separate $C_i$ and $C_{i+1}$, forcing $n$ into the unique arc between $C_i$ and $C_{i+1}$ not containing $0$. In the second case, $n$ must lie in the same end arc as $0$ and $n/2$, and for $\{n/2, n/2\}$ not to lie between $\{0, n\}$ and $C_{m-1}$, $n$ must be placed in the unique gap between $n/2$ and $C_{m-1}$ on the side of $n/2$ opposite $0$. In both cases, there is a unique valid position for $n$, so $R$ has exactly $1$ extension.
+\end{itemize}
+Consequently, $M_n = 2\varphi(n) + (M_{n-1} - \varphi(n)) = M_{n-1} + \varphi(n)$ for all $n \ge 3$, and by induction $M_n = N_n + 1$ for all $n \ge 2$.

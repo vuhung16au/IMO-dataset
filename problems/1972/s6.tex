@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+Let the four distinct parallel planes be $\pi_0, \pi_1, \pi_2, \pi_3$, and let $\mathbf{u}$ be a unit normal vector to these planes. Choose an origin $A$ on $\pi_0$ so that $\pi_0, \pi_1, \pi_2, \pi_3$ are given by the equations
+\[
+\mathbf{x} \cdot \mathbf{u} = 0, \qquad \mathbf{x} \cdot \mathbf{u} = d_1, \qquad \mathbf{x} \cdot \mathbf{u} = d_2, \qquad \mathbf{x} \cdot \mathbf{u} = d_3,
+\]
+respectively, where $0, d_1, d_2, d_3$ are distinct real numbers.
+
+Consider any regular tetrahedron $A'B'C'D'$ in $\mathbb{R}^3$ with $A'$ at the origin, and set $\mathbf{b} = \overrightarrow{A'B'}$, $\mathbf{c} = \overrightarrow{A'C'}$, and $\mathbf{d} = \overrightarrow{A'D'}$. Because the four vertices of a regular tetrahedron are not coplanar, the vectors $\mathbf{b}, \mathbf{c}, \mathbf{d}$ are linearly independent and form a basis of $\mathbb{R}^3$. Consequently, the linear system
+\[
+\mathbf{n} \cdot \mathbf{b} = d_1, \qquad \mathbf{n} \cdot \mathbf{c} = d_2, \qquad \mathbf{n} \cdot \mathbf{d} = d_3
+\]
+has a unique solution $\mathbf{n} \in \mathbb{R}^3$. Since $d_1, d_2, d_3$ are distinct from $0$, they are not all zero, so $\mathbf{n} \neq \mathbf{0}$.
+
+Let $R$ be an orthogonal transformation (a rotation) of $\mathbb{R}^3$ that maps the unit vector $\frac{\mathbf{n}}{\|\mathbf{n}\|}$ to $\mathbf{u}$. Define points $B, C, D \in \mathbb{R}^3$ by
+\[
+B = \|\mathbf{n}\| R(\mathbf{b}), \qquad C = \|\mathbf{n}\| R(\mathbf{c}), \qquad D = \|\mathbf{n}\| R(\mathbf{d}).
+\]
+Since $R$ is an isometry fixing the origin and scaling by $\|\mathbf{n}\| > 0$ is a similarity, the tetrahedron $ABCD$ is regular. Moreover, since $R$ preserves dot products, we have
+\[
+B \cdot \mathbf{u} = \|\mathbf{n}\| R(\mathbf{b}) \cdot R\!\left(\frac{\mathbf{n}}{\|\mathbf{n}\|}\right) = \mathbf{b} \cdot \mathbf{n} = d_1,
+\]
+and similarly $C \cdot \mathbf{u} = d_2$ and $D \cdot \mathbf{u} = d_3$. Since $A = \mathbf{0}$ lies on $\pi_0$, the vertices $A, B, C, D$ lie on $\pi_0, \pi_1, \pi_2, \pi_3$ respectively, as required.

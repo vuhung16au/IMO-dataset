@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+Let the regular tetrahedron be $ABCD$, and let $O$ be the center of its circumscribed sphere. For any point $P$ in space, define
+\begin{equation*}
+f(P) = PA + PB + PC + PD.
+\end{equation*}
+Note that $f$ is a continuous function on $\mathbb{R}^3$. Let $B$ be the closed ball centered at $O$ of radius $R = f(O) + OA$. For any point $P \notin B$, we have $PA \ge PO - OA > f(O)$, so $f(P) > f(O)$. Since $B$ is compact, $f$ attains its global minimum on $B$ (and hence on all of $\mathbb{R}^3$) at some point $P_0 \in B$.
+
+We claim that $P_0 = O$. Let $X$ be the midpoint of $CD$, and consider the plane $ABX$. Because $ABCD$ is a regular tetrahedron, $AC = AD$ and $BC = BD$, so $X$ lies on the perpendicular bisectors of $CD$ in $\triangle ACD$ and $\triangle BCD$. Hence $CD \perp AX$ and $CD \perp BX$, which means $CD$ is perpendicular to the plane $ABX$, and $ABX$ is the perpendicular bisector plane of $CD$.
+
+Suppose for the sake of contradiction that $P_0$ does not lie in the plane $ABX$, and let $P'$ be the orthogonal projection of $P_0$ onto $ABX$. Since $P_0 \neq P'$ and $\angle P_0 P' A = \angle P_0 P' B = 90^\circ$, we have
+\begin{equation*}
+P_0 A > P' A \qquad \text{and} \qquad P_0 B > P' B.
+\end{equation*}
+Next, since both the line $P_0 P'$ and the line $CD$ are perpendicular to the plane $ABX$, they are parallel (or collinear if $P' = X$). Let $D'$ be the reflection of $D$ across the line $P_0 P'$. Since $P'$ lies on $ABX$, we have $P'C = P'D = P'D'$. Moreover, in the plane containing $C, D, P_0, P'$, the line $P_0 P'$ is parallel to $CD$ and $P'X \perp CD$ with $X$ the midpoint of $CD$, so $P'$ is the midpoint of $CD'$. (If $P' = X$, then $D' = D$ and $P' = X$ is still the midpoint of $CD'$.) By the triangle inequality,
+\begin{equation*}
+P_0 C + P_0 D = P_0 C + P_0 D' \ge CD' = CP' + P'D' = P'C + P'D.
+\end{equation*}
+Adding these inequalities gives
+\begin{equation*}
+f(P_0) = P_0 A + P_0 B + P_0 C + P_0 D > P' A + P' B + P' C + P' D = f(P'),
+\end{equation*}
+contradicting the minimality of $f(P_0)$.
+
+Therefore, $P_0$ must lie in the plane $ABX$, which is the perpendicular bisector plane of $CD$, so $P_0 C = P_0 D$. By the exact same argument applied to the perpendicular bisector planes of $AB$ and $BC$, we must also have $P_0 A = P_0 B$ and $P_0 B = P_0 C$. Thus $P_0 A = P_0 B = P_0 C = P_0 D$, which uniquely characterizes the circumcenter $O$. Hence $P_0 = O$, and $f(O) < f(P)$ for every point $P \neq O$.

@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+We first factor $(a + b)^7 - a^7 - b^7$:
+\begin{align*}
+(a + b)^7 - a^7 - b^7 &= 7a^6b + 21a^5b^2 + 35a^4b^3 + 35a^3b^4 + 21a^2b^5 + 7ab^6 \\
+&= 7ab(a + b)(a^4 + 2a^3b + 3a^2b^2 + 2ab^3 + b^4) \\
+&= 7ab(a + b)(a^2 + ab + b^2)^2.
+\end{align*}
+Condition (i) requires that $7 \nmid ab(a + b)$. Under this condition, $(a + b)^7 - a^7 - b^7$ is divisible by $7^7$ if and only if $(a^2 + ab + b^2)^2$ is divisible by $7^6$, which is equivalent to
+\[
+7^3 \mid a^2 + ab + b^2.
+\]
+
+Take $b = 1$, so that we seek a positive integer $a$ with $7 \nmid a(a + 1)$ and $a^2 + a + 1 \equiv 0 \pmod{343}$. Since $a^3 - 1 = (a - 1)(a^2 + a + 1)$, any $a$ satisfying $a^3 \equiv 1 \pmod{343}$ and $a \not\equiv 1 \pmod{7}$ will satisfy $a^2 + a + 1 \equiv 0 \pmod{343}$.
+
+By Euler's theorem, $2^{\varphi(343)} \equiv 1 \pmod{343}$, where $\varphi(343) = 7^2 \cdot 6 = 294 = 3 \cdot 98$. Thus $a = 2^{98} \bmod 343$ satisfies $a^3 \equiv 1 \pmod{343}$. Computing powers of $2$ modulo $343$:
+\begin{align*}
+2^7 &= 128, \\
+2^{14} &= 128^2 = 16384 \equiv -80 \pmod{343}, \\
+2^{28} &\equiv (-80)^2 = 6400 \equiv -117 \pmod{343}, \\
+2^{49} &= 2^{28} \cdot 2^{14} \cdot 2^7 \equiv (-117)(-80)(128) \equiv 99 \cdot 128 = 12672 \equiv -19 \pmod{343}, \\
+2^{98} &\equiv (-19)^2 = 361 \equiv 18 \pmod{343}.
+\end{align*}
+Taking $a = 18$ and $b = 1$, we verify directly:
+\[
+a^2 + ab + b^2 = 18^2 + 18 \cdot 1 + 1^2 = 324 + 18 + 1 = 343 = 7^3,
+\]
+and
+\[
+ab(a + b) = 18 \cdot 1 \cdot 19 = 342,
+\]
+which is not divisible by $7$ (since $342 = 7 \cdot 48 + 6$). Therefore, the pair $(a, b) = (18, 1)$ satisfies both (i) and (ii).

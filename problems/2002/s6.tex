@@ -1,0 +1,62 @@
+\subsection*{Solution 1}
+For $1 \le i < j \le n$, let $d_{ij} = O_i O_j$. Since no line meets more than two circles, no three centers $O_i, O_m, O_j$ are collinear (otherwise the line through them would meet all three circles). Thus $\angle O_i O_m O_j \in (0, \pi)$ for all distinct $i, j, m$.
+
+We first establish an angular lower bound.
+
+\medskip
+\noindent\textbf{Lemma.} \emph{For any three distinct indices $i, j, m \in \{1, \dots, n\}$,}
+\[
+  \angle O_i O_m O_j \ge \max\left(\frac{2}{d_{mi}}, \frac{2}{d_{mj}}\right)
+  \quad\text{and}\quad
+  \pi - \angle O_i O_m O_j \ge \max\left(\frac{2}{d_{mi}}, \frac{2}{d_{mj}}\right).
+\]
+
+\begin{proof}
+Consider the altitude from $O_i$ to line $O_m O_j$. Its length must be at least $2$; otherwise, the line parallel to $O_m O_j$ passing through the midpoint of this altitude would be at distance less than $1$ from $O_i$, $O_m$, and $O_j$, and hence would intersect all three unit circles, contradicting the hypothesis. Therefore,
+\[
+  d_{mi} \sin \angle O_i O_m O_j \ge 2.
+\]
+Using $\sin \theta \le \theta$ and $\sin \theta = \sin(\pi - \theta) \le \pi - \theta$ for $\theta \in (0, \pi)$, we obtain
+\[
+  \angle O_i O_m O_j \ge \sin \angle O_i O_m O_j \ge \frac{2}{d_{mi}}
+  \quad\text{and}\quad
+  \pi - \angle O_i O_m O_j \ge \sin \angle O_i O_m O_j \ge \frac{2}{d_{mi}}.
+\]
+By symmetry between $i$ and $j$, the same inequalities hold with $d_{mj}$, proving the lemma.
+\end{proof}
+
+Consider the convex hull $\mathcal{H}$ of $\{O_1, O_2, \dots, O_n\}$, and suppose $\mathcal{H}$ has $r$ vertices ($3 \le r \le n$, as no three centers are collinear). We bound $\sum_{i \neq b} \frac{2}{d_{bi}}$ in two cases, depending on whether $O_b$ is a vertex of $\mathcal{H}$ or lies in the interior of $\mathcal{H}$.
+
+\medskip
+\noindent\textbf{Case 1: $O_b$ is a vertex of $\mathcal{H}$.}
+Without loss of generality, let $b = 1$, and let $O_2$ and $O_n$ be the two vertices of $\mathcal{H}$ adjacent to $O_1$, with the remaining centers ordered so that the rays $O_1 O_2, O_1 O_3, \dots, O_1 O_n$ appear in counterclockwise order inside the interior angle $\theta_1 = \angle O_2 O_1 O_n$ of $\mathcal{H}$ at $O_1$. Let $\alpha_k = \angle O_{k+1} O_1 O_{k+2}$ for $k = 1, 2, \dots, n-2$, so that $\alpha_1 + \alpha_2 + \dots + \alpha_{n-2} = \theta_1$.
+
+By the lemma, we have
+\begin{align*}
+  \frac{2}{d_{12}} &\le \alpha_1, \\
+  \frac{2}{d_{1i}} &\le \min(\alpha_{i-2}, \alpha_{i-1}) \quad \text{for } 3 \le i \le n-1, \\
+  \frac{2}{d_{1n}} &\le \alpha_{n-2}.
+\end{align*}
+Let $\alpha_{k_0} = \min_{1 \le k \le n-2} \alpha_k$. Then $\alpha_{k_0} \le \frac{\theta_1}{n-2}$. Bounding $\frac{2}{d_{1i}} \le \alpha_{i-1}$ for $2 \le i \le k_0 + 1$ and $\frac{2}{d_{1i}} \le \alpha_{i-2}$ for $k_0 + 2 \le i \le n$, and summing over $i = 2, \dots, n$, each $\alpha_k$ appears once except $\alpha_{k_0}$ which appears twice. Hence
+\[
+  \sum_{i=2}^n \frac{2}{d_{1i}}
+  \le (\alpha_1 + \alpha_2 + \dots + \alpha_{n-2}) + \alpha_{k_0}
+  \le \theta_1 + \frac{\theta_1}{n-2} = \frac{n-1}{n-2}\theta_1.
+\]
+
+\medskip
+\noindent\textbf{Case 2: $O_b$ lies in the interior of $\mathcal{H}$.}
+Without loss of generality, let $b = 1$. Consider the $n-1$ lines $O_1 O_2, \dots, O_1 O_n$ (which are distinct since no three centers are collinear). Labeling them in counterclockwise order around $O_1$, a counterclockwise rotation by $\pi$ sweeps through $n-1$ consecutive angles $\beta_1, \beta_2, \dots, \beta_{n-1}$ between adjacent lines, with $\beta_1 + \beta_2 + \dots + \beta_{n-1} = \pi$. Here $\beta_1$ is either $\angle O_2 O_1 O_3$ or $\pi - \angle O_2 O_1 O_3$, and similarly for each $\beta_k$. By the lemma, $\frac{2}{d_{1, k+1}} \le \beta_k$ for each $k = 1, \dots, n-1$ (indexing $O_2, \dots, O_n$ in this cyclic order). Summing gives
+\[
+  \sum_{i=2}^n \frac{2}{d_{1i}} \le \beta_1 + \beta_2 + \dots + \beta_{n-1} = \pi \le \frac{n-1}{n-2}\pi.
+\]
+
+\medskip
+Now, the sum of the interior angles of the convex $r$-gon $\mathcal{H}$ is $(r - 2)\pi$. Summing our bounds over all $b \in \{1, 2, \dots, n\}$ (with $r$ vertices in Case 1 and $n - r$ interior points in Case 2), we obtain
+\begin{align*}
+  \sum_{1 \le i < j \le n} \frac{1}{d_{ij}}
+  = \frac{1}{4} \sum_{b=1}^n \sum_{i \neq b} \frac{2}{d_{bi}}
+  &\le \frac{1}{4} \cdot \frac{n-1}{n-2} \big((r - 2)\pi + (n - r)\pi\big) \\
+  &= \frac{(n-1)\pi}{4},
+\end{align*}
+as desired.

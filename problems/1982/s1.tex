@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+We show that $f(n) = \lfloor n/3 \rfloor$ for all $1 \le n \le 9999$.
+
+First, applying the given condition with $m = n = 1$ gives $f(2) - 2f(1) \in \{0, 1\}$. Since $f(2) = 0$ and $f(1) \ge 0$, we must have $f(1) = 0$. Next, taking $m = 2$ and $n = 1$ gives $f(3) - f(2) - f(1) \in \{0, 1\}$, so $f(3) \in \{0, 1\}$. Since $f(3) > 0$, it follows that $f(3) = 1$.
+
+For any positive integer $k$, we have $f(3k + 3) \ge f(3k) + f(3) = f(3k) + 1$. By induction on $k$, this yields $f(3k) \ge k$ for all $k \ge 1$. Moreover, if $f(3m) > m$ for some $m \ge 1$, then the same inequality $f(3k + 3) \ge f(3k) + 1$ would imply $f(3k) > k$ for all $k \ge m$. Since $f(3 \cdot 3333) = f(9999) = 3333$, we must have
+\[
+f(3k) = k \quad \text{for all } 1 \le k \le 3333.
+\]
+
+Now let $n$ be any non-negative integer with $3n + 2 \le 3333$ (i.e., $0 \le n \le 1110$). For $n = 0$, we already know $f(1) = 0$ and $f(2) = 0$. For $n \ge 1$, the given condition yields
+\[
+f(3n + 1) \ge f(3n) + f(1) = n.
+\]
+On the other hand, $f(6n + 2) \ge 2f(3n + 1)$, and therefore
+\[
+3n + 1 = f(9n + 3) \ge f(6n + 2) + f(3n + 1) \ge 3f(3n + 1),
+\]
+where $f(9n + 3) = 3n + 1$ holds because $9n + 3 \le 9999$. Since $f(3n + 1)$ is an integer, this forces $f(3n + 1) \le n$, and hence $f(3n + 1) = n$.
+
+Similarly, for $1 \le n \le 1110$, we have $f(3n + 2) \ge f(3n) + f(2) = n$, while
+\[
+3n + 2 = f(9n + 6) \ge f(6n + 4) + f(3n + 2) \ge 3f(3n + 2)
+\]
+(as $9n + 6 \le 9996 \le 9999$), which forces $f(3n + 2) \le n$ and hence $f(3n + 2) = n$.
+
+Since $1982 = 3 \cdot 660 + 2$ and $660 \le 1110$, we obtain
+\[
+f(1982) = 660.
+\]

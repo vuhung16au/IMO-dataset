@@ -1,0 +1,62 @@
+\subsection*{Solution 1}
+
+Suppose for contradiction that at most one contestant solved $5$ problems. Since no contestant solved all $6$ problems, every contestant solved at most $5$ problems, and at most one solved $5$. By adding solved problems to contestants if necessary, we may assume without loss of generality that:
+\begin{itemize}
+\item exactly one contestant solved $5$ problems (by relabeling the problems, assume this contestant solved problems $1, 2, 3, 4, 5$ and missed problem $6$), and
+\item every other contestant solved exactly $4$ problems.
+\end{itemize}
+Adding solved problems cannot decrease the number of contestants who solved any given pair of problems, so every pair of problems is still solved by more than $\frac{2}{5}n$ contestants, where $n$ is the total number of contestants.
+
+Each of the remaining $n - 1$ contestants either missed problem $6$ and one problem $i \in \{1, 2, 3, 4, 5\}$, or solved problem $6$ and missed two problems $i, j$ with $1 \le i < j \le 5$. Let $a_i$ denote the number of contestants of the first type who missed problem $i$, and let $b_{ij}$ denote the number of contestants of the second type who missed problems $i$ and $j$. Then
+\[
+n = 1 + \sum_{1 \le i \le 5} a_i + \sum_{1 \le i < j \le 5} b_{ij}.
+\]
+
+For each $i \in \{1, 2, 3, 4, 5\}$, let $t_i$ be the number of contestants who solved both problem $i$ and problem $6$; thus
+\[
+t_i = \sum_{\substack{1 \le j < k \le 5 \\ j, k \neq i}} b_{jk}.
+\]
+For each $1 \le i < j \le 5$, let $t_{ij}$ be the number of contestants who solved both problem $i$ and problem $j$; thus
+\[
+t_{ij} = 1 + \sum_{\substack{1 \le k \le 5 \\ k \neq i, j}} a_k + \sum_{\substack{1 \le u < v \le 5 \\ \{u, v\} \cap \{i, j\} = \emptyset}} b_{uv}.
+\]
+By hypothesis, each of these $15$ integers $t_i$ and $t_{ij}$ is strictly greater than $\frac{2}{5}n$, and hence is at least $\frac{2n + 1}{5}$.
+
+\paragraph{Claim 1.} The number $k = \frac{2n + 1}{5}$ is an integer. Moreover, fourteen of the $15$ numbers $t_i, t_{ij}$ are equal to $k$, and the remaining one is equal to $k + 1$.
+
+\begin{proof}
+Summing all $15$ quantities, each $b_{uv}$ appears $3$ times in $\sum t_i$ and $\binom{3}{2} = 3$ times in $\sum t_{ij}$, while each $a_k$ appears $\binom{4}{2} = 6$ times in $\sum t_{ij}$ and the constant $1$ appears $\binom{5}{2} = 10$ times. Hence
+\[
+\sum_{1 \le i \le 5} t_i + \sum_{1 \le i < j \le 5} t_{ij} = 10 + 6 \sum_{1 \le i \le 5} a_i + 6 \sum_{1 \le i < j \le 5} b_{ij} = 10 + 6(n - 1) = 6n + 4.
+\]
+On the other hand, since each of the $15$ integers is at least $\frac{2n + 1}{5}$, their sum is at least $15 \cdot \frac{2n + 1}{5} = 6n + 3$. Because the sum is $6n + 4$, each of the $15$ integers must be at least $\frac{2n + 1}{5}$ and at most $\frac{2n + 1}{5} + 1$, which is only possible if $\frac{2n + 1}{5}$ is an integer $k$, with fourteen of the numbers equal to $k$ and one equal to $k + 1$.
+\end{proof}
+
+\paragraph{Claim 2.} For any permutation of $\{1, 2, 3, 4, 5\}$, and in particular for $(1, 2, 3, 4, 5)$, we have
+\[
+t_{45} \equiv 1 + t_1 + t_2 + t_3 + t_{12} + t_{23} + t_{31} \pmod{3}.
+\]
+
+\begin{proof}
+Let $B = \sum_{1 \le u < v \le 5} b_{uv}$. For any $1 \le i < j \le 5$, we have
+\[
+t_i + t_j = B + \sum_{\{u, v\} \cap \{i, j\} = \emptyset} b_{uv} - b_{ij} = B + \left(t_{ij} - 1 - \sum_{k \notin \{i, j\}} a_k\right) - b_{ij},
+\]
+and therefore
+\[
+b_{ij} = B - (t_i + t_j) + t_{ij} - 1 - \sum_{k \notin \{i, j\}} a_k.
+\]
+Substituting these expressions for $b_{12}$, $b_{23}$, and $b_{31}$ into $t_{45} = 1 + a_1 + a_2 + a_3 + b_{12} + b_{23} + b_{31}$ gives
+\begin{align*}
+t_{45} &= 1 + (a_1 + a_2 + a_3) + 3B - 2(t_1 + t_2 + t_3) + (t_{12} + t_{23} + t_{31}) - 3 - (a_1 + a_2 + a_3 + 3a_4 + 3a_5) \\
+&= -2 + 3B - 3(a_4 + a_5) - 2(t_1 + t_2 + t_3) + (t_{12} + t_{23} + t_{31}) \\
+&\equiv 1 + t_1 + t_2 + t_3 + t_{12} + t_{23} + t_{31} \pmod{3}. \qedhere
+\end{align*}
+\end{proof}
+
+We now show that Claims 1 and 2 are incompatible. By symmetry among $\{1, 2, 3, 4, 5\}$, there are two cases:
+\begin{itemize}
+\item Suppose $t_5 = k + 1$ and the other fourteen quantities equal $k$. Applying Claim 2 to $\{1, 2, 3\}$ and $\{4, 5\}$ gives $k \equiv 1 + 6k \pmod{3}$, whereas applying Claim 2 to $\{3, 4, 5\}$ and $\{1, 2\}$ gives $k \equiv 1 + 5k + (k + 1) \equiv 6k + 2 \pmod{3}$, a contradiction.
+\item Suppose $t_{45} = k + 1$ and the other fourteen quantities equal $k$. Applying Claim 2 to $\{1, 2, 3\}$ and $\{4, 5\}$ gives $k + 1 \equiv 1 + 6k \pmod{3}$, so $k \equiv 6k \pmod{3}$. However, applying Claim 2 to $\{3, 4, 5\}$ and $\{1, 2\}$ gives $k \equiv 1 + 5k + (k + 1) \equiv 6k + 2 \pmod{3}$, again a contradiction.
+\end{itemize}
+In either case we reach a contradiction, so at least $2$ contestants solved $5$ problems each.

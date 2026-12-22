@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+
+Let $a = BC$, $b = CA$, $c = AB$, and $s = \frac{a+b+c}{2}$ be the semiperimeter of $\triangle ABC$. By standard properties of the excircles, the tangency points $A_1, B_1, C_1$ lie in the interiors of sides $BC, CA, AB$ respectively, with
+\[
+BC_1 = CB_1 = s - a, \qquad CA_1 = AC_1 = s - b, \qquad AB_1 = BA_1 = s - c.
+\]
+
+Let $\Omega$ be the circumcircle of $\triangle ABC$, and let $X$ be the midpoint of the arc $BAC$ of $\Omega$ (the arc $BC$ containing $A$). Similarly, let $Y$ be the midpoint of the arc $CBA$, and $Z$ be the midpoint of the arc $ACB$.
+
+\textbf{Lemma.} \emph{The point $X$ lies on the circumcircle of $\triangle AB_1C_1$ and satisfies $XB_1 = XC_1$. Moreover, $X$ and $A$ lie on the same side of line $B_1C_1$ (unless $X = A$, in which case $b = c$).}
+
+\begin{proof}
+If $b = c$, then $X = A$ and $AB_1 = AC_1 = s - b$, so the statement holds trivially. Assume $b \neq c$, so $X \neq A$. Without loss of generality, suppose $X$ lies on the open arc $AB$ of $\Omega$ not containing $C$. Then $B, X, A, C$ appear in that order on $\Omega$, so $B$ and $C$ lie on the same side of line $XA$, giving $\angle XBA = \angle XCA$. Since $C_1$ and $B_1$ lie on segments $AB$ and $AC$ respectively, we have $\angle XBC_1 = \angle XCB_1$.
+
+Moreover, $XB = XC$ because $X$ is the midpoint of arc $BAC$, and $BC_1 = s - a = CB_1$. By SAS, $\triangle XBC_1 \cong \triangle XCB_1$. Consequently, $XB_1 = XC_1$ and $\angle XC_1B = \angle XB_1C$. Taking supplements along lines $AB$ and $AC$ gives $\angle XC_1A = \angle XB_1A$. Since $B$ and $C$ lie on the same side of $XA$, so do $C_1$ and $B_1$, which implies that $A, X, C_1, B_1$ are concyclic. Finally, because $X$ is the midpoint of arc $BAC$, the ray $AX$ is the external angle bisector of $\angle BAC = \angle B_1AC_1$. On the circumcircle of $\triangle AB_1C_1$, the external angle bisector of $\angle B_1AC_1$ meets the circle again at the midpoint of the arc $B_1AC_1$ containing $A$, so $X$ and $A$ lie on the same side of line $B_1C_1$.
+\end{proof}
+
+By the same argument, $Y$ lies on the perpendicular bisector of $C_1A_1$, and $Z$ lies on the perpendicular bisector of $A_1B_1$.
+
+Now let $W$ be the circumcenter of $\triangle A_1B_1C_1$, which lies on $\Omega$ by hypothesis.
+
+If $W \in \{A, B, C\}$, say $W = A$, then $AB_1 = AC_1 = AA_1$. From $s - c = s - b$ we get $b = c$, so $AA_1$ is the median to $BC$ and $AA_1 = s - b = \frac{a}{2} = \frac{1}{2}BC$. Hence $\angle BAC = 90^\circ$.
+
+Suppose now that $W \notin \{A, B, C\}$. Since $W$ lies on $\Omega$, it lies strictly outside $\triangle ABC$, and therefore strictly outside $\triangle A_1B_1C_1$. Thus $\triangle A_1B_1C_1$ is obtuse-angled. Without loss of generality, assume $\angle B_1A_1C_1 > 90^\circ$. Then $W$ and $A_1$ lie on opposite sides of line $B_1C_1$. Because $A_1$ lies on segment $BC$ and $B_1, C_1$ lie on segments $AC, AB$, the points $A$ and $A_1$ also lie on opposite sides of $B_1C_1$. Hence $W$ and $A$ lie on the same side of line $B_1C_1$.
+
+The perpendicular bisector of $B_1C_1$ passes through the midpoint of segment $B_1C_1$, which lies inside $\Omega$, so it intersects $\Omega$ in two points on opposite sides of line $B_1C_1$. Both $W$ and $X$ lie on $\Omega$, on the perpendicular bisector of $B_1C_1$, and on the same side of $B_1C_1$ as $A$ (if $X = A$, this still holds). Therefore $W = X$.
+
+Note that $X, Y, Z$ are pairwise distinct: if, for instance, $X = Y$, then $X$ would lie on both the external angle bisector of $\angle A$ and the external angle bisector of $\angle B$, which is impossible for a point on $\Omega$ (those two bisectors meet at the $C$-excenter, which lies outside $\Omega$). Since $X = W$ is the circumcenter of $\triangle A_1B_1C_1$, we have $XA_1 = XB_1 = XC_1$. Thus $XY$ is the perpendicular bisector of $A_1C_1$, so $XY$ bisects $\angle A_1XC_1$, and $XZ$ is the perpendicular bisector of $A_1B_1$, so $XZ$ bisects $\angle A_1XB_1$.
+
+Because $\angle B_1A_1C_1 > 90^\circ$ and $X$ is the circumcenter of $\triangle A_1B_1C_1$, the ray $XA_1$ lies inside $\angle B_1XC_1$. Therefore,
+\[
+\angle B_1XC_1 = \angle B_1XA_1 + \angle A_1XC_1 = 2\angle ZXA_1 + 2\angle A_1XY = 2\angle ZXY.
+\]
+On the other hand, since $X, A, B_1, C_1$ are concyclic with $X$ and $A$ on the same side of $B_1C_1$, we have $\angle B_1XC_1 = \angle B_1AC_1 = \angle A$.
+
+Finally, let us compute $\angle ZXY$ on $\Omega$. Measuring arcs in degrees, the arcs $BC, CA, AB$ not containing the opposite vertices have measures $2\angle A, 2\angle B, 2\angle C$, respectively. Moving from $A$ along $\Omega$ toward $B$, $Y$ is at arc distance $\frac{1}{2}(360^\circ - 2\angle B) = \angle A + \angle C$; moving from $A$ toward $C$, $Z$ is at arc distance $\angle A + \angle B$; and $X$ is at arc distance $|\angle B - \angle C|$ from $A$. By the triangle inequality, $|\angle B - \angle C| < \angle A + \angle C$ and $|\angle B - \angle C| < \angle A + \angle B$, so $X$ lies strictly inside the arc $YZ$ containing $A$, which has measure $(\angle A + \angle C) + (\angle A + \angle B) = 180^\circ + \angle A$. Hence the complementary arc $YZ$ not containing $X$ has measure $180^\circ - \angle A$, giving
+\[
+\angle ZXY = \frac{180^\circ - \angle A}{2} = 90^\circ - \frac{\angle A}{2}.
+\]
+Substituting this into $\angle A = 2\angle ZXY$ yields $\angle A = 180^\circ - \angle A$, so $\angle A = 90^\circ$. Thus $\triangle ABC$ is right-angled.

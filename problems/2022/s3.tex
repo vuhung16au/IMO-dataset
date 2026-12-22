@@ -1,0 +1,47 @@
+\subsection*{Solution 1}
+
+Call an integer \emph{good} if it is of the form $x^2 + x + k$ for some integer $x \ge 0$. We will prove the stronger statement that there is at most one way (up to rotation and reflection) to place the elements of $S$ around a circle such that the product of any two neighbors is good. (Since every positive integer $x$ is nonnegative, this immediately implies the desired result.)
+
+We first establish two auxiliary claims.
+
+\paragraph{Claim 1.}
+Let $p$ be an odd prime. There are at most two primes $q < p$ such that $pq$ is good. Moreover, if $q$ and $r$ are two distinct primes less than $p$ such that $pq = x^2 + x + k$ and $pr = y^2 + y + k$ for integers $x, y \ge 0$, then $x + y + 1 = p$ and $xy \equiv k \pmod{p}$.
+
+\begin{proof}
+If $pq = x^2 + x + k$ with $q < p$, $k \ge 1$, and $x \ge 0$, then $x^2 + x < pq < p^2$, which forces $0 \le x \le p - 1$. Furthermore, $x$ satisfies the quadratic congruence
+\[
+  T^2 + T + k \equiv 0 \pmod{p}.
+\]
+Since $p$ is prime, this congruence has at most two solutions in $\{0, 1, \dots, p - 1\}$, and each such solution $x$ uniquely determines $q = (x^2 + x + k)/p$. Hence there are at most two such primes $q < p$.
+
+If two distinct primes $q, r < p$ give $pq = x^2 + x + k$ and $pr = y^2 + y + k$ with $x, y \in \{0, 1, \dots, p - 1\}$, then $x \neq y$, so $x$ and $y$ are the two distinct roots of $T^2 + T + k \equiv 0 \pmod{p}$. By Vieta's formulas modulo $p$, we have
+\[
+  x + y \equiv -1 \pmod{p} \quad \text{and} \quad xy \equiv k \pmod{p}.
+\]
+Since $0 \le x, y \le p - 1$ and $x \neq y$, we have $1 \le x + y \le 2p - 3$, so $x + y + 1$ is a multiple of $p$ strictly between $1$ and $2p$. Therefore $x + y + 1 = p$.
+\end{proof}
+
+\paragraph{Claim 2.}
+In the setting of the second part of Claim 1, the product $qr$ is also good.
+
+\begin{proof}
+Let $\alpha \in \mathbb{C}$ be a root of $T^2 + T + k = 0$, so that $\alpha + \bar{\alpha} = -1$ and $\alpha\bar{\alpha} = k$. For any integer $n$, define $N(n - \alpha) = (n - \alpha)(n - \bar{\alpha}) = n^2 + n + k$. Then
+\[
+  p^2 qr = (pq)(pr) = N(x - \alpha) N(y - \alpha) = N\bigl((x - \alpha)(y - \alpha)\bigr).
+\]
+Using $\alpha^2 = -\alpha - k$, we expand
+\[
+  (x - \alpha)(y - \alpha) = xy - (x + y)\alpha + \alpha^2 = (xy - k) - (x + y + 1)\alpha.
+\]
+By Claim 1, $x + y + 1 = p$ and $xy - k = pm$ for some integer $m$. Thus $(x - \alpha)(y - \alpha) = p(m - \alpha)$, so
+\[
+  p^2 qr = N\bigl(p(m - \alpha)\bigr) = p^2 N(m - \alpha) = p^2(m^2 + m + k),
+\]
+giving $qr = m^2 + m + k$. If $m \ge 0$, then $qr$ is good; if $m < 0$, setting $z = -1 - m \ge 0$ gives $z^2 + z + k = m^2 + m + k = qr$, so $qr$ is still good.
+\end{proof}
+
+We now prove by induction on $|S| \ge 1$ that there is at most one valid cyclic arrangement of $S$ up to rotation and reflection. For $|S| \le 3$, any two cyclic arrangements of $S$ are equivalent up to rotation and reflection, so the base cases hold trivially.
+
+For the inductive step, assume $|S| \ge 4$ and that the result holds for all sets of odd primes of size $|S| - 1$. Let $p$ be the largest element of $S$. If no valid arrangement of $S$ exists, there is nothing to prove. Otherwise, in any valid arrangement of $S$, the two neighbors of $p$ are distinct primes $q, r \in S \setminus \{p\}$ strictly smaller than $p$ such that $pq$ and $pr$ are good. By Claim 1, there are at most two primes in $S \setminus \{p\}$ whose product with $p$ is good, so the unordered pair $\{q, r\}$ of neighbors of $p$ is the same in every valid arrangement of $S$.
+
+By Claim 2, $qr$ is also good. Hence, deleting $p$ from any valid arrangement of $S$ produces a valid arrangement of $S' = S \setminus \{p\}$ in which $q$ and $r$ are adjacent. By the inductive hypothesis, $S'$ has at most one valid arrangement up to rotation and reflection. Since $|S'| \ge 3$, $q$ and $r$ are adjacent along a unique edge of this cycle, so reinserting $p$ between $q$ and $r$ yields a unique valid arrangement of $S$ up to rotation and reflection. This completes the induction.

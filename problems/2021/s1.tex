@@ -1,0 +1,25 @@
+\subsection*{Solution 1}
+
+It suffices to find three distinct cards $a < b < c$ in $\{n, n+1, \dots, 2n\}$ such that $a+b$, $b+c$, and $c+a$ are all perfect squares. Indeed, when the $n+1$ cards are partitioned into two piles, by the pigeonhole principle at least two of the three cards $a, b, c$ must lie in the same pile, and their sum will be a perfect square.
+
+For any positive integer $k$, consider the system
+\begin{align*}
+  b+c &= (2k+1)^2, \\
+  c+a &= (2k)^2, \\
+  a+b &= (2k-1)^2.
+\end{align*}
+Solving for $a$, $b$, and $c$ yields
+\begin{align*}
+  a &= \frac{(2k)^2 + (2k-1)^2 - (2k+1)^2}{2} = 2k^2 - 4k, \\
+  b &= \frac{(2k+1)^2 + (2k-1)^2 - (2k)^2}{2} = 2k^2 + 1, \\
+  c &= \frac{(2k+1)^2 + (2k)^2 - (2k-1)^2}{2} = 2k^2 + 4k.
+\end{align*}
+For every integer $k \ge 1$, we clearly have $a < b < c$. These three numbers all belong to $\{n, n+1, \dots, 2n\}$ if and only if $n \le a$ and $c \le 2n$, that is,
+\[
+  k^2 + 2k \le n \le 2k^2 - 4k.
+\]
+Let $I_k = \{ n \in \mathbb{Z} : k^2 + 2k \le n \le 2k^2 - 4k \}$. For $k = 9$, we have $I_9 = \{99, 100, \dots, 126\}$. Moreover, for all $k \ge 9$,
+\[
+  (2k^2 - 4k) - \bigl((k+1)^2 + 2(k+1)\bigr) = k^2 - 8k - 3 = (k-4)^2 - 19 \ge 25 - 19 = 6 > 0,
+\]
+so the right endpoint of $I_k$ is strictly greater than the left endpoint of $I_{k+1}$. Since $2k^2 - 4k \to \infty$ as $k \to \infty$, the intervals $I_k$ for $k \ge 9$ cover all integers $n \ge 99$, and in particular all $n \ge 100$. This completes the proof.

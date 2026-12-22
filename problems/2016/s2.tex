@@ -1,0 +1,37 @@
+\subsection*{Solution 1}
+The required condition holds if and only if $n$ is divisible by $9$.
+
+First, we show that any $n = 9k$ ($k \ge 1$) works. Consider the $9 \times 9$ table below, and for $n = 9k$, fill each cell $(i, j)$ with the entry at position $(i \bmod 9, j \bmod 9)$ in this $9 \times 9$ pattern (taking residues in $\{1, 2, \dots, 9\}$):
+\[
+\begin{array}{|ccc|ccc|ccc|} \hline
+ I & I & I & M & M & M & O & O & O \\
+ M & M & M & O & O & O & I & I & I \\
+ O & O & O & I & I & I & M & M & M \\ \hline
+ I & I & I & M & M & M & O & O & O \\
+ M & M & M & O & O & O & I & I & I \\
+ O & O & O & I & I & I & M & M & M \\ \hline
+ I & I & I & M & M & M & O & O & O \\
+ M & M & M & O & O & O & I & I & I \\
+ O & O & O & I & I & I & M & M & M \\ \hline
+\end{array}
+\]
+In each row, every block of $9$ consecutive cells contains three $I$'s, three $M$'s, and three $O$'s, so the full row of length $9k$ is balanced. Similarly, in each column, every block of $3$ consecutive cells contains one $I$, one $M$, and one $O$, so every column is balanced.
+
+For diagonals of the second type ($i - j = c$), the number of entries is $9k - |c|$, which is a multiple of $3$ if and only if $3 \mid c$. Such a diagonal starts at a cell $(i_0, j_0)$ with $i_0 \equiv j_0 \equiv 1 \pmod{3}$, so it decomposes into blocks of $3$ consecutive cells of the form $(3a+1, 3b+1), (3a+2, 3b+2), (3a+3, 3b+3)$. Each such triple lies in a single $3 \times 3$ sub-block whose three rows contain $I, M, O$ in some order, so each triple has one $I$, one $M$, and one $O$.
+
+For diagonals of the first type ($i + j = c$), the number of entries is $\min(c - 1, 18k + 1 - c)$, which is a multiple of $3$ if and only if $c \equiv 1 \pmod{3}$. Such a diagonal starts at a cell $(i_0, j_0)$ with $i_0 \equiv 1 \pmod{3}$ and $j_0 \equiv 0 \pmod{3}$, so it decomposes into blocks of $3$ consecutive cells of the form $(3a+1, 3b), (3a+2, 3b-1), (3a+3, 3b-2)$. Again, all three cells in each triple lie in the same $3 \times 3$ sub-block and occupy three consecutive rows, so each triple contains one $I$, one $M$, and one $O$. Thus this construction satisfies all conditions for $n = 9k$.
+
+Conversely, suppose a valid $n \times n$ table exists. Since each row is divided equally among $I, M, O$, we must have $3 \mid n$. Write $n = 3k$, and partition the $n \times n$ grid into $k^2$ subgrids of size $3 \times 3$. Call a multiset of cells \emph{balanced} if it contains the same number of $I$'s, $M$'s, and $O$'s (counting multiplicity). Note that any multiset union of balanced multisets is balanced.
+
+Consider the multiset union $\mathcal{U}$ of:
+\begin{itemize}
+  \item all rows $i$ with $i \equiv 2 \pmod{3}$;
+  \item all columns $j$ with $j \equiv 2 \pmod{3}$;
+  \item all diagonals of both types whose length is a multiple of $3$.
+\end{itemize}
+By the problem statement, each of these rows, columns, and diagonals is balanced, so $\mathcal{U}$ is balanced. As noted above, the diagonals of length divisible by $3$ are precisely those with $i + j \equiv 1 \pmod{3}$ or $i - j \equiv 0 \pmod{3}$. Checking the residues $(i \bmod 3, j \bmod 3) \in \{1, 2, 0\}^2$ within each $3 \times 3$ subgrid:
+\begin{itemize}
+  \item the centre cell $(2, 2)$ satisfies $i \equiv 2$, $j \equiv 2$, $i + j \equiv 1$, and $i - j \equiv 0 \pmod{3}$, so it appears in $\mathcal{U}$ with multiplicity $4$;
+  \item every other cell $(i, j)$ in the $3 \times 3$ subgrid belongs to exactly one of these four families, so it appears in $\mathcal{U}$ with multiplicity $1$.
+\end{itemize}
+Thus $\mathcal{U}$ consists of the entire $n \times n$ table (which is balanced, being the union of all $n$ rows) together with $3$ additional copies of the set $\mathcal{C}$ of $k^2$ centre cells. Hence $3$ copies of $\mathcal{C}$ form a balanced multiset, which implies $\mathcal{C}$ itself is balanced. Consequently, $3 \mid |\mathcal{C}| = k^2$, so $3 \mid k$, and therefore $9 \mid n$.

@@ -1,0 +1,40 @@
+\subsection*{Solution 1}
+
+Let $K$ be the area of triangle $ABC$, and let $r$ be the radius of its inscribed circle. Then
+\[
+r = \frac{2K}{a+b+c},
+\]
+and by Heron's formula,
+\[
+16K^2 = (a+b+c)(b+c-a)(c+a-b)(a+b-c).
+\]
+
+Consider the tangent to the incircle that is parallel to side $BC$ (of length $a$). It cuts off a triangle at vertex $A$ that is similar to $\triangle ABC$. Let $h_a = \frac{2K}{a}$ be the altitude of $\triangle ABC$ from $A$ to $BC$. Since the distance between $BC$ and the parallel tangent is the diameter $2r$ of the incircle, the corresponding altitude of the cut-off triangle is $h_a - 2r$. Hence the ratio of similarity of this small triangle to $\triangle ABC$ is
+\[
+\frac{h_a - 2r}{h_a} = 1 - \frac{2r}{h_a} = 1 - \frac{4K/(a+b+c)}{2K/a} = 1 - \frac{2a}{a+b+c} = \frac{b+c-a}{a+b+c}.
+\]
+Consequently, the inradius $r_a$ of the triangle cut off at $A$ is
+\[
+r_a = r \cdot \frac{b+c-a}{a+b+c}.
+\]
+By symmetry, the inradii of the triangles cut off at $B$ and $C$ are
+\[
+r_b = r \cdot \frac{c+a-b}{a+b+c} \qquad \text{and} \qquad r_c = r \cdot \frac{a+b-c}{a+b+c}.
+\]
+
+Therefore, the sum of the areas of all four inscribed circles is
+\[
+\pi(r^2 + r_a^2 + r_b^2 + r_c^2) = \pi r^2 \cdot \frac{(a+b+c)^2 + (b+c-a)^2 + (c+a-b)^2 + (a+b-c)^2}{(a+b+c)^2}.
+\]
+Expanding the four squares in the numerator, all cross terms cancel and we obtain
+\[
+(a+b+c)^2 + (b+c-a)^2 + (c+a-b)^2 + (a+b-c)^2 = 4(a^2 + b^2 + c^2).
+\]
+Furthermore, from Heron's formula,
+\[
+r^2 = \frac{4K^2}{(a+b+c)^2} = \frac{(b+c-a)(c+a-b)(a+b-c)}{4(a+b+c)}.
+\]
+Substituting both expressions into the total area gives
+\[
+\pi(r^2 + r_a^2 + r_b^2 + r_c^2) = \frac{\pi(a^2+b^2+c^2)(b+c-a)(c+a-b)(a+b-c)}{(a+b+c)^3}.
+\]

@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+
+Let $X$, $Y$, and $Z$ be the feet of the perpendiculars from $P$ to the lines $BC$, $CA$, and $AB$, respectively. Since $\angle AYP = \angle AZP = 90^\circ$, the points $A, Y, P, Z$ lie on the circle with diameter $AP$. By the extended law of sines in $\triangle AYZ$, we have
+\[
+YZ = AP \sin A.
+\]
+Similarly, $XZ = BP \sin B$ and $XY = CP \sin C$.
+
+Assume without loss of generality that $\triangle ABC$ is oriented counterclockwise, and consider directed angles modulo $180^\circ$. Since $B, X, P, Z$ are concyclic and $A, Y, P, Z$ are concyclic, we have
+\[
+\measuredangle XZY = \measuredangle XZP + \measuredangle PZY = \measuredangle XBP + \measuredangle PAY = \measuredangle CBP + \measuredangle PAC.
+\]
+Because $P$ lies in the interior of $\triangle ABC$, the undirected angles $\angle CBP = \angle PBC$ and $\angle PAC$ satisfy
+\[
+\angle PBC + \angle PAC = (180^\circ - \angle PAB - \angle PBA) - (180^\circ - \angle A - \angle B) = \angle APB - \angle ACB.
+\]
+Moreover, $0 < \angle PBC + \angle PAC < \angle B + \angle A = 180^\circ - \angle ACB < 180^\circ$, so the undirected angle $\angle XZY$ is equal to $\angle APB - \angle ACB$. By the same reasoning,
+\[
+\angle XYZ = \angle APC - \angle ABC.
+\]
+Since we are given $\angle APB - \angle ACB = \angle APC - \angle ABC$, it follows that $\angle XZY = \angle XYZ$. Hence $\triangle XYZ$ is isosceles with $XY = XZ$, which gives
+\[
+CP \sin C = BP \sin B.
+\]
+By the law of sines in $\triangle ABC$, we also have $AC \sin C = AB \sin B$. Dividing these two equations yields
+\[
+\frac{AB}{PB} = \frac{AC}{PC}.
+\]
+
+Now let the internal angle bisector $BD$ of $\angle ABP$ intersect $AP$ at $W$. By the angle bisector theorem in $\triangle ABP$,
+\[
+\frac{AW}{WP} = \frac{AB}{PB} = \frac{AC}{PC}.
+\]
+By the converse of the angle bisector theorem in $\triangle APC$, the line $CW$ is the internal angle bisector of $\angle ACP$, which passes through the incenter $E$ of $\triangle APC$. Therefore, $AP$, $BD$, and $CE$ concur at $W$.

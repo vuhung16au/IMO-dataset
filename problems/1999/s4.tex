@@ -1,0 +1,34 @@
+\subsection*{Solution 1}
+The solutions are $(1, p)$ for every prime $p$, together with $(2, 2)$ and $(3, 3)$.
+
+First, we check that these pairs work:
+\begin{itemize}
+  \item For $(1, p)$, $1^{p-1} = 1$ divides $(p-1)^1 + 1 = p$.
+  \item For $(2, 2)$, $2^{2-1} = 2$ divides $(2-1)^2 + 1 = 2$.
+  \item For $(3, 3)$, $3^{3-1} = 9$ divides $(3-1)^3 + 1 = 9$.
+\end{itemize}
+
+Now suppose $(n, p)$ is a solution with $n > 1$.
+If $p = 2$, then $n \le 4$ and $n^1 \mid 1^n + 1 = 2$, which forces $n = 2$.
+
+Assume now that $p \ge 3$, and let $q$ be the smallest prime divisor of $n$. Since $(p-1)^n + 1$ is odd (as $p - 1$ is even), $n$ must be odd, so $q \ge 3$. From $q \mid n^{p-1} \mid (p-1)^n + 1$, we have
+\[
+  (p-1)^n \equiv -1 \pmod{q} \implies (p-1)^{2n} \equiv 1 \pmod{q}.
+\]
+In particular, $\gcd(p-1, q) = 1$. Let $d$ be the multiplicative order of $p - 1$ modulo $q$. Then $d \mid 2n$ and $d \nmid n$, so $d$ is even. By Fermat's Little Theorem, $d \mid q - 1$ as well. Since $q$ is the smallest prime divisor of $n$, we have $\gcd(q - 1, n) = 1$, and therefore
+\[
+  d \mid \gcd(q - 1, 2n) \mid 2.
+\]
+Since $d$ is even, we must have $d = 2$. Thus $p - 1 \equiv -1 \pmod{q}$, so $q \mid p$. Because $p$ and $q$ are both prime, $q = p$.
+
+Hence $p$ is the smallest prime divisor of $n$. Combined with $n \le 2p$ and $p \ge 3$, this forces $n = p$.
+
+Finally, we check $p^{p-1} \mid (p-1)^p + 1$ for primes $p \ge 3$. Expanding $(p-1)^p + 1$ by the binomial theorem (noting that $(-1)^p = -1$ since $p$ is odd) gives
+\[
+  (p-1)^p + 1 = 1 + \sum_{k=0}^{p} \binom{p}{k} (-1)^{p-k} p^k = p^2 - \binom{p}{2} p^2 + \sum_{k=3}^{p} \binom{p}{k} (-1)^{p-k} p^k.
+\]
+Since $p$ is odd, $p \mid \binom{p}{2} = \frac{p(p-1)}{2}$, so $\binom{p}{2} p^2$ is divisible by $p^3$, and every term in the sum with $k \ge 3$ is also divisible by $p^3$. Thus
+\[
+  (p-1)^p + 1 \equiv p^2 \pmod{p^3},
+\]
+so $p^3 \nmid (p-1)^p + 1$. However, if $p \ge 5$, then $p - 1 \ge 4 > 3$, so $p^3 \mid p^{p-1} \mid (p-1)^p + 1$, a contradiction. Therefore $p = 3$ and $n = 3$, completing the proof.

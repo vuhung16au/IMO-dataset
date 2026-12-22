@@ -1,0 +1,31 @@
+\subsection*{Solution 1}
+
+First assume that $x_i \geq 0$ for all $i = 1, 2, \ldots, n$. By the Cauchy--Schwarz inequality,
+\[
+\left( \sum_{i=1}^{n} x_i \right)^2 \leq n \sum_{i=1}^{n} x_i^2 = n,
+\]
+so $\sum_{i=1}^{n} x_i \leq \sqrt{n}$.
+
+Consider all $k^n$ tuples $(b_1, b_2, \ldots, b_n)$ with $b_i \in \{0, 1, \ldots, k - 1\}$ for each $i = 1, 2, \ldots, n$. For every such tuple,
+\[
+0 \leq \sum_{i=1}^{n} b_i x_i \leq (k - 1) \sum_{i=1}^{n} x_i \leq (k - 1)\sqrt{n}.
+\]
+Divide the interval $[0, (k - 1)\sqrt{n}]$ into $k^n - 1$ closed subintervals of equal length
+\[
+L = \frac{(k - 1)\sqrt{n}}{k^n - 1},
+\]
+namely $I_j = [(j - 1)L, jL]$ for $j = 1, 2, \ldots, k^n - 1$.
+
+Since there are $k^n$ tuples and $k^n - 1$ subintervals, by the Pigeonhole Principle there exist two distinct tuples $(b_1, \ldots, b_n)$ and $(c_1, \ldots, c_n)$ whose sums $\sum_{i=1}^{n} b_i x_i$ and $\sum_{i=1}^{n} c_i x_i$ lie in the same subinterval $I_j$. Set $a_i = b_i - c_i$ for $i = 1, 2, \ldots, n$. Because the two tuples are distinct, not all $a_i$ are zero. Furthermore, $|a_i| = |b_i - c_i| \leq k - 1$ for all $i$, and since both sums lie in $I_j$,
+\[
+\left| \sum_{i=1}^{n} a_i x_i \right| = \left| \sum_{i=1}^{n} b_i x_i - \sum_{i=1}^{n} c_i x_i \right| \leq L = \frac{(k - 1)\sqrt{n}}{k^n - 1}.
+\]
+
+Now let $x_1, x_2, \ldots, x_n$ be arbitrary real numbers with $\sum_{i=1}^{n} x_i^2 = 1$. Since $|x_i| \geq 0$ and $\sum_{i=1}^{n} |x_i|^2 = 1$, the preceding case yields integers $a'_1, a'_2, \ldots, a'_n$, not all zero, such that $|a'_i| \leq k - 1$ for all $i$ and
+\[
+\left| \sum_{i=1}^{n} a'_i |x_i| \right| \leq \frac{(k - 1)\sqrt{n}}{k^n - 1}.
+\]
+Define $a_i = a'_i$ if $x_i \geq 0$ and $a_i = -a'_i$ if $x_i < 0$. Then $a_1, \ldots, a_n$ are integers, not all zero, satisfying $|a_i| = |a'_i| \leq k - 1$ and $a_i x_i = a'_i |x_i|$ for every $i$, so
+\[
+\left| \sum_{i=1}^{n} a_i x_i \right| = \left| \sum_{i=1}^{n} a'_i |x_i| \right| \leq \frac{(k - 1)\sqrt{n}}{k^n - 1}.
+\]

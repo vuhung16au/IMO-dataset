@@ -1,0 +1,22 @@
+\subsection*{Solution 1}
+
+Since $n > 6$, both $1$ and $n - 1$ are less than $n$ and relatively prime to $n$, so $a_1 = 1$, $a_k = n - 1$, and $k \geq 2$. Let $d = a_2 - a_1 = \cdots = a_k - a_{k-1} > 0$ be the common difference of the arithmetic progression $a_1, a_2, \ldots, a_k$. We consider three cases according to $n \bmod 4$.
+
+\medskip
+\noindent\textbf{Case 1: $n$ is odd.}
+Since $n > 6$ is odd, $\gcd(2, n) = 1$, so $a_2 = 2$ and $d = 2 - 1 = 1$. Thus the progression $a_1, a_2, \ldots, a_k$ consists of all integers $1, 2, \ldots, n - 1$. Every integer in $\{1, 2, \ldots, n - 1\}$ is therefore relatively prime to $n$, which means $n$ is prime.
+
+\medskip
+\noindent\textbf{Case 2: $n = 4m$ for some integer $m$.}
+Since $n > 6$, we have $m \geq 2$, so $1 < 2m - 1 < 2m + 1 < 4m = n$. Notice that
+$$\gcd(2m - 1, 4m) = \gcd(2m - 1, 2(2m - 1) + 2) = \gcd(2m - 1, 2) = 1,$$
+and similarly $\gcd(2m + 1, 4m) = \gcd(2m + 1, 2) = 1$. Because the only integer strictly between $2m - 1$ and $2m + 1$ is $2m$, which is not relatively prime to $4m$, the numbers $2m - 1$ and $2m + 1$ must be consecutive terms of the sequence $a_1, a_2, \ldots, a_k$. Hence $d = (2m + 1) - (2m - 1) = 2$. Since $a_1 = 1$, every odd integer less than $n$ belongs to the sequence and is therefore relatively prime to $n$. Consequently, $n$ has no odd prime divisors, so $n$ must be a power of $2$.
+
+\medskip
+\noindent\textbf{Case 3: $n = 4m + 2$ for some integer $m$.}
+Since $n > 6$, we have $m \geq 2$, so $2m + 5 \leq 4m + 1 < n$. Both $2m + 3$ and $2m + 5$ are odd and satisfy
+$$\gcd(2m + 3, 4m + 2) = \gcd(2m + 3, 2(2m + 3) - 4) = \gcd(2m + 3, 4) = 1,$$
+$$\gcd(2m + 5, 4m + 2) = \gcd(2m + 5, 2(2m + 5) - 8) = \gcd(2m + 5, 8) = 1.$$
+Since $2m + 4$ is even, it is not relatively prime to $n$, so $2m + 3$ and $2m + 5$ are consecutive terms of $a_1, a_2, \ldots, a_k$. This forces $d = 2$. As $a_1 = 1$, every odd integer less than $n$ must be relatively prime to $n$. However, $2m + 1$ is an odd integer satisfying $1 < 2m + 1 < n$ and $(2m + 1) \mid n$, a contradiction. Thus no such $n \equiv 2 \pmod{4}$ exists.
+
+Combining all cases, $n$ must be either a prime number or a power of $2$.

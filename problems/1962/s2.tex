@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+For both square roots $\sqrt{3 - x}$ and $\sqrt{x + 1}$ to be real numbers, we require $3 - x \ge 0$ and $x + 1 \ge 0$, which means $-1 \le x \le 3$.
+
+For the difference $\sqrt{3 - x} - \sqrt{x + 1}$ to exceed $\frac{1}{2} > 0$, we must have $\sqrt{3 - x} > \sqrt{x + 1}$, so $3 - x > x + 1$, or $x < 1$. Thus we may restrict to $-1 \le x < 1$.
+
+Rewrite the inequality as
+$$\sqrt{3 - x} > \sqrt{x + 1} + \frac{1}{2}.$$
+Since both sides are positive, squaring preserves equivalence:
+$$3 - x > x + 1 + \sqrt{x + 1} + \frac{1}{4} \iff \frac{7}{4} - 2x > \sqrt{x + 1}.$$
+For this to hold, the left-hand side must be positive, so $\frac{7}{4} - 2x > 0$, i.e., $x < \frac{7}{8}$. Under the restriction $-1 \le x < \frac{7}{8}$, both sides are positive, so squaring again preserves equivalence:
+$$\left(\frac{7}{4} - 2x\right)^2 > x + 1 \iff 4x^2 - 7x + \frac{49}{16} > x + 1 \iff 4x^2 - 8x + \frac{33}{16} > 0.$$
+Completing the square yields
+$$4(x - 1)^2 - 4 + \frac{33}{16} > 0 \iff (x - 1)^2 > \frac{31}{64} \iff |x - 1| > \frac{\sqrt{31}}{8}.$$
+Since $x < \frac{7}{8} < 1$, we have $|x - 1| = 1 - x$, so the inequality becomes
+$$1 - x > \frac{\sqrt{31}}{8} \iff x < 1 - \frac{\sqrt{31}}{8}.$$
+Note that $5 < \sqrt{31} < 8$, so $-1 < 1 - \frac{\sqrt{31}}{8} < \frac{3}{8} < \frac{7}{8}$. Combining this with $-1 \le x < \frac{7}{8}$, the inequality holds if and only if
+$$-1 \le x < 1 - \frac{\sqrt{31}}{8}.$$

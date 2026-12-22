@@ -1,0 +1,49 @@
+\subsection*{Solution 1}
+
+The least such real number is $M = \frac{9\sqrt{2}}{32}$.
+
+Observe that
+\[
+ab(a^2 - b^2) + bc(b^2 - c^2) + ca(c^2 - a^2) = -(a - b)(b - c)(c - a)(a + b + c).
+\]
+Set $x = a - b$, $y = b - c$, $z = c - a$, and $s = a + b + c$. Then $x + y + z = 0$, and
+\[
+x^2 + y^2 + z^2 + s^2 = (a - b)^2 + (b - c)^2 + (c - a)^2 + (a + b + c)^2 = 3(a^2 + b^2 + c^2).
+\]
+Thus the desired inequality is equivalent to
+\[
+\lvert xyzs \rvert \le \frac{M}{9}(x^2 + y^2 + z^2 + s^2)^2
+\]
+for all real numbers $x, y, z, s$ satisfying $x + y + z = 0$.
+
+If any of $x, y, z, s$ is zero, the left-hand side is $0$ and the inequality holds trivially. Otherwise, since $x + y + z = 0$, two of $x, y, z$ have the same sign; by symmetry and replacing $(x, y, z)$ with $(-x, -y, -z)$ if necessary, we may assume $x, y > 0$ and $z = -(x + y) < 0$. Setting $u = \frac{x + y}{2} > 0$, AM-GM and the Cauchy--Schwarz inequality give
+\[
+xy \le u^2 \qquad \text{and} \qquad x^2 + y^2 \ge 2u^2.
+\]
+Hence
+\[
+\lvert xyzs \rvert = xy(x + y)\lvert s \rvert \le 2u^3 \lvert s \rvert
+\]
+and
+\[
+x^2 + y^2 + z^2 + s^2 = x^2 + y^2 + 4u^2 + s^2 \ge 6u^2 + s^2.
+\]
+Applying AM-GM to the four positive numbers $2u^2, 2u^2, 2u^2, s^2$ yields
+\[
+6u^2 + s^2 = 2u^2 + 2u^2 + 2u^2 + s^2 \ge 4\bigl(8u^6 s^2\bigr)^{1/4} = 4 \cdot 2^{3/4} u^{3/2} \lvert s \rvert^{1/2}.
+\]
+Squaring both sides gives
+\[
+(6u^2 + s^2)^2 \ge 16 \cdot 2^{3/2} u^3 \lvert s \rvert = 32\sqrt{2}\, u^3 \lvert s \rvert,
+\]
+and therefore
+\[
+\lvert xyzs \rvert \le 2u^3 \lvert s \rvert \le \frac{1}{16\sqrt{2}}(6u^2 + s^2)^2 \le \frac{\sqrt{2}}{32}(x^2 + y^2 + z^2 + s^2)^2.
+\]
+Thus $M = \frac{9\sqrt{2}}{32}$ satisfies the inequality.
+
+Equality holds when $x = y = u = 1$, $z = -2$, and $s = \sqrt{2}$, which corresponds to
+\[
+a = \frac{\sqrt{2} + 3}{3}, \qquad b = \frac{\sqrt{2}}{3}, \qquad c = \frac{\sqrt{2} - 3}{3}.
+\]
+Hence $M = \frac{9\sqrt{2}}{32}$ is the least possible constant.

@@ -1,0 +1,57 @@
+\subsection*{Solution 1}
+
+The answers are:
+\begin{enumerate}
+\item[(a)] $\mathcal{A}$ has a winning strategy for all $n_0 \geq 8$.
+\item[(b)] $\mathcal{B}$ has a winning strategy for $n_0 \in \{2, 3, 4, 5\}$.
+\item[(c)] Neither player has a winning strategy for $n_0 \in \{6, 7\}$.
+\end{enumerate}
+
+We prove each part in turn. Throughout, let $n$ denote the current number before a player's move.
+
+\medskip
+\noindent\textbf{Part (a): $n_0 \geq 8$.}
+Whenever it is $\mathcal{A}$'s turn with current number $n \geq 8$, $\mathcal{A}$ plays according to the following rules:
+\begin{enumerate}
+\item If $n \in [8, 11]$, $\mathcal{A}$ chooses $60 = 2^2 \cdot 3 \cdot 5$ (valid since $11 < 60 \leq 8^2$).
+\item If $n \in [12, 16]$, $\mathcal{A}$ chooses $140 = 2^2 \cdot 5 \cdot 7$ (valid since $16 < 140 \leq 12^2$).
+\item If $n \in [17, 22]$, $\mathcal{A}$ chooses $280 = 2^3 \cdot 5 \cdot 7$ (valid since $22 < 280 \leq 17^2$).
+\item If $n \in [23, 44]$, $\mathcal{A}$ chooses $504 = 2^3 \cdot 3^2 \cdot 7$ (valid since $44 < 504 \leq 23^2$).
+\item If $n \in [45, 1990]$, $\mathcal{A}$ chooses $1990$ (valid since $1990 \leq 45^2 = 2025$) and wins immediately.
+\item If $n = 1991 = 11 \cdot 181$ (both $11$ and $181$ are prime), $\mathcal{A}$ chooses $1991$.
+\item If $n > 1991$, let $r \geq 1$ be the unique integer such that $11^r \cdot 181 < n \leq 11^{r+1} \cdot 181$. Since $n^2 > 11^{2r} \cdot 181^2 > 11^{r+1} \cdot 181$, $\mathcal{A}$ can validly choose $11^{r+1} \cdot 181$.
+\end{enumerate}
+
+Let us verify that this strategy always wins for $\mathcal{A}$:
+\begin{itemize}
+\item From (5), $\mathcal{A}$ wins immediately.
+\item After (4), $\mathcal{B}$ must divide $504$ by a prime power, leaving one of $\{56, 63, 72, 126, 168, 252\} \subset [45, 1990]$, so $\mathcal{A}$ wins on the next move by (5).
+\item After (3), $\mathcal{B}$ must leave one of $\{35, 40, 56, 70, 140\} \subset [23, 1990]$, so $\mathcal{A}$ wins in at most two more rounds by (4) and (5).
+\item After (2), $\mathcal{B}$ must leave one of $\{20, 28, 35, 70\} \subset [17, 1990]$, so $\mathcal{A}$ wins via (3)--(5).
+\item After (1), $\mathcal{B}$ must leave one of $\{12, 15, 20, 30\} \subset [12, 1990]$, so $\mathcal{A}$ wins via (2)--(5).
+\item After (6), $\mathcal{B}$ must leave $11$ or $181$, both in $[8, 1990]$, so $\mathcal{A}$ wins via (1)--(5).
+\item After (7), $\mathcal{B}$ must divide $11^{r+1} \cdot 181$ by $11^a$ ($1 \leq a \leq r+1$) or $181$, leaving either $11^{r+1-a} \cdot 181$ or $11^{r+1}$. Every such number is at most $\max(11^r \cdot 181, 11^{r+1}) = 11^r \cdot 181 < n$, and at least $\min(181, 11^{r+1}) \geq 121$. Thus, as long as the number exceeds $1991$, it strictly decreases after each round while remaining at least $121$. In finitely many rounds it must enter $[121, 1991]$, from which $\mathcal{A}$ wins.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (b): $n_0 \in \{2, 3, 4, 5\}$.}
+Observe that if $\mathcal{B}$ is ever given a prime power $p^a$ ($a \geq 1$), $\mathcal{B}$ divides by $p^a$ to reach $1$ and wins immediately. We establish winning positions for $\mathcal{B}$ inductively:
+\begin{itemize}
+\item If $\mathcal{B}$ is given $n \leq 5$, then $n \in \{2, 3, 4, 5\}$ is a prime power, so $\mathcal{B}$ wins. Hence if $\mathcal{A}$ is given $2$, $\mathcal{A}$ must choose a number in $[2, 4]$, and $\mathcal{B}$ wins.
+\item If $\mathcal{B}$ is given $n \leq 11$, either $n$ is a prime power (instant win) or $n \in \{6, 10\}$, in which case $\mathcal{B}$ divides by $3$ or $5$ to give $\mathcal{A}$ the number $2$, winning. Hence if $\mathcal{A}$ is given $3$, $\mathcal{A}$ must choose a number in $[3, 9]$, and $\mathcal{B}$ wins.
+\item If $\mathcal{B}$ is given $n \leq 19$, either $n$ is a prime power or $n \in \{6, 10, 12, 14, 15, 18\}$. $\mathcal{B}$ can move from $6, 10, 14, 18$ to $2$ (dividing by $3, 5, 7, 3^2$, respectively) and from $12, 15$ to $3$ (dividing by $2^2, 5$, respectively). In all cases $\mathcal{A}$ receives $2$ or $3$, so $\mathcal{B}$ wins. Hence if $\mathcal{A}$ is given $4$, $\mathcal{A}$ must choose a number in $[4, 16]$, and $\mathcal{B}$ wins.
+\item If $\mathcal{B}$ is given $n \leq 29$, we already know $\mathcal{B}$ wins for $n \leq 19$. For $n \in [20, 29]$: the prime powers $23, 25, 27, 29$ lose immediately to $1$; for the rest, $\mathcal{B}$ moves $20 \to 4$, $21 \to 3$, $22 \to 2$, $24 \to 3$, $26 \to 2$, $28 \to 4$. Every move gives $\mathcal{A}$ a number in $\{2, 3, 4\}$, so $\mathcal{B}$ wins. Hence if $\mathcal{A}$ is given $5$, $\mathcal{A}$ must choose a number in $[5, 25]$, and $\mathcal{B}$ wins.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (c): $n_0 \in \{6, 7\}$.}
+Suppose $\mathcal{A}$ is given $6$ or $7$. For any move $n_1 \leq 29$, $\mathcal{B}$ wins by Part (b). Also, for $n_1 \in [31, 49] \setminus \{42\}$, $\mathcal{B}$ has a winning move to $\{1, 2, 3, 4, 5\}$:
+\begin{itemize}
+\item Prime powers $31, 32, 37, 41, 43, 47, 49$ go to $1$.
+\item $34, 38, 46$ go to $2$; $33, 39, 48$ go to $3$; $36, 44$ go to $4$; $35, 40, 45$ go to $5$.
+\end{itemize}
+Thus, from $6$ (where $n_1 \leq 36$), $\mathcal{A}$'s only non-losing move is $30$; and from $7$ (where $n_1 \leq 49$), $\mathcal{A}$'s only non-losing moves are $30$ and $42$.
+
+If $\mathcal{B}$ is faced with $30 = 2 \cdot 3 \cdot 5$, $\mathcal{B}$'s legal moves are $6, 10, 15$. Moving to $10$ or $15$ allows $\mathcal{A}$ to win by Part (a), so $\mathcal{B}$'s only non-losing move is $6$. Similarly, if $\mathcal{B}$ is faced with $42 = 2 \cdot 3 \cdot 7$, $\mathcal{B}$'s legal moves are $6, 14, 21$; since $14$ and $21$ are winning for $\mathcal{A}$ by Part (a), $\mathcal{B}$'s only non-losing move is $6$.
+
+Therefore, starting from $n_0 = 6$ or $n_0 = 7$, $\mathcal{A}$ can force the game not to lose by playing $30$ (and $\mathcal{B}$ can force the game not to lose by returning to $6$), so neither player has a winning strategy.

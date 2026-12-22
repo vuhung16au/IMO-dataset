@@ -1,0 +1,39 @@
+\subsection*{Solution 1}
+If $n = 1$, condition (b) is vacuous and any $b_1$ with $a_1 < b_1 < \frac{1+q}{1-q}a_1$ satisfies (a) and (c) (since $\frac{1+q}{1-q} > 1$ for $0 < q < 1$). Now assume $n \ge 2$.
+
+For each $k = 1, 2, \ldots, n$, define
+\[
+b_k = \sum_{j=1}^n q^{|k-j|} a_j = q^{k-1}a_1 + q^{k-2}a_2 + \dots + qa_{k-1} + a_k + qa_{k+1} + \dots + q^{n-k}a_n.
+\]
+We verify that $b_1, b_2, \ldots, b_n$ satisfy all three conditions:
+\begin{enumerate}
+    \item[(a)] For each $k \in \{1, \dots, n\}$, we have
+    \[
+    b_k = a_k + \sum_{j \neq k} q^{|k-j|} a_j > a_k,
+    \]
+    because $n \ge 2$ ensures the sum over $j \neq k$ is nonempty, and $q > 0$ and $a_j > 0$ for all $j$.
+
+    \item[(b)] For any $k \in \{1, \dots, n-1\}$, notice that $|(k+1) - j| = |k - j| + 1$ when $j \le k$, and $|(k+1) - j| = |k - j| - 1$ when $j \ge k+1$. Therefore,
+    \[
+    b_{k+1} - q b_k = \sum_{j=k+1}^n \left(\frac{1}{q} - q\right) q^{|k-j|} a_j > 0,
+    \]
+    since $0 < q < 1$ gives $\frac{1}{q} - q > 0$ and $a_{k+1} > 0$. Similarly,
+    \[
+    \frac{1}{q} b_k - b_{k+1} = \sum_{j=1}^k \left(\frac{1}{q} - q\right) q^{|k-j|} a_j > 0,
+    \]
+    since $a_k > 0$. Since $b_k > 0$, it follows that $q < \frac{b_{k+1}}{b_k} < \frac{1}{q}$.
+
+    \item[(c)] Summing $b_k$ over $k = 1, \dots, n$ and interchanging the order of summation, we obtain
+    \[
+    \sum_{k=1}^n b_k = \sum_{j=1}^n a_j \sum_{k=1}^n q^{|k-j|}.
+    \]
+    For every $j \in \{1, \dots, n\}$,
+    \[
+    \sum_{k=1}^n q^{|k-j|} = 1 + \sum_{m=1}^{j-1} q^m + \sum_{m=1}^{n-j} q^m < 1 + 2\sum_{m=1}^{\infty} q^m = 1 + \frac{2q}{1-q} = \frac{1+q}{1-q}.
+    \]
+    Since $a_j > 0$ for all $j$, multiplying by $a_j$ and summing over $j = 1, \dots, n$ gives
+    \[
+    \sum_{k=1}^n b_k < \frac{1+q}{1-q} \sum_{j=1}^n a_j.
+    \]
+\end{enumerate}
+Thus the numbers $b_k = \sum_{j=1}^n q^{|k-j|} a_j$ satisfy (a), (b), and (c).

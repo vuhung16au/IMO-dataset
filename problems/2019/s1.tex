@@ -1,0 +1,42 @@
+\subsection*{Solution 1}
+
+The only such functions are $f(x) = 0$ for all $x \in \mathbb{Z}$, and $f(x) = 2x + k$ for all $x \in \mathbb{Z}$, where $k \in \mathbb{Z}$ is an arbitrary constant.
+
+It is straightforward to verify that both families satisfy the functional equation:
+\begin{itemize}
+  \item If $f(x) = 0$ for all $x$, then $f(2a) + 2f(b) = 0 = f(f(a+b))$.
+  \item If $f(x) = 2x + k$ for all $x$, then
+  \[
+  f(2a) + 2f(b) = (4a + k) + 2(2b + k) = 4(a+b) + 3k = 2(2(a+b) + k) + k = f(f(a+b)).
+  \]
+\end{itemize}
+
+Conversely, suppose $f : \mathbb{Z} \to \mathbb{Z}$ satisfies the given equation, and let $P(a, b)$ denote the assertion $f(2a) + 2f(b) = f(f(a+b))$.
+
+Comparing $P(0, x)$ and $P(x, 0)$ for any $x \in \mathbb{Z}$ gives
+\[
+f(0) + 2f(x) = f(f(x)) = f(2x) + 2f(0),
+\]
+so
+\[
+f(2x) = 2f(x) - f(0).
+\]
+Now, for any $a, b \in \mathbb{Z}$, comparing $P(a, b)$ and $P(0, a+b)$ yields
+\[
+f(2a) + 2f(b) = f(f(a+b)) = f(0) + 2f(a+b).
+\]
+Substituting $f(2a) = 2f(a) - f(0)$, we obtain
+\[
+2f(a) - f(0) + 2f(b) = f(0) + 2f(a+b),
+\]
+which rearranges to
+\[
+f(a+b) - f(0) = \bigl(f(a) - f(0)\bigr) + \bigl(f(b) - f(0)\bigr).
+\]
+Let $g(x) = f(x) - f(0)$. Then $g(a+b) = g(a) + g(b)$ for all $a, b \in \mathbb{Z}$. Since $g(0) = 0$, induction gives $g(n) = n \cdot g(1)$ for all $n \geq 0$, and $g(-n) = -g(n) = (-n) \cdot g(1)$ for all $n > 0$. Setting $c = g(1) \in \mathbb{Z}$ and $k = f(0) \in \mathbb{Z}$, we have $f(x) = cx + k$ for all $x \in \mathbb{Z}$.
+
+Substituting $f(x) = cx + k$ into $P(a, b)$ gives
+\[
+2c(a+b) + 3k = c^2(a+b) + (c+1)k
+\]
+for all $a, b \in \mathbb{Z}$. Comparing coefficients of $a + b$ and the constant term yields $c^2 = 2c$ and $(c - 2)k = 0$. Thus either $c = 0$ (which forces $k = 0$, giving $f(x) = 0$) or $c = 2$ (which allows any $k \in \mathbb{Z}$, giving $f(x) = 2x + k$).

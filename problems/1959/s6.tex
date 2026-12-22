@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+Suppose an isosceles trapezoid $ABCD$ with $AB \parallel CD$ satisfies the conditions: $A, B \in P$ and $C, D \in Q$, and a circle is inscribed in $ABCD$.
+
+Because $AB \parallel CD$ and $AB \subset P$, $CD \subset Q$, the lines $AB$ and $CD$ must both be parallel to the line of intersection $p = P \cap Q$ (otherwise $AB$ would intersect $p$, and $CD$ parallel to $AB$ would force $p$ to coincide with $CD$ or be skew, impossible since both lie in $P$ and $Q$). Since $ABCD$ is tangential, the sums of opposite sides are equal:
+\[
+AB + CD = AD + BC.
+\]
+Since $ABCD$ is an isosceles trapezoid with $AB \parallel CD$, its legs are equal: $AD = BC$. Thus
+\[
+AB + CD = 2BC.
+\]
+Let $H$ be the foot of the perpendicular from $C$ to $AB$ (in the plane of $ABCD$). Because $ABCD$ is isosceles, $BH = \frac{|AB - CD|}{2}$ (with $AB = CD + 2BH$ if $AB > CD$, or $CD = AB + 2BH$ if $AB < CD$). In either case, $AB$ and $CD$ satisfy
+\[
+AH = AB - BH = \frac{AB + CD}{2} = BC = AD \quad (\text{when } AB \ge CD),
+\]
+or $AH = AB + BH = \frac{AB + CD}{2} = BC = AD$ (when $AB < CD$). In both cases, $AH = BC = AD$.
+
+This gives the following construction:
+\begin{enumerate}
+  \item Through $A$ in plane $P$, draw the line $\ell_P$ parallel to $p$; through $C$ in plane $Q$, draw the line $\ell_Q$ parallel to $p$. Then $B$ must lie on $\ell_P$ and $D$ on $\ell_Q$.
+  \item Let $H$ be the foot of the perpendicular from $C$ to $\ell_P$. Note that $H$ is fixed by $A, C, p$.
+  \item For a point $B$ on $\ell_P$ to satisfy $BC = AH$, $B$ must be an intersection of $\ell_P$ with the sphere (or circle in the plane determined by $C$ and $\ell_P$) centered at $C$ with radius $AH$.
+  \item Once $B$ is chosen on $\ell_P$, $D$ is uniquely determined on $\ell_Q$ by making $ABCD$ an isosceles trapezoid (i.e., $CD = 2AH - AB$ with the midpoint of $CD$ having the same projection along $p$ as the midpoint of $AB$, or equivalently $AD = AH$ on the appropriate side of $C$).
+\end{enumerate}
+
+\paragraph{Existence conditions.}
+In the right triangle $\triangle CHB$, we have $BC = AH$, so $B$ exists if and only if $CH \le AH$:
+\begin{itemize}
+  \item If $CH > AH$, no solution exists.
+  \item If $CH = AH$, there is a unique solution ($B = H$), which forms a square.
+  \item If $CH < AH$, there are two solutions for $B$ on $\ell_P$ (one on each side of $H$, corresponding to $AB > CD$ and $AB < CD$).
+\end{itemize}

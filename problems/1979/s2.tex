@@ -1,0 +1,15 @@
+\subsection*{Solution 1}
+We first show that all five sides of the top pentagon $A_1 A_2 A_3 A_4 A_5$ have the same color. Suppose for contradiction that this is not the case. Then there must be two adjacent sides of different colors; by relabeling, we may assume $A_1 A_2$ and $A_1 A_5$ have different colors.
+
+Consider the five segments $A_1 B_1, A_1 B_2, \dots, A_1 B_5$. By the Pigeonhole Principle, at least three of them have the same color, say $A_1 B_i$, $A_1 B_j$, and $A_1 B_k$ ($i, j, k$ distinct). Without loss of generality (swapping red and green if necessary), assume this common color is green. Since $A_1 A_2$ and $A_1 A_5$ have different colors, one of them is green; by reflecting the prism if necessary, we may assume $A_1 A_2$ is green.
+
+Now consider the three triangles $A_1 A_2 B_i$, $A_1 A_2 B_j$, and $A_1 A_2 B_k$, all of whose sides are colored. Since $A_1 A_2$ and $A_1 B_m$ ($m \in \{i, j, k\}$) are green, the hypothesis forbids any monochromatic triangle, so $A_2 B_i$, $A_2 B_j$, and $A_2 B_k$ must all be red. Among the three vertices $B_i, B_j, B_k$ of the pentagon $B_1 B_2 B_3 B_4 B_5$, at least two must be adjacent, say $B_i$ and $B_j$. The side $B_i B_j$ is colored either green or red:
+\begin{itemize}
+    \item If $B_i B_j$ is green, then $\triangle A_1 B_i B_j$ has all three sides green, a contradiction.
+    \item If $B_i B_j$ is red, then $\triangle A_2 B_i B_j$ has all three sides red, a contradiction.
+\end{itemize}
+Thus all five sides of $A_1 A_2 A_3 A_4 A_5$ have the same color. By symmetry, all five sides of $B_1 B_2 B_3 B_4 B_5$ also have the same color.
+
+Finally, suppose for contradiction that the two pentagons have different colors, say all sides of $A_1 A_2 A_3 A_4 A_5$ are green and all sides of $B_1 B_2 B_3 B_4 B_5$ are red. Among the five segments $A_1 B_1, \dots, A_1 B_5$, at least three have the same color. They cannot be red, because two of the corresponding $B$-vertices would be adjacent and form an all-red triangle with $A_1$. Hence at least three of $A_1 B_1, \dots, A_1 B_5$ are green. By the same reasoning, at least three of $A_2 B_1, \dots, A_2 B_5$ are green. By the Pigeonhole Principle, there exists an index $m \in \{1, 2, 3, 4, 5\}$ such that both $A_1 B_m$ and $A_2 B_m$ are green. Since $A_1 A_2$ is also green, $\triangle A_1 A_2 B_m$ is all green, a contradiction.
+
+Therefore, all $10$ sides of the top and bottom faces have the same color.

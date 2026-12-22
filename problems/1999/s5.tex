@@ -1,0 +1,53 @@
+\subsection*{Solution 1}
+Let $O, O_1, O_2$ and $r, r_1, r_2$ be the centers and radii of $G, G_1, G_2$, respectively. Since $G_1$ and $G_2$ are contained inside $G$ and tangent to $G$ at distinct points $M$ and $N$, we have $OO_1 = r - r_1$ and $OO_2 = r - r_2$. Moreover, since $O_2$ lies on $G_1$, we have $O_1 O_2 = r_1 > 0$.
+
+Set up a Cartesian coordinate system with origin at $O_2 = (0, 0)$ and $O_1 = (r_1, 0)$, so that the positive $x$-axis lies along the ray $O_2 O_1$. Let $O = (a, b)$. Then the circles $G_1$ and $G_2$ have equations
+\[
+  (x - r_1)^2 + y^2 = r_1^2 \quad \text{and} \quad x^2 + y^2 = r_2^2.
+\]
+Expanding the first equation gives $x^2 + y^2 = 2 r_1 x$. Subtracting the second equation from this shows that the common chord $AB$ of $G_1$ and $G_2$ lies on the vertical line
+\[
+  x = \frac{r_2^2}{2r_1}.
+\]
+
+Consider the homothety centered at $M$ with scale factor $\frac{r_1}{r}$. Since $G_1$ is internally tangent to $G$ at $M$, this homothety maps $G$ to $G_1$ and $O$ to $O_1$. Because $C$ and $D$ are the second intersections of $MA$ and $MB$ with $G_1$, the homothety maps $A$ to $C$ and $B$ to $D$. Hence $CD$ is parallel to $AB$, so $CD$ is also a vertical line, say $x = x_0$. Furthermore, the signed horizontal displacement from $O_1$ to $CD$ is $\frac{r_1}{r}$ times the signed horizontal displacement from $O$ to $AB$:
+\[
+  x_0 - r_1 = \frac{r_1}{r}\left(\frac{r_2^2}{2r_1} - a\right).
+\]
+
+On the other hand, from $OO_1 = r - r_1$ and $OO_2 = r - r_2$, we have
+\[
+  (a - r_1)^2 + b^2 = (r - r_1)^2 \quad \text{and} \quad a^2 + b^2 = (r - r_2)^2.
+\]
+Subtracting the first equation from the second yields
+\[
+  2 r_1 a - r_1^2 = (r - r_2)^2 - (r - r_1)^2 = r_2^2 - r_1^2 - 2r(r_2 - r_1),
+\]
+which simplifies to
+\[
+  a = \frac{r_2^2}{2r_1} + r - \frac{r r_2}{r_1}.
+\]
+Substituting this expression for $a$ into our formula for $x_0 - r_1$ gives
+\[
+  x_0 - r_1 = \frac{r_1}{r}\left(\frac{r r_2}{r_1} - r\right) = r_2 - r_1,
+\]
+and therefore $x_0 = r_2$. Thus $CD$ is the vertical line $x = r_2$, which is tangent to $G_2$ at $(r_2, 0)$.
+
+\subsection*{Solution 2}
+Let $X$ and $Y$ be the two intersection points of $G_1$ and $G_2$. Let $AN$ meet $G_2$ again at $E$; since $G_2$ is contained inside $G$ and tangent to $G$ at $N$, the point $E$ lies on the open segment $AN$ (and in particular $E \neq N$ and $E \neq A$). Similarly, $C$ lies on the open segment $AM$ (and $C \neq E$, since $G_1$ and $G_2$ lie strictly inside $G$ except at $M$ and $N$, whereas $A \in G$). By power of a point from $A$ with respect to $G_1$ and $G_2$,
+\[
+  AE \cdot AN = AX \cdot AY = AC \cdot AM,
+\]
+so $C, M, E, N$ are concyclic.
+
+Let $\ell_A$ be the tangent to $G$ at $A$. Using directed angles modulo $180^\circ$, we have
+\[
+  \measuredangle(\ell_A, AN) = \measuredangle AMN = \measuredangle CMN = \measuredangle CEN,
+\]
+which implies that $CE \parallel \ell_A$.
+
+The homothety centered at $M$ taking $G$ to $G_1$ maps $A$ to $C$, and thus maps $\ell_A$ to the tangent to $G_1$ at $C$. Because $CE \parallel \ell_A$, the line $CE$ is tangent to $G_1$ at $C$. Likewise, the homothety centered at $N$ taking $G$ to $G_2$ maps $A$ to $E$ and $\ell_A$ to the tangent to $G_2$ at $E$, so $CE$ is also tangent to $G_2$ at $E$.
+
+Now let $O_1$ and $O_2$ be the centers of $G_1$ and $G_2$, respectively. Since $O_2$ lies on $G_1$, the points $C, D, O_2$ all lie on $G_1$. Under the homothety centered at $M$ mapping $G$ to $G_1$, the chord $AB$ maps to $CD$, so $CD \parallel AB$. Since $AB$ is the radical axis of $G_1$ and $G_2$, $AB \perp O_1 O_2$, and therefore $CD \perp O_1 O_2$. Because $O_1 O_2$ passes through the center $O_1$ of $G_1$, it is the perpendicular bisector of the chord $CD$ of $G_1$. Hence $O_2 C = O_2 D$, so $\triangle O_2 C D$ is isosceles with $\angle O_2 C D = \angle O_2 D C$.
+
+Finally, since $CE$ is tangent to $G_1$ at $C$, the tangent-chord theorem in $G_1$ for chord $C O_2$ gives that the angle between $CE$ and $C O_2$ equals $\angle C D O_2 = \angle D C O_2$. Thus $C O_2$ bisects the angle between $CE$ and $CD$. Since $CE$ is tangent to $G_2$ (centered at $O_2$), reflecting $CE$ across $C O_2$ shows that $CD$ is also tangent to $G_2$.

@@ -1,0 +1,17 @@
+\subsection*{Solution 1}
+
+Let $S_B$ and $S_C$ be the closed solid spheres with diameters $AB$ and $AC$, respectively. We show that the desired locus consists of all points $P \neq A$ that lie in $(S_B \setminus S_C) \cup (S_C \setminus S_B)$ or on the boundary surface of either sphere. (The point $A$ itself lies on both surfaces and is excluded if a non-degenerate angle at vertex $P$ is required.)
+
+Let $P \neq A$ be a point in space, and let $\Pi$ be the plane through $P$ perpendicular to the line $AP$. Since one side of the right angle at $P$ is the ray $PA$, the other side is a ray starting at $P$ and lying in $\Pi$. A ray in $\Pi$ starting at $P$ intersects the segment $BC$ if and only if the plane $\Pi$ itself intersects the segment $BC$ (if $Q \in \Pi \cap BC$ with $Q \neq P$, then the ray $PQ$ works; if $P \in BC$, then every ray in $\Pi$ starting at $P$ meets $BC$ at $P$).
+
+Define the affine function $f(X) = \overrightarrow{AP} \cdot \overrightarrow{PX}$ on space. A point $X$ lies on $\Pi$ if and only if $f(X) = 0$. Therefore, the plane $\Pi$ intersects the segment $BC$ if and only if $f(B)$ and $f(C)$ do not have the same strict sign, that is,
+\[
+\bigl(\overrightarrow{AP} \cdot \overrightarrow{PB}\bigr)\bigl(\overrightarrow{AP} \cdot \overrightarrow{PC}\bigr) \le 0.
+\]
+Equivalently, since $\overrightarrow{AP} = -\overrightarrow{PA}$, this condition is
+\[
+\bigl(\overrightarrow{PA} \cdot \overrightarrow{PB}\bigr)\bigl(\overrightarrow{PA} \cdot \overrightarrow{PC}\bigr) \le 0.
+\]
+Recall that a point $P$ lies in the interior of $S_B$ if and only if $\overrightarrow{PA} \cdot \overrightarrow{PB} < 0$, on the surface $\partial S_B$ if and only if $\overrightarrow{PA} \cdot \overrightarrow{PB} = 0$, and strictly outside $S_B$ if and only if $\overrightarrow{PA} \cdot \overrightarrow{PB} > 0$; the analogous characterization holds for $S_C$.
+
+Hence $\bigl(\overrightarrow{PA} \cdot \overrightarrow{PB}\bigr)\bigl(\overrightarrow{PA} \cdot \overrightarrow{PC}\bigr) \le 0$ holds if and only if either at least one factor is $0$ (meaning $P \in \partial S_B \cup \partial S_C$), or one factor is strictly negative and the other is strictly positive (meaning $P$ lies in the interior of one sphere and strictly outside the other). Together, these form precisely the points (other than $A$) in one solid sphere but not the other, or on the surface of either sphere.

@@ -1,0 +1,23 @@
+\subsection*{Solution 1}
+
+For integers $m, n$, let $P(m, n)$ denote the given divisibility condition $f(m - n) \mid f(m) - f(n)$.
+
+First, we show that $f$ is an even function. Applying $P(x, 0)$ gives
+\[
+  f(x) \mid f(x) - f(0) \implies f(x) \mid f(0) \qquad \text{for all } x \in \mathbb{Z}.
+\]
+Applying $P(0, x)$ gives $f(-x) \mid f(0) - f(x)$. Since $f(-x) \mid f(0)$ as well, it follows that $f(-x) \mid f(x)$. Replacing $x$ by $-x$ yields $f(x) \mid f(-x)$. Because $f$ takes only positive integer values, we must have $f(x) = f(-x)$ for all $x \in \mathbb{Z}$.
+
+Next, we prove the following claim: if $x, y, z \in \mathbb{Z}$ satisfy $x + y + z = 0$, then among $f(x), f(y), f(z)$, two of the numbers are equal and divide the third.
+
+Indeed, let $a = f(x)$, $b = f(y)$, and $c = f(z)$. Since $y - (-z) = y + z = -x$ and $f$ is even, applying $P(y, -z)$ gives
+\[
+  a = f(-x) \mid f(y) - f(-z) = b - c.
+\]
+By symmetry, we have
+\[
+  a \mid b - c, \qquad b \mid c - a, \qquad c \mid a - b.
+\]
+Without loss of generality, assume $c = \max(a, b, c)$. Since $1 \le a, b \le c$, we have $|a - b| < c$. Together with $c \mid a - b$, this forces $a - b = 0$, so $a = b$. Then $a \mid c - a$ implies $a \mid c$, proving the claim.
+
+Finally, let $m, n \in \mathbb{Z}$ satisfy $f(m) \le f(n)$, and set $z = -m - n$. Since $m + n + z = 0$, the claim implies that two of $f(m), f(n), f(z)$ are equal and divide the third. Because $f(m) \le f(n)$, either $f(m) = f(n)$ (in which case $f(m) \mid f(n)$ trivially) or $f(m)$ equals the smaller value that divides the larger value $f(n)$. In every case, $f(m) \mid f(n)$.

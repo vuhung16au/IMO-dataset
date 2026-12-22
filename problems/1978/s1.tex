@@ -1,0 +1,30 @@
+\subsection*{Solution 1}
+The condition that the last three decimal digits of $1978^m$ and $1978^n$ coincide is equivalent to
+\[
+1000 \mid 1978^n - 1978^m = 1978^m(1978^{n-m} - 1).
+\]
+Since $1000 = 8 \cdot 125$ and $\gcd(8, 125) = 1$, this holds if and only if both $8$ and $125$ divide $1978^m(1978^{n-m} - 1)$.
+
+Because $1978 = 2 \cdot 989$ with $989$ odd, $1978^m$ is divisible by $2^m$ and no higher power of $2$, while $1978^{n-m} - 1$ is odd (since $n - m \ge 1$). Thus $8 \mid 1978^m(1978^{n-m} - 1)$ if and only if $m \ge 3$.
+
+Next, since $\gcd(1978, 125) = 1$, we have $125 \mid 1978^m(1978^{n-m} - 1)$ if and only if
+\[
+1978^{n-m} \equiv 1 \pmod{125}.
+\]
+Let $r$ be the smallest positive integer such that $1978^r \equiv 1 \pmod{125}$. By Euler's theorem, $1978^{\varphi(125)} = 1978^{100} \equiv 1 \pmod{125}$, so $r \mid 100$. Moreover, $1978 \equiv 3 \pmod{5}$, and the powers of $3$ modulo $5$ are $3, 4, 2, 1$, so $1978^r \equiv 1 \pmod{5}$ forces $4 \mid r$. Thus $r \in \{4, 20, 100\}$.
+
+Modulo $125$, we have $1978 \equiv -22$, so
+\[
+1978^2 \equiv (-22)^2 = 484 \equiv -16 \pmod{125}, \qquad 1978^4 \equiv (-16)^2 = 256 \equiv 6 \pmod{125}.
+\]
+Hence $1978^4 \not\equiv 1 \pmod{125}$, and
+\[
+1978^{20} \equiv 6^5 = 36 \cdot 216 \equiv 36 \cdot (-34) = -1224 \equiv 26 \not\equiv 1 \pmod{125}.
+\]
+Therefore $r = 100$, which means $n - m \ge 100$.
+
+Combining $m \ge 3$ and $n - m \ge 100$ gives
+\[
+m + n = 2m + (n - m) \ge 2 \cdot 3 + 100 = 106,
+\]
+with equality if and only if $m = 3$ and $n = 103$. Since $m = 3$ and $n = 103$ satisfy both divisibility conditions, the least value of $m + n$ is achieved at $m = 3$, $n = 103$.

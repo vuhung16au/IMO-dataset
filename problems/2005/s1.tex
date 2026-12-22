@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+Let $d$ denote the common side length of the convex hexagon $A_1A_2B_1B_2C_1C_2$. Since the vertices lie in cyclic order on the sides of equilateral triangle $ABC$ with $A_1, A_2 \in BC$, $B_1, B_2 \in CA$, and $C_1, C_2 \in AB$, the directed segments $\overrightarrow{A_1A_2}$, $\overrightarrow{B_1B_2}$, and $\overrightarrow{C_1C_2}$ all have length $d$ and are oriented in the same cyclic direction along the sides $BC$, $CA$, and $AB$ respectively. Because $\triangle ABC$ is equilateral, these three vectors are obtained from one another by rotations of $120^\circ$, and hence
+\[
+\overrightarrow{A_1A_2} + \overrightarrow{B_1B_2} + \overrightarrow{C_1C_2} = \mathbf{0}.
+\]
+On the other hand, the sum of all six edge vectors of the closed hexagon vanishes:
+\[
+\overrightarrow{A_1A_2} + \overrightarrow{A_2B_1} + \overrightarrow{B_1B_2} + \overrightarrow{B_2C_1} + \overrightarrow{C_1C_2} + \overrightarrow{C_2A_1} = \mathbf{0}.
+\]
+Subtracting the first equation from the second gives
+\[
+\overrightarrow{A_2B_1} + \overrightarrow{B_2C_1} + \overrightarrow{C_2A_1} = \mathbf{0}.
+\]
+Since $\overrightarrow{A_2B_1}$, $\overrightarrow{B_2C_1}$, and $\overrightarrow{C_2A_1}$ are three vectors of equal length $d$ whose sum is $\mathbf{0}$, they form the sides of an equilateral triangle; in particular, they are $120^\circ$ rotations of one another. Because $A_1A_2B_1B_2C_1C_2$ is convex, the directions of its six edges in cyclic order progress monotonically around the circle, so $\overrightarrow{A_2B_1}$, $\overrightarrow{B_2C_1}$, and $\overrightarrow{C_2A_1}$ lie in the three open $120^\circ$ arcs between $\overrightarrow{A_1A_2}$, $\overrightarrow{B_1B_2}$, and $\overrightarrow{C_1C_2}$ in that order. Thus $\overrightarrow{B_2C_1}$ and $\overrightarrow{C_2A_1}$ are obtained from $\overrightarrow{A_2B_1}$ by the same $120^\circ$ and $240^\circ$ rotations that take $\overrightarrow{A_1A_2}$ to $\overrightarrow{B_1B_2}$ and $\overrightarrow{C_1C_2}$.
+
+It follows that the interior angles of the hexagon at $A_2$, $B_2$, and $C_2$ are equal:
+\[
+\angle A_1A_2B_1 = \angle B_1B_2C_1 = \angle C_1C_2A_1.
+\]
+Since $A_1A_2 = A_2B_1 = B_1B_2 = B_2C_1 = C_1C_2 = C_2A_1 = d$, the SAS congruence criterion yields
+\[
+\triangle A_1A_2B_1 \cong \triangle B_1B_2C_1 \cong \triangle C_1C_2A_1.
+\]
+Consequently, $A_1B_1 = B_1C_1 = C_1A_1$, so $\triangle A_1B_1C_1$ is equilateral.
+
+Finally, since $A_1B_1 = A_1C_1$ and $B_2B_1 = B_2C_1 = d$, both $A_1$ and $B_2$ are equidistant from $B_1$ and $C_1$, meaning that the line $A_1B_2$ is the perpendicular bisector of $B_1C_1$. Similarly, $B_1C_2$ is the perpendicular bisector of $C_1A_1$, and $C_1A_2$ is the perpendicular bisector of $A_1B_1$. As the three perpendicular bisectors of $\triangle A_1B_1C_1$, the lines $A_1B_2$, $B_1C_2$, and $C_1A_2$ are concurrent at the circumcenter of $\triangle A_1B_1C_1$.

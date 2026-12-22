@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+There are $9$ primes not exceeding $26$, namely $p_1, p_2, \dots, p_9 = 2, 3, 5, 7, 11, 13, 17, 19, 23$. Every element $x \in M$ can be written in the form
+\[
+x = \prod_{i=1}^9 p_i^{e_i(x)}
+\]
+for non-negative integers $e_i(x)$. To each $x \in M$ we associate its exponent parity vector
+\[
+v(x) = \bigl(e_1(x) \bmod 2, \dots, e_9(x) \bmod 2\bigr) \in \{0, 1\}^9.
+\]
+There are $2^9 = 512$ possible parity vectors.
+
+Whenever a subset of $M$ has at least $513$ elements, the pigeonhole principle guarantees that two distinct elements in it have the same parity vector, so their product has all prime exponents even and is therefore a perfect square.
+
+We repeatedly remove disjoint pairs of elements from $M$ whose product is a perfect square. Since $|M| = 1985$ and
+\[
+1985 - 2 \cdot 512 = 961 \geq 513,
+\]
+even after removing $512$ such pairs, at least $961$ elements remain, allowing us to form a $513$-th pair. Thus we obtain $513$ pairwise disjoint pairs $\{a_j, b_j\} \subset M$ ($1 \leq j \leq 513$) such that $a_j b_j = c_j^2$ for some positive integer $c_j$.
+
+Each $c_j$ also has all its prime divisors among $\{p_1, \dots, p_9\}$, so we may consider its parity vector $v(c_j) \in \{0, 1\}^9$. Since there are $513 > 512$ integers $c_1, \dots, c_{513}$, by the pigeonhole principle there exist two distinct indices $j \neq k$ such that $v(c_j) = v(c_k)$. Then $c_j c_k = d^2$ for some positive integer $d$.
+
+Because the pairs $\{a_j, b_j\}$ and $\{a_k, b_k\}$ are disjoint, the four integers $a_j, b_j, a_k, b_k \in M$ are pairwise distinct, and their product is
+\[
+a_j b_j a_k b_k = c_j^2 c_k^2 = (c_j c_k)^2 = d^4,
+\]
+which is the fourth power of an integer.

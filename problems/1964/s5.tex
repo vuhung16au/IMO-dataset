@@ -1,0 +1,19 @@
+\subsection*{Solution 1}
+
+Call the five points $A, B, C, D, E$. They determine $\binom{5}{2} = 10$ lines. From each of the $5$ points, perpendiculars are drawn to the $\binom{4}{2} = 6$ lines joining the other four points, giving $5 \times 6 = 30$ perpendiculars in total.
+
+All $30$ perpendiculars are pairwise distinct lines. Indeed, if the perpendicular from $P$ to $XY$ coincided with the perpendicular from $Q$ to $UV$, then either $\{X, Y\} = \{U, V\}$, in which case $PQ \perp XY$, or $\{X, Y\} \neq \{U, V\}$, in which case $XY \parallel UV$ (or $XY$ and $UV$ coincide); both possibilities contradict the hypothesis that no two lines joining the five points are parallel, perpendicular, or coincident.
+
+Thirty distinct lines have at most $\binom{30}{2} = 435$ points of intersection. However, certain pairs of perpendiculars fail to produce distinct intersections:
+\begin{enumerate}
+\item At each of the $5$ given points, $6$ perpendiculars pass through that point. Instead of $\binom{6}{2} = 15$ intersections, they produce only $1$, a loss of $15 - 1 = 14$ intersections per point, or $5 \times 14 = 70$ in total.
+\item For each of the $10$ lines $XY$, the $3$ perpendiculars to $XY$ from the remaining three points are mutually parallel (and distinct), so they yield $0$ intersections instead of $\binom{3}{2} = 3$, a loss of $10 \times 3 = 30$ intersections in total.
+\item For each of the $\binom{5}{3} = 10$ triangles formed by three of the points, the $3$ altitudes are concurrent at the orthocenter of the triangle. Instead of $\binom{3}{2} = 3$ intersections, they yield $1$, a loss of $3 - 1 = 2$ intersections per triangle, or $10 \times 2 = 20$ in total.
+\end{enumerate}
+
+These three categories of lost pairs of lines are mutually disjoint: no pair of parallel lines can be concurrent, and no two lines passing through the same given point can be altitudes of the same triangle (since altitudes of a triangle pass through distinct vertices). Therefore, the number of intersection points is at most
+\[
+435 - 70 - 30 - 20 = 315.
+\]
+
+To see that $315$ is achievable, view the coordinates of the five points as a point in $\mathbb{R}^{10}$. Each condition that an unwanted coincidence occurs—such as two of the $30$ perpendiculars being parallel (other than in the $10$ parallel triples), or three perpendiculars concurring (other than at the $5$ vertices and $10$ orthocenters), or two of those $15$ concurrency points coinciding—is given by a polynomial equation in the $10$ coordinates. None of these polynomial equations holds identically on $\mathbb{R}^{10}$ (for any given unwanted coincidence, one can choose a configuration of five points avoiding it), so the complement of their union is a dense open subset of $\mathbb{R}^{10}$. Thus there exist configurations of five points satisfying the problem's hypotheses for which no further coincidences occur, achieving the maximum of $315$ intersections.

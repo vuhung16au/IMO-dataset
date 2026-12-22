@@ -1,0 +1,14 @@
+\subsection*{Solution 1}
+Yes, such a coloring is always possible.
+
+Let $S$ be the given finite set of points. Construct a bipartite graph $G$ whose two parts are the set $\mathcal{H}$ of horizontal lines and the set $\mathcal{V}$ of vertical lines that contain at least one point of $S$, with an edge between $h \in \mathcal{H}$ and $v \in \mathcal{V}$ for each point of $S$ at the intersection $h \cap v$. Thus the points of $S$ correspond bijectively to the edges of $G$.
+
+We augment $G$ to a bipartite graph $G'$ in which every vertex has even degree: introduce two new vertices $v_{\mathcal{H}}$ (placed in the $\mathcal{V}$-part) and $v_{\mathcal{V}}$ (placed in the $\mathcal{H}$-part). Connect $v_{\mathcal{V}}$ to every vertex in $\mathcal{V}$ of odd degree in $G$, and connect $v_{\mathcal{H}}$ to every vertex in $\mathcal{H}$ of odd degree in $G$. Since
+\[
+\sum_{h \in \mathcal{H}} \deg_G(h) = |S| = \sum_{v \in \mathcal{V}} \deg_G(v),
+\]
+the number of odd-degree vertices in $\mathcal{H}$ has the same parity as the number of odd-degree vertices in $\mathcal{V}$. If both counts are odd, add an edge between $v_{\mathcal{H}}$ and $v_{\mathcal{V}}$.
+
+Now $G'$ is a finite bipartite graph in which every vertex has even degree. Consequently, each connected component of $G'$ has an Eulerian circuit, and because $G'$ is bipartite, every such circuit has even length. Color the edges of each Eulerian circuit alternately red and white. At every vertex $u \in \mathcal{H} \cup \mathcal{V}$, the numbers of incident red and white edges in $G'$ are equal. Since at most one edge incident to $u$ in $G'$ is an auxiliary edge not in $G$, the numbers of red and white edges of $G$ incident to $u$ differ by at most $1$.
+
+Coloring each point of $S$ with the color of its corresponding edge in $G$, every horizontal or vertical line containing points of $S$ (and trivially every line containing no points of $S$) has numbers of red and white points differing by at most $1$.

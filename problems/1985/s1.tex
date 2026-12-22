@@ -1,0 +1,21 @@
+\subsection*{Solution 1}
+Let $O$ be the center of the circle on side $AB$, and let the circle be tangent to sides $AD$, $CD$, and $BC$ at $L$, $M$, and $N$, respectively. Since $O$ lies on segment $AB$, we have $AB = OA + OB$.
+
+Choose point $X$ on the ray $AD$ such that $AX = AO$. Since $\triangle OLA$ is right-angled at $L$, we have $AL < AO = AX$, so $L$ lies between $A$ and $X$, and hence $AX = AL + LX$. In isosceles triangle $\triangle OAX$ ($AO = AX$), we have
+\[
+\angle OXL = \angle OXA = 90^\circ - \frac{\angle A}{2}.
+\]
+Because $ABCD$ is a cyclic quadrilateral, $\angle A + \angle C = 180^\circ$, so $90^\circ - \frac{\angle A}{2} = \frac{\angle C}{2}$. Moreover, since $CD$ and $BC$ are tangent to the circle centered at $O$, the ray $CO$ bisects $\angle BCD = \angle C$, giving $\angle OCM = \frac{\angle C}{2}$.
+
+In right triangles $\triangle OLX$ and $\triangle OMC$, we have $\angle OLX = \angle OMC = 90^\circ$, $\angle OXL = \angle OCM$, and $OL = OM$ (radii of the circle). Thus $\triangle OLX \cong \triangle OMC$ by AAS, which yields $LX = MC$. Consequently,
+\[
+OA = AX = AL + LX = AL + MC.
+\]
+By the same argument (taking $Y$ on the ray $BC$ with $BY = BO$), we obtain
+\[
+OB = BN + MD.
+\]
+Finally, since tangents from a point to a circle have equal length, $MC = CN$ and $MD = DL$. Adding the two expressions gives
+\[
+AB = OA + OB = (AL + MC) + (BN + MD) = (AL + LD) + (BN + NC) = AD + BC.
+\]

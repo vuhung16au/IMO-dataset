@@ -1,0 +1,43 @@
+\subsection*{Solution 1}
+The only solutions are $f(x) = 0$, $f(x) = x - 1$, and $f(x) = 1 - x$. It is straightforward to verify that each of these satisfies the equation:
+\begin{itemize}
+  \item For $f(x) = 0$, both sides equal $0$.
+  \item For $f(x) = 1 - x$, $f(f(x)f(y)) + f(x + y) = 1 - (1 - x)(1 - y) + 1 - (x + y) = 1 - xy = f(xy)$.
+  \item For $f(x) = x - 1$, $f(f(x)f(y)) + f(x + y) = (x - 1)(y - 1) - 1 + (x + y - 1) = xy - 1 = f(xy)$.
+\end{itemize}
+
+Suppose $f$ is a solution. Note that $-f$ is also a solution. If $f(0) = 0$, then setting $y = 0$ in the functional equation gives $f(0) + f(x) = f(0)$, so $f(x) = 0$ for all $x \in \mathbb{R}$.
+
+Assume henceforth that $f(0) \neq 0$. Replacing $f$ by $-f$ if necessary, we may assume $f(0) > 0$.
+
+\textbf{Claim 1.} $f(z) = 0$ if and only if $z = 1$. Moreover, $f(0) = 1$ and $f(1) = 0$.
+\begin{proof}
+Suppose $f(z) = 0$ for some $z \neq 1$. Setting $x = z$ and $y = \frac{z}{z - 1}$ gives $x + y = xy$, so the functional equation yields
+\[
+f(0) + f(xy) = f(xy) \implies f(0) = 0,
+\]
+a contradiction. Thus $f(z) = 0$ implies $z = 1$.
+
+Now set $x = y = 0$ in the functional equation to obtain $f(f(0)^2) + f(0) = f(0)$, so $f(f(0)^2) = 0$. By what we just showed, $f(0)^2 = 1$. Since $f(0) > 0$, we conclude that $f(0) = 1$, and consequently $f(1) = 0$.
+\end{proof}
+
+\textbf{Claim 2.} $f$ is injective.
+\begin{proof}
+Setting $y = 1$ in the functional equation and using $f(1) = 0$ and $f(0) = 1$ gives $1 + f(x + 1) = f(x)$, so $f(x + 1) = f(x) - 1$ for all $x \in \mathbb{R}$. By induction,
+\[
+f(x + n) = f(x) - n
+\]
+for every integer $n \ge 0$ and every $x \in \mathbb{R}$.
+
+Suppose $f(a) = f(b)$. Choose a non-negative integer $n$ sufficiently large that $(a + n + 1)^2 \ge 4(b + n)$, and let $a' = a + n$ and $b' = b + n$. Then $f(a') = f(a) - n = f(b) - n = f(b')$. Moreover, the quadratic $t^2 - (a' + 1)t + b' = 0$ has non-negative discriminant, so there exist real numbers $x$ and $y$ with $x + y = a' + 1$ and $xy = b'$. Substituting these into the functional equation gives
+\[
+f(f(x)f(y)) = f(xy) - f(x + y) = f(b') - f(a' + 1) = f(b') - \bigl(f(a') - 1\bigr) = 1.
+\]
+Using $f(u + 1) = f(u) - 1$ with $u = f(x)f(y)$, we obtain $f(f(x)f(y) + 1) = 0$. By Claim 1, this forces $f(x)f(y) + 1 = 1$, so $f(x)f(y) = 0$. Applying Claim 1 again gives $x = 1$ or $y = 1$. In either case, $b' = xy = (x + y) - 1 = a'$, and therefore $a = b$.
+\end{proof}
+
+Finally, setting $y = 0$ in the functional equation gives $f(f(x)) + f(x) = f(0) = 1$, so $f(f(x)) = 1 - f(x)$ for all $x \in \mathbb{R}$. Applying $f$ to both sides yields
+\[
+f(1 - f(x)) = f(f(f(x))) = 1 - f(f(x)) = 1 - (1 - f(x)) = f(x).
+\]
+Since $f$ is injective by Claim 2, we obtain $1 - f(x) = x$, so $f(x) = 1 - x$ for all $x \in \mathbb{R}$. Including $-f$ gives $f(x) = x - 1$ as well.

@@ -1,0 +1,33 @@
+\subsection*{Solution 1}
+
+We proceed by induction on $k \ge 1$ for all positive integers $n$ simultaneously.
+
+For the base case $k = 1$, we have $2^1 - 1 = 1$, so for any positive integer $n$ we may simply take $m_1 = n$, giving
+\[
+1 + \frac{2^1 - 1}{n} = 1 + \frac{1}{m_1}.
+\]
+
+Now let $k \ge 2$, and assume the statement holds for $k - 1$ and every positive integer. Let $n$ be any positive integer. We consider two cases depending on the parity of $n$.
+
+\textbf{Case 1: $n$ is even.} Write $n = 2r$ for a positive integer $r$. Observe that
+\[
+1 + \frac{2^k - 1}{n}
+= \frac{n + 2^k - 1}{n}
+= \frac{n + 2^k - 1}{n + 2^k - 2} \cdot \frac{n + 2^k - 2}{n}
+= \left(1 + \frac{1}{n + 2^k - 2}\right)\left(1 + \frac{2^{k-1} - 1}{r}\right).
+\]
+Set $m_1 = n + 2^k - 2$, which is a positive integer. By the induction hypothesis applied to $k - 1$ and $r$, there exist positive integers $m_2, \ldots, m_k$ such that
+\[
+1 + \frac{2^{k-1} - 1}{r} = \prod_{i=2}^k \left(1 + \frac{1}{m_i}\right).
+\]
+Multiplying by $1 + \frac{1}{m_1}$ yields the desired representation.
+
+\textbf{Case 2: $n$ is odd.} Write $n = 2r - 1$, where $r = \frac{n+1}{2}$ is a positive integer. Then
+\[
+1 + \frac{2^k - 1}{n}
+= \frac{n + 2^k - 1}{n}
+= \frac{n + 1}{n} \cdot \frac{n + 2^k - 1}{n + 1}
+= \left(1 + \frac{1}{n}\right)\left(\frac{2r + 2^k - 2}{2r}\right)
+= \left(1 + \frac{1}{n}\right)\left(1 + \frac{2^{k-1} - 1}{r}\right).
+\]
+Setting $m_1 = n$ and applying the induction hypothesis to $k - 1$ and $r$ gives positive integers $m_2, \ldots, m_k$ whose product $\prod_{i=2}^k \left(1 + \frac{1}{m_i}\right)$ equals $1 + \frac{2^{k-1} - 1}{r}$. This completes the induction.

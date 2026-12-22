@@ -1,0 +1,71 @@
+\subsection*{Solution 1}
+The smallest such constant is $c = 4$.
+
+Let $P(a, b)$ denote the divisibility condition $f(a) \mid b^a - f(b)^{f(a)}$.
+
+\medskip
+\noindent\textbf{Claim 1.} For all $n \in \mathbb{N}$, $f(n) \mid n^n$.
+
+\begin{proof}
+This follows immediately from $P(n, n)$, which states $f(n) \mid n^n - f(n)^{f(n)}$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 2.} If $f$ is not the identity function, then $f(p) = 1$ for every odd prime $p$.
+
+\begin{proof}
+Suppose $q$ is a prime such that $f(q) > 1$. By Claim 1, $f(q) \mid q^q$, so $f(q)$ is a power of $q$. For any $n \in \mathbb{N}$, $P(q, n)$ gives
+\[
+  q \mid f(q) \mid n^q - f(n)^{f(q)}.
+\]
+By Fermat's little theorem, $n^q \equiv n \pmod q$ and $f(n)^{f(q)} \equiv f(n) \pmod q$ (since $f(q)$ is a power of $q$). Thus $f(n) \equiv n \pmod q$ for all $n \in \mathbb{N}$. If there were infinitely many primes $q$ with $f(q) > 1$, then $f(n) = n$ for all $n$, contradicting that $f$ is not the identity function.
+
+Hence only finitely many primes $q$ satisfy $f(q) > 1$. Now let $p$ be any odd prime. Since $p > 2$, there exist infinitely many primes $q \not\equiv 1 \pmod p$ (for instance, by Dirichlet's theorem, or simply by considering products of primes $\equiv -1 \pmod p$). Choosing such a prime $q$ large enough that $f(q) = 1$, the condition $P(p, q)$ gives
+\[
+  f(p) \mid q^p - 1^{f(p)} = q^p - 1.
+\]
+By Claim 1, $f(p)$ is a power of $p$. However, $q^p - 1 \equiv q - 1 \not\equiv 0 \pmod p$, so $p \nmid q^p - 1$. Thus $f(p) = 1$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 3.} If $f$ is not the identity function, then $f(n)$ is a power of $2$ for all $n \in \mathbb{N}$.
+
+\begin{proof}
+Suppose for contradiction that some odd prime $p$ divides $f(n)$. By Claim 2, $f(p) = 1$. Then $P(n, p)$ gives
+\[
+  p \mid f(n) \mid p^n - 1^{f(n)} = p^n - 1,
+\]
+a contradiction.
+\end{proof}
+
+\medskip
+\noindent\textbf{Claim 4.} If $f$ is not the identity function, then $f(n) \le 2^{\nu_2(n) + 2}$ for all $n \in \mathbb{N}$.
+
+\begin{proof}
+By Claim 2, $f(5) = 1$. Applying $P(n, 5)$ gives $f(n) \mid 5^n - 1$. By the Lifting the Exponent Lemma (or direct verification for odd and even $n$), $\nu_2(5^n - 1) = \nu_2(n) + 2$ for every positive integer $n$. Since $f(n)$ is a power of $2$ by Claim 3, we have
+\[
+  f(n) \le 2^{\nu_2(5^n - 1)} = 2^{\nu_2(n) + 2}. \qedhere
+\]
+\end{proof}
+
+If $f$ is the identity function, then $f(n) = n \le 4n$ for all $n \in \mathbb{N}$. Otherwise, by Claim 4,
+\[
+  f(n) \le 2^{\nu_2(n) + 2} = 4 \cdot 2^{\nu_2(n)} \le 4n
+\]
+for all $n \in \mathbb{N}$. Thus $c = 4$ satisfies the required inequality.
+
+To show that $c = 4$ is the smallest possible constant, consider the function
+\[
+  f(n) = \begin{cases}
+    1 & \text{if } n \text{ is odd}, \\
+    16 & \text{if } n = 4, \\
+    2 & \text{if } n \text{ is even and } n \neq 4.
+  \end{cases}
+\]
+We verify that $f$ is bonza:
+\begin{itemize}
+  \item If $a$ is odd, then $f(a) = 1$ divides $b^a - f(b)^{f(a)}$ for all $b$.
+  \item If $a$ is even and $a \neq 4$, then $f(a) = 2$. Since $b$ and $f(b)$ always have the same parity, $b^a - f(b)^2$ is even, so $f(a) \mid b^a - f(b)^{f(a)}$.
+  \item If $a = 4$, then $f(4) = 16$. If $b$ is odd, then $f(b) = 1$ and $b^4 - 1^{16} = b^4 - 1 \equiv 0 \pmod{16}$. If $b$ is even, then $16 \mid b^4$ and $f(b)$ is even, so $2^{16} \mid f(b)^{16}$, hence $16 \mid b^4 - f(b)^{16}$.
+\end{itemize}
+Since $f(4) = 16 = 4 \cdot 4$, any constant $c$ satisfying $f(n) \le cn$ for all $n$ must satisfy $c \ge 4$.

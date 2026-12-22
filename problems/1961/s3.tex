@@ -1,0 +1,28 @@
+\subsection*{Solution 1}
+We consider the cases $n = 1$, $n = 2$, and $n \ge 3$ separately.
+
+\textbf{Case 1:} $n = 1$.
+The equation is $\cos x - \sin x = 1$. Dividing by $\sqrt{2}$ gives
+$$\cos\left(x + \frac{\pi}{4}\right) = \frac{1}{\sqrt{2}},$$
+so $x + \frac{\pi}{4} = 2k\pi \pm \frac{\pi}{4}$ for $k \in \mathbb{Z}$. This yields
+$$x = 2k\pi \qquad \text{or} \qquad x = 2k\pi + \frac{3\pi}{2} \quad (k \in \mathbb{Z}).$$
+
+\textbf{Case 2:} $n = 2$.
+The equation is $\cos^2 x - \sin^2 x = 1$. Adding $\cos^2 x + \sin^2 x = 1$ gives $2\cos^2 x = 2$, so $\cos^2 x = 1$ and $\sin x = 0$. Hence
+$$x = k\pi \quad (k \in \mathbb{Z}),$$
+all of which satisfy $\cos^2 x - \sin^2 x = 1 - 0 = 1$.
+
+\textbf{Case 3:} $n \ge 3$.
+Suppose $0 < |\cos x| < 1$. Then $0 < |\sin x| < 1$ as well, so $|\cos x|^n < \cos^2 x$ and $|\sin x|^n < \sin^2 x$. By the triangle inequality,
+$$\cos^n x - \sin^n x \le |\cos x|^n + |\sin x|^n < \cos^2 x + \sin^2 x = 1,$$
+so no such $x$ can be a solution. Therefore, any solution must satisfy $\sin x = 0$ or $\cos x = 0$.
+\begin{itemize}
+\item If $\sin x = 0$, then $\cos x = \pm 1$, and the equation becomes $(\pm 1)^n = 1$. When $n$ is even, both $\cos x = 1$ and $\cos x = -1$ satisfy this, giving $x = k\pi$ ($k \in \mathbb{Z}$). When $n$ is odd, we must have $\cos x = 1$, giving $x = 2k\pi$ ($k \in \mathbb{Z}$).
+\item If $\cos x = 0$, then $\sin x = \pm 1$, and the equation becomes $-(\pm 1)^n = 1$, i.e., $(\pm 1)^n = -1$. When $n$ is even, this has no solutions. When $n$ is odd, we must have $\sin x = -1$, giving $x = 2k\pi + \frac{3\pi}{2}$ ($k \in \mathbb{Z}$).
+\end{itemize}
+
+Combining all cases, the solutions are:
+\begin{itemize}
+\item for $n$ even: $x = k\pi$, where $k \in \mathbb{Z}$;
+\item for $n$ odd: $x = 2k\pi$ or $x = 2k\pi + \frac{3\pi}{2}$, where $k \in \mathbb{Z}$.
+\end{itemize}

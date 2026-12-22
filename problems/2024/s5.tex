@@ -1,0 +1,26 @@
+\subsection*{Solution 1}
+The smallest number of attempts is $n = 3$. We prove this for any $s \times (s-1)$ grid with $s \ge 4$ (here $s = 2024$).
+
+\paragraph{Lower bound: at least $3$ attempts are needed.}
+On Turbo's first attempt, as soon as he enters row $2$ (say at column $c_1$), a monster $M_1$ may be placed at $(2, c_1)$, ending the attempt. On the second attempt, to reach row $3$ without hitting $M_1$, Turbo must enter row $3$ at some column $c_2 \neq c_1$. Regardless of how he reaches $(3, c_2)$, a monster $M_2$ may be placed at $(3, c_2)$, ending the second attempt. Thus no strategy can guarantee reaching the bottom row in at most $2$ attempts.
+
+\paragraph{Upper bound: $3$ attempts suffice.}
+On the first attempt, Turbo walks across the entire second row from left to right until he hits the unique monster $M_1$ in row $2$, say at $(2, c)$.
+
+\begin{itemize}
+  \item \textbf{Case 1: $1 < c < s - 1$ (i.e., $M_1$ is not in the first or last column).}
+  Because each column contains at most one monster and column $c$ already has $M_1$ at $(2, c)$, every cell $(r, c)$ with $r \ge 3$ is guaranteed to be monster-free.
+  On the second attempt, Turbo starts at $(1, c-1)$, moves down to $(2, c-1)$ and $(3, c-1)$ (safe since row $2$ has only $M_1$), then steps right to $(3, c)$ and walks straight down column $c$ to row $s$. If he hits no monster at $(3, c-1)$, he wins in $2$ attempts. If $(3, c-1)$ has a monster, then $(3, c+1)$ is safe (row $3$ has only one monster), so on the third attempt Turbo starts at $(1, c+1)$, moves down through $(2, c+1)$ and $(3, c+1)$, steps left to $(3, c)$, and walks straight down column $c$ to row $s$.
+
+  \item \textbf{Case 2: $c = 1$ or $c = s - 1$ ($M_1$ is on the boundary).}
+  By symmetry, assume $c = 1$, so $M_1 = (2, 1)$ and every cell $(r, 1)$ for $r \ge 3$ is monster-free. On the second attempt, Turbo traverses a staircase path starting from $(1, 2)$:
+  \[
+  (1, 2) \to (2, 2) \to (3, 2) \to (3, 3) \to (4, 3) \to (4, 4) \to \dots \to (s-1, s-1) \to (s, s-1).
+  \]
+  If this path is monster-free, Turbo wins on the second attempt. Otherwise, suppose Turbo hits a second monster $M_2$ on this staircase. Every cell visited strictly before $M_2$ is safe, and since $M_2$ is the unique monster in its row (if entered horizontally) or unique in its column (if entered vertically), Turbo can bypass $M_2$ on the third attempt using the already-verified safe cells to reach column $1$ below $M_1$:
+  \begin{itemize}
+    \item If $M_2 = (r, r)$ was reached from $(r, r-1)$ ($r \ge 3$), then row $r$ has no other monsters, so $(r, 1), (r, 2), \dots, (r, r-1)$ are all safe! On the third attempt, Turbo follows the safe prefix to $(r, r-1)$, walks left along row $r$ to $(r, 1)$, and then walks straight down column $1$ to $(s, 1)$.
+    \item If $M_2 = (r, r-1)$ was reached from $(r-1, r-1)$ ($r \ge 3$), then since $(r-1, r-1)$ was already visited safely, row $r-1$ has no monsters at all, so $(r-1, 1), \dots, (r-1, r-1)$ are all safe. On the third attempt, Turbo follows the safe prefix to $(r-1, r-1)$, walks left along row $r-1$ to $(r-1, 1)$, and walks straight down column $1$ to $(s, 1)$.
+  \end{itemize}
+\end{itemize}
+In all cases, Turbo reaches row $s$ in at most $3$ attempts.

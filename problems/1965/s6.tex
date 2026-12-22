@@ -1,0 +1,27 @@
+\subsection*{Solution 1}
+
+We first prove a lemma: any two diameters with four distinct endpoints must intersect.
+
+\emph{Proof of Lemma.} Suppose for contradiction that $PQ$ and $RS$ are two diameters with $P, Q, R, S$ distinct such that segments $PQ$ and $RS$ do not intersect.
+First, no three of $P, Q, R, S$ can be collinear: if, say, $P, Q, R$ were collinear, then since $PQ = d$ is the maximum distance, $R$ would have to lie strictly between $P$ and $Q$; then $S$ cannot lie on line $PQ$ (else $RS < \max(PS, QS) \le d$), and in $\triangle PQS$ the segment $RS$ to an interior point of side $PQ$ satisfies $RS < \max(PS, QS) \le d$, contradicting $RS = d$.
+Second, one point cannot lie inside the triangle formed by the other three: if, say, $S$ lay inside $\triangle PQR$, then $RS < \max(RP, RQ) \le d$, contradicting $RS = d$.
+
+Thus $P, Q, R, S$ are the vertices of a convex quadrilateral. Since segments $PQ$ and $RS$ do not intersect, they must be opposite sides of this quadrilateral; relabeling $R$ and $S$ if necessary, assume the vertices in cyclic order are $P, Q, R, S$, so $PR$ and $QS$ are the diagonals.
+In $\triangle PQR$, we have $PR \le d = PQ$, so $\angle PQR < 90^\circ$ (if $\angle PQR \ge 90^\circ$, the side $PR$ opposite the largest angle would satisfy $PR > PQ$). By the same reasoning applied to $\triangle QRS$, $\triangle RSP$, and $\triangle SPQ$, we obtain
+\[
+\angle PQR < 90^\circ, \quad \angle QRS < 90^\circ, \quad \angle RSP < 90^\circ, \quad \angle SPQ < 90^\circ.
+\]
+Summing these four inequalities gives that the sum of the interior angles of the convex quadrilateral $PQRS$ is strictly less than $360^\circ$, a contradiction. This proves the lemma.
+
+We now prove by induction on $n \ge 3$ that a set of $n$ points has at most $n$ diameters.
+For $n = 3$, there are only $\binom{3}{2} = 3$ connecting segments in total, so at most $3$ diameters.
+
+For the inductive step, let $n \ge 4$ and assume the result holds for $n - 1$ points. Suppose for contradiction that a set $S$ of $n$ points has at least $n + 1$ diameters.
+If any point in $S$ is an endpoint of at most $1$ diameter, removing that point leaves $n - 1$ points with at least $(n + 1) - 1 = n$ diameters, contradicting the induction hypothesis.
+Otherwise, every point in $S$ is an endpoint of at least $2$ diameters. Since the sum of the number of diameters incident to each point is twice the number of diameters, which is at least $2(n + 1) > 2n$, by the pigeonhole principle some point $A \in S$ is an endpoint of at least $3$ diameters, say $AB$, $AC$, and $AD$.
+
+Since $AB = AC = AD = d$, the points $B, C, D$ lie on the circle of radius $d$ centered at $A$. Moreover, the distance between any two of $B, C, D$ is at most $d$, so the central angles between any two of the rays $AB, AC, AD$ are at most $60^\circ$. Hence one of the rays, say $AC$, lies strictly between $AB$ and $AD$, and the line $AC$ separates $B$ and $D$: the half-open segments $AB \setminus \{A\}$ and $AD \setminus \{A\}$ lie in opposite open half-planes bounded by line $AC$.
+
+Since $C$ is an endpoint of at least $2$ diameters, there is another point $E \in S \setminus \{A, C\}$ such that $CE$ is a diameter. Because $CE = d$ and $AC = d$, $E$ cannot lie on line $AC$ (otherwise $E \neq A$ would imply $AE = 2d > d$ or $E$ between $A$ and $C$, so $CE < d$). Thus $CE \setminus \{C\}$ lies entirely in one of the two open half-planes bounded by line $AC$, and hence can intersect (or share an endpoint with) at most one of $AB$ and $AD$. This contradicts the lemma, which requires $CE$ to intersect or share an endpoint with both $AB$ and $AD$.
+
+Therefore, the number of diameters is at most $n$.

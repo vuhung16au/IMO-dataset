@@ -1,0 +1,32 @@
+\subsection*{Solution 1}
+
+Observe first that
+\[
+d = \max_{1 \le k \le n} \left(\max_{1 \le i \le k} a_i - \min_{k \le j \le n} a_j\right) = \max_{1 \le i \le j \le n} (a_i - a_j).
+\]
+In particular, $d \ge 0$ (taking $i = j$).
+
+\medskip
+\noindent (a) Choose indices $1 \le i \le j \le n$ such that $a_i - a_j = d$. For any real numbers $x_1 \le x_2 \le \dots \le x_n$, we have $x_i \le x_j$, so
+\[
+(x_j - a_j) - (x_i - a_i) = (x_j - x_i) + (a_i - a_j) \ge 0 + d = d.
+\]
+Therefore,
+\[
+\max_{1 \le k \le n} \lvert x_k - a_k \rvert \ge \max\bigl(\lvert x_i - a_i \rvert, \lvert x_j - a_j \rvert\bigr) \ge \frac{(x_j - a_j) - (x_i - a_i)}{2} \ge \frac{d}{2}.
+\]
+
+\medskip
+\noindent (b) Define $x_1, x_2, \dots, x_n$ by
+\[
+x_k = \max_{1 \le m \le k} a_m - \frac{d}{2} \qquad (1 \le k \le n).
+\]
+Clearly $\max_{1 \le m \le k} a_m$ is nondecreasing in $k$, so $x_1 \le x_2 \le \dots \le x_n$. Moreover, for every $k \in \{1, \dots, n\}$, we have $\max_{1 \le m \le k} a_m \ge a_k$, so
+\[
+x_k - a_k = \max_{1 \le m \le k} a_m - a_k - \frac{d}{2} \ge -\frac{d}{2}.
+\]
+On the other hand, by the definition of $d$, we have $a_m - a_k \le d$ for every $m \le k$, and hence
+\[
+x_k - a_k = \max_{1 \le m \le k} (a_m - a_k) - \frac{d}{2} \le d - \frac{d}{2} = \frac{d}{2}.
+\]
+Thus $\lvert x_k - a_k \rvert \le \frac{d}{2}$ for all $k$. Combined with part (a), this shows that $\max_{1 \le k \le n} \lvert x_k - a_k \rvert = \frac{d}{2}$.

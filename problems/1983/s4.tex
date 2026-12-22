@@ -1,0 +1,16 @@
+\subsection*{Solution 1}
+Yes, for every partition of $\mathcal{E}$ into two disjoint subsets, at least one of the two subsets contains the vertices of a right-angled triangle.
+
+Suppose for the sake of contradiction that $\mathcal{E} = S_1 \sqcup S_2$ is a partition such that neither $S_1$ nor $S_2$ contains the vertices of a right-angled triangle. Let $X$, $Y$, and $Z$ be the points on segments $BC$, $CA$, and $AB$, respectively, such that
+\[
+\frac{BX}{BC} = \frac{CY}{CA} = \frac{AZ}{AB} = \frac{2}{3}.
+\]
+By the pigeonhole principle, at least two of $X$, $Y$, and $Z$ belong to the same subset; by cyclic symmetry of $A$, $B$, $C$, we may assume without loss of generality that $X, Y \in S_1$.
+
+In $\triangle XYC$, we have $XC = \frac{1}{3}BC$, $YC = \frac{2}{3}AC = \frac{2}{3}BC$, and $\angle C = 60^\circ$, so $\angle YXC = 90^\circ$, i.e., $XY \perp BC$. Consequently, for every point $P \in BC \setminus \{X\}$, $\triangle PXY$ is right-angled at $X$. Since $X, Y \in S_1$ and $S_1$ contains no right-angled triangle, every point of $BC \setminus \{X\}$ must belong to $S_2$.
+
+In particular, $B \in S_2$. Let $W$ be the foot of the perpendicular from $Z$ to $BC$. Since $BZ = \frac{1}{3}AB$ and $\angle B = 60^\circ$, we have $BW = \frac{1}{6}BC \neq \frac{2}{3}BC = BX$, so $W \neq X$ and thus $W \in S_2$. Because $\triangle BZW$ is right-angled at $W$ and $B, W \in S_2$, we must have $Z \in S_1$.
+
+Now both $Y$ and $Z$ lie in $S_1$. Since $AY = \frac{1}{3}AC$, $AZ = \frac{2}{3}AB = \frac{2}{3}AC$, and $\angle A = 60^\circ$, we have $YZ \perp AC$. Thus for every point $Q \in AC \setminus \{Y\}$, $\triangle QYZ$ is right-angled at $Y$, which forces $Q \in S_2$. In particular, $A, C \in AC \setminus \{Y\} \subseteq S_2$.
+
+Finally, let $M$ be the midpoint of $BC$. Since $BM = \frac{1}{2}BC \neq \frac{2}{3}BC = BX$, we have $M \in BC \setminus \{X\} \subseteq S_2$. Because $\triangle ABC$ is equilateral, $AM \perp BC$, so $\triangle AMC$ is a right-angled triangle with all three vertices in $S_2$, a contradiction.

@@ -1,0 +1,18 @@
+\subsection*{Solution 1}
+Suppose there are $n$ colors used to color the plane. Choose $N = 2^n + 1$ circles $C_1, C_2, \dots, C_N$ centered at $O$ with radii $R_1, R_2, \dots, R_N$ satisfying
+\[
+0 < R_N < R_{N-1} < \dots < R_1 < \sqrt{8\pi}.
+\]
+For each circle $C_i$, let $S_i$ denote the set of colors that appear on the circumference of $C_i$. Since there are $n$ colors in total, there are at most $2^n$ possible subsets $S_i$. By the pigeonhole principle, there exist indices $1 \leq i < j \leq N$ such that $S_i = S_j$.
+
+Since $0 < R_j < R_i < \sqrt{8\pi}$, we have
+\[
+0 < R_j(R_i - R_j) \leq \left(\frac{R_j + (R_i - R_j)}{2}\right)^2 = \frac{R_i^2}{4} < 2\pi.
+\]
+Let $Y$ be the point on the circle $C_j$ such that $a(Y) = R_j(R_i - R_j)$. Because $a(Y) \in (0, 2\pi)$, we have $a(Y) > 0$. Moreover, $OY = R_j$, so the circle $C(Y)$ has center $O$ and radius
+\[
+OY + \frac{a(Y)}{OY} = R_j + \frac{R_j(R_i - R_j)}{R_j} = R_i,
+\]
+which means $C(Y) = C_i$.
+
+Since $Y$ lies on $C_j$, the color of $Y$ belongs to $S_j$. Because $S_j = S_i$, this color also belongs to $S_i$, and therefore appears on the circumference of $C(Y) = C_i$. Thus $Y$ satisfies the required conditions.

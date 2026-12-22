@@ -1,0 +1,58 @@
+\subsection*{Solution 1}
+There are $12$ valid distributions. They are obtained by choosing any of the $3! = 6$ bijections from the three residue classes modulo $3$ (or from the three sets $\{1\}$, $\{2, \dots, 99\}$, $\{100\}$) to the three boxes (red, white, blue):
+\begin{enumerate}
+  \item Partitioning $\{1, 2, \dots, 100\}$ according to residue modulo $3$ (so one box receives $\{1, 4, \dots, 100\}$, one receives $\{2, 5, \dots, 98\}$, and one receives $\{3, 6, \dots, 99\}$).
+  \item Placing $1$ alone in one box, $100$ alone in a second box, and $\{2, 3, \dots, 99\}$ in the third box.
+\end{enumerate}
+
+First, we verify that both types work.
+\begin{itemize}
+  \item In type 1, if two cards come from the two boxes with residues $r_1$ and $r_2$ modulo $3$, their sum is congruent to $r_1 + r_2 \equiv -(r_3) \pmod{3}$, where $r_3$ is the residue of the unused box. Thus the sum modulo $3$ uniquely determines the unused box.
+  \item In type 2, let the boxes be $A = \{1\}$, $B = \{2, \dots, 99\}$, and $C = \{100\}$. Sums of one card from $A$ and one from $B$ lie in $\{3, \dots, 100\}$; the sum of the card from $A$ and the card from $C$ is $101$; and sums of one card from $B$ and one from $C$ lie in $\{102, \dots, 199\}$. Since these three sets of sums are pairwise disjoint, the sum uniquely determines the unused box.
+\end{itemize}
+
+We now prove by induction on $n \ge 3$ that for cards numbered $1$ to $n$ distributed into three nonempty boxes, every valid distribution is either of type 1 (partitioned modulo $3$) or of type 2 (with $1$ alone in one box, $n$ alone in a second box, and $\{2, \dots, n - 1\}$ in the third box). For $n = 3$, each box must contain exactly one card, and both types coincide with the $3! = 6$ ways to place $1, 2, 3$ into the three boxes.
+
+Assume the claim holds for $n \ge 3$, and consider a valid distribution of $\{1, 2, \dots, n + 1\}$ into three nonempty boxes.
+
+\paragraph{Case 1: $n + 1$ is alone in its box.}
+Suppose for contradiction that $1$ is not alone in its box. Let $M_1$ and $M_2$ be the largest cards in the two boxes not containing $n + 1$. Since $1$ is not alone, neither of these two boxes is $\{1\}$, so $M_1, M_2 \ge 2$, and one of them is $n$ while the other is at most $n - 1$. Thus $N = M_1 + M_2$ satisfies
+\[
+  n + 2 \le N \le 2n - 1,
+\]
+so $1 \le N - (n + 1) \le n - 2$. Since $N$ is the sum of two cards from the two boxes not containing $n + 1$, and $(n + 1) + (N - n - 1) = N$ is the sum of $n + 1$ and the card $N - n - 1$ (which lies in one of the other two boxes), the sum $N$ can be obtained from two different pairs of boxes, a contradiction. Hence $1$ must also be alone in its box, which forces the third box to be $\{2, \dots, n\}$, giving a type 2 distribution for $n + 1$.
+
+\paragraph{Case 2: $n + 1$ is not alone in its box.}
+Removing $n + 1$ leaves all three boxes nonempty, so it yields a valid distribution of $\{1, 2, \dots, n\}$. By the inductive hypothesis, this distribution of $\{1, \dots, n\}$ is of type 1 or type 2.
+\begin{itemize}
+  \item If $\{1, \dots, n\}$ is of type 2, say $A = \{1\}$, $B = \{2, \dots, n - 1\}$, $C = \{n\}$ (with $n \ge 3$), then for $n = 3$ types 1 and 2 coincide (already handled below as type 1). For $n \ge 4$, $n + 1$ cannot be placed in $A$ (as $(n + 1) + 2 = n + 3$ is also a sum from $B$ and $C$), cannot be in $B$ (as $(n + 1) + 1 = 2 + n$ is also a sum from $B$ and $C$), and cannot be in $C$ (as $(n + 1) + 1 = 2 + n$ is also a sum from $B$ and $C$). Thus no placement of $n + 1$ works when $\{1, \dots, n\}$ is strictly of type 2 ($n \ge 4$).
+  \item If $\{1, \dots, n\}$ is of type 1 (partitioned modulo $3$), then $(n + 1) + (n - 2) = n + (n - 1)$. Since $n$ and $n - 1$ are in different boxes, $n + 1$ must be in the same box as $n - 2$, which is the box of cards congruent to $n + 1 \pmod{3}$. This gives a type 1 distribution for $n + 1$.
+\end{itemize}
+This completes the induction. For $n = 100$, types 1 and 2 are disjoint and each has $3! = 6$ ways, giving $12$ ways in total.
+
+\subsection*{Solution 2}
+Let $A, B, C$ be the sets of cards in the three boxes. The sets $A + B$, $B + C$, and $C + A$ must be pairwise disjoint subsets of $\{3, 4, \dots, 199\}$ (where $X + Y = \{x + y : x \in X, y \in Y\}$).
+
+We use the standard sumset bound: for any finite nonempty sets $X, Y \subset \mathbb{R}$, $|X + Y| \ge |X| + |Y| - 1$. Indeed, listing $X = \{x_1 < \dots < x_r\}$ and $Y = \{y_1 < \dots < y_s\}$, the $r + s - 1$ sums
+\[
+  x_1 + y_1 < x_1 + y_2 < \dots < x_1 + y_s < x_2 + y_s < \dots < x_r + y_s
+\]
+are strictly increasing. Moreover, equality $|X + Y| = |X| + |Y| - 1$ holds if and only if $|X| = 1$, or $|Y| = 1$, or $X$ and $Y$ are arithmetic progressions with the same common difference (if $|X|, |Y| \ge 2$, comparing $x_1 + y_1 < x_2 + y_1 < x_2 + y_2 < \dots < x_r + y_s$ with the chain above forces $x_1 + y_2 = x_2 + y_1$, etc., so $y_{j+1} - y_j = x_{i+1} - x_i$ is constant).
+
+Applying this bound to $(A, B)$, $(B, C)$, and $(C, A)$ gives
+\[
+  197 \ge |A + B| + |B + C| + |C + A| \ge 2(|A| + |B| + |C|) - 3 = 197.
+\]
+Hence equality holds throughout: $A + B$, $B + C$, and $C + A$ partition $\{3, 4, \dots, 199\}$, and each of $|A + B| = |A| + |B| - 1$, $|B + C| = |B| + |C| - 1$, $|C + A| = |C| + |A| - 1$ is an equality.
+
+Since $3 = 1 + 2$, $4 = 1 + 3$, $198 = 98 + 100$, and $199 = 99 + 100$ have unique representations as sums of two distinct elements of $\{1, \dots, 100\}$, each of the pairs $(1, 2)$, $(1, 3)$, $(98, 100)$, and $(99, 100)$ must lie in different boxes.
+
+If at least two of $A, B, C$ are singletons, say $|A| = |C| = 1$, then $1$ and $100$ cannot be in $B$ (since $B$ has size $98$, and if $1 \in B$ then $2, 3 \notin B$, forcing $2$ and $3$ to be the two singletons $A$ and $C$, which leaves $99, 100 \in B$, impossible). Thus $A = \{1\}$, $C = \{100\}$, $B = \{2, \dots, 99\}$ up to permutation, giving the $6$ distributions of type 2.
+
+Otherwise, at least two of $A, B, C$ have size at least $2$, say $|A|, |B| \ge 2$. Then $A$ and $B$ are arithmetic progressions with the same common difference $d$. If $|C| \ge 2$, then $C$ is also an arithmetic progression with common difference $d$. If $|C| = 1$, then $A \cup B$ has size $99$ and is partitioned into two arithmetic progressions of common difference $d$, so $d \in \{1, 2\}$. In all cases, by the pigeonhole principle two of $\{1, 2, 3, 4\}$ lie in the same box of size at least $2$, so $d \le 3$.
+\begin{itemize}
+  \item If $d = 3$, then $|C| \ge 2$, so $A, B, C$ are all arithmetic progressions with common difference $3$. Since they partition $\{1, \dots, 100\}$, they must be the three residue classes modulo $3$, giving the $6$ distributions of type 1.
+  \item If $d = 2$, since $(1, 2)$ and $(1, 3)$ are in different boxes, we may assume $1 \in A$, $2 \in B$, $3 \in C$. Because $A$ has common difference $2$ and $3 \notin A$, we must have $A = \{1\}$, contradicting $|A| \ge 2$.
+  \item If $d = 1$, then $A$ and $B$ are intervals of consecutive integers of size at least $2$. Since $(1, 2)$ and $(99, 100)$ are in different boxes, neither $1$ nor $100$ can belong to $A$ or $B$, so both $1$ and $100$ must belong to $C$, contradicting $(1, 3)$ or $|C| = 1$ (since $1, 100 \in C$ would force $|C| \ge 2$, making $C$ an interval of difference $1$ containing both $1$ and $100$).
+\end{itemize}
+Therefore there are no other distributions, and the total count is $6 + 6 = 12$.
