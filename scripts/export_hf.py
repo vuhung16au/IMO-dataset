@@ -7,7 +7,7 @@ PyArrow schema and a deterministic (chronological) row order.
 
 ``--check`` reloads an existing Parquet file and re-verifies the release
 invariants: exact column list/types, 404 rows, non-empty statements and
-solutions, 324 non-null Lean proofs, and consistency with ``data/metadata.jsonl``,
+solutions, 404 non-null Lean proofs, and consistency with ``data/metadata.jsonl``,
 ``data/index.json`` and ``data/lean_audit.json`` when those files are present.
 
 Dependencies (pandas + pyarrow) live in a gitignored virtualenv under
@@ -48,9 +48,9 @@ DEFAULT_INDEX = REPO_ROOT / "data" / "index.json"
 DEFAULT_AUDIT = REPO_ROOT / "data" / "lean_audit.json"
 
 # Release invariants. 404 problems (1959-2026, excluding cancelled 1980);
-# 324 sorry-free Lean 4 proofs as of the v1.0 release.
+# 404 sorry-free Lean 4 proofs as of the v1.0 release.
 EXPECTED_ROWS = 404
-EXPECTED_LEAN_PROOFS = 324
+EXPECTED_LEAN_PROOFS = 404
 EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.37.1"
 EXPECTED_LICENSE = "Apache-2.0"
 
@@ -1014,7 +1014,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if proofs != args.expected_lean_proofs:
             _fail(
                 f"metadata has {proofs} Lean proof(s), expected {args.expected_lean_proofs} "
-                "(the 404-problem release ships 324; override with --expected-lean-proofs "
+                "(the 404-problem release ships 404; override with --expected-lean-proofs "
                 "only for fixtures)"
             )
         table = build_table(rows)

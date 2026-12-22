@@ -8,64 +8,64 @@
   },
   "by_year": {
     "1959": {
-      "complete": 3,
-      "lean_proofs": 3,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1960": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 7,
+      "lean_proofs": 7,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 7,
       "solutions": 7,
       "statements": 7
     },
     "1961": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1962": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 7,
+      "lean_proofs": 7,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 7,
       "solutions": 7,
       "statements": 7
     },
     "1963": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1964": {
-      "complete": 3,
-      "lean_proofs": 3,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1965": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -80,10 +80,10 @@
       "statements": 6
     },
     "1967": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -98,10 +98,10 @@
       "statements": 6
     },
     "1969": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -116,10 +116,10 @@
       "statements": 6
     },
     "1971": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -134,10 +134,10 @@
       "statements": 6
     },
     "1973": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -152,28 +152,28 @@
       "statements": 6
     },
     "1975": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1976": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1977": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -197,10 +197,10 @@
       "statements": 6
     },
     "1981": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -215,73 +215,73 @@
       "statements": 6
     },
     "1983": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1984": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1985": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1986": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1987": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1988": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1989": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1990": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -296,19 +296,19 @@
       "statements": 6
     },
     "1992": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1993": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -332,28 +332,28 @@
       "statements": 6
     },
     "1996": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1997": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "1998": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -368,10 +368,10 @@
       "statements": 6
     },
     "2000": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -386,64 +386,64 @@
       "statements": 6
     },
     "2002": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2003": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2004": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2005": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2006": {
-      "complete": 3,
-      "lean_proofs": 3,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2007": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2008": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -458,28 +458,28 @@
       "statements": 6
     },
     "2010": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2011": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2012": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -494,28 +494,28 @@
       "statements": 6
     },
     "2014": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2015": {
-      "complete": 3,
-      "lean_proofs": 3,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2016": {
-      "complete": 3,
-      "lean_proofs": 3,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 3,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -530,46 +530,46 @@
       "statements": 6
     },
     "2018": {
-      "complete": 4,
-      "lean_proofs": 4,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 2,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2019": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2020": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2021": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
     },
     "2022": {
-      "complete": 5,
-      "lean_proofs": 5,
+      "complete": 6,
+      "lean_proofs": 6,
       "missing": 0,
-      "partial": 1,
+      "partial": 0,
       "problems": 6,
       "solutions": 6,
       "statements": 6
@@ -613,15 +613,15 @@
   },
   "counts": {
     "assets": 108,
-    "coverage": 0.80198,
-    "lean_proofs": 324,
+    "coverage": 1.0,
+    "lean_proofs": 404,
     "problems": 404,
     "solutions": 404,
     "statements": 404,
     "status": {
-      "complete": 324,
+      "complete": 404,
       "missing": 0,
-      "partial": 80
+      "partial": 0
     },
     "total_solution_count": 450,
     "years": 67
@@ -629,6 +629,8 @@
   "dataset": "IMO-dataset",
   "license": "Apache-2.0",
   "proof_sources": {
+    "compfiles_proofs": 324,
+    "imo_collections_proofs": 80,
     "mathlib_archive_proofs": 55,
     "primary": {
       "commit": "9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0",
@@ -637,12 +639,12 @@
     },
     "proofs_with_upstream_origins": 80,
     "source_url_hosts": {
-      "github.com": 324
+      "github.com": 404
     },
-    "theorem_declarations": 345,
-    "total_proofs": 324,
-    "unique_source_urls": 324,
-    "unique_theorem_names": 345,
+    "theorem_declarations": 425,
+    "total_proofs": 404,
+    "unique_source_urls": 404,
+    "unique_theorem_names": 425,
     "upstream_origin_counts": {
       "https://github.com/dwrensha/compfiles/pull/234": 1,
       "https://github.com/humanfia/imo2026": 5,

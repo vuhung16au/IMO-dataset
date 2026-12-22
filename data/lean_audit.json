@@ -6,39 +6,59 @@
   ],
   "axiom_audit": {
     "exit_code": 0,
-    "expected": 345,
+    "expected": 425,
     "lean_file": ".cache/lean_audit/AxiomAudit.lean",
     "missing": [],
     "ok": true,
     "output_file": ".cache/lean_audit/AxiomAudit.out",
     "parse_errors": [],
-    "parsed": 345
+    "parsed": 425
   },
   "build": {
     "exit_code": 0,
-    "file_count": 324,
+    "file_count": 404,
     "ok": true,
     "tail": [
-      "⚠ Replayed Problems.Y1991.p6",
-      "warning: problems/Problems/Y1991/p6.lean:151:39: Variable name `ha` is not explicitly referenced.",
-      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
-      "  [apply] _ha",
-      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
-      "⚠ Replayed Problems.Y2002.p5",
-      "warning: problems/Problems/Y2002/p5.lean:112:8: Variable name `x` is not explicitly referenced.",
-      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
-      "  [apply] _x",
-      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
-      "warning: problems/Problems/Y2002/p5.lean:112:19: Variable name `x` is not explicitly referenced.",
-      "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
-      "  [apply] _x",
-      "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "    {inst_1 : (a : α) → SMul M (β a)} {inst_2 : SMul M F} [self : IsSMulApply M F] (f : F) (n : M) (x : α),",
+      "    (n • f) x = n • f x",
+      "instead of",
+      "  ∀ {α : Type u_1} {M : Type u_2} {R : Type u_4} [inst : Zero M] [inst_1 : SMulZeroClass R M] (b : R) (v : α →₀ M)",
+      "    (a : α), (b • v) a = b • v a",
+      "Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).",
+      "warning: problems/Problems/Y2016/p3.lean:1228:20: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead",
+      "Note: The updated constant has a different type:",
+      "  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}",
+      "    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x",
+      "instead of",
+      "  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a",
+      "Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).",
+      "warning: problems/Problems/Y2016/p3.lean:1228:39: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead",
+      "Note: The updated constant has a different type:",
+      "  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}",
+      "    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x",
+      "instead of",
+      "  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a",
+      "Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).",
+      "warning: problems/Problems/Y2016/p3.lean:1236:18: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead",
+      "Note: The updated constant has a different type:",
+      "  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}",
+      "    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x",
+      "instead of",
+      "  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a",
+      "Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).",
+      "warning: problems/Problems/Y2016/p3.lean:1236:37: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead",
+      "Note: The updated constant has a different type:",
+      "  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}",
+      "    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x",
+      "instead of",
+      "  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a",
+      "Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).",
       "⚠ Replayed Problems.Y2023.p3",
       "warning: problems/Problems/Y2023/p3.lean:47:28: Variable name `hk` is not explicitly referenced.",
       "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
       "  [apply] _hk",
       "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
-      "Build completed successfully (19097 jobs)."
+      "Build completed successfully (19257 jobs)."
     ],
     "target": "Problems"
   },
@@ -58,6 +78,18 @@
         "issues": [],
         "ok": true
       },
+      "problems/1959/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1959/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1959/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1960/p1.lean": {
         "issues": [],
         "ok": true
@@ -70,7 +102,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/1960/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1960/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1960/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1960/p7.lean": {
         "issues": [],
         "ok": true
       },
@@ -87,6 +131,10 @@
         "ok": true
       },
       "problems/1961/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1961/p5.lean": {
         "issues": [],
         "ok": true
       },
@@ -110,11 +158,27 @@
         "issues": [],
         "ok": true
       },
+      "problems/1962/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1962/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1962/p7.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1963/p1.lean": {
         "issues": [],
         "ok": true
       },
       "problems/1963/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1963/p3.lean": {
         "issues": [],
         "ok": true
       },
@@ -138,7 +202,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/1964/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1964/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1964/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1964/p6.lean": {
         "issues": [],
         "ok": true
       },
@@ -150,7 +226,15 @@
         "issues": [],
         "ok": true
       },
+      "problems/1965/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1965/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1965/p5.lean": {
         "issues": [],
         "ok": true
       },
@@ -182,11 +266,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/1967/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1967/p2.lean": {
         "issues": [],
         "ok": true
       },
       "problems/1967/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1967/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -234,6 +326,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1969/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1969/p5.lean": {
         "issues": [],
         "ok": true
@@ -275,6 +371,10 @@
         "ok": true
       },
       "problems/1971/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1971/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -322,6 +422,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1973/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1973/p5.lean": {
         "issues": [],
         "ok": true
@@ -362,6 +466,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1975/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1975/p4.lean": {
         "issues": [],
         "ok": true
@@ -371,6 +479,10 @@
         "ok": true
       },
       "problems/1975/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1976/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -391,6 +503,10 @@
         "ok": true
       },
       "problems/1976/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1977/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -478,6 +594,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1981/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1981/p6.lean": {
         "issues": [],
         "ok": true
@@ -510,6 +630,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1983/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1983/p3.lean": {
         "issues": [],
         "ok": true
@@ -538,7 +662,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/1984/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1984/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1984/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1985/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -551,6 +687,10 @@
         "ok": true
       },
       "problems/1985/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1985/p5.lean": {
         "issues": [],
         "ok": true
       },
@@ -570,6 +710,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1986/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1986/p5.lean": {
         "issues": [],
         "ok": true
@@ -579,6 +723,10 @@
         "ok": true
       },
       "problems/1987/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1987/p2.lean": {
         "issues": [],
         "ok": true
       },
@@ -614,6 +762,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1988/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1988/p6.lean": {
         "issues": [],
         "ok": true
@@ -622,7 +774,15 @@
         "issues": [],
         "ok": true
       },
+      "problems/1989/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1989/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1989/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -631,6 +791,10 @@
         "ok": true
       },
       "problems/1989/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1990/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -647,6 +811,10 @@
         "ok": true
       },
       "problems/1990/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1990/p6.lean": {
         "issues": [],
         "ok": true
       },
@@ -686,6 +854,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1992/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1992/p5.lean": {
         "issues": [],
         "ok": true
@@ -695,6 +867,10 @@
         "ok": true
       },
       "problems/1993/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1993/p2.lean": {
         "issues": [],
         "ok": true
       },
@@ -766,6 +942,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1996/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1996/p3.lean": {
         "issues": [],
         "ok": true
@@ -774,7 +954,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/1996/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1996/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1997/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1997/p2.lean": {
         "issues": [],
         "ok": true
       },
@@ -794,6 +986,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/1998/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/1998/p2.lean": {
         "issues": [],
         "ok": true
@@ -803,6 +999,10 @@
         "ok": true
       },
       "problems/1998/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/1998/p5.lean": {
         "issues": [],
         "ok": true
       },
@@ -834,6 +1034,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2000/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2000/p2.lean": {
         "issues": [],
         "ok": true
@@ -847,6 +1051,10 @@
         "ok": true
       },
       "problems/2000/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2000/p6.lean": {
         "issues": [],
         "ok": true
       },
@@ -878,6 +1086,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2002/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2002/p3.lean": {
         "issues": [],
         "ok": true
@@ -890,6 +1102,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2002/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2003/p1.lean": {
         "issues": [],
         "ok": true
@@ -898,11 +1114,23 @@
         "issues": [],
         "ok": true
       },
+      "problems/2003/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2003/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2003/p5.lean": {
         "issues": [],
         "ok": true
       },
       "problems/2003/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2004/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -918,7 +1146,15 @@
         "issues": [],
         "ok": true
       },
+      "problems/2004/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2004/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2005/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -934,7 +1170,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/2005/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2005/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2006/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2006/p2.lean": {
         "issues": [],
         "ok": true
       },
@@ -950,11 +1198,23 @@
         "issues": [],
         "ok": true
       },
+      "problems/2006/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2007/p1.lean": {
         "issues": [],
         "ok": true
       },
+      "problems/2007/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2007/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2007/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -963,6 +1223,10 @@
         "ok": true
       },
       "problems/2007/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2008/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -979,6 +1243,10 @@
         "ok": true
       },
       "problems/2008/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2008/p6.lean": {
         "issues": [],
         "ok": true
       },
@@ -1010,7 +1278,15 @@
         "issues": [],
         "ok": true
       },
+      "problems/2010/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2010/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2010/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -1026,6 +1302,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2011/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2011/p3.lean": {
         "issues": [],
         "ok": true
@@ -1035,6 +1315,14 @@
         "ok": true
       },
       "problems/2011/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2011/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2012/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -1090,6 +1378,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2014/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2014/p4.lean": {
         "issues": [],
         "ok": true
@@ -1102,7 +1394,19 @@
         "issues": [],
         "ok": true
       },
+      "problems/2015/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2015/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2015/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2015/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -1114,7 +1418,15 @@
         "issues": [],
         "ok": true
       },
+      "problems/2016/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2016/p2.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2016/p3.lean": {
         "issues": [],
         "ok": true
       },
@@ -1123,6 +1435,10 @@
         "ok": true
       },
       "problems/2016/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2016/p6.lean": {
         "issues": [],
         "ok": true
       },
@@ -1150,6 +1466,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2018/p1.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2018/p2.lean": {
         "issues": [],
         "ok": true
@@ -1163,6 +1483,10 @@
         "ok": true
       },
       "problems/2018/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2018/p6.lean": {
         "issues": [],
         "ok": true
       },
@@ -1183,6 +1507,14 @@
         "ok": true
       },
       "problems/2019/p5.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2019/p6.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2020/p1.lean": {
         "issues": [],
         "ok": true
       },
@@ -1218,6 +1550,10 @@
         "issues": [],
         "ok": true
       },
+      "problems/2021/p4.lean": {
+        "issues": [],
+        "ok": true
+      },
       "problems/2021/p5.lean": {
         "issues": [],
         "ok": true
@@ -1235,6 +1571,10 @@
         "ok": true
       },
       "problems/2022/p3.lean": {
+        "issues": [],
+        "ok": true
+      },
+      "problems/2022/p4.lean": {
         "issues": [],
         "ok": true
       },
@@ -1343,14 +1683,14 @@
         "ok": true
       }
     },
-    "files_scanned": 324,
+    "files_scanned": 404,
     "issues": [],
     "missing_declarations": [],
     "missing_files": [],
     "ok": true,
     "path_id_mismatches": [],
     "sorry_admit_hits": [],
-    "theorems_expected": 345,
+    "theorems_expected": 425,
     "toolchain": {
       "actual": "leanprover/lean4:v4.37.1",
       "expected": "leanprover/lean4:v4.37.1",
@@ -1361,18 +1701,18 @@
   "summary": {
     "all_ok": true,
     "axiom_counts": {
-      "Classical.choice": 341,
-      "Quot.sound": 341,
-      "propext": 345
+      "Classical.choice": 421,
+      "Quot.sound": 421,
+      "propext": 425
     },
     "axioms_used": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "files": 324,
-    "theorems": 345,
-    "theorems_audited": 345,
+    "files": 404,
+    "theorems": 425,
+    "theorems_audited": 425,
     "violations": []
   },
   "theorems": {
@@ -1430,6 +1770,33 @@
       "lean_path": "problems/1959/p3.lean",
       "ok": true
     },
+    "Imo1959P4.imo_1959_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p4.lean",
+      "ok": true
+    },
+    "Imo1959P5.imo_1959_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p5.lean",
+      "ok": true
+    },
+    "Imo1959P6.imo_1959_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1959/p6.lean",
+      "ok": true
+    },
     "Imo1960P1.imo1960_p1": {
       "axioms": [
         "propext",
@@ -1448,6 +1815,15 @@
       "lean_path": "problems/1960/p3.lean",
       "ok": true
     },
+    "Imo1960P4.imo_1960_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p4.lean",
+      "ok": true
+    },
     "Imo1960P5.imo1960_p5": {
       "axioms": [
         "propext",
@@ -1455,6 +1831,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1960/p5.lean",
+      "ok": true
+    },
+    "Imo1960P6.imo_1960_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p6.lean",
+      "ok": true
+    },
+    "Imo1960P7.imo_1960_p7": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1960/p7.lean",
       "ok": true
     },
     "Imo1960Q2.imo1960_p2": {
@@ -1520,6 +1914,15 @@
       "lean_path": "problems/1961/p4.lean",
       "ok": true
     },
+    "Imo1961P5.imo_1961_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1961/p5.lean",
+      "ok": true
+    },
     "Imo1961P6.imo1961_p6": {
       "axioms": [
         "propext",
@@ -1565,6 +1968,33 @@
       "lean_path": "problems/1962/p4.lean",
       "ok": true
     },
+    "Imo1962P5.imo_1962_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p5.lean",
+      "ok": true
+    },
+    "Imo1962P6.imo_1962_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p6.lean",
+      "ok": true
+    },
+    "Imo1962P7.imo_1962_p7": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1962/p7.lean",
+      "ok": true
+    },
     "Imo1963P1.imo1963_p1": {
       "axioms": [
         "propext",
@@ -1581,6 +2011,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1963/p2.lean",
+      "ok": true
+    },
+    "Imo1963P3.imo_1963_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1963/p3.lean",
       "ok": true
     },
     "Imo1963P4.imo1963_p4": {
@@ -1633,6 +2072,15 @@
       "lean_path": "problems/1964/p2.lean",
       "ok": true
     },
+    "Imo1964P3.imo_1964_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1964/p3.lean",
+      "ok": true
+    },
     "Imo1964P4.imo1964_p4": {
       "axioms": [
         "propext",
@@ -1640,6 +2088,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1964/p4.lean",
+      "ok": true
+    },
+    "Imo1964P5.imo_1964_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1964/p5.lean",
+      "ok": true
+    },
+    "Imo1964P6.imo_1964_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1964/p6.lean",
       "ok": true
     },
     "Imo1965P1.imo1965_p1": {
@@ -1660,6 +2126,15 @@
       "lean_path": "problems/1965/p2.lean",
       "ok": true
     },
+    "Imo1965P3.imo_1965_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1965/p3.lean",
+      "ok": true
+    },
     "Imo1965P4.imo1965_p4": {
       "axioms": [
         "propext",
@@ -1667,6 +2142,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1965/p4.lean",
+      "ok": true
+    },
+    "Imo1965P5.imo_1965_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1965/p5.lean",
       "ok": true
     },
     "Imo1965P6.imo1965_p6": {
@@ -1732,6 +2216,15 @@
       "lean_path": "problems/1966/p6.lean",
       "ok": true
     },
+    "Imo1967P1.imo_1967_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1967/p1.lean",
+      "ok": true
+    },
     "Imo1967P2.imo1967_p2": {
       "axioms": [
         "propext",
@@ -1748,6 +2241,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1967/p3.lean",
+      "ok": true
+    },
+    "Imo1967P4.imo_1967_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1967/p4.lean",
       "ok": true
     },
     "Imo1967P5.imo1967_p5": {
@@ -1858,6 +2360,15 @@
       "lean_path": "problems/1969/p3.lean",
       "ok": true
     },
+    "Imo1969P4.imo_1969_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1969/p4.lean",
+      "ok": true
+    },
     "Imo1969P5.imo1969_p5": {
       "axioms": [
         "propext",
@@ -1955,6 +2466,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1971/p3.lean",
+      "ok": true
+    },
+    "Imo1971P4.imo_1971_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1971/p4.lean",
       "ok": true
     },
     "Imo1971P5.imo1971_p5": {
@@ -2056,6 +2576,15 @@
       "lean_path": "problems/1973/p3.lean",
       "ok": true
     },
+    "Imo1973P4.imo_1973_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1973/p4.lean",
+      "ok": true
+    },
     "Imo1973P5.imo1973_p5": {
       "axioms": [
         "propext",
@@ -2146,6 +2675,15 @@
       "lean_path": "problems/1975/p2.lean",
       "ok": true
     },
+    "Imo1975P3.imo_1975_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1975/p3.lean",
+      "ok": true
+    },
     "Imo1975P4.imo1975_p4": {
       "axioms": [
         "propext",
@@ -2171,6 +2709,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1975/p6.lean",
+      "ok": true
+    },
+    "Imo1976P1.imo_1976_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1976/p1.lean",
       "ok": true
     },
     "Imo1976P2.imo1976_p2": {
@@ -2216,6 +2763,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1976/p6.lean",
+      "ok": true
+    },
+    "Imo1977P1.imo_1977_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1977/p1.lean",
       "ok": true
     },
     "Imo1977P2.imo1977_p2": {
@@ -2407,6 +2963,15 @@
       "lean_path": "problems/1981/p4.lean",
       "ok": true
     },
+    "Imo1981P5.imo_1981_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1981/p5.lean",
+      "ok": true
+    },
     "Imo1981P6.imo1981_p6": {
       "axioms": [
         "propext",
@@ -2488,6 +3053,15 @@
       "lean_path": "problems/1983/p1.lean",
       "ok": true
     },
+    "Imo1983P2.imo_1983_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1983/p2.lean",
+      "ok": true
+    },
     "Imo1983P3.imo1983_p3": {
       "axioms": [
         "propext",
@@ -2549,6 +3123,24 @@
       "lean_path": "problems/1984/p3.lean",
       "ok": true
     },
+    "Imo1984P4.imo_1984_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1984/p4.lean",
+      "ok": true
+    },
+    "Imo1984P5.imo_1984_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1984/p5.lean",
+      "ok": true
+    },
     "Imo1984P6.imo1984_p6": {
       "axioms": [
         "propext",
@@ -2556,6 +3148,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1984/p6.lean",
+      "ok": true
+    },
+    "Imo1985P1.imo_1985_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1985/p1.lean",
       "ok": true
     },
     "Imo1985P2.imo1985_p2": {
@@ -2583,6 +3184,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1985/p4.lean",
+      "ok": true
+    },
+    "Imo1985P5.imo_1985_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1985/p5.lean",
       "ok": true
     },
     "Imo1985P6.imo1985_p6": {
@@ -2621,6 +3231,15 @@
       "lean_path": "problems/1986/p3.lean",
       "ok": true
     },
+    "Imo1986P4.imo_1986_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1986/p4.lean",
+      "ok": true
+    },
     "Imo1986P5.imo1986_p5": {
       "axioms": [
         "propext",
@@ -2646,6 +3265,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1987/p1.lean",
+      "ok": true
+    },
+    "Imo1987P2.imo_1987_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1987/p2.lean",
       "ok": true
     },
     "Imo1987P3.imo1987_p3": {
@@ -2720,6 +3348,15 @@
       "lean_path": "problems/1988/p4.lean",
       "ok": true
     },
+    "Imo1988P5.imo_1988_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1988/p5.lean",
+      "ok": true
+    },
     "Imo1988P6.imo1988_p6": {
       "axioms": [
         "propext",
@@ -2738,6 +3375,15 @@
       "lean_path": "problems/1989/p1.lean",
       "ok": true
     },
+    "Imo1989P2.imo_1989_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1989/p2.lean",
+      "ok": true
+    },
     "Imo1989P3.imo1989_p3": {
       "axioms": [
         "propext",
@@ -2745,6 +3391,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1989/p3.lean",
+      "ok": true
+    },
+    "Imo1989P4.imo_1989_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1989/p4.lean",
       "ok": true
     },
     "Imo1989P5.imo1989_p5": {
@@ -2763,6 +3418,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1989/p6.lean",
+      "ok": true
+    },
+    "Imo1990P1.imo_1990_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1990/p1.lean",
       "ok": true
     },
     "Imo1990P2.imo1990_p2": {
@@ -2799,6 +3463,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1990/p5.lean",
+      "ok": true
+    },
+    "Imo1990P6.imo_1990_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1990/p6.lean",
       "ok": true
     },
     "Imo1991P1.imo1991_p1": {
@@ -2882,6 +3555,15 @@
       "lean_path": "problems/1992/p3.lean",
       "ok": true
     },
+    "Imo1992P4.imo_1992_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1992/p4.lean",
+      "ok": true
+    },
     "Imo1992P5.imo1992_p5": {
       "axioms": [
         "propext",
@@ -2907,6 +3589,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1993/p1.lean",
+      "ok": true
+    },
+    "Imo1993P2.imo_1993_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1993/p2.lean",
       "ok": true
     },
     "Imo1993P3.imo1993_p3": {
@@ -3105,6 +3796,15 @@
       "lean_path": "problems/1996/p1.lean",
       "ok": true
     },
+    "Imo1996P2.imo_1996_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p2.lean",
+      "ok": true
+    },
     "Imo1996P3.imo1996_p3": {
       "axioms": [
         "propext",
@@ -3123,6 +3823,15 @@
       "lean_path": "problems/1996/p4.lean",
       "ok": true
     },
+    "Imo1996P5.imo_1996_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1996/p5.lean",
+      "ok": true
+    },
     "Imo1996P6.imo1996_p6": {
       "axioms": [
         "propext",
@@ -3130,6 +3839,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1996/p6.lean",
+      "ok": true
+    },
+    "Imo1997P1.imo_1997_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1997/p1.lean",
+      "ok": true
+    },
+    "Imo1997P2.imo_1997_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1997/p2.lean",
       "ok": true
     },
     "Imo1997P3.imo1997_p3": {
@@ -3168,6 +3895,15 @@
       "lean_path": "problems/1997/p6.lean",
       "ok": true
     },
+    "Imo1998P1.imo_1998_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1998/p1.lean",
+      "ok": true
+    },
     "Imo1998P2.imo1998_p2": {
       "axioms": [
         "propext",
@@ -3193,6 +3929,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/1998/p4.lean",
+      "ok": true
+    },
+    "Imo1998P5.imo_1998_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/1998/p5.lean",
       "ok": true
     },
     "Imo1998P6.imo1998_p6": {
@@ -3258,6 +4003,15 @@
       "lean_path": "problems/1999/p6.lean",
       "ok": true
     },
+    "Imo2000P1.imo_2000_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2000/p1.lean",
+      "ok": true
+    },
     "Imo2000P2.imo2000_p2": {
       "axioms": [
         "propext",
@@ -3292,6 +4046,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2000/p5.lean",
+      "ok": true
+    },
+    "Imo2000P6.imo_2000_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2000/p6.lean",
       "ok": true
     },
     "Imo2001P1.imo2001_p1": {
@@ -3357,6 +4120,15 @@
       "lean_path": "problems/2002/p1.lean",
       "ok": true
     },
+    "Imo2002P2.imo_2002_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2002/p2.lean",
+      "ok": true
+    },
     "Imo2002P3.imo2002_p3": {
       "axioms": [
         "propext",
@@ -3384,6 +4156,15 @@
       "lean_path": "problems/2002/p5.lean",
       "ok": true
     },
+    "Imo2002P6.imo_2002_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2002/p6.lean",
+      "ok": true
+    },
     "Imo2003P1.imo2003_p1": {
       "axioms": [
         "propext",
@@ -3400,6 +4181,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2003/p2.lean",
+      "ok": true
+    },
+    "Imo2003P3.imo_2003_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p3.lean",
+      "ok": true
+    },
+    "Imo2003P4.imo_2003_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2003/p4.lean",
       "ok": true
     },
     "Imo2003P5.imo2003_p5": {
@@ -3429,6 +4228,15 @@
       "lean_path": "problems/2003/p6.lean",
       "ok": true
     },
+    "Imo2004P1.imo_2004_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2004/p1.lean",
+      "ok": true
+    },
     "Imo2004P2.imo2004_p2": {
       "axioms": [
         "propext",
@@ -3456,6 +4264,15 @@
       "lean_path": "problems/2004/p4.lean",
       "ok": true
     },
+    "Imo2004P5.imo_2004_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2004/p5.lean",
+      "ok": true
+    },
     "Imo2004P6.imo2004_p6": {
       "axioms": [
         "propext",
@@ -3463,6 +4280,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2004/p6.lean",
+      "ok": true
+    },
+    "Imo2005P1.imo_2005_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2005/p1.lean",
       "ok": true
     },
     "Imo2005P2.imo2005_p2": {
@@ -3492,6 +4318,15 @@
       "lean_path": "problems/2005/p4.lean",
       "ok": true
     },
+    "Imo2005P5.imo_2005_p5": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2005/p5.lean",
+      "ok": true
+    },
     "Imo2005P6.imo2005_p6": {
       "axioms": [
         "propext",
@@ -3499,6 +4334,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2005/p6.lean",
+      "ok": true
+    },
+    "Imo2006P1.imo_2006_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2006/p1.lean",
+      "ok": true
+    },
+    "Imo2006P2.imo_2006_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2006/p2.lean",
       "ok": true
     },
     "Imo2006P3.imo2006_p3": {
@@ -3528,6 +4381,15 @@
       "lean_path": "problems/2006/p5.lean",
       "ok": true
     },
+    "Imo2006P6.imo_2006_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2006/p6.lean",
+      "ok": true
+    },
     "Imo2007P1.imo2007_p1a": {
       "axioms": [
         "propext",
@@ -3546,6 +4408,15 @@
       "lean_path": "problems/2007/p1.lean",
       "ok": true
     },
+    "Imo2007P2.imo_2007_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p2.lean",
+      "ok": true
+    },
     "Imo2007P3.imo2007_p3": {
       "axioms": [
         "propext",
@@ -3553,6 +4424,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2007/p3.lean",
+      "ok": true
+    },
+    "Imo2007P4.imo_2007_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2007/p4.lean",
       "ok": true
     },
     "Imo2007P5.imo2007_p5": {
@@ -3571,6 +4451,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2007/p6.lean",
+      "ok": true
+    },
+    "Imo2008P1.imo_2008_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p1.lean",
       "ok": true
     },
     "Imo2008P2.imo2008_p2a": {
@@ -3616,6 +4505,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2008/p5.lean",
+      "ok": true
+    },
+    "Imo2008P6.imo_2008_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2008/p6.lean",
       "ok": true
     },
     "Imo2009P1.imo2009_p1": {
@@ -3681,6 +4579,15 @@
       "lean_path": "problems/2010/p1.lean",
       "ok": true
     },
+    "Imo2010P2.imo_2010_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2010/p2.lean",
+      "ok": true
+    },
     "Imo2010P3.imo2010_p3": {
       "axioms": [
         "propext",
@@ -3688,6 +4595,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2010/p3.lean",
+      "ok": true
+    },
+    "Imo2010P4.imo_2010_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2010/p4.lean",
       "ok": true
     },
     "Imo2010P5.imo2010_p5": {
@@ -3717,6 +4633,15 @@
       "lean_path": "problems/2011/p1.lean",
       "ok": true
     },
+    "Imo2011P2.imo_2011_p2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2011/p2.lean",
+      "ok": true
+    },
     "Imo2011P3.imo2011_p3": {
       "axioms": [
         "propext",
@@ -3742,6 +4667,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2011/p5.lean",
+      "ok": true
+    },
+    "Imo2011P6.imo_2011_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2011/p6.lean",
+      "ok": true
+    },
+    "Imo2012P1.imo_2012_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2012/p1.lean",
       "ok": true
     },
     "Imo2012P2.imo2012_p2": {
@@ -3870,6 +4813,15 @@
       "lean_path": "problems/2014/p2.lean",
       "ok": true
     },
+    "Imo2014P3.imo_2014_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2014/p3.lean",
+      "ok": true
+    },
     "Imo2014P4.imo2014_p4": {
       "axioms": [
         "propext",
@@ -3897,6 +4849,15 @@
       "lean_path": "problems/2014/p6.lean",
       "ok": true
     },
+    "Imo2015P1.imo_2015_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2015/p1.lean",
+      "ok": true
+    },
     "Imo2015P2.imo2015_p2": {
       "axioms": [
         "propext",
@@ -3904,6 +4865,24 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2015/p2.lean",
+      "ok": true
+    },
+    "Imo2015P3.imo_2015_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2015/p3.lean",
+      "ok": true
+    },
+    "Imo2015P4.imo_2015_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2015/p4.lean",
       "ok": true
     },
     "Imo2015P5.imo2015_p5": {
@@ -3924,6 +4903,15 @@
       "lean_path": "problems/2015/p6.lean",
       "ok": true
     },
+    "Imo2016P1.imo_2016_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2016/p1.lean",
+      "ok": true
+    },
     "Imo2016P2.imo2016_p2": {
       "axioms": [
         "propext",
@@ -3931,6 +4919,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2016/p2.lean",
+      "ok": true
+    },
+    "Imo2016P3.imo_2016_p3": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2016/p3.lean",
       "ok": true
     },
     "Imo2016P4.imo2016_p4": {
@@ -3949,6 +4946,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2016/p5.lean",
+      "ok": true
+    },
+    "Imo2016P6.imo_2016_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2016/p6.lean",
       "ok": true
     },
     "Imo2017P1.imo2017_p1": {
@@ -4005,6 +5011,15 @@
       "lean_path": "problems/2017/p6.lean",
       "ok": true
     },
+    "Imo2018P1.imo_2018_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2018/p1.lean",
+      "ok": true
+    },
     "Imo2018P2.imo2018_p2": {
       "axioms": [
         "propext",
@@ -4039,6 +5054,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2018/p5.lean",
+      "ok": true
+    },
+    "Imo2018P6.imo_2018_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2018/p6.lean",
       "ok": true
     },
     "Imo2019P1.imo2019_p1": {
@@ -4104,6 +5128,24 @@
       "lean_path": "problems/2019/p5.lean",
       "ok": true
     },
+    "Imo2019P6.imo_2019_p6": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2019/p6.lean",
+      "ok": true
+    },
+    "Imo2020P1.imo_2020_p1": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2020/p1.lean",
+      "ok": true
+    },
     "Imo2020P3.imo2020_p3": {
       "axioms": [
         "propext",
@@ -4167,6 +5209,15 @@
       "lean_path": "problems/2021/p3.lean",
       "ok": true
     },
+    "Imo2021P4.imo_2021_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2021/p4.lean",
+      "ok": true
+    },
     "Imo2021P5.imo2021_p5": {
       "axioms": [
         "propext",
@@ -4210,6 +5261,15 @@
         "Quot.sound"
       ],
       "lean_path": "problems/2022/p3.lean",
+      "ok": true
+    },
+    "Imo2022P4.imo_2022_p4": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_path": "problems/2022/p4.lean",
       "ok": true
     },
     "Imo2022P5.imo2022_p5": {

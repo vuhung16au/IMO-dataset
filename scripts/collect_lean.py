@@ -580,6 +580,17 @@ def harvest(dry_run: bool = False, write_shim: bool = True, refresh: bool = Fals
     if not candidates:
         raise RuntimeError(f"no Imo*.lean files found under {compfiles_dir}")
 
+    # Entries for proofs that are not from compfiles (earlier manual completions
+    # or other upstream sources) must survive a re-harvest.
+    prior_entries: Dict[str, Dict[str, Any]] = {}
+    if LEAN_SOURCES_PATH.exists():
+        try:
+            prior_doc = json.loads(LEAN_SOURCES_PATH.read_text(encoding="utf-8"))
+            if isinstance(prior_doc.get("entries"), dict):
+                prior_entries = prior_doc["entries"]
+        except (OSError, json.JSONDecodeError):
+            prior_entries = {}
+
     entries: Dict[str, Dict[str, Any]] = {}
     problem_ids: List[Tuple[int, int]] = []
     names_seen: Dict[str, str] = {}
@@ -645,9 +656,28 @@ def harvest(dry_run: bool = False, write_shim: bool = True, refresh: bool = Fals
         problem_ids.append((year, number))
         total_theorems += len(info["theorem_names"])
 
+    # Carry over any non-compfiles proof entries whose canonical file exists.
+    for pid, prior_entry in prior_entries.items():
+        if pid in entries or not isinstance(prior_entry, dict):
+            continue
+        lean_rel = prior_entry.get("lean_path") or ""
+        if lean_rel and (REPO_ROOT / lean_rel).is_file():
+            entries[pid] = prior_entry
+
     problem_ids.sort()
+    disk_problem_ids: set[Tuple[int, int]] = set(problem_ids)
+    for year in IMO_YEARS:
+        year_dir = PROBLEMS_DIR / str(year)
+        if not year_dir.is_dir():
+            continue
+        for path in year_dir.glob("p*.lean"):
+            match = re.fullmatch(r"p(\d+)\.lean", path.name)
+            if match and 1 <= int(match.group(1)) <= problem_count(year):
+                disk_problem_ids.add((year, int(match.group(1))))
+    all_problem_ids = sorted(disk_problem_ids)
+
     shim_info = (
-        write_build_shim(problem_ids, dry_run=dry_run)
+        write_build_shim(all_problem_ids, dry_run=dry_run)
         if write_shim
         else {"skipped": True}
     )
@@ -663,10 +693,14 @@ def harvest(dry_run: bool = False, write_shim: bool = True, refresh: bool = Fals
         "entries": dict(sorted(entries.items())),
         "summary": {
             "proof_files": len(entries),
-            "theorem_declarations": total_theorems,
+            "theorem_declarations": sum(
+                len(e.get("theorem_names", [])) for e in entries.values()
+            ),
+            "compfiles_proof_files": len(problem_ids),
+            "extra_proof_files": len(entries) - len(problem_ids),
             "source_candidates": len(candidates),
             "skipped_non_imo_files": skipped,
-            "years_covered": sorted({y for y, _ in problem_ids}),
+            "years_covered": sorted({y for y, _ in all_problem_ids}),
             "theorem_renames": _theorem_rename_summary(),
             "locally_patched_files": sorted(
                 pid for pid, e in entries.items() if e["local_patches"]
