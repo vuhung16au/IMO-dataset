@@ -288,6 +288,11 @@ The 324 proof files live in `problems/YYYY/pX.lean` and are compiled together by
 (numeric directory names are mapped to Lean modules `Problems.Y####.pX` via
 symlinks in `problems/Problems/`).
 
+> **Note:** the Hugging Face mirror stores regular files only, so the
+> `problems/Problems/Y####` symlinks exist only in the GitHub repository.
+> Clone the GitHub repository to run `lake build Problems`; this does not
+> affect the Parquet artifact or the proof sources.
+
 ### Checking the proofs yourself
 
 ```bash
