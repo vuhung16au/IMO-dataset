@@ -1,9 +1,12 @@
 /-
-Original formalization for IMO-dataset (Apache-2.0).
-Copyright (c) 2026 Vu Hung Nguyen.
+Ported from vuhung16au/fpt-deekseek (IMO-Collections),
+`maths/IMO-Collections/lean4/IMO2006/P6.lean`, commit f20261750f660e80531de75f211f588a4eba8547.
+IMO-Collections is the dataset author's private companion formalization
+project; used here with the author's permission under the dataset's
+Apache-2.0 license.
 
-Lean 4.37.1 adaptations: three `rw [subdivPt]` replaced by `simp only [subdivPt]`;
-an explicit `{m : ℕ}` binder added to `subdivPt_hdir`.
+Local edits: namespace `IMO2006P6` -> `Imo2006P6`; `public theorem main`
+-> `public theorem imo_2006_p6`; this provenance header added.
 -/
 
 module

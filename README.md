@@ -42,7 +42,7 @@ coverage reports.
 
 - **Hugging Face:** [`vuhung/IMO-dataset`](https://huggingface.co/datasets/vuhung/IMO-dataset)
 - **GitHub:** [`vuhung16au/IMO-dataset`](https://github.com/vuhung16au/IMO-dataset)
-- **Release artifact:** [`data/train.parquet`](data/train.parquet) — 404 rows × 19 columns, 1.91 MiB (1,998,014 bytes)
+- **Release artifact:** [`data/train.parquet`](data/train.parquet) — 404 rows × 19 columns, 1.91 MiB (1,999,795 bytes)
 
 ## Contents
 
@@ -89,12 +89,12 @@ benchmarks, and cross-edition study of IMO statements and solutions.
   proofs, joined by a stable `id` (`imo_YYYY_pX`).
 - **Traceable provenance** — statements and solution references carry their
   source URLs, and every proof has a provenance entry in
-  [`data/lean_sources.json`](data/lean_sources.json): the 324 compfiles ports
-  record their pinned upstream path and commit, while the 80
-  **author-supplied original IMO-dataset formalizations** (Apache-2.0)
-  record `origin: "imo-dataset-original"` and a self-referential
-  `source_path` / `source_url` at `problems/YYYY/pX.lean`. Figure provenance
-  is attributed at collection level in [`NOTICE`](NOTICE); every ported Lean
+  [`data/lean_sources.json`](data/lean_sources.json): 324 proofs come from
+  public [dwrensha/compfiles](https://github.com/dwrensha/compfiles) at a
+  pinned commit, and 80 are ported with the author's permission from the
+  dataset author's private IMO-Collections companion repository (the
+  recorded upstream URL is not publicly reachable). Figure provenance is
+  attributed at collection level in [`NOTICE`](NOTICE); every ported Lean
   file preserves its upstream copyright/licence header where one is present
   and adds a port note.
 - **Verified without gaps** — all 404 proof files build under the pinned
@@ -113,11 +113,11 @@ benchmarks, and cross-edition study of IMO statements and solutions.
 | Problem statements (`pX.tex`) | 404 / 404 (100%) | bare LaTeX fragments |
 | Solution files (`sX.tex`) | 404 / 404 (100%) | 450 distinct solutions: 360×1, 42×2, 2×3 |
 | Lean 4 proofs (`pX.lean`) | 404 / 404 (100%) | 425 theorem declarations, all audited; `status: complete` |
-| Theorem declarations | 425 | 345 from 324 compfiles proofs + 80 from 80 author-supplied original formalizations |
+| Theorem declarations | 425 | 345 from 324 compfiles proofs + 80 from 80 one-theorem IMO-Collections ports |
 | Problems without a Lean proof | 0 | no `partial` or `missing` records |
 | Assets | 108 files | 106 Asymptote `.asy`, 1 TikZ `.tex`, 1 PNG; across 73 problems |
 | Solution references | 446 | 180 Evan Chen notes + 266 Kalva; 42 problems cite both |
-| Training rows | 404 | [`data/train.parquet`](data/train.parquet), 19 columns, 1.91 MiB (1,998,014 bytes) |
+| Training rows | 404 | [`data/train.parquet`](data/train.parquet), 19 columns, 1.91 MiB (1,999,795 bytes) |
 
 Coverage is **100% for every one of the 67 editions**. See
 [`coverage.md`](coverage.md) for the by-year table and
@@ -131,8 +131,8 @@ axiom audit (standard axioms only, no `sorryAx`); see
 
 **Topic labels** are a coarse heuristic assigned from the upstream compfiles
 tags (not an official classification); `topic` is `null` when no reliable label
-was available (84 problems: the 80 author-supplied original formalizations,
-which carry no compfiles tag, plus 4 compfiles proofs whose tag list is empty):
+was available (84 problems: the 80 IMO-Collections ports, which carry no
+compfiles tag, plus 4 compfiles proofs whose tag list is empty):
 
 | Topic | Problems |
 | --- | ---: |
@@ -171,6 +171,7 @@ IMO-dataset/
 │   ├── fetch_solutions.py          # raw solution references → .cache/raw_solutions/
 │   ├── normalize_latex.py          # normalized references + figures → .cache/normalized_solutions/
 │   ├── collect_lean.py             # port compfiles proofs → problems/YYYY/pX.lean, data/lean_sources.json
+│   ├── port_imo_collections.py     # port/validate the 80 IMO-Collections proofs (needs private checkout)
 │   ├── verify_lean.py              # static scan + lake build + #print axioms audit → data/lean_audit.json
 │   ├── build_manifest.py           # data/metadata.jsonl, data/index.json, coverage.{json,md}
 │   ├── validate_dataset.py         # validation gates (problems, solutions, lean, manifest, coverage)
@@ -180,14 +181,16 @@ IMO-dataset/
 │   ├── index.json                  # aggregate statistics and by-year/topic breakdowns
 │   ├── lean_sources.json           # per-proof provenance (404 entries)
 │   ├── lean_audit.json             # build + axiom audit report
+│   ├── provenance_problems.json    # committed statement-source snapshot (404 entries)
+│   ├── provenance_solutions.json   # committed solution-reference snapshot (404 entries)
 │   └── train.parquet               # Hugging Face release artifact (404 × 19)
 ├── coverage.json                   # machine-readable coverage matrix
 └── coverage.md                     # human-readable coverage table
 ```
 
-`.cache/` (HTTP cache, raw references, the compfiles checkout, and the export
-virtualenv) and `.lake/` (Lean build artifacts) are local build state and are
-gitignored.
+`.cache/` (HTTP cache, raw references, the compfiles checkout, the private
+IMO-Collections checkout, and the export virtualenv) and `.lake/` (Lean
+build artifacts) are local build state and are gitignored.
 
 ## Schema
 
@@ -209,7 +212,7 @@ verbatim UTF-8 contents of the statement, solution, and Lean proof files.
 | 9 | `solution_count` | `int32` | no | number of distinct solutions (1–3) |
 | 10 | `assets` | `list<string>` | no | repo-relative figure paths; `[]` when there are none |
 | 11 | `lean_path` | `string` | yes | repo-relative path to `problems/YYYY/pX.lean` (present for all 404 rows) |
-| 12 | `lean_source` | `string` | yes | proof URL: compfiles at the pinned commit (324), or this repo's `problems/YYYY/pX.lean` URL (80 author-supplied originals) |
+| 12 | `lean_source` | `string` | yes | upstream proof URL: compfiles at the pinned commit (324), or the pinned path in the private IMO-Collections repo (80; not publicly reachable) |
 | 13 | `lean_has_proof` | `bool` | no | `true` iff `lean_path` / `lean_code` are present |
 | 14 | `lean_toolchain` | `string` | no | `leanprover/lean4:v4.37.1` |
 | 15 | `license` | `string` | no | `Apache-2.0` |
@@ -230,8 +233,7 @@ Notes:
   the Arrow schema as a safety margin but are populated for every row of the
   404/404 release. `statement`, `solution`, and `lean_code` are non-null for
   all 404 rows. The only `null` field is `topic` (84 rows: the 80
-  author-supplied original formalizations plus 4 compfiles proofs with no
-  upstream tag).
+  IMO-Collections ports plus 4 compfiles proofs with no upstream tag).
 - `data/metadata.jsonl` records the same first 16 fields as one JSON object per
   line (404 lines); `statement`, `solution`, `lean_code` are added only at
   export time.
@@ -351,7 +353,7 @@ reproduced by `python3 scripts/verify_lean.py`:
 | Violations / overall | none; `summary.all_ok = true` |
 
 All 425 theorem declarations across the 404 proof files (345 from 324 compfiles
-proofs and 80 from the author-supplied original formalizations) depend only on the
+proofs and 80 from the one-theorem IMO-Collections ports) depend only on the
 standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`; there is
 no `sorryAx` and no non-standard axiom. The build log contains only non-fatal
 deprecation and unused-variable warnings and no errors. Per-theorem results,
@@ -361,19 +363,13 @@ axiom counts, and the build tail are recorded in
 ## Sources, provenance & attribution
 
 Every record carries its source fields (`statement_source`, `solution_source`,
-`lean_source`), and every one of the 404 proofs has a provenance entry
-(source path, URL, SHA-256, theorem names, upstream origins) in
-[`data/lean_sources.json`](data/lean_sources.json); the 80 author-supplied
-original formalizations additionally carry `origin: "imo-dataset-original"`.
-All recorded URLs are public: `lean_source` points to the pinned compfiles
-file for the 324 ports and to the canonical `problems/YYYY/pX.lean` file in
-this repository for the 80 author-supplied original formalizations.
-`data/index.json` reports
-`proof_sources.compfiles_proofs = 324`,
-`proof_sources.author_original_proofs = 80`, and
-`proof_sources.theorem_declarations = 425`. Figure provenance is attributed
-at collection level in [`NOTICE`](NOTICE). Full third-party notices are in
-[`NOTICE`](NOTICE).
+`lean_source`), and every one of the 404 proofs has a provenance entry (source
+path, URL, SHA-256, theorem names, upstream origins) in
+[`data/lean_sources.json`](data/lean_sources.json). Statement and solution
+references have public URLs; the 80 IMO-Collections proofs were ported from a
+private repository, so their recorded `lean_source` URLs are not publicly
+reachable. Figure provenance is attributed at collection level in
+[`NOTICE`](NOTICE). Full third-party notices are in [`NOTICE`](NOTICE).
 
 | Component | Source | What was used |
 | --- | --- | --- |
@@ -381,7 +377,7 @@ at collection level in [`NOTICE`](NOTICE). Full third-party notices are in
 | Solution references | [Evan Chen's IMO notes](https://web.evanchen.cc/problems.html) | reference for 180 problems (1997–2026); 107 figures extracted |
 | Solution references | [John Scholes' Kalva archive](https://prase.cz/kalva/imo.html) | reference for 266 problems (1959–2003) |
 | Lean 4 proofs (324) | [dwrensha/compfiles](https://github.com/dwrensha/compfiles/tree/9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0) @ `9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0` | 324 ported proofs, 345 theorem declarations |
-| Lean 4 proofs (80) | Author-supplied original IMO-dataset formalizations (Apache-2.0; provenance in [`data/lean_sources.json`](data/lean_sources.json)) | 80 original proofs (one theorem each) by the dataset author; `origin: "imo-dataset-original"`, `source_path` / `source_url` = `problems/YYYY/pX.lean` in this repo |
+| Lean 4 proofs (80) | IMO-Collections, `vuhung16au/fpt-deekseek` (the dataset author's private companion repository) @ `f20261750f660e80531de75f211f588a4eba8547` | 80 ported proofs (one theorem each), path `maths/IMO-Collections/lean4/IMO<Y>/P<N>.lean`; used with the author's permission; no public URL |
 | Lean dependency | [mathlib4](https://github.com/leanprover-community/mathlib4) `v4.37.1` | 55 `Archive/Imo` proofs, all also in compfiles; 43 record a mathlib4 `Archive/Imo` origin URL |
 | Lean helper modules | [formal-imo](https://github.com/google-deepmind/formal-imo) | `Imo/ProblemImports*` |
 
@@ -411,35 +407,35 @@ portability patch** in `problems/1965/p4.lean`: the upstream
 line; the rest of the proof is unchanged). The patch is recorded in the file
 header and under `local_patches` in `data/lean_sources.json`.
 
-**Lean 4 proofs — author-supplied original formalizations (80).** The other 80
-proofs are original formalizations written for IMO-dataset by the dataset
-author and supplied for this release under the dataset's Apache-2.0 license.
-They are not ports of an external formalization: each record's `lean_source`
-and its entry in `data/lean_sources.json` point at the canonical file in this
-repository (`problems/YYYY/pX.lean`), with
-`origin: "imo-dataset-original"`, self-referential `source_path` /
-`source_url`, `source_sha256` equal to the canonical file digest, and empty
-`upstream_origins` / `upstream_theorem_names`. Each file declares one theorem
-(`Imo<Y>P<N>.imo_<Y>_p<N>`) and is covered by the same build and axiom audit
-as the compfiles ports. Each file opens with the header
-`Original formalization for IMO-dataset (Apache-2.0). Copyright (c) 2026 Vu Hung Nguyen.`
-`problems/2006/p6.lean` carries two documented Lean 4.37.1 adaptations:
-three `rw [subdivPt]` steps are written as `simp only [subdivPt]` (let-binders
-block `rw`), and an explicit `{m : ℕ}` binder is added to `subdivPt_hdir`
-(the lakefile sets `autoImplicit=false`). Those two notes are recorded under
-`local_patches` in `data/lean_sources.json`; the other 79 original
-formalizations have empty `local_patches`.
+**Lean 4 proofs — IMO-Collections (80).** The other 80 proofs are ported from
+the dataset author's private companion repository `vuhung16au/fpt-deekseek`
+(IMO-Collections), path `maths/IMO-Collections/lean4/IMO<Y>/P<N>.lean`, at
+commit `f20261750f660e80531de75f211f588a4eba8547`, and are included with the
+author's permission under this dataset's Apache-2.0 license. The source
+repository is private, so **no public URL is reachable**; each record's
+`lean_source` and its entry in `data/lean_sources.json` record the private URL
+at that commit (`origin: "vuhung16au/fpt-deekseek/IMO-Collections"`), the
+source SHA-256, the upstream theorem name `IMO<Y>P<N>.main`, and the local
+theorem name `Imo<Y>P<N>.imo_<Y>_p<N>`. Each port adds a provenance header and
+applies only these local edits: namespace `IMO<Y>P<N>` → `Imo<Y>P<N>`;
+`public theorem main` → `public theorem imo_<Y>_p<N>` (plus updating the
+corresponding proof doc reference, needed for IMO 2000 P6); and, for
+`problems/2006/p6.lean`, two Lean 4.37.1 build adaptations — three
+`rw [subdivPt]` steps become `simp only [subdivPt]` (let-binders block `rw`),
+and an explicit `{m : ℕ}` binder is added to `subdivPt_hdir` (the lakefile
+sets `autoImplicit=false`). `scripts/port_imo_collections.py` reproduces and
+validates this port; it needs the author's private IMO-Collections checkout,
+which is not distributed with this dataset.
 
 55 of the 324 compfiles-based problems correspond to proofs in mathlib4's
 `Archive/Imo` collection (all 55 also present in compfiles;
 `also_in_mathlib_archive` in `data/lean_sources.json`), and 43 of those 324
 proofs record a mathlib4 `Archive/Imo` URL as an upstream proof origin in
 their header (three further proofs record mathlib4 pull-request URLs). In
-total, 80 of the 324 compfiles proofs record at least one upstream origin;
-every recorded URL is preserved in the file headers and in
-`data/lean_sources.json`. The 80 author-supplied original formalizations
-record no upstream origins. The `Imo/ProblemImports` helper modules are
-ported from Google DeepMind's formal-imo (Apache-2.0).
+total, 80 of the 324 compfiles proofs record at least one upstream origin
+(the 80 IMO-Collections ports record none); every recorded URL is preserved
+in the file headers and in `data/lean_sources.json`. The `Imo/ProblemImports`
+helper modules are ported from Google DeepMind's formal-imo (Apache-2.0).
 
 See [`NOTICE`](NOTICE) for the complete, clause-by-clause attributions and
 licence statements.
@@ -448,11 +444,10 @@ licence statements.
 
 - **Project licence:** [Apache-2.0](LICENSE).
 - **Ported Lean proofs and helper modules:** retain their upstream copyright
-  headers and Apache-2.0 notices in each file.
-- **Author-supplied original formalizations:** the 80 original proofs written
-  for IMO-dataset by the dataset author are licensed under the dataset's
-  Apache-2.0 license and carry the header `Original formalization for
-  IMO-dataset (Apache-2.0). Copyright (c) 2026 Vu Hung Nguyen.` See
+  headers and Apache-2.0 notices in each file. The 80 IMO-Collections proofs
+  are included by their copyright owner (the dataset author) under this
+  dataset's Apache-2.0 license and carry a provenance header; the private
+  source repository has no separate public licence file. See
   [`NOTICE`](NOTICE).
 - **Statements, solution references, and figures:** attributed to their
   original sources in [`NOTICE`](NOTICE); the source works remain the property
@@ -470,15 +465,15 @@ listed there alongside this dataset.
 
 - **Formal statements are formalizations, not literal transcriptions.** Each
   Lean theorem formalizes the statement as encoded in compfiles/mathlib or
-  written for this dataset; this may fix quantifiers, include an answer, or
-  split parts into multiple theorems. Several proofs use WLOG coordinate or
-  line normal forms (for example coordinates in `EuclideanSpace ℝ (Fin 2)`)
-  rather than a synthetic-geometry encoding, and some use open-segment
-  conventions. Read the theorem statement in `lean_code` for the exact claim;
-  425 theorem declarations cover 404 problem files: 345 declarations in 324
-  compfiles files (308 declare one, 11 declare two, 5 declare three) plus 80
-  one-theorem author-supplied original formalizations. The build and axiom
-  audit check proof correctness, not faithfulness to the official wording.
+  IMO-Collections, which may fix quantifiers, include an answer, restrict to a
+  core case, or split parts into multiple theorems; several proofs use WLOG
+  coordinate normal forms (for example coordinates in `EuclideanSpace ℝ (Fin 2)`)
+  rather than a synthetic-geometry encoding. Read the theorem statement in
+  `lean_code` for the exact claim; 425 theorem declarations cover 404 problem
+  files: 345 declarations in 324 compfiles files (308 declare one, 11 declare
+  two, 5 declare three) plus 80 one-theorem IMO-Collections ports. The build
+  and axiom audit check proof correctness, not faithfulness to the official
+  wording.
 - **Solutions are editorial rewrites, not official solutions.** They aim to be
   complete and self-contained, but they are not endorsed by the IMO or by the
   reference authors; always check against the references and official sources.
@@ -486,9 +481,8 @@ listed there alongside this dataset.
   may differ from the official IMO papers; use the official problems when exact
   wording matters.
 - **Topic labels are heuristic.** 84 problems are unlabelled (the 80
-  author-supplied original formalizations, which carry no compfiles tag, plus
-  4 compfiles proofs with an empty tag list); labels come from upstream
-  compfiles tags.
+  IMO-Collections ports, which carry no compfiles tag, plus 4 compfiles proofs
+  with an empty tag list); labels come from upstream compfiles tags.
 - **Figures are separate repository assets.** 108 asset files (106 Asymptote,
   1 TikZ, 1 PNG) live under `problems/YYYY/assets/` and are listed per record
   in `assets`; attribution is given at collection level in [`NOTICE`](NOTICE)
@@ -503,20 +497,25 @@ listed there alongside this dataset.
   the upstream `grind +suggestions` step with the explicit fact
   `(S.erase 0).card = 3` because the original exceeds default `grind`
   thresholds on this build; two compfiles theorem identifiers were also
-  normalized (`imo_2022_p3`, `imo_2023_p2`). `problems/2006/p6.lean` carries
-  two Lean 4.37.1 adaptations: three `rw [subdivPt]` steps are written as
-  `simp only [subdivPt]`, and an explicit `{m : ℕ}` binder is added to
-  `subdivPt_hdir` because the lakefile sets `autoImplicit=false`. These are
-  the only `local_patches` notes in `data/lean_sources.json` (3 notes across
-  2 files: `imo_1965_p4` and `imo_2006_p6`); the two theorem renames are in
-  `summary.theorem_renames`. Everything is also noted in the relevant file
-  headers. Apart from those documented edits, compfiles-derived proofs retain
+  normalized. All 80 IMO-Collections ports rename the namespace and `main`
+  theorem and add a provenance header, and `problems/2006/p6.lean` additionally
+  carries the two Lean 4.37.1 adaptations described above. Everything is
+  recorded in `data/lean_sources.json` (`local_patches`,
+  `summary.theorem_renames`) and in the file headers. Other proof files retain
   the upstream mathematical content with only ProblemExtraction syntax
-  converted, and the 80 original formalizations are not derived from an
-  external proof text.
+  converted.
+- **One proof source is private.** The 80 IMO-Collections proofs come from the
+  dataset author's private companion repository and are included with the
+  author's permission under this dataset's Apache-2.0 license. Their recorded
+  `source_url` / `lean_source` values are not publicly reachable, so the
+  upstream files cannot be independently diffed from a public URL; the
+  proof texts themselves are in this repository and are covered by the public
+  build and axiom audit.
 - **Web-sourced material can change upstream.** The HTTP cache under `.cache/`
   is not part of the release, so re-fetching live sources may yield slightly
-  different text; the checked-in files are the canonical snapshot.
+  different text; the checked-in files are the canonical snapshot. The two
+  small provenance snapshots under `data/` are committed so validation and
+  manifest checks do not depend on `.cache/`.
 
 ## Reproducing the dataset
 
@@ -549,6 +548,12 @@ python3 scripts/collect_lean.py
 #    (clones/fetches dwrensha/compfiles at the pinned commit if needed;
 #     --check = dry run, --refresh = re-checkout the pinned commit)
 
+# 4b. Port the 80 IMO-Collections proofs. This step needs the author's
+#     private IMO-Collections checkout, which is not distributed; see
+#     `python3 scripts/port_imo_collections.py --help`.
+python3 scripts/port_imo_collections.py --apply --update-sources
+python3 scripts/port_imo_collections.py --check
+
 # 5. Verify Lean: static scan, lake build, #print axioms audit
 lake exe cache get
 python3 scripts/verify_lean.py
@@ -569,6 +574,10 @@ python3 -m venv .cache/hf_venv
 
 Details and options:
 
+- `scripts/build_manifest.py` and `scripts/validate_dataset.py` read the
+  committed `data/provenance_problems.json` and
+  `data/provenance_solutions.json` snapshots. `.cache/provenance_*.json` is
+  working state produced by the fetch scripts, not a validation input.
 - `scripts/fetch_problems.py [--no-cache]` uses a polite, disk-cached HTTP
   client (rate limiting, retries, `robots.txt`); results and provenance are
   cached under `.cache/`.
@@ -578,11 +587,17 @@ Details and options:
   macros into standard LaTeX and writes normalized references plus extracted
   figures under `.cache/normalized_solutions/`.
 - `scripts/collect_lean.py [--check] [--refresh] [--no-shim]` ports proofs from
-  the pinned compfiles commit `9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0`. It
-  carries over any non-compfiles provenance entries from the existing
-  `data/lean_sources.json` when their canonical proof files exist, so the 80
-  author-supplied original formalizations keep their entries
-  (`origin: "imo-dataset-original"`) across a re-harvest.
+  the pinned compfiles commit `9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0`.
+- `scripts/port_imo_collections.py --check` validates the 80 IMO-Collections
+  proof files and their `data/lean_sources.json` entries against the author's
+  private IMO-Collections checkout; `--apply` rewrites the 80 proof files
+  (namespace/theorem renames, provenance headers, the 2006 P6 Lean 4.37.1
+  adaptation), and `--apply --update-sources` also merges the generated
+  provenance entries. The default checkout path is
+  `.cache/upstream/fpt-deekseek/maths/IMO-Collections/lean4`; override it
+  with `--source-dir DIR` or `IMO_COLLECTIONS_SOURCE_DIR`. The private
+  checkout is not distributed with this dataset. Read-only by default; no
+  network access.
 - `scripts/verify_lean.py` exits non-zero if any `sorry`/`admit`, build error,
   missing theorem, or non-standard axiom is found; see `--help`.
 - `scripts/build_manifest.py [--check] [--root PATH]` is deterministic and
@@ -603,8 +618,8 @@ Details and options:
   audit.
 
 **Reference export artifact** (built here with pandas 3.1.2 + pyarrow 27.0.0 on
-CPython 3.14): `data/train.parquet` = **1,998,014 bytes** (1.91 MiB), SHA-256
-`2d7d2ec53587ca4ccd9f0364725684564d97f5fafa71632f5d40626bb19db029`.
+CPython 3.14): `data/train.parquet` = **1,999,795 bytes** (1.91 MiB), SHA-256
+`853ac4bda38805d3dfbc0b25a084a6dad13ca5af95c0b034fbbb1e91a7b52c9c`.
 Byte-for-byte output is deterministic for the same inputs and Arrow version;
 a different pyarrow version may produce different bytes with identical content.
 Web-sourced steps (1–2) depend on live upstream sites and the local HTTP cache.
@@ -629,6 +644,10 @@ at minimum:
 
 - dwrensha/compfiles — <https://github.com/dwrensha/compfiles> (commit
   `9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0`, Apache-2.0)
+- IMO-Collections — `vuhung16au/fpt-deekseek`, the dataset author's private
+  companion repository (commit `f20261750f660e80531de75f211f588a4eba8547`);
+  80 proofs included with the author's permission under the dataset's
+  Apache-2.0 license; no public URL
 - mathlib4 — <https://github.com/leanprover-community/mathlib4> (Apache-2.0)
 - formal-imo — <https://github.com/google-deepmind/formal-imo> (Apache-2.0)
 - Evan Chen's IMO notes — <https://web.evanchen.cc/problems.html>

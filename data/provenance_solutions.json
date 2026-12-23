@@ -1,0 +1,2830 @@
+{
+  "imo_1959_p1": {
+    "year": 1959,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1959_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1959_p2": {
+    "year": 1959,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1959_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1959_p3": {
+    "year": 1959,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1959_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1959_p4": {
+    "year": 1959,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1959_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1959_p5": {
+    "year": 1959,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1959_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1959_p6": {
+    "year": 1959,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1959_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p1": {
+    "year": 1960,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p2": {
+    "year": 1960,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p3": {
+    "year": 1960,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p4": {
+    "year": 1960,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p5": {
+    "year": 1960,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p6": {
+    "year": 1960,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1960_p7": {
+    "year": 1960,
+    "problem_number": 7,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1960_p7.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1961_p1": {
+    "year": 1961,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1961_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1961_p2": {
+    "year": 1961,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1961_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1961_p3": {
+    "year": 1961,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1961_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1961_p4": {
+    "year": 1961,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1961_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1961_p5": {
+    "year": 1961,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1961_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1961_p6": {
+    "year": 1961,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1961_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p1": {
+    "year": 1962,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p2": {
+    "year": 1962,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p3": {
+    "year": 1962,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p4": {
+    "year": 1962,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p5": {
+    "year": 1962,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p6": {
+    "year": 1962,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1962_p7": {
+    "year": 1962,
+    "problem_number": 7,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1962_p7.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1963_p1": {
+    "year": 1963,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1963_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1963_p2": {
+    "year": 1963,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1963_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1963_p3": {
+    "year": 1963,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1963_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1963_p4": {
+    "year": 1963,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1963_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1963_p5": {
+    "year": 1963,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1963_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1963_p6": {
+    "year": 1963,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1963_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1964_p1": {
+    "year": 1964,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1964_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1964_p2": {
+    "year": 1964,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1964_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1964_p3": {
+    "year": 1964,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1964_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1964_p4": {
+    "year": 1964,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1964_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1964_p5": {
+    "year": 1964,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1964_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1964_p6": {
+    "year": 1964,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1964_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1965_p1": {
+    "year": 1965,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1965_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1965_p2": {
+    "year": 1965,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1965_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1965_p3": {
+    "year": 1965,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1965_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1965_p4": {
+    "year": 1965,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1965_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1965_p5": {
+    "year": 1965,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1965_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1965_p6": {
+    "year": 1965,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1965_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1966_p1": {
+    "year": 1966,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1966_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1966_p2": {
+    "year": 1966,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1966_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1966_p3": {
+    "year": 1966,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1966_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1966_p4": {
+    "year": 1966,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1966_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1966_p5": {
+    "year": 1966,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1966_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1966_p6": {
+    "year": 1966,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1966_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1967_p1": {
+    "year": 1967,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1967_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1967_p2": {
+    "year": 1967,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1967_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1967_p3": {
+    "year": 1967,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1967_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1967_p4": {
+    "year": 1967,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1967_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1967_p5": {
+    "year": 1967,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1967_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1967_p6": {
+    "year": 1967,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1967_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1968_p1": {
+    "year": 1968,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1968_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1968_p2": {
+    "year": 1968,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1968_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1968_p3": {
+    "year": 1968,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1968_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1968_p4": {
+    "year": 1968,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1968_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1968_p5": {
+    "year": 1968,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1968_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1968_p6": {
+    "year": 1968,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1968_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1969_p1": {
+    "year": 1969,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1969_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1969_p2": {
+    "year": 1969,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1969_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1969_p3": {
+    "year": 1969,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1969_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1969_p4": {
+    "year": 1969,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1969_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1969_p5": {
+    "year": 1969,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1969_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1969_p6": {
+    "year": 1969,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1969_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1970_p1": {
+    "year": 1970,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1970_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1970_p2": {
+    "year": 1970,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1970_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1970_p3": {
+    "year": 1970,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1970_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1970_p4": {
+    "year": 1970,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1970_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1970_p5": {
+    "year": 1970,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1970_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1970_p6": {
+    "year": 1970,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1970_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1971_p1": {
+    "year": 1971,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1971_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1971_p2": {
+    "year": 1971,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1971_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1971_p3": {
+    "year": 1971,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1971_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1971_p4": {
+    "year": 1971,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1971_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1971_p5": {
+    "year": 1971,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1971_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1971_p6": {
+    "year": 1971,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1971_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1972_p1": {
+    "year": 1972,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1972_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1972_p2": {
+    "year": 1972,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1972_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1972_p3": {
+    "year": 1972,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1972_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1972_p4": {
+    "year": 1972,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1972_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1972_p5": {
+    "year": 1972,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1972_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1972_p6": {
+    "year": 1972,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1972_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1973_p1": {
+    "year": 1973,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1973_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1973_p2": {
+    "year": 1973,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1973_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1973_p3": {
+    "year": 1973,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1973_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1973_p4": {
+    "year": 1973,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1973_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1973_p5": {
+    "year": 1973,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1973_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1973_p6": {
+    "year": 1973,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1973_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1974_p1": {
+    "year": 1974,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1974_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1974_p2": {
+    "year": 1974,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1974_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1974_p3": {
+    "year": 1974,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1974_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1974_p4": {
+    "year": 1974,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1974_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1974_p5": {
+    "year": 1974,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1974_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1974_p6": {
+    "year": 1974,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1974_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1975_p1": {
+    "year": 1975,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1975_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1975_p2": {
+    "year": 1975,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1975_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1975_p3": {
+    "year": 1975,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1975_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1975_p4": {
+    "year": 1975,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1975_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1975_p5": {
+    "year": 1975,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1975_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1975_p6": {
+    "year": 1975,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1975_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1976_p1": {
+    "year": 1976,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1976_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1976_p2": {
+    "year": 1976,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1976_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1976_p3": {
+    "year": 1976,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1976_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1976_p4": {
+    "year": 1976,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1976_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1976_p5": {
+    "year": 1976,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1976_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1976_p6": {
+    "year": 1976,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1976_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1977_p1": {
+    "year": 1977,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1977_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1977_p2": {
+    "year": 1977,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1977_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1977_p3": {
+    "year": 1977,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1977_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1977_p4": {
+    "year": 1977,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1977_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1977_p5": {
+    "year": 1977,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1977_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1977_p6": {
+    "year": 1977,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1977_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1978_p1": {
+    "year": 1978,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1978_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1978_p2": {
+    "year": 1978,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1978_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1978_p3": {
+    "year": 1978,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1978_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1978_p4": {
+    "year": 1978,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1978_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1978_p5": {
+    "year": 1978,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1978_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1978_p6": {
+    "year": 1978,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1978_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1979_p1": {
+    "year": 1979,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1979_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1979_p2": {
+    "year": 1979,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1979_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1979_p3": {
+    "year": 1979,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1979_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1979_p4": {
+    "year": 1979,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1979_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1979_p5": {
+    "year": 1979,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1979_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1979_p6": {
+    "year": 1979,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1979_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1981_p1": {
+    "year": 1981,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1981_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1981_p2": {
+    "year": 1981,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1981_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1981_p3": {
+    "year": 1981,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1981_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1981_p4": {
+    "year": 1981,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1981_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1981_p5": {
+    "year": 1981,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1981_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1981_p6": {
+    "year": 1981,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1981_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1982_p1": {
+    "year": 1982,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1982_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1982_p2": {
+    "year": 1982,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1982_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1982_p3": {
+    "year": 1982,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1982_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1982_p4": {
+    "year": 1982,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1982_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1982_p5": {
+    "year": 1982,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1982_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1982_p6": {
+    "year": 1982,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1982_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1983_p1": {
+    "year": 1983,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1983_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1983_p2": {
+    "year": 1983,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1983_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1983_p3": {
+    "year": 1983,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1983_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1983_p4": {
+    "year": 1983,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1983_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1983_p5": {
+    "year": 1983,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1983_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1983_p6": {
+    "year": 1983,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1983_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1984_p1": {
+    "year": 1984,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1984_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1984_p2": {
+    "year": 1984,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1984_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1984_p3": {
+    "year": 1984,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1984_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1984_p4": {
+    "year": 1984,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1984_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1984_p5": {
+    "year": 1984,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1984_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1984_p6": {
+    "year": 1984,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1984_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1985_p1": {
+    "year": 1985,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1985_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1985_p2": {
+    "year": 1985,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1985_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1985_p3": {
+    "year": 1985,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1985_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1985_p4": {
+    "year": 1985,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1985_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1985_p5": {
+    "year": 1985,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1985_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1985_p6": {
+    "year": 1985,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1985_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1986_p1": {
+    "year": 1986,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1986_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1986_p2": {
+    "year": 1986,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1986_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1986_p3": {
+    "year": 1986,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1986_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1986_p4": {
+    "year": 1986,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1986_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1986_p5": {
+    "year": 1986,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1986_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1986_p6": {
+    "year": 1986,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1986_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1987_p1": {
+    "year": 1987,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1987_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1987_p2": {
+    "year": 1987,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1987_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1987_p3": {
+    "year": 1987,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1987_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1987_p4": {
+    "year": 1987,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1987_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1987_p5": {
+    "year": 1987,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1987_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1987_p6": {
+    "year": 1987,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1987_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1988_p1": {
+    "year": 1988,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1988_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1988_p2": {
+    "year": 1988,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1988_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1988_p3": {
+    "year": 1988,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1988_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1988_p4": {
+    "year": 1988,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1988_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1988_p5": {
+    "year": 1988,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1988_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1988_p6": {
+    "year": 1988,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1988_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1989_p1": {
+    "year": 1989,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1989_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1989_p2": {
+    "year": 1989,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1989_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1989_p3": {
+    "year": 1989,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1989_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1989_p4": {
+    "year": 1989,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1989_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1989_p5": {
+    "year": 1989,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1989_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1989_p6": {
+    "year": 1989,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1989_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1990_p1": {
+    "year": 1990,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1990_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1990_p2": {
+    "year": 1990,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1990_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1990_p3": {
+    "year": 1990,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1990_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1990_p4": {
+    "year": 1990,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1990_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1990_p5": {
+    "year": 1990,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1990_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1990_p6": {
+    "year": 1990,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1990_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1991_p1": {
+    "year": 1991,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1991_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1991_p2": {
+    "year": 1991,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1991_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1991_p3": {
+    "year": 1991,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1991_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1991_p4": {
+    "year": 1991,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1991_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1991_p5": {
+    "year": 1991,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1991_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1991_p6": {
+    "year": 1991,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1991_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1992_p1": {
+    "year": 1992,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1992_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1992_p2": {
+    "year": 1992,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1992_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1992_p3": {
+    "year": 1992,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1992_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1992_p4": {
+    "year": 1992,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1992_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1992_p5": {
+    "year": 1992,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1992_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1992_p6": {
+    "year": 1992,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1992_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1993_p1": {
+    "year": 1993,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1993_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1993_p2": {
+    "year": 1993,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1993_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1993_p3": {
+    "year": 1993,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1993_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1993_p4": {
+    "year": 1993,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1993_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1993_p5": {
+    "year": 1993,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1993_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1993_p6": {
+    "year": 1993,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1993_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1994_p1": {
+    "year": 1994,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1994_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1994_p2": {
+    "year": 1994,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1994_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1994_p3": {
+    "year": 1994,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1994_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1994_p4": {
+    "year": 1994,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1994_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1994_p5": {
+    "year": 1994,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1994_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1994_p6": {
+    "year": 1994,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1994_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1995_p1": {
+    "year": 1995,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1995_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1995_p2": {
+    "year": 1995,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1995_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1995_p3": {
+    "year": 1995,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1995_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1995_p4": {
+    "year": 1995,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1995_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1995_p5": {
+    "year": 1995,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1995_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1995_p6": {
+    "year": 1995,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1995_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1996_p1": {
+    "year": 1996,
+    "problem_number": 1,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1996_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1996_p2": {
+    "year": 1996,
+    "problem_number": 2,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1996_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1996_p3": {
+    "year": 1996,
+    "problem_number": 3,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1996_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1996_p4": {
+    "year": 1996,
+    "problem_number": 4,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1996_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1996_p5": {
+    "year": 1996,
+    "problem_number": 5,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1996_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1996_p6": {
+    "year": 1996,
+    "problem_number": 6,
+    "evanchen_raw": null,
+    "kalva_raw": ".cache/raw_solutions/kalva/1996_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1997_p1": {
+    "year": 1997,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1997-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1997_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1997_p2": {
+    "year": 1997,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1997-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1997_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1997_p3": {
+    "year": 1997,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1997-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1997_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1997_p4": {
+    "year": 1997,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1997-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1997_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1997_p5": {
+    "year": 1997,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1997-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1997_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1997_p6": {
+    "year": 1997,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1997-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1997_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1998_p1": {
+    "year": 1998,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1998-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1998_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1998_p2": {
+    "year": 1998,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1998-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1998_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1998_p3": {
+    "year": 1998,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1998-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1998_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1998_p4": {
+    "year": 1998,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1998-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1998_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1998_p5": {
+    "year": 1998,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1998-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1998_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1998_p6": {
+    "year": 1998,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1998-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1998_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1999_p1": {
+    "year": 1999,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1999-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1999_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1999_p2": {
+    "year": 1999,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1999-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1999_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1999_p3": {
+    "year": 1999,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1999-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1999_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1999_p4": {
+    "year": 1999,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1999-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1999_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1999_p5": {
+    "year": 1999,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1999-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1999_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_1999_p6": {
+    "year": 1999,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-1999-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/1999_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2000_p1": {
+    "year": 2000,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2000-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2000_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2000_p2": {
+    "year": 2000,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2000-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2000_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2000_p3": {
+    "year": 2000,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2000-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2000_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2000_p4": {
+    "year": 2000,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2000-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2000_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2000_p5": {
+    "year": 2000,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2000-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2000_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2000_p6": {
+    "year": 2000,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2000-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2000_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2001_p1": {
+    "year": 2001,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2001-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2001_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2001_p2": {
+    "year": 2001,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2001-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2001_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2001_p3": {
+    "year": 2001,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2001-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2001_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2001_p4": {
+    "year": 2001,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2001-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2001_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2001_p5": {
+    "year": 2001,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2001-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2001_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2001_p6": {
+    "year": 2001,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2001-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2001_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2002_p1": {
+    "year": 2002,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2002-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2002_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2002_p2": {
+    "year": 2002,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2002-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2002_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2002_p3": {
+    "year": 2002,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2002-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2002_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2002_p4": {
+    "year": 2002,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2002-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2002_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2002_p5": {
+    "year": 2002,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2002-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2002_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2002_p6": {
+    "year": 2002,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2002-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2002_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2003_p1": {
+    "year": 2003,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2003-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2003_p1.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2003_p2": {
+    "year": 2003,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2003-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2003_p2.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2003_p3": {
+    "year": 2003,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2003-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2003_p3.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2003_p4": {
+    "year": 2003,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2003-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2003_p4.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2003_p5": {
+    "year": 2003,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2003-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2003_p5.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2003_p6": {
+    "year": 2003,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2003-notes.tex",
+    "kalva_raw": ".cache/raw_solutions/kalva/2003_p6.html",
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2004_p1": {
+    "year": 2004,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2004-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2004_p2": {
+    "year": 2004,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2004-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2004_p3": {
+    "year": 2004,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2004-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2004_p4": {
+    "year": 2004,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2004-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2004_p5": {
+    "year": 2004,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2004-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2004_p6": {
+    "year": 2004,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2004-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2005_p1": {
+    "year": 2005,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2005-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2005_p2": {
+    "year": 2005,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2005-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2005_p3": {
+    "year": 2005,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2005-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2005_p4": {
+    "year": 2005,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2005-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2005_p5": {
+    "year": 2005,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2005-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2005_p6": {
+    "year": 2005,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2005-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2006_p1": {
+    "year": 2006,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2006-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2006_p2": {
+    "year": 2006,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2006-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2006_p3": {
+    "year": 2006,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2006-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2006_p4": {
+    "year": 2006,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2006-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2006_p5": {
+    "year": 2006,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2006-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2006_p6": {
+    "year": 2006,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2006-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2007_p1": {
+    "year": 2007,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2007-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2007_p2": {
+    "year": 2007,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2007-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2007_p3": {
+    "year": 2007,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2007-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2007_p4": {
+    "year": 2007,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2007-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2007_p5": {
+    "year": 2007,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2007-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2007_p6": {
+    "year": 2007,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2007-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2008_p1": {
+    "year": 2008,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2008-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2008_p2": {
+    "year": 2008,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2008-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2008_p3": {
+    "year": 2008,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2008-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2008_p4": {
+    "year": 2008,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2008-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2008_p5": {
+    "year": 2008,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2008-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2008_p6": {
+    "year": 2008,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2008-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2009_p1": {
+    "year": 2009,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2009-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2009_p2": {
+    "year": 2009,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2009-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2009_p3": {
+    "year": 2009,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2009-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2009_p4": {
+    "year": 2009,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2009-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2009_p5": {
+    "year": 2009,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2009-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2009_p6": {
+    "year": 2009,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2009-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2010_p1": {
+    "year": 2010,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2010-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2010_p2": {
+    "year": 2010,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2010-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2010_p3": {
+    "year": 2010,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2010-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2010_p4": {
+    "year": 2010,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2010-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2010_p5": {
+    "year": 2010,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2010-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2010_p6": {
+    "year": 2010,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2010-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2011_p1": {
+    "year": 2011,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2011-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2011_p2": {
+    "year": 2011,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2011-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2011_p3": {
+    "year": 2011,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2011-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2011_p4": {
+    "year": 2011,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2011-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2011_p5": {
+    "year": 2011,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2011-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2011_p6": {
+    "year": 2011,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2011-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2012_p1": {
+    "year": 2012,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2012-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2012_p2": {
+    "year": 2012,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2012-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2012_p3": {
+    "year": 2012,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2012-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2012_p4": {
+    "year": 2012,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2012-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2012_p5": {
+    "year": 2012,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2012-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2012_p6": {
+    "year": 2012,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2012-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2013_p1": {
+    "year": 2013,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2013-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2013_p2": {
+    "year": 2013,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2013-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2013_p3": {
+    "year": 2013,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2013-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2013_p4": {
+    "year": 2013,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2013-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2013_p5": {
+    "year": 2013,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2013-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2013_p6": {
+    "year": 2013,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2013-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2014_p1": {
+    "year": 2014,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2014-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2014_p2": {
+    "year": 2014,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2014-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2014_p3": {
+    "year": 2014,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2014-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2014_p4": {
+    "year": 2014,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2014-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2014_p5": {
+    "year": 2014,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2014-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2014_p6": {
+    "year": 2014,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2014-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2015_p1": {
+    "year": 2015,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2015-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2015_p2": {
+    "year": 2015,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2015-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2015_p3": {
+    "year": 2015,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2015-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2015_p4": {
+    "year": 2015,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2015-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2015_p5": {
+    "year": 2015,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2015-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2015_p6": {
+    "year": 2015,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2015-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2016_p1": {
+    "year": 2016,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2016-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2016_p2": {
+    "year": 2016,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2016-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2016_p3": {
+    "year": 2016,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2016-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2016_p4": {
+    "year": 2016,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2016-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2016_p5": {
+    "year": 2016,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2016-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2016_p6": {
+    "year": 2016,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2016-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2017_p1": {
+    "year": 2017,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2017-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2017_p2": {
+    "year": 2017,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2017-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2017_p3": {
+    "year": 2017,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2017-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2017_p4": {
+    "year": 2017,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2017-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2017_p5": {
+    "year": 2017,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2017-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2017_p6": {
+    "year": 2017,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2017-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2018_p1": {
+    "year": 2018,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2018-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2018_p2": {
+    "year": 2018,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2018-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2018_p3": {
+    "year": 2018,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2018-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2018_p4": {
+    "year": 2018,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2018-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2018_p5": {
+    "year": 2018,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2018-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2018_p6": {
+    "year": 2018,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2018-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2019_p1": {
+    "year": 2019,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2019-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2019_p2": {
+    "year": 2019,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2019-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2019_p3": {
+    "year": 2019,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2019-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2019_p4": {
+    "year": 2019,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2019-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2019_p5": {
+    "year": 2019,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2019-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2019_p6": {
+    "year": 2019,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2019-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2020_p1": {
+    "year": 2020,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2020-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2020_p2": {
+    "year": 2020,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2020-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2020_p3": {
+    "year": 2020,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2020-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2020_p4": {
+    "year": 2020,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2020-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2020_p5": {
+    "year": 2020,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2020-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2020_p6": {
+    "year": 2020,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2020-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2021_p1": {
+    "year": 2021,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2021-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2021_p2": {
+    "year": 2021,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2021-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2021_p3": {
+    "year": 2021,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2021-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2021_p4": {
+    "year": 2021,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2021-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2021_p5": {
+    "year": 2021,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2021-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2021_p6": {
+    "year": 2021,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2021-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2022_p1": {
+    "year": 2022,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2022-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2022_p2": {
+    "year": 2022,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2022-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2022_p3": {
+    "year": 2022,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2022-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2022_p4": {
+    "year": 2022,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2022-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2022_p5": {
+    "year": 2022,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2022-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2022_p6": {
+    "year": 2022,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2022-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2023_p1": {
+    "year": 2023,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2023-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2023_p2": {
+    "year": 2023,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2023-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2023_p3": {
+    "year": 2023,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2023-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2023_p4": {
+    "year": 2023,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2023-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2023_p5": {
+    "year": 2023,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2023-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2023_p6": {
+    "year": 2023,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2023-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2024_p1": {
+    "year": 2024,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2024-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2024_p2": {
+    "year": 2024,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2024-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2024_p3": {
+    "year": 2024,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2024-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2024_p4": {
+    "year": 2024,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2024-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2024_p5": {
+    "year": 2024,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2024-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2024_p6": {
+    "year": 2024,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2024-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2025_p1": {
+    "year": 2025,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2025-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2025_p2": {
+    "year": 2025,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2025-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2025_p3": {
+    "year": 2025,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2025-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2025_p4": {
+    "year": 2025,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2025-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2025_p5": {
+    "year": 2025,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2025-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2025_p6": {
+    "year": 2025,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2025-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2026_p1": {
+    "year": 2026,
+    "problem_number": 1,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2026-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2026_p2": {
+    "year": 2026,
+    "problem_number": 2,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2026-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2026_p3": {
+    "year": 2026,
+    "problem_number": 3,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2026-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2026_p4": {
+    "year": 2026,
+    "problem_number": 4,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2026-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2026_p5": {
+    "year": 2026,
+    "problem_number": 5,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2026-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  },
+  "imo_2026_p6": {
+    "year": 2026,
+    "problem_number": 6,
+    "evanchen_raw": ".cache/raw_solutions/evanchen/IMO-2026-notes.tex",
+    "kalva_raw": null,
+    "fetched_at": 1797937055.916883
+  }
+}

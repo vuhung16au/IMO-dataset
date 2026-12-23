@@ -629,8 +629,8 @@
   "dataset": "IMO-dataset",
   "license": "Apache-2.0",
   "proof_sources": {
-    "author_original_proofs": 80,
     "compfiles_proofs": 324,
+    "imo_collections_proofs": 80,
     "mathlib_archive_proofs": 55,
     "primary": {
       "commit": "9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0",

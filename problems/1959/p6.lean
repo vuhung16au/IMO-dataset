@@ -1,6 +1,12 @@
 /-
-Original formalization for IMO-dataset (Apache-2.0).
-Copyright (c) 2026 Vu Hung Nguyen.
+Ported from vuhung16au/fpt-deekseek (IMO-Collections),
+`maths/IMO-Collections/lean4/IMO1959/P6.lean`, commit f20261750f660e80531de75f211f588a4eba8547.
+IMO-Collections is the dataset author's private companion formalization
+project; used here with the author's permission under the dataset's
+Apache-2.0 license.
+
+Local edits: namespace `IMO1959P6` -> `Imo1959P6`; `public theorem main`
+-> `public theorem imo_1959_p6`; this provenance header added.
 -/
 
 module

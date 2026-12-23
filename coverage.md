@@ -103,5 +103,5 @@ All problems have a verified Lean 4 proof.
   - [Evan Chen IMO notes](https://web.evanchen.cc/exams/IMO-{year}-notes.tex) - 180 problems (1997-2026).
   - [Kalva archive (John Scholes)](https://prase.cz/kalva/imo/isoln/isoln{yy}{number}.html) - 266 problems (1959-2003).
   - Each record's `solution_source` joins all available reference URLs with `"; "`.
-- **Lean 4 proofs** (404 problems, 425 theorem declarations): 324 ported from [dwrensha/compfiles](https://github.com/dwrensha/compfiles) at commit `9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0`; 80 author-supplied original formalizations (Apache-2.0; provenance in `data/lean_sources.json`); 55 proofs are also in the mathlib4 `Archive/Imo` collection.
+- **Lean 4 proofs** (404 problems, 425 theorem declarations): 324 ported from [dwrensha/compfiles](https://github.com/dwrensha/compfiles) at commit `9e1839b53139e6af90d2113e9c9ddb1eb0ab34c0`; 80 ported from the author's private IMO-Collections repository (`vuhung16au/fpt-deekseek`, commit `f20261750f660e80531de75f211f588a4eba8547`, used with permission; see `NOTICE`); 55 proofs are also in the mathlib4 `Archive/Imo` collection.
 - **License**: Apache-2.0. See `NOTICE` for third-party attributions.
