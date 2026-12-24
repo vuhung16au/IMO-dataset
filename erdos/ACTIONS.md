@@ -90,3 +90,12 @@ Log of what was actually sent upstream after the lead verification.
 - #143 — `mapice/erdos-143-candidate-disproof`: unverified.
 - #985 — only the finite half (`77ig/erdos-985-finite-half`): partial.
 - #293 — no lead; FC has no `erdos_293` theorem (statement work first).
+
+## 108 port follow-up — decided NOT to open a second PR (2026-12-24)
+
+- Commented on #11716 with the port verification result.
+- Decisions: FC CONTRIBUTING says longer in-repo proofs (>25–50 lines) are not
+  to be included and should be hosted externally; the lead repo has no LICENSE
+  so the ported code is not republished. `formal_proof` link already covers
+  the proof; the port is recorded in `.cache` only.
+- Path: .cache/upstream/leads/erdos108-current-check/Erdos108Current.lean
