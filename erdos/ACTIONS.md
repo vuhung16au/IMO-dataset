@@ -17,12 +17,16 @@ Log of what was actually sent upstream after the lead verification.
   #8219 precedent. Fixes issue #10812.
 - `lake env lean FormalConjectures/ErdosProblems/212.lean` (Lean 4.36.0):
   exit 0, only the expected `declaration uses 'sorry'` warning.
-- CI: `check-changes` **pass**. `cla/google` **fail** — account
-  `vuhung16au` has not signed Google's CLA. **User action:** sign at
-  <https://cla.developers.google.com/> with the GitHub account, then click the
-  "New Contributors" rescan link on the PR.
+- CI: `check-changes` **pass**. `cla/google` **pass** after the user signed
+  the CLA (2026-12-24). The rescan form at cla.developers.google.com is behind
+  reCAPTCHA, so a programmatic POST gives 400; a PR comment and a close/reopen
+  did not re-run the check; an **empty commit** (`b12ff22`, "chore: trigger CLA
+  re-check after signing") pushed to the branch did — the check then passed.
 - Local branch: `.cache/upstream/formal-conjectures` `fix/erdos-212-status`
-  (commit `9808762`), pushed to the fork `vuhung16au/formal-conjectures`.
+  (commits `9808762` + empty `b12ff22`), pushed to the fork
+  `vuhung16au/formal-conjectures`.
+- State after CLA: OPEN, `mergeable`, `reviewDecision: REVIEW_REQUIRED`
+  (needs maintainer review / workflow-approval for the rest of CI).
 
 ## #96 — verified, existing PR: <https://github.com/google-deepmind/formal-conjectures/pull/8219>
 
