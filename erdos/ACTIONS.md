@@ -205,3 +205,11 @@ Now five open PRs from this session (all with signed CLA):
 - Bonus: #6591 "open statements with known solutions 3" is also open (23
   unchecked); a crude check says ~10 of its files still contain a
   `research open` declaration. Next sweep candidate.
+
+## 2026-12-24 late (4) — #6918 follow-up
+
+- PR #11725 still open, no reviews/comments; #7550 (docstring-only, keeps open)
+  also still open.
+- Posted a decision-prompt comment on #6918 pointing at the two competing PRs
+  (#11725 = accept computer-assisted answer → research solved; #7550 = keep
+  open). Asked maintainers to pick a direction.
