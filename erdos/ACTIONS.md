@@ -99,3 +99,39 @@ Log of what was actually sent upstream after the lead verification.
   so the ported code is not republished. `formal_proof` link already covers
   the proof; the port is recorded in `.cache` only.
 - Path: .cache/upstream/leads/erdos108-current-check/Erdos108Current.lean
+
+## 2026-12-24 — remaining leads verified; PRs #11716, #11717, #11718, #11719
+
+All three remaining leads verified by subagents (statement match, build,
+axioms). PRs sent, both checks green (check-changes, cla/google) on all.
+
+| # | PR | lead (commit) | verdict | what was linked |
+| ---: | --- | --- | --- | --- |
+| 216 | [#11717](https://github.com/google-deepmind/formal-conjectures/pull/11717) | Theodore-Liu/erdos-216-lean `28cf8dd` | VALID: main `erdos_216` + `variants.horton` + `variants.g4`; NOT g5/g6 | Solution.lean L19, L22, L25 |
+| 143 | [#11718](https://github.com/google-deepmind/formal-conjectures/pull/11718) | mapice/erdos-143-candidate-disproof `a3af684` | VALID for the negation of `parts.ii` only | `Erdos143/RealConclusion.lean#L55` (`realConclusion_proved`) |
+| 857 | [#11719](https://github.com/google-deepmind/formal-conjectures/pull/11719) | lluiseriksson/jsp-000710-weak-sunflower `dfbe9239` | VALID: `WeakSunflower.erdos_857`, namespace `rfl` bridge only | `Sunflower/Transfer.lean#L778` |
+
+Details:
+
+- **216**: lead on the same Lean 4.36.0/mathlib v4.36.0; 18266 jobs, 56 s;
+  `#print axioms` standard for all three; composite check `type_of% @Erdos216.erdos_216 :=
+  @Erdos216.Horton.erdos_216_proof` passes. lead `Defs.lean:42,48` = FC's
+  definitions. g5/g6_exists/g6 are not formalised by the lead (no links).
+  cooldma/Math Erdos216-horton is PARTIAL (its own `GeneralPosition`
+  definition, not FC's `cardSet`).
+- **143**: lead pinned Lean 4.24.0, mathlib f897ebcf; build 3339 jobs with
+  warningAsError; 319 audit roots; `#print axioms` standard. `realConclusion_proved`
+  gives ∃A ⊆ [2,∞) rational with the separation property and ¬Summable (ENNReal sum = ⊤).
+  Its `Original` pred differs from `WellSeparatedSet`; a bridge
+  (`.cache/upstream/leads/erdos143-verify/Bridge.lean`) derives
+  `¬ ∀ A, WellSeparatedSet A → Summable …`. PR restates `parts.ii` as the
+  negation and flips `research open` → `research solved`; fixes issue #10577.
+  `parts.i`/`parts.iii` untouched.
+- **857**: lead pinned Lean 4.31.0 / mathlib v4.31.0; `lake build Sunflower.Audit`
+  2270 jobs, 0 warnings; 9 audit lines standard axioms; no sorry/axiom. Same
+  definition bodies but in namespace `WeakSunflower`; a bridge compiles
+  `Erdos857Check.m n k = WeakSunflower.m n k := rfl` and transfers
+  `WeakSunflower.erdos_857`. `variants.asymptotic` (open) untouched.
+
+Now five open PRs from this session (all with signed CLA):
+11707 (212), 11716 (108), 11717 (216), 11718 (143), 11719 (857).
