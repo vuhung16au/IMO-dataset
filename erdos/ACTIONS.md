@@ -40,7 +40,32 @@ Log of what was actually sent upstream after the lead verification.
   its axiom audit allows only `propext, Classical.choice, Quot.sound`.
 - PR state: APPROVED, waiting for maintainers to approve the CI workflow run.
 
-## #108 — lead valid, needs a port (not sent)
+## #108 — PR sent: <https://github.com/google-deepmind/formal-conjectures/pull/11716>
+
+- PR #11716: added a `formal_proof using lean4 at` link to
+  `JENW1N/complete-math-solutions` `accepted/erdos108.lean#L1845` (pinned
+  `caa0b07`), docstring updated, Palomar linter disabled (#8219 precedent).
+  `check-changes` **pass**, `cla/google` **pass** (the signed CLA now carries
+  over), state OPEN / REVIEW_REQUIRED.
+- Port done locally: `.cache/upstream/leads/erdos108-current-check/Erdos108Current.lean`
+  now **compiles against current FC (Lean 4.36.0)** with only
+  `[propext, Classical.choice, Quot.sound]`. Fixes made:
+  - `Finset.prod_le_prod` → `Finset.prod_le_prod₀` (2 sites; the 4.36
+    ordered-ring refactor makes `MulLeftMono ℝ` no longer synthesise)
+  - rewrote 3 `calc` blocks as explicit `have` chains to kill `whnf` timeouts
+    (`finiteProb_card_ge_le`, `model_badColor_probability_le`,
+    `model_fixed_size_density_probability_le`)
+  - `modelLaterWeight_nonneg`: explicit `by_cases` + `modelDensity_nonneg I j`
+  - membership projection `h.2.2` via `simp only [A, Set.mem_setOf_eq] at h`
+  - `set_option maxHeartbeats 1000000` at the top (needed by the heavier
+    proofs; kept).
+  (`Erdos108Current.bak`/`.bak2` are the pre-fix snapshots; all under
+  .cache, not tracked. Lead repo has no LICENSE field, so the port is not
+  copied into this repo.)
+- The PR body mentions the port exists; can be sent as a follow-up if
+  maintainers want it in-repo.
+
+## #108 — original lead details (before the PR)
 
 - Lead [`JENW1N/complete-math-solutions`](https://github.com/JENW1N/complete-math-solutions)
   `accepted/erdos108.lean:1845`: `target : ¬ (fcTypeOfName% "Erdos108.erdos_108")`
