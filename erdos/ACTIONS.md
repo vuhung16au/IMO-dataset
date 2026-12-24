@@ -251,3 +251,14 @@ Now five open PRs from this session (all with signed CLA):
 - #4896: every body item fixed (incl. 357 by #8500 on Dec 15); #4258 and #4660
   merged; still-open blockers #4866 (needs DiscreteTopology Λ) and #3588
   (190.lean no longer has the 3-term HasRainbowAP issue).
+
+## 2026-12-24 late (8) — Erdos 142 "white whale" attempt
+
+- Did NOT solve the asymptotic formula (open, $10k).
+- Numerical probe from OEIS A003002: c(N)=(log(N/r3))^2/logN rises 0.46->0.69 up to
+  N=211 (Behrend-lower constant needs 2.153); log-log fit gives exponent ~1.16.
+  Notes: erdos/attempts/erdos142.md.
+- Proved+formalised boundary case -> **PR #11729** (branch feat/erdos-142-boundary-values):
+  `erdos_142.variants.boundary`: for k>=3, N<2k-1, r k N = if N<k then N else N-1.
+  Helpers ap_d_eq_one, isAPOfLengthFree_Icc_of_lt, isAPOfLengthFree_empty,
+  isAPOfLength_Icc_self.  lake build passes; check-changes+CLA pass.
