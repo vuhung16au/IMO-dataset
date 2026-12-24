@@ -51,6 +51,7 @@ erdos/
   PLAN.md          plan that was agreed in chat (spec for this track)
   shortlist.md     first batch of 5 + runner-ups (manual triage, 2026-12-24)
   LEADS.md         external Lean proof leads for the last 8 (web search, unverified)
+  ACTIONS.md       what was sent upstream (PRs, verification comments), 2026-12-24
   queue.md         generated: state table, classification, ranked batch A
   data/queue.json  1,221 rows: state, FC facts, classification, score
   data/erdosproblems_snapshot.json     teorth/erdosproblems snapshot (raw fields)
@@ -89,6 +90,15 @@ computed by `score_target()` in `scripts/erdos_queue.py`: no prize
 combinatorics, graph theory −1; analysis, geometry, probability, set theory
 +1).  It only orders the manual triage; the five in `shortlist.md` were
 hand-checked.
+
+## Status (2026-12-24)
+
+- **PR #11707** sent for Erdős 212 (negation + `research solved` + `formal_proof`
+  link): <https://github.com/google-deepmind/formal-conjectures/pull/11707>.
+  `check-changes` passes; `cla/google` fails until the account signs Google's CLA.
+- **#96**: PR #8219 already exists; independent verification comment added.
+- **#108**: lead valid at its pin, but needs an API port to current main.
+- See [`ACTIONS.md`](ACTIONS.md) and [`LEADS.md`](LEADS.md).
 
 ## Next
 
