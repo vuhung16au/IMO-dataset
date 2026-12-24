@@ -262,3 +262,13 @@ Now five open PRs from this session (all with signed CLA):
   `erdos_142.variants.boundary`: for k>=3, N<2k-1, r k N = if N<k then N else N-1.
   Helpers ap_d_eq_one, isAPOfLengthFree_Icc_of_lt, isAPOfLengthFree_empty,
   isAPOfLength_Icc_self.  lake build passes; check-changes+CLA pass.
+
+## 2026-12-24 late (9) — Erdos 28 attempt
+
+- Did NOT solve the Erdos–Turan additive-basis conjecture (open, $500).
+- **PR #11731**: formalised Dirac (1951) `erdos_28.variants.eventually_constant`
+  — (A+A) cofinite ⇒ sumRep A is not eventually constant — via ZMod 2[[X]]
+  Frobenius parity.  New lemmas indicatorPS, frobenius_zmod2, indicatorPS_sq,
+  coeff_indicatorPS_sq_odd, coeff_indicatorPS, coeff_indicatorPS_sq_two_mul,
+  coeff_indicatorPS_sq_eq_sumRep.  lake build passes; check-changes+CLA pass.
+- Notes: erdos/attempts/erdos28.md.
