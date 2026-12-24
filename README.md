@@ -192,6 +192,17 @@ IMO-dataset/
 IMO-Collections checkout, and the export virtualenv) and `.lake/` (Lean
 build artifacts) are local build state and are gitignored.
 
+## Erdős track (new)
+
+A second, separate track lives in [`erdos/`](erdos/README.md): a reproducible
+queue of Erdős problems that are settled in the literature but have no known
+Lean proof, built from the [erdosproblems](https://github.com/teorth/erdosproblems)
+community database and the [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
+statements. The snapshot of 2026-12-24 leaves **8** such targets after checking
+FC proof links and the external `plby/lean-proofs` collection. The plan is
+[`erdos/PLAN.md`](erdos/PLAN.md), the triage [`erdos/shortlist.md`](erdos/shortlist.md),
+the pipeline `scripts/erdos_fetch.py` + `scripts/erdos_queue.py`.
+
 ## Schema
 
 [`data/train.parquet`](data/train.parquet) is the Hugging Face release artifact:
