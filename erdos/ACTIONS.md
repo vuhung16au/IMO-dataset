@@ -223,3 +223,20 @@ Now five open PRs from this session (all with signed CLA):
   NoQuartetThroughFourierFamily, not unconditional → no formal_proof attr).
 - PR #11725 updated (commit 8672999): added [CW26], [Ya26] refs + remark;
   commented on PR and on #6918.  Build passes.
+
+## 2026-12-24 late (6) — #151/#104: OpenAI Dec-2026 Lean proofs → PR #11728
+
+- Found: openai/math commit 0a7d702 (Dec 2026) Lean-proves Schanuel +
+  transcendence statements; A. Sutherland verification
+  https://math.mit.edu/~drew/schanuel/ (2026-12-19) says challenge statements
+  match FC at dafc97c4 and all checks pass.  Bridges page derives 29 more FC
+  declarations (13 Transcendental, 6 Irrational, 8 ClassicalABC, 1 OddZeta,
+  1 FourExponentials) + piTower_transcendental (not in FC).
+- **PR #11728** (branch fix/wikipedia-transcendence-openai-2026-12): marks 5
+  FC decls research solved + formal_proof links (openai/math 0a7d702):
+  schanuel_conjecture (Schanuel.lean#L12), algebraicIndependent_e_pi
+  (EulerPi.lean#18), exp_exp_transcendental (Powers.lean#21),
+  four_exponentials_conjecture (#31), two_pow_three_pow_transcendental (#37).
+  lake build 4 modules passes; check-changes + CLA pass.
+- Comments on #151 and #104 with the verification links and the 29-bridge
+  follow-up.
