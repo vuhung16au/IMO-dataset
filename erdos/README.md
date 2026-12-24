@@ -52,6 +52,7 @@ erdos/
   shortlist.md     first batch of 5 + runner-ups (manual triage, 2026-12-24)
   LEADS.md         external Lean proof leads for the last 8 (web search, unverified)
   ACTIONS.md       what was sent upstream (PRs, verification comments), 2026-12-24
+  plby_sweep.md    #3998 sweep: 104 candidates, 43 FC-statement triage verdicts
   queue.md         generated: state table, classification, ranked batch A
   data/queue.json  1,221 rows: state, FC facts, classification, score
   data/erdosproblems_snapshot.json     teorth/erdosproblems snapshot (raw fields)

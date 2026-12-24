@@ -1,0 +1,1042 @@
+[
+ {
+  "number": "27",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/27.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_27 : ¬ Erdos27Question; residue system + rational uncoveredDensity ≤ ε = FC IsAlmostCovering (periodic density)",
+  "similarity": 0.13,
+  "fc_main": "erdos_27",
+  "plby_main": "erdos_27"
+ },
+ {
+  "number": "54",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "55",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "67",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/67.lean",
+  "verdict": "equiv-bridge",
+  "note": "FC f : ℕ → {-1,1} (subtype of ℝ) vs plby f : ℕ → ℤ with ±1 hypothesis; coercion bridge",
+  "similarity": 0.67,
+  "fc_main": "erdos_67",
+  "plby_main": "erdos_67"
+ },
+ {
+  "number": "69",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/69.lean",
+  "verdict": "link-sent",
+  "note": "PR #11724; rfl-identical (ω = cardDistinctFactors; type ascription)",
+  "similarity": 0.53,
+  "fc_main": "erdos_69",
+  "plby_main": "erdos_69"
+ },
+ {
+  "number": "79",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/79.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby GraphCode sequence of MinimallyNonRamseySizeLinear ↔ FC ∀N ∃n≥N minimal graph; RamseySizeLinear ↔ real-c graphRamsey",
+  "similarity": 0.36,
+  "fc_main": "erdos_79",
+  "plby_main": "erdos_79"
+ },
+ {
+  "number": "92",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/92.lean",
+  "verdict": "equiv-bridge",
+  "note": "FC main is erdos_92.variants.weak (little-o exponent) = plby erdos_92.variants.not_erdos_92; c/loglog n = o(1)",
+  "similarity": 0.51,
+  "fc_main": "erdos_92.variants.weak",
+  "plby_main": "erdos_92.variants.not_erdos_92"
+ },
+ {
+  "number": "179",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "182",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "207",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/207.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby Admissible/IsSteiner/LocallySparse = FC IsBlockDesign 2 3 + sparsity; eventually ≡ ∃N₀",
+  "similarity": 0.24,
+  "fc_main": "erdos_207",
+  "plby_main": "erdos_207"
+ },
+ {
+  "number": "227",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/227.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_227 negates the coefficient claim; FC ¬Statement with Complex.coeff/nonpolynomial whole f; Taylor series bridge",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "245",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/245.lean",
+  "verdict": "blocked",
+  "note": "rfl-identical (𝓝 = nhds) but plby proof closure pulls AINTLIB HasseWeil with sorrys (see #6068) — not linked",
+  "similarity": 1.0,
+  "fc_main": "erdos_245",
+  "plby_main": "erdos_245"
+ },
+ {
+  "number": "321",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/321.lean",
+  "verdict": "different",
+  "note": "FC main is value identity R N = answer N; plby erdos_321 only proves a terminal-iterated-log Θ bound",
+  "similarity": 0.12,
+  "fc_main": "erdos_321",
+  "plby_main": "erdos_321"
+ },
+ {
+  "number": "339",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "346",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/346.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_346 same negation; ratio gap ∀n ⇒ FC IsLacunary; finite/infinite deletion ↔ add-strongly-complete + infinite-B",
+  "similarity": 0.08,
+  "fc_main": "erdos_346",
+  "plby_main": "erdos_346_counterexample"
+ },
+ {
+  "number": "360",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/360.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_360 Resolution; resolutionScale = FC answer; Colorable/Nat.find = FC Finpartition sInf; Θ ↔ eventual bounds",
+  "similarity": 0.22,
+  "fc_main": "erdos_360",
+  "plby_main": "erdos_360"
+ },
+ {
+  "number": "378",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "380",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "387",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/387.lean",
+  "verdict": "different",
+  "note": "plby not_erdos_387 is conditional on extra Refined…Errors hypotheses; FC erdos_387 is unconditional",
+  "similarity": 0.13,
+  "fc_main": "erdos_387",
+  "plby_main": "erdos_387_of_counterexamples"
+ },
+ {
+  "number": "402",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/402.lean",
+  "verdict": "different",
+  "note": "plby erdos_402 is the eventual version (∃N₀, |A|≥N₀) — weaker than FC all-finite-sets statement",
+  "similarity": 0.71,
+  "fc_main": "erdos_402",
+  "plby_main": "erdos_402"
+ },
+ {
+  "number": "439",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/439.lean",
+  "verdict": "different",
+  "note": "plby erdos_439 proves square-sum-free density 11/32 (Erdős 438); FC main is finite-colouring x+y square statement",
+  "similarity": 0.17,
+  "fc_main": "erdos_439",
+  "plby_main": "erdos_439"
+ },
+ {
+  "number": "449",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "465",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "471",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/471.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_471 same ∃ prime Q with unbounded generation; step differs only filter/image order (B< vs B+1≤)",
+  "similarity": 0.39,
+  "fc_main": "erdos_471",
+  "plby_main": "erdos_471"
+ },
+ {
+  "number": "492",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "496",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/496.lean",
+  "verdict": "different",
+  "note": "FC main is positive-α statement; plby not_erdos_496 negates unrestricted; erdos_496_positive takes Oppenheim–Margulis as hypothesis",
+  "similarity": 0.25,
+  "fc_main": "erdos_496",
+  "plby_main": "erdos_496_positive"
+ },
+ {
+  "number": "511",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "515",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "518",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "523",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "526",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "527",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "543",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "553",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "565",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "570",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/570.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_570 cycleCode k=(k,cycleGraph k); coded GraphCode/graphRamseyNumber ≡ arbitrary finite graph + ∀ᶠ m↔∃M; no-isolated/edgeCount translate",
+  "similarity": 0.4,
+  "fc_main": "erdos_570",
+  "plby_main": "erdos_570"
+ },
+ {
+  "number": "574",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "578",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/578.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_578 successProbability (#supergraphs/2^choose) = binomialRandom (Fin d→Bool) 1/2 event; Bool≃ZMod2 makes hypercube=cubeGraph",
+  "similarity": 0.36,
+  "fc_main": "erdos_578",
+  "plby_main": "erdos_578"
+ },
+ {
+  "number": "587",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/587.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite",
+  "similarity": 0.5,
+  "fc_main": "erdos_587.variants.nguyen_vu",
+  "plby_main": "erdos_587"
+ },
+ {
+  "number": "591",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/591.lean",
+  "verdict": "equiv-bridge",
+  "note": "FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement",
+  "similarity": 0.37,
+  "fc_main": "erdos_591",
+  "plby_main": "erdos_591"
+ },
+ {
+  "number": "599",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/599.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_599 repacks ι,a,b,p,S as P : Set (ABPath G A B) + IsPathPacking/IsABSeparator/IsOrthogonal; unpacking matches",
+  "similarity": 0.44,
+  "fc_main": "erdos_599",
+  "plby_main": "erdos_599"
+ },
+ {
+  "number": "603",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/603.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_603 indexed family vs Set (Set V), Countable∧Infinite↔mk=ℵ₀, encard≠2↔mk≠2; plby is universe-polymorphic (stronger)",
+  "similarity": 0.35,
+  "fc_main": "erdos_603",
+  "plby_main": "erdos_603"
+ },
+ {
+  "number": "605",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "607",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "622",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "631",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "632",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "637",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "697",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/697.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_697 stronger (both parts); .2.1 is FC parts.i (ε-density vs limUnder, same divisorSet, uniqueness of density)",
+  "similarity": 0.4,
+  "fc_main": "erdos_697.parts.i",
+  "plby_main": "erdos_697"
+ },
+ {
+  "number": "715",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "718",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "721",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/721.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_721 is a 3-conjunction; 3rd conjunct ≡ FC upper_bound via W3=least forcing N, interval shift by 1, Bool≃Fin2",
+  "similarity": 0.05,
+  "fc_main": "erdos_721.upper_bound",
+  "plby_main": "erdos_721"
+ },
+ {
+  "number": "722",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/722.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_722 same divisibility; IsAdmissible same; IsSteinerSystem ↔ FC IsBlockDesign (filter.card=1 vs ∃!)",
+  "similarity": 0.47,
+  "fc_main": "erdos_722",
+  "plby_main": "erdos_722"
+ },
+ {
+  "number": "732",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/732.lean",
+  "verdict": "different",
+  "note": "plby erdos_732 proves only parts.ii; FC main parts.i concerns opaque answer and is unaddressed",
+  "similarity": 0.27,
+  "fc_main": "erdos_732.parts.i",
+  "plby_main": "erdos_732"
+ },
+ {
+  "number": "744",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "746",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "752",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "758",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "759",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "771",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/771.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_771 erdosF=f (Nat.findGreatest vs sSup; AdmissibleCard↔IsAdmissible); ratio→1/2 ↔ ~[atTop] to n/(2 log n)",
+  "similarity": 0.51,
+  "fc_main": "erdos_771",
+  "plby_main": "erdos_771"
+ },
+ {
+  "number": "783",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "784",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/784.lean",
+  "verdict": "equiv-bridge",
+  "note": "FC erdos_784_pos via erdos_784_corrected (CorrectedAnswer C↔C≤1); K/log-exponent slack absorbed; named erdos_784 is a different LiteralAnswer statement",
+  "similarity": 0.21,
+  "fc_main": "erdos_784_pos",
+  "plby_main": "erdos_784"
+ },
+ {
+  "number": "795",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "797",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "799",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "807",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "815",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "832",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/832.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_832 (alias erdos832): same claim up to ∃K∀k≥K vs ∀ᶠ and bundled hypergraphs vs Fin n transport; plby negation is stronger",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "834",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/834.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_834 conjunction: second conjunct ≡ FC parts.i; first gives FC parts.ii at Fin 9",
+  "similarity": 0.27,
+  "fc_main": "erdos_834.parts.i",
+  "plby_main": "erdos_834"
+ },
+ {
+  "number": "843",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "861",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "863",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "874",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "880",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "896",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "903",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/903.lean",
+  "verdict": "equiv-bridge",
+  "note": "FC IsPairwiseBalancedDesign on Finset family vs plby PairwiseBalanced on Fin b → block (same property; index bridge)",
+  "similarity": 0.68,
+  "fc_main": "erdos_903",
+  "plby_main": "erdos_903"
+ },
+ {
+  "number": "908",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/908.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume",
+  "similarity": 0.34,
+  "fc_main": "erdos_908",
+  "plby_main": "erdos_908_measurable"
+ },
+ {
+  "number": "909",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/909.lean",
+  "verdict": "different",
+  "note": "plby erdos_909 omits MetrizableSpace ∧ SeparableSpace conjuncts (weaker)",
+  "similarity": 0.81,
+  "fc_main": "erdos_909",
+  "plby_main": "erdos_909"
+ },
+ {
+  "number": "924",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "925",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "941",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/941.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_941: ∃N∀n≥N ↔ eventually; positive squarefull condition with nonempty list ↔ IsSumOfAtMostThreePowerful/Nat.Powerful",
+  "similarity": 0.19,
+  "fc_main": "erdos_941",
+  "plby_main": "erdos_941"
+ },
+ {
+  "number": "960",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "980",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/980.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_980: same ∀k≥2; natural-cutoff range x sum matches FC residueSum at integers; ceil cutoff step bridge",
+  "similarity": 0.48,
+  "fc_main": "erdos_980",
+  "plby_main": "erdos_980"
+ },
+ {
+  "number": "984",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "988",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "991",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "992",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "998",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "999",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/999.lean",
+  "verdict": "different",
+  "note": "plby erdos_999 only f : ℕ → ℕ on UnitAddCircle; FC quantifies f : ℕ → ℝ≥0 on ℝ with ¬Summable (weaker)",
+  "similarity": 0.35,
+  "fc_main": "erdos_999",
+  "plby_main": "erdos_999"
+ },
+ {
+  "number": "1006",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1024",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1024.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby guaranteedIndependence = inf over linear triple systems vs FC linearIndependenceNumber (n − sup of n − …); resolutionScale = FC answer; bridge needed",
+  "similarity": 0.64,
+  "fc_main": "erdos_1024",
+  "plby_main": "erdos_1024"
+ },
+ {
+  "number": "1031",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1076",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1076.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_1076: same negation; extremalNumber k n = FC ex n k for n≥k (FkFree ↔ no k-set with ≥k−2 edges); limit ↔ ~[atTop]",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1078",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1081",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1081.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_1081: same negative asymptotic; natural normalizedCount vs real A(x) ratio (Finset vs ncard); real-to-natural bridge",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1091",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1115",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1115.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_1115 stronger (∀φ divergent gives an f) and implies FC negation; EntireOfFiniteOrder = Erdos516.OfFiniteOrder",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1124",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1140",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1140.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1153",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1164",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1164.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_1164: same tightness; FC arbitrary IsSimpleRandomWalkSteps vs plby canonical walkLaw/coveredRadius; tail ↔ joint probability",
+  "similarity": 0.38,
+  "fc_main": "erdos_1164",
+  "plby_main": "erdos_1164"
+ },
+ {
+  "number": "1165",
+  "has_fc_statement": true,
+  "fc_path": "FormalConjectures/ErdosProblems/1165.lean",
+  "verdict": "equiv-bridge",
+  "note": "plby erdos_1165: same answer (if r=3 then 1 else 0); canonical simpleRandomWalk/favoriteEvent vs FC arbitrary X and encard=r; law transfer",
+  "similarity": 0.33,
+  "fc_main": "erdos_1165",
+  "plby_main": "erdos_1165"
+ },
+ {
+  "number": "1215",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ },
+ {
+  "number": "1216",
+  "has_fc_statement": false,
+  "fc_path": null,
+  "verdict": "unknown",
+  "note": "",
+  "similarity": null,
+  "fc_main": null,
+  "plby_main": null
+ }
+]

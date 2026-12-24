@@ -158,3 +158,24 @@ Now five open PRs from this session (all with signed CLA):
   1126/1193 already proved in-repo. Remaining clean: 239 (used), 144, 994,
   405 (plby formulation differs — classification of solutions), 1177/906
   repo-solved but DB open (not our repo), 37, 8.
+
+## 2026-12-24 late — #3998 plby sweep triage + #6918
+
+- Added `scripts/erdos_plby_sweep.py` → `erdos/plby_sweep.md`,
+  `erdos/data/plby_sweep.json`, `erdos/data/plby_sweep_verdicts.json`.
+- 104 `external-lean-proof`: 43 have an FC statement (triaged), 61 have no FC
+  statement (statement work first).
+- Verdicts over the 43: **33 equiv-bridge**, **8 different**, **1 link-sent**
+  (69, PR #11724), **1 blocked** (245). No other definitional-equality (rfl)
+  matches after the check; a few near ones (587 variants.nguyen_vu,
+  1140 after ¬¬Finite) need a rewrite/`simp` bridge.
+- **PR #11724 (69)**: rfl-identical (`ω` = `ArithmeticFunction.cardDistinctFactors`);
+  `formal_proof using lean4` → plby Erdos69.lean#L48, commit 8822f7d; category
+  is `textbook`, so no Palomar opt-out needed. Build passes.
+- 245 blocked: rfl-identical but its plby proof closure imports AINTLIB
+  HasseWeil with sorrys (as in the merged #6068's "not linked on purpose").
+- **PR #11725 (#6918, OpenQuantumProblems/13)**: set
+  `mutuallyUnbiasedBases_dim6.answer := 3`, `research open` → `research solved`
+  (question value), docstring remark updated to cite OAI26b + the independent
+  re-implementations in the issue thread; no formal_proof (not Lean-formalised).
+  `lake build` passes.
