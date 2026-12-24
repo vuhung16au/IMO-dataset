@@ -135,3 +135,26 @@ Details:
 
 Now five open PRs from this session (all with signed CLA):
 11707 (212), 11716 (108), 11717 (216), 11718 (143), 11719 (857).
+
+## 2026-12-24 (evening) — "quick win" follow-up: #11401 → redirected to #239
+
+- **#11401 (833)**: already covered by open PR #11356 (Palomar entry
+  PALOMAR-2026-12-22-000163 → TWildberger/erdos-833-hypergraph-degree, pinned
+  934f05d). No separate PR; commented on #11401.
+- **#10846 (1126)**: stale — `Erdos1126.erdos_1126` is already fully proved
+  in-repo (no sorry; axioms = standard) and `research solved`. A
+  `formal_proof using formal_conjectures` self-link is rejected by FC's
+  `conditional_formal_proof` linter (a `formal_proof`-annotated statement must
+  be exactly `by sorry` in-repo). Commented on the issue; reverted the edit.
+- **Redirect**: #5125 (Erdős 239 status mismatch) — clean plby link.
+  PR **#11723**: adds `formal_proof using lean4 at` → plby/lean-proofs
+  Erdos239.lean#L1617 (commit 8822f7d), docstring note, Palomar linter
+  disabled on the declaration. Statement text identical to FC's; plby file has
+  no sorry. `lake build FormalConjectures.ErdosProblems.«239»` success.
+  check-changes + cla/google pass, review required.
+- Candidate scan of the 23 unlinked status issues: PRs already in flight for
+  833 (#11356), 800 (#11071), 716 (#9138), 433 (#8383), 623 (#8764), 321
+  (#11074), 1207 (#9968). 659 & 694 are conditional proofs (not clean links).
+  1126/1193 already proved in-repo. Remaining clean: 239 (used), 144, 994,
+  405 (plby formulation differs — classification of solutions), 1177/906
+  repo-solved but DB open (not our repo), 37, 8.
