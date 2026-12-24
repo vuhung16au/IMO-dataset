@@ -289,3 +289,10 @@ Now five open PRs from this session (all with signed CLA):
   .lower_bound (Spencer 1977) as research solved variants, + [EFRS78] reference.
   lake build passes; check-changes+CLA pass.
 - Notes: erdos/attempts/erdos159.md.
+
+## 2026-12-24 late (12) — Erdos 701 (Chvatal) already solved
+
+- Solved by Chang–Liu–Liu, arXiv:2609.19123 (16 Sep 2026); FC already
+  research solved via PR #8588 (merged 2026-11-28, Palomar-2026-09-17-000004).
+- A second Lean proof (dawncx0825) is pending: issue #11056, PR #11191.
+- Notes: erdos/attempts/erdos701.md. No new PR.
