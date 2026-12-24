@@ -179,3 +179,15 @@ Now five open PRs from this session (all with signed CLA):
   (question value), docstring remark updated to cite OAI26b + the independent
   re-implementations in the issue thread; no formal_proof (not Lean-formalised).
   `lake build` passes.
+
+## 2026-12-24 late (2) — plby sweep: 4 more links in PR #11726
+
+- **#11726**: formal_proof links + checked bridges for
+  `erdos_1140` (`not_erdos_1140`, Good = Erdos1140Prop, simp),
+  `erdos_587.variants.nguyen_vu` (nthRoot_of_nonneg rewrite),
+  `erdos_591` (`erdos_591_counterexample.1`, ω^(ω^2) abbreviation), and
+  `erdos_908` (`erdos_908_measurable`; predicate bodies unfold, needs
+  `open MeasureTheory`).  All four bridges checked in FC context;
+  `lake build` passes; Palomar linter disabled per declaration.
+- Sweep verdicts now: link-sent 5 (69 via #11724 + 1140,587,591,908 via #11726),
+  equiv-bridge 29, different 8, blocked 1 (245).

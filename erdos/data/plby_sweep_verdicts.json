@@ -84,8 +84,8 @@
   "note": "plby erdos_834 conjunction: second conjunct ≡ FC parts.i; first gives FC parts.ii at Fin 9"
  },
  "908": {
-  "verdict": "equiv-bridge",
-  "note": "plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume"
+  "verdict": "link-sent",
+  "note": "PR #11726 — plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume"
  },
  "941": {
   "verdict": "equiv-bridge",
@@ -112,8 +112,8 @@
   "note": "plby not_erdos_1115 stronger (∀φ divergent gives an f) and implies FC negation; EntireOfFiniteOrder = Erdos516.OfFiniteOrder"
  },
  "1140": {
-  "verdict": "equiv-bridge",
-  "note": "plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it"
+  "verdict": "link-sent",
+  "note": "PR #11726 — plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it"
  },
  "1164": {
   "verdict": "equiv-bridge",
@@ -132,12 +132,12 @@
   "note": "plby erdos_578 successProbability (#supergraphs/2^choose) = binomialRandom (Fin d→Bool) 1/2 event; Bool≃ZMod2 makes hypercube=cubeGraph"
  },
  "587": {
-  "verdict": "equiv-bridge",
-  "note": "plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite"
+  "verdict": "link-sent",
+  "note": "PR #11726 — plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite"
  },
  "591": {
-  "verdict": "equiv-bridge",
-  "note": "FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement"
+  "verdict": "link-sent",
+  "note": "PR #11726 — FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement"
  },
  "599": {
   "verdict": "equiv-bridge",

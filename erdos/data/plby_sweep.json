@@ -383,8 +383,8 @@
   "number": "587",
   "has_fc_statement": true,
   "fc_path": "FormalConjectures/ErdosProblems/587.lean",
-  "verdict": "equiv-bridge",
-  "note": "plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite",
+  "verdict": "link-sent",
+  "note": "PR #11726 — plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite",
   "similarity": 0.5,
   "fc_main": "erdos_587.variants.nguyen_vu",
   "plby_main": "erdos_587"
@@ -393,8 +393,8 @@
   "number": "591",
   "has_fc_statement": true,
   "fc_path": "FormalConjectures/ErdosProblems/591.lean",
-  "verdict": "equiv-bridge",
-  "note": "FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement",
+  "verdict": "link-sent",
+  "note": "PR #11726 — FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement",
   "similarity": 0.37,
   "fc_main": "erdos_591",
   "plby_main": "erdos_591"
@@ -763,8 +763,8 @@
   "number": "908",
   "has_fc_statement": true,
   "fc_path": "FormalConjectures/ErdosProblems/908.lean",
-  "verdict": "equiv-bridge",
-  "note": "plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume",
+  "verdict": "link-sent",
+  "note": "PR #11726 — plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume",
   "similarity": 0.34,
   "fc_main": "erdos_908",
   "plby_main": "erdos_908_measurable"
@@ -983,8 +983,8 @@
   "number": "1140",
   "has_fc_statement": true,
   "fc_path": "FormalConjectures/ErdosProblems/1140.lean",
-  "verdict": "equiv-bridge",
-  "note": "plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it",
+  "verdict": "link-sent",
+  "note": "PR #11726 — plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it",
   "similarity": null,
   "fc_main": null,
   "plby_main": null

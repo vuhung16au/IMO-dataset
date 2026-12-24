@@ -12,9 +12,9 @@
 
 | verdict | n |
 | --- | ---: |
-| equiv-bridge | 33 |
+| equiv-bridge | 29 |
 | different | 8 |
-| link-sent | 1 |
+| link-sent | 5 |
 | blocked | 1 |
 
 | # | verdict | sim | FC main | plby main | note |
@@ -28,7 +28,7 @@
 | 69 | link-sent | 0.53 | erdos_69 | erdos_69 | PR #11724; rfl-identical (ω = cardDistinctFactors; type ascription) |
 | 92 | equiv-bridge | 0.51 | erdos_92.variants.weak | erdos_92.variants.not_erdos_92 | FC main is erdos_92.variants.weak (little-o exponent) = plby erdos_92.variants.not_erdos_92; c/loglog n = o(1) |
 | 771 | equiv-bridge | 0.51 | erdos_771 | erdos_771 | plby erdos_771 erdosF=f (Nat.findGreatest vs sSup; AdmissibleCard↔IsAdmissible); ratio→1/2 ↔ ~[atTop] to n/(2 log n) |
-| 587 | equiv-bridge | 0.5 | erdos_587.variants.nguyen_vu | erdos_587 | plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite |
+| 587 | link-sent | 0.5 | erdos_587.variants.nguyen_vu | erdos_587 | PR #11726 — plby erdos_587.variants.nguyen_vu same MaxNotSqSum; only Real.nthRoot 3 N vs N^(1/3) (nthRoot_three_natCast); rfl fails on that rewrite |
 | 980 | equiv-bridge | 0.48 | erdos_980 | erdos_980 | plby erdos_980: same ∀k≥2; natural-cutoff range x sum matches FC residueSum at integers; ceil cutoff step bridge |
 | 722 | equiv-bridge | 0.47 | erdos_722 | erdos_722 | plby erdos_722 same divisibility; IsAdmissible same; IsSteinerSystem ↔ FC IsBlockDesign (filter.card=1 vs ∃!) |
 | 599 | equiv-bridge | 0.44 | erdos_599 | erdos_599 | plby erdos_599 repacks ι,a,b,p,S as P : Set (ABPath G A B) + IsPathPacking/IsABSeparator/IsOrthogonal; unpacking matches |
@@ -36,12 +36,12 @@
 | 697 | equiv-bridge | 0.4 | erdos_697.parts.i | erdos_697 | plby erdos_697 stronger (both parts); .2.1 is FC parts.i (ε-density vs limUnder, same divisorSet, uniqueness of density) |
 | 471 | equiv-bridge | 0.39 | erdos_471 | erdos_471 | plby erdos_471 same ∃ prime Q with unbounded generation; step differs only filter/image order (B< vs B+1≤) |
 | 1164 | equiv-bridge | 0.38 | erdos_1164 | erdos_1164 | plby erdos_1164: same tightness; FC arbitrary IsSimpleRandomWalkSteps vs plby canonical walkLaw/coveredRadius; tail ↔ joint probability |
-| 591 | equiv-bridge | 0.37 | erdos_591 | erdos_591 | FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement |
+| 591 | link-sent | 0.37 | erdos_591 | erdos_591 | PR #11726 — FC statement = erdos_591_counterexample.1 (schipperus_two) after erdos591Ordinal abbrev (rfl passes); named erdos_591 is a different negative statement |
 | 79 | equiv-bridge | 0.36 | erdos_79 | erdos_79 | plby GraphCode sequence of MinimallyNonRamseySizeLinear ↔ FC ∀N ∃n≥N minimal graph; RamseySizeLinear ↔ real-c graphRamsey |
 | 578 | equiv-bridge | 0.36 | erdos_578 | erdos_578 | plby erdos_578 successProbability (#supergraphs/2^choose) = binomialRandom (Fin d→Bool) 1/2 event; Bool≃ZMod2 makes hypercube=cubeGraph |
 | 603 | equiv-bridge | 0.35 | erdos_603 | erdos_603 | plby erdos_603 indexed family vs Set (Set V), Countable∧Infinite↔mk=ℵ₀, encard≠2↔mk≠2; plby is universe-polymorphic (stronger) |
 | 999 | different | 0.35 | erdos_999 | erdos_999 | plby erdos_999 only f : ℕ → ℕ on UnitAddCircle; FC quantifies f : ℕ → ℝ≥0 on ℝ with ¬Summable (weaker) |
-| 908 | equiv-bridge | 0.34 | erdos_908 | erdos_908_measurable | plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume |
+| 908 | link-sent | 0.34 | erdos_908 | erdos_908_measurable | PR #11726 — plby erdos_908_measurable: same decomposition; HasMeasurablePositiveDifferences/Decomposition unfold to FC body; explicit volume |
 | 1165 | equiv-bridge | 0.33 | erdos_1165 | erdos_1165 | plby erdos_1165: same answer (if r=3 then 1 else 0); canonical simpleRandomWalk/favoriteEvent vs FC arbitrary X and encard=r; law transfer |
 | 732 | different | 0.27 | erdos_732.parts.i | erdos_732 | plby erdos_732 proves only parts.ii; FC main parts.i concerns opaque answer and is unaddressed |
 | 834 | equiv-bridge | 0.27 | erdos_834.parts.i | erdos_834 | plby erdos_834 conjunction: second conjunct ≡ FC parts.i; first gives FC parts.ii at Fin 9 |
@@ -61,7 +61,7 @@
 | 1076 | equiv-bridge | None | - | - | plby not_erdos_1076: same negation; extremalNumber k n = FC ex n k for n≥k (FkFree ↔ no k-set with ≥k−2 edges); limit ↔ ~[atTop] |
 | 1081 | equiv-bridge | None | - | - | plby not_erdos_1081: same negative asymptotic; natural normalizedCount vs real A(x) ratio (Finset vs ncard); real-to-natural bridge |
 | 1115 | equiv-bridge | None | - | - | plby not_erdos_1115 stronger (∀φ divergent gives an f) and implies FC negation; EntireOfFiniteOrder = Erdos516.OfFiniteOrder |
-| 1140 | equiv-bridge | None | - | - | plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it |
+| 1140 | link-sent | None | - | - | PR #11726 — plby not_erdos_1140: Set.Finite {Good}; FC ¬Set.Infinite {Erdos1140Prop}; rfl fails only at ¬¬ Set.Finite, simp closes it |
 
 ## No FC statement yet (61) — statement work first
 
