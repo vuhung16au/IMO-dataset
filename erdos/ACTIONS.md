@@ -213,3 +213,13 @@ Now five open PRs from this session (all with signed CLA):
 - Posted a decision-prompt comment on #6918 pointing at the two competing PRs
   (#11725 = accept computer-assisted answer → research solved; #7550 = keep
   open). Asked maintainers to pick a direction.
+
+## 2026-12-24 late (5) — #6918: new independent proof cited
+
+- Found Cárdenes Wuttig–Tindall, arXiv:2611.06917 (4 Nov 2026): topology of
+  order-6 complex Hadamard matrices classifies all MUB triples ⇒ no four MUBs,
+  independent proof of μ(6)=3.  Partial Lean formalisation:
+  OIerYangJZ/mub6-triples-lean (triple classification under H1–H3 +
+  NoQuartetThroughFourierFamily, not unconditional → no formal_proof attr).
+- PR #11725 updated (commit 8672999): added [CW26], [Ya26] refs + remark;
+  commented on PR and on #6918.  Build passes.
