@@ -240,3 +240,14 @@ Now five open PRs from this session (all with signed CLA):
   lake build 4 modules passes; check-changes + CLA pass.
 - Comments on #151 and #104 with the verification links and the 29-bridge
   follow-up.
+
+## 2026-12-24 late (7) — #4896/#4923 misformalization audit sweep
+
+- Verified both audit issues against main 5f2098d; posted status comments.
+- #4923: fixed by #5794 (409 parts.iii), #5023/#6072 (A211417), #5233 (A111291),
+  #5231/#6513 (A109074); 539 has open PR #7457 (adds quantitative bound only).
+  Still present: self-answer `question value` items 33,329,348,422,539,789 —
+  per CONTRIBUTING these trivial answers are explicitly out of scope.
+- #4896: every body item fixed (incl. 357 by #8500 on Dec 15); #4258 and #4660
+  merged; still-open blockers #4866 (needs DiscreteTopology Λ) and #3588
+  (190.lean no longer has the 3-term HasRainbowAP issue).
