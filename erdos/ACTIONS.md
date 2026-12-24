@@ -281,3 +281,11 @@ Now five open PRs from this session (all with signed CLA):
 - Verified statement side (52.lean unchanged dafc97c4..5f2098d; 8crsk/alpoge-fc-bridges
   `Erdos52EndToEnd.lean` drops-in the same statement) and commented on #11595.
 - Notes: erdos/attempts/erdos52.md. No new PR.
+
+## 2026-12-24 late (11) — Erdos 159 attempt
+
+- Not solved (open, $100). Record: n^{3/2}/(log n)^{3/2} ≪ R(C4,Kn) ≪ n²/(log n)².
+- **PR #11755**: added erdos_159.variants.upper_bound (Szemerédi; EFRS78) and
+  .lower_bound (Spencer 1977) as research solved variants, + [EFRS78] reference.
+  lake build passes; check-changes+CLA pass.
+- Notes: erdos/attempts/erdos159.md.
