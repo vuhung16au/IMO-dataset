@@ -85,7 +85,7 @@ Score is a crude screening heuristic only (lower = inspect earlier).
 
 ## Batch B — no FC statement yet (statement work first)
 
-0 problems. IDs: .
+0 problems. IDs: (none)
 
 ## Follow-up: DB says unformalized but FC has a formal_proof link
 

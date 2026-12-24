@@ -279,7 +279,7 @@ def report(rows: List[Dict[str, Any]], sources: Dict[str, Any]) -> str:
     b = sorted([r for r in rows if r["batch"] == "B"], key=lambda r: int(r["number"]))
     out.append("## Batch B — no FC statement yet (statement work first)")
     out.append("")
-    out.append(f"{len(b)} problems. IDs: " + ", ".join(r["number"] for r in b) + ".")
+    out.append(f"{len(b)} problems. IDs: " + (", ".join(r["number"] for r in b) or "(none)"))
     out.append("")
 
     fl = [r for r in rows if r["classification"] == "formal_proof_linked"]
@@ -288,7 +288,7 @@ def report(rows: List[Dict[str, Any]], sources: Dict[str, Any]) -> str:
     out.append(f"{len(fl)} problems. The community DB `formal_status` is stale for these")
     out.append("(FC carries a `formal_proof using …` attribute); they are **not** proving targets.")
     out.append("")
-    out.append("IDs: " + ", ".join(r["number"] for r in sorted(fl, key=lambda r: int(r["number"]))) + ".")
+    out.append("IDs: " + ", ".join(r["number"] for r in sorted(fl, key=lambda r: int(r["number"])) ) + ".")
     out.append("")
 
     mis = [
