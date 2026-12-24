@@ -272,3 +272,12 @@ Now five open PRs from this session (all with signed CLA):
   coeff_indicatorPS_sq_odd, coeff_indicatorPS, coeff_indicatorPS_sq_two_mul,
   coeff_indicatorPS_sq_eq_sumRep.  lake build passes; check-changes+CLA pass.
 - Notes: erdos/attempts/erdos28.md.
+
+## 2026-12-24 late (10) — Erdos 52 already solved
+
+- Found #52 solved Dec 2026: Alpöge–Anonymous–Claude project-03 Lean proof
+  (`ErdosSzemeredi.Statement`, Sutherland-verified) + jxzd123452 Palomar proof.
+  FC PR #11595 (open) marks erdos_52 research solved.
+- Verified statement side (52.lean unchanged dafc97c4..5f2098d; 8crsk/alpoge-fc-bridges
+  `Erdos52EndToEnd.lean` drops-in the same statement) and commented on #11595.
+- Notes: erdos/attempts/erdos52.md. No new PR.
