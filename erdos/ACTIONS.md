@@ -191,3 +191,17 @@ Now five open PRs from this session (all with signed CLA):
   `lake build` passes; Palomar linter disabled per declaration.
 - Sweep verdicts now: link-sent 5 (69 via #11724 + 1140,587,591,908 via #11726),
   equiv-bridge 29, different 8, blocked 1 (245).
+
+## 2026-12-24 late (3) — #6448 / #4927 known-solutions sweep
+
+- #4927 is CLOSED.
+- #6448: 14 unchecked items. Against current main (5f2098d): **11 already
+  `research solved`** (stale checkboxes: TxGraffiti 2, 906, Kourovka 20.76,
+  Bugeaud 10.6, 700 parts.ii, 872 prime_question, 1063 better_upper, 289,
+  105 sub_four, 263 parts.ii, 270 variants.linear). **3 items / 4 declarations
+  still open, all already claimed by open PRs**: 160 better_upper+better_lower
+  (#8284 approved, #9325), Green 44 (#8125), 269 variants.rational (#8501,
+  #6522). Commented on #6448; `viewerCanUpdate:false` so checkboxes not edited.
+- Bonus: #6591 "open statements with known solutions 3" is also open (23
+  unchecked); a crude check says ~10 of its files still contain a
+  `research open` declaration. Next sweep candidate.
